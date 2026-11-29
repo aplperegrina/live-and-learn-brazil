@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/">
   <link rel="icon" type="image/svg+xml" href="assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261129b">
-  <link rel="stylesheet" href="assets/css/mercado.css?v=20261129b">
+  <link rel="stylesheet" href="assets/css/mercado.css?v=20261129c">
   <!-- Os módulos do painel são pedidos junto com a página, todos de uma vez, para os gráficos começarem cedo
        (todo gráfico completo 5 segundos depois de a página abrir). O ?v= é o mesmo dos imports e das tags
        <script> do fim da página: ao mudar um módulo, troque o valor em todos de uma vez. -->
@@ -126,19 +126,18 @@
         <details class="quadro-nota-cel"><summary>* How these prices are measured</summary><p>* Sales recorded with the São Paulo city ITBI tax, median price per m² of estimated private area in the 12 months to September 2026, records at or above the City reference value. Figures describe the area, not the value of any specific property.</p></details>
       </section>
 
-      <!-- imóveis com desconto: bloco quadrado no estilo dos boletins (ingresso rasgado, fio rosé dourado, branco frio),
-           centralizado na altura da faixa; textos em inglês, como o resto da página;
-           cada bairro leva à seção Oportunidades do seu boletim -->
-      <nav class="oferta" aria-labelledby="oferta-titulo">
-        <p class="oferta-titulo" id="oferta-titulo">Rare opportunities</p>
-        <p class="oferta-sub">A selection of homes at special prices in São Paulo</p>
-        <ul class="oferta-bairros">
-          <li><a href="brooklin/#vitrine">Brooklin</a></li>
-          <li><a href="morumbi/#vitrine">Morumbi</a></li>
-          <li><a href="cidadejardim/#vitrine">Cidade Jardim</a></li>
-        </ul>
+      <!-- imóveis com desconto: bloco quadrado pequeno no estilo dos boletins (ingresso rasgado, fio rosé dourado, branco
+           frio), centralizado na altura da faixa; texto em inglês, como o resto da página. Desde 29/11/2026 o bloco
+           inteiro é um link só, para a página de oportunidades: os nomes dos bairros saíram, porque a lista tem outros
+           bairros além dos três boletins e vai crescer. A régua em L, à direita e embaixo, é o fundo do link (CSS);
+           .oferta-cartao é o bloco claro por cima dela. -->
+      <a class="oferta" href="oportunidades/">
+        <span class="oferta-cartao">
+        <span class="oferta-titulo">Rare opportunities</span>
+        <span class="oferta-sub">A selection of homes at special prices in São Paulo</span>
         <svg class="oferta-ticket" viewBox="0 0 72 44" aria-hidden="true" focusable="false"><g fill="#DCC48E" stroke="#8E1B2E" stroke-width="1" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" transform="rotate(-6 31 22) translate(-1.5 0)" d="M5 9H31L29 12.5L32 15.5L29 18.5L32 21.5L29 24.5L32 27.5L29 30.5L31 35H5V26A4 4 0 0 0 5 18Z"/><path vector-effect="non-scaling-stroke" transform="rotate(5 41 22) translate(2 1)" d="M38 9H67V18A4 4 0 0 0 67 26V35H38L36 30.5L39 27.5L36 24.5L39 21.5L36 18.5L39 15.5L36 12.5Z"/></g><g stroke="#8E1B2E" stroke-width="1" stroke-linecap="round" fill="none"><path vector-effect="non-scaling-stroke" transform="rotate(-6 31 22) translate(-1.5 0)" d="M11 17H23M11 22H25M11 27H20"/><path vector-effect="non-scaling-stroke" transform="rotate(5 41 22) translate(2 1)" d="M46 18H60M46 23H56M46 28H59" stroke-dasharray="2 2"/></g></svg>
-      </nav>
+        </span>
+      </a>
     </div>
   </section>
 
