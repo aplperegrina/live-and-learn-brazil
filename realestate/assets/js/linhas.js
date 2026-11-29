@@ -7,11 +7,13 @@
                     valores:[v|null por mês]  ou  pontos:[[x fracionário, v]] }] }
 
    Movimento: linha traçada por stroke-dasharray/dashoffset (getTotalLength)
-   em --mov-linha, easing quase linear; área entra por opacity com 2s de
+   em --mov-linha, easing quase linear; área entra por opacity com 0,5s de
    atraso em --mov-area; ponta aparece no fim. Sem máscara perseguindo a linha.
+   Com os tokens de 29/11/2026 (3s e 2,2s) o gráfico inteiro leva 3,6s; é a
+   sequência mais longa do painel (NOMINAL, em animacao.js).
    ========================================================================== */
 
-import { svgEl, tempo, curva, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261113';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261129b';
 
 const MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
@@ -98,11 +100,12 @@ export function desenharLinhas(raiz, cfg) {
   function animar() {
     if (animado) return;
     animado = true;
-    const dLinha = tempo('--mov-linha', 20000), dArea = tempo('--mov-area', 6000);
+    const dLinha = tempo('--mov-linha', 3000), dArea = tempo('--mov-area', 2200);
     const easeLinha = curva('--curva-linha', 'cubic-bezier(.2,0,.35,1)'), ease = curva('--curva', 'cubic-bezier(.33,0,.15,1)');
-    for (const t of tracos) { const L = t.getTotalLength(); t.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dLinha, easing: easeLinha, fill: 'forwards' }); }
-    for (const a of areas) a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dArea, delay: 2000, easing: ease, fill: 'forwards' });
-    for (const p of pontas) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: dLinha, easing: ease, fill: 'forwards' });
+    const { f } = compasso();
+    for (const t of tracos) { const L = t.getTotalLength(); t.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dLinha * f, easing: easeLinha, fill: 'forwards' }); }
+    for (const a of areas) a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dArea * f, delay: 500 * f, easing: ease, fill: 'forwards' });
+    for (const p of pontas) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 * f, delay: dLinha * f, easing: ease, fill: 'forwards' });
   }
 
   desenhar();

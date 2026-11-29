@@ -81,8 +81,8 @@
   --dado-verde-esc: #3E5F4E;
 
   /* Movimento dos gráficos: lento e contínuo, uma vez, só em tinta de dado */
-  --mov-linha: 13.3s;  /* traçado das linhas longas (29/11/2026: 50% mais rápido; eram 20s) */
-  --mov-area: 4s;      /* preenchimento do degradê sob a linha (eram 6s) */
+  --mov-linha: 3s;     /* traçado das linhas (29/11/2026: todo gráfico completo em até 5s depois de a página abrir; eram 20s no início) */
+  --mov-area: 2.2s;    /* preenchimento do degradê sob a linha, depois de 0,5s (eram 6s) */
   --mov-barra: 1.6s;   /* crescimento de barra */
   --mov-arco: 2.4s;    /* gauge radial */
   --mov-bloco: 0.9s;   /* treemap, fatias de rosca */

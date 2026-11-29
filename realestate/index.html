@@ -26,8 +26,22 @@
   <!-- seo:fim -->
   <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/">
   <link rel="icon" type="image/svg+xml" href="assets/img/live-and-learn-brazil-favicon.svg">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261129">
-  <link rel="stylesheet" href="assets/css/mercado.css?v=20261129">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261129b">
+  <link rel="stylesheet" href="assets/css/mercado.css?v=20261129b">
+  <!-- Os módulos do painel são pedidos junto com a página, todos de uma vez, para os gráficos começarem cedo
+       (todo gráfico completo 5 segundos depois de a página abrir). O ?v= é o mesmo dos imports e das tags
+       <script> do fim da página: ao mudar um módulo, troque o valor em todos de uma vez. -->
+  <link rel="modulepreload" href="assets/js/painel.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/marketData.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/animacao.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/dica.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/linhas.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/barras-divergentes.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/barras-horizontais.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/colunas.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/gauges.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/blocos.js?v=20261129b">
+  <link rel="modulepreload" href="assets/js/mapas.js?v=20261129b">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer></script>
 </head>
 <body>
@@ -128,8 +142,10 @@
     </div>
   </section>
 
-  <!-- ===== PAINEL: grade de 12 colunas, tiles em múltiplos de 60px. Dez gráficos em quatro fileiras
-       e o bloco da corretagem na terceira coluna. Séries do SGS, da FGV (IVAR) e da Fipe (FipeZap). ===== -->
+  <!-- ===== PAINEL: grade de 12 colunas, tiles em múltiplos de 60px. Dez gráficos em quatro fileiras,
+       com o bloco da corretagem na coluna da direita; séries do SGS, da FGV (IVAR) e da Fipe (FipeZap).
+       A quinta fileira (29/11/2026) ocupa a largura toda, com três quadros maiores que não são séries no
+       tempo: o aluguel por bairro e dois mapas da cidade. ===== -->
   <h2 class="visually-hidden">Market panel</h2>
   <div class="painel" id="painel">
 
@@ -300,6 +316,56 @@
       </details>
     </article>
 
+    <!-- 11. Aluguel pedido por bairro, FipeZap (blocos proporcionais) -->
+    <article class="tile t-cidade t-cidade--largo" aria-labelledby="t-aluguel-bairros">
+      <h3 id="t-aluguel-bairros">Rents by neighborhood</h3>
+      <p class="unidade">Asking rent in R$ per m² a month, with the change in 12 months · <span data-mes data-data></span></p>
+      <ul class="chave chave--livre" aria-label="Color scale and city average">
+        <li><span class="amostra-rampa" aria-hidden="true"></span>lower to higher</li>
+        <li class="empurra">City average <b data-cidade data-valor></b></li>
+      </ul>
+      <div class="grafico-area" data-grafico="blocos"></div>
+      <table class="visually-hidden" data-tabela-propria></table>
+      <details class="nota"><summary><span class="abre">What this means</span><span class="fecha">Close</span></summary>
+        <div class="texto"><!-- REVISAR: Andrea -->
+          <p><b>Asking rents by neighborhood.</b> Each month FipeZap reports the ten most representative neighborhoods in its São Paulo rental index. The area of each block follows the rent per m², so a block twice as large costs twice as much. Colors run from cool for the lowest rents to warm for the highest, and the percentage is the change in twelve months.</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- 12. Renda do responsável pelo domicílio por setor censitário, Censo 2022 (mapa em cores, 15 km em volta da Av. Paulista).
+         Os dois mapas levam .t-topo em volta da unidade e da chave, para saírem do mesmo tamanho lado a lado. -->
+    <article class="tile t-cidade" aria-labelledby="t-renda">
+      <h3 id="t-renda">Where income concentrates</h3>
+      <div class="t-topo">
+        <p class="unidade" data-unidade>Income of household heads per km², R$ million a month · 2022 Census</p>
+        <ul class="chave chave--livre" data-chave aria-label="Color scale and measure"></ul>
+      </div>
+      <div class="grafico-area" data-grafico="renda"></div>
+      <table class="visually-hidden" data-tabela-propria></table>
+      <details class="nota"><summary><span class="abre">What this means</span><span class="fecha">Close</span></summary>
+        <div class="texto"><!-- REVISAR: Andrea -->
+          <p><b>Income by census tract.</b> The 2022 Census reports the monthly income of the person responsible for each household. Each square is about 250 m wide, colored from cool for lower values to warm for higher ones, in seven bands with the same number of squares inside the 15 km ring. <b>Per km²</b> multiplies that average income by the number of households and divides by the area; <b>Per household</b> shows the average alone. Pale grey has no residents or no published data. Thin outlines mark the three neighborhood bulletins. Source: IBGE.</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- 13. Empresas formais por distrito, RAIS 2024 (mapa de círculos, mesmo enquadramento) -->
+    <article class="tile t-cidade" aria-labelledby="t-empresas">
+      <h3 id="t-empresas">Where companies are</h3>
+      <div class="t-topo">
+        <p class="unidade">Formal businesses by district, 2024</p>
+        <ul class="chave chave--livre" data-chave aria-hidden="true"></ul>
+      </div>
+      <div class="grafico-area" data-grafico="empresas"></div>
+      <table class="visually-hidden" data-tabela-propria></table>
+      <details class="nota"><summary><span class="abre">What this means</span><span class="fecha">Close</span></summary>
+        <div class="texto"><!-- REVISAR: Andrea -->
+          <p><b>Formal businesses.</b> Establishments registered in RAIS, the federal employer registry, counted by district by the City of São Paulo. The area of each circle follows the count. Itaim Bibi alone holds 6.4% of the city's businesses. The map covers 15 km around Av. Paulista and fades beyond.</p>
+        </div>
+      </details>
+    </article>
+
     <!-- Corretagem: bloco do tamanho dos gráficos, com fio fino amora, na terceira coluna; acompanha a rolagem no desktop.
          Textos em inglês, como o resto da página. -->
     <aside class="corretagem" id="corretagem" aria-labelledby="t-corretagem">
@@ -323,6 +389,7 @@
     <h2 id="t-fontes">Sources and method</h2>
     <p>Most series come from the Central Bank of Brazil's SGS: Selic target (432), CDI (12), PTAX (1), IPCA (433 and 13522), IGP-M (189), INCC (192), IVG-R (21340), average mortgage rate for individuals (20770) and IBC-Br (24363). They are fetched every weekday at 07:00 Brasília time; each figure carries the date of the observation behind it, and a series that fails to update keeps its last good reading with its original date. CDI is the daily rate annualised over 252 business days. Indexed lines are rebased to 100 at the first month of the window.</p>
     <p>IGP-M and INCC accumulated in 12 months are compounded from the monthly series (189 and 192). Two readings come from outside the Central Bank: IVAR, from FGV IBRE's monthly release, and asking rents by number of bedrooms in the city of São Paulo, from Fipe's FipeZap rental index. Both are checked every weekday as well, and each carries the month of its own release.</p>
+    <p>Three tiles are not time series. Rents by neighborhood come from the monthly FipeZap rental report, which lists the ten most representative neighborhoods of the city; the tile shows the edition named on it. The income map uses the 2022 Census (IBGE): the average monthly income of the person responsible for each household, by census tract, drawn in squares of about 250 m, with boundaries from GeoSampa, the City's map service. Formal businesses by district are RAIS 2024 figures tabulated by the City of São Paulo. These three tiles are updated by hand rather than by the daily routine, and each names the edition it shows.</p>
     <p>Indicative only. This page is not investment advice and not a valuation of any specific property.</p>
   </section>
 
@@ -342,7 +409,7 @@
   </footer>
 
 </div>
-<script type="module" src="assets/js/painel.js?v=20261113"></script>
-<script type="module" src="assets/js/menu.js?v=20261113"></script>
+<script type="module" src="assets/js/painel.js?v=20261129b"></script>
+<script type="module" src="assets/js/menu.js?v=20261129b"></script>
 </body>
 </html>

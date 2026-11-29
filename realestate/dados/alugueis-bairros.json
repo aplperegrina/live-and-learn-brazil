@@ -1,0 +1,62 @@
+{
+ "fonte": {
+  "nome": "Fipe, Índice FipeZap de Locação Residencial, informe mensal, página de São Paulo: bairros mais representativos no índice",
+  "url": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202610-residencial-locacao.pdf"
+ },
+ "unidade": "R$/m²/mês",
+ "mes": "2026-10",
+ "cidade": 66.16,
+ "obtidoEm": "2026-11-29",
+ "bairros": [
+  {
+   "nome": "Pinheiros",
+   "valor": 100.3,
+   "var12m": 6.3
+  },
+  {
+   "nome": "Itaim Bibi",
+   "valor": 94.2,
+   "var12m": 1.3
+  },
+  {
+   "nome": "Moema",
+   "valor": 86.0,
+   "var12m": 6.3
+  },
+  {
+   "nome": "Jardins",
+   "valor": 84.9,
+   "var12m": 4.9
+  },
+  {
+   "nome": "Paraíso",
+   "valor": 81.6,
+   "var12m": 7.8
+  },
+  {
+   "nome": "Bela Vista",
+   "valor": 75.9,
+   "var12m": 7.6
+  },
+  {
+   "nome": "Vila Mariana",
+   "valor": 73.4,
+   "var12m": 0.0
+  },
+  {
+   "nome": "Perdizes",
+   "valor": 70.2,
+   "var12m": 9.0
+  },
+  {
+   "nome": "Vila Andrade",
+   "valor": 54.1,
+   "var12m": 5.1
+  },
+  {
+   "nome": "Santana",
+   "valor": 49.7,
+   "var12m": 9.4
+  }
+ ]
+}
