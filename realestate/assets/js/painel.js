@@ -1,32 +1,40 @@
 /* ==========================================================================
-   Painel do dashboard: carrega os dois JSON uma vez, monta a configuração de
-   cada gráfico (js/marketData.js) e chama o componente certo para cada tile
-   marcado com data-grafico.
+   Painel do dashboard: carrega cada JSON uma vez (séries do Banco Central,
+   aluguéis, aluguel por bairro e mapa da cidade), monta a configuração de cada
+   gráfico (js/marketData.js) e chama o componente certo para cada tile marcado
+   com data-grafico.
 
    Em cada tile, a chave de séries também mostra a última leitura com a data
    da própria observação; nada de número sem data ao lado.
 
    Versão dos módulos: o servidor guarda .js por 7 dias no navegador. Por isso
    todo import leva ?v=AAAAMMDD, o mesmo valor em todos os arquivos desta
-   pasta e na tag <script> do index.html. Ao mudar qualquer módulo, troque o
+   pasta e, no index.html, nas tags <script> e nas <link rel="modulepreload">. Ao mudar qualquer módulo, troque o
    valor em todos de uma vez; senão quem já visitou a página mistura módulo
    novo com módulo velho.
    ========================================================================== */
 
 import {
-  carregarDados, carregarAlugueis, rotuloBusca, rotuloMes, fmtPct, fmtPct1, fmtIndice, fmtCambio,
+  carregarDados, carregarAlugueis, carregarBairros, carregarMapa, rotuloBusca, rotuloMes, fmtPct, fmtPct1, fmtIndice, fmtCambio,
   montarCustoDoDinheiro, montarVariacaoMensal, montarGauges, montarValoresIndexados, montarCambio, montarAtividade,
   montarIndexadores, montarAluguel, montarIvar, montarCustoDeConstrucao,
-} from './marketData.js?v=20261113';
-import { preencherTabela } from './animacao.js?v=20261113';
-import { desenharLinhas } from './linhas.js?v=20261113';
-import { desenharBarras } from './barras-divergentes.js?v=20261113';
-import { desenharGauges } from './gauges.js?v=20261113';
-import { desenharColunas } from './colunas.js?v=20261113';
-import { desenharBarrasH } from './barras-horizontais.js?v=20261113';
+} from './marketData.js?v=20261129b';
+import { preencherTabela } from './animacao.js?v=20261129b';
+import { desenharLinhas } from './linhas.js?v=20261129b';
+import { desenharBarras } from './barras-divergentes.js?v=20261129b';
+import { desenharGauges } from './gauges.js?v=20261129b';
+import { desenharColunas } from './colunas.js?v=20261129b';
+import { desenharBarrasH } from './barras-horizontais.js?v=20261129b';
+import { desenharBlocos } from './blocos.js?v=20261129b';
+import { desenharMapaRenda, desenharMapaEmpresas } from './mapas.js?v=20261129b';
 
-/* origem: de que arquivo o gráfico lê. Sem origem, é o do Banco Central (sgs). */
+/* origem: de que arquivo o gráfico lê. Sem origem, é o do Banco Central (sgs).
+   proprio: o quadro não é série no tempo; recebe o arquivo como veio e cuida ele mesmo
+   da chave, da tabela para leitor de tela e da dica (blocos de aluguel e os dois mapas). */
 const GRAFICOS = {
+  blocos:      { desenhar: desenharBlocos,        origem: 'bairros', proprio: true },
+  renda:       { desenhar: desenharMapaRenda,     origem: 'mapa',    proprio: true },
+  empresas:    { desenhar: desenharMapaEmpresas,  origem: 'mapa',    proprio: true },
   juros:       { montar: montarCustoDoDinheiro,   desenhar: desenharLinhas,  formatoChave: fmtPct },
   variacao:    { montar: montarVariacaoMensal,    desenhar: desenharBarras,  formatoChave: fmtPct1 },
   gauges:      { montar: montarGauges,            desenhar: desenharGauges },
@@ -42,6 +50,8 @@ const GRAFICOS = {
 const AVISOS = {
   sgs: 'The Central Bank data could not be loaded right now. Try again in a few minutes.',
   alugueis: 'This reading could not be loaded right now. Try again in a few minutes.',
+  bairros: 'The neighborhood rents could not be loaded right now. Try again in a few minutes.',
+  mapa: 'The map could not be loaded right now. Try again in a few minutes.',
 };
 
 function indisponivel(card, raiz, origem) {
@@ -88,6 +98,11 @@ async function montarTile(raiz, pedidos) {
   const origem = (def && def.origem) || 'sgs';
   try {
     const dados = def ? await pedidos[origem] : null;
+    if (def && def.proprio) {
+      if (!dados) { indisponivel(card, raiz, origem); return; }
+      def.desenhar(raiz, dados, card);
+      return;
+    }
     const cfg = dados ? def.montar(dados) : null;
     if (!cfg) { indisponivel(card, raiz, origem); return; }
 
@@ -117,7 +132,7 @@ async function montarTile(raiz, pedidos) {
 function montarPainel() {
   /* cada arquivo é pedido uma vez; se falhar, os tiles que dependem dele mostram o aviso */
   const pedir = carregar => carregar().catch(erro => { console.error(erro); return null; });
-  const pedidos = { sgs: pedir(carregarDados), alugueis: pedir(carregarAlugueis) };
+  const pedidos = { sgs: pedir(carregarDados), alugueis: pedir(carregarAlugueis), bairros: pedir(carregarBairros), mapa: pedir(carregarMapa) };
 
   const carimbo = document.querySelector('[data-atualizado]');
   if (carimbo) pedidos.sgs.then(dados => { carimbo.textContent = dados ? `Data fetched ${rotuloBusca(dados.atualizadoEm)}` : 'Data unavailable'; });

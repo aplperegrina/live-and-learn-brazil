@@ -10,7 +10,7 @@
    geométricas de SVG sem unidade são descartadas.
    ========================================================================== */
 
-import { svgEl, tempo, curva, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261113';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261129b';
 
 const MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
@@ -59,9 +59,10 @@ export function desenharColunas(raiz, cfg) {
     if (animado) return;
     animado = true;
     const d = tempo('--mov-barra', 1600), ease = curva('--curva', 'cubic-bezier(.33,0,.15,1)');
+    const { f, atraso } = compasso(d, Math.max(0, ...colunas.map(c => c.i * 55)));
     for (const c of colunas) {
       const yZero = c.rect.getAttribute('y');
-      c.rect.animate([{ height: '0px', y: `${yZero}px` }, { height: `${c.h}px`, y: `${c.y}px` }], { duration: d, delay: c.i * 55, easing: ease, fill: 'forwards' });
+      c.rect.animate([{ height: '0px', y: `${yZero}px` }, { height: `${c.h}px`, y: `${c.y}px` }], { duration: d * f, delay: atraso(c.i * 55), easing: ease, fill: 'forwards' });
     }
   }
 

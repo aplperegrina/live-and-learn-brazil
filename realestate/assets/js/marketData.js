@@ -32,6 +32,22 @@ export async function carregarAlugueis() {
   return resposta.json();
 }
 
+/* Quadros que não são séries no tempo (29/11/2026): aluguel por bairro e os dois mapas da cidade. */
+const URL_BAIRROS = new URL('../../dados/alugueis-bairros.json', import.meta.url);
+const URL_MAPA = new URL('../../dados/mapa-sp.json', import.meta.url);
+
+export async function carregarBairros() {
+  const resposta = await fetch(URL_BAIRROS, { cache: 'no-cache' });
+  if (!resposta.ok) throw new Error(`alugueis-bairros.json: HTTP ${resposta.status}`);
+  return resposta.json();
+}
+
+export async function carregarMapa() {
+  const resposta = await fetch(URL_MAPA, { cache: 'no-cache' });
+  if (!resposta.ok) throw new Error(`mapa-sp.json: HTTP ${resposta.status}`);
+  return resposta.json();
+}
+
 /* ---- formatação de datas (só para exibir) ---- */
 export const rotuloDia = iso => `${+iso.slice(8, 10)} ${MESES[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
 export const rotuloMes = iso => `${MESES[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;

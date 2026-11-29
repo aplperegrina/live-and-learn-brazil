@@ -5,11 +5,12 @@
    cfg: { meses:[AAAA-MM...], formato(v), series:[{ id, nomeCurto, cor, valores }] }
 
    Movimento: cada barra cresce a partir do eixo em --mov-barra, escalonadas
-   70ms entre meses e 30ms entre séries. Keyframes com unidade (px), porque
+   70ms entre meses e 30ms entre séries (menos, se a série for longa: ver
+   compasso() em animacao.js). Keyframes com unidade (px), porque
    propriedades geométricas de SVG sem unidade são descartadas.
    ========================================================================== */
 
-import { svgEl, tempo, curva, quandoVisivel, aoRedimensionar, escala, reduzMovimento } from './animacao.js?v=20261113';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento } from './animacao.js?v=20261129b';
 
 const MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
@@ -62,9 +63,11 @@ export function desenharBarras(raiz, cfg) {
     if (animado) return;
     animado = true;
     const d = tempo('--mov-barra', 1600), ease = curva('--curva', 'cubic-bezier(.33,0,.15,1)');
+    const nominal = b => b.i * 70 + b.j * 30;
+    const { f, atraso } = compasso(d, Math.max(0, ...barras.map(nominal)));
     for (const b of barras) {
       const yZero = b.rect.getAttribute('y');
-      b.rect.animate([{ height: '0px', y: `${yZero}px` }, { height: `${b.h}px`, y: `${b.y}px` }], { duration: d, delay: b.i * 70 + b.j * 30, easing: ease, fill: 'forwards' });
+      b.rect.animate([{ height: '0px', y: `${yZero}px` }, { height: `${b.h}px`, y: `${b.y}px` }], { duration: d * f, delay: atraso(nominal(b)), easing: ease, fill: 'forwards' });
     }
   }
 

@@ -10,7 +10,7 @@
    de SVG sem unidade são descartadas.
    ========================================================================== */
 
-import { svgEl, tempo, curva, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261113';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261129b';
 
 export function desenharBarrasH(raiz, cfg) {
   const maior = Math.max(...cfg.categorias.map(g => g.valor), cfg.referencia ? cfg.referencia.valor : 0);
@@ -50,7 +50,8 @@ export function desenharBarrasH(raiz, cfg) {
     if (animado) return;
     animado = true;
     const d = tempo('--mov-barra', 1600), ease = curva('--curva', 'cubic-bezier(.33,0,.15,1)');
-    for (const b of barras) b.rect.animate([{ width: '0px' }, { width: `${b.w}px` }], { duration: d, delay: b.i * 90, easing: ease, fill: 'forwards' });
+    const { f, atraso } = compasso(d, Math.max(0, ...barras.map(b => b.i * 90)));
+    for (const b of barras) b.rect.animate([{ width: '0px' }, { width: `${b.w}px` }], { duration: d * f, delay: atraso(b.i * 90), easing: ease, fill: 'forwards' });
   }
 
   desenhar();

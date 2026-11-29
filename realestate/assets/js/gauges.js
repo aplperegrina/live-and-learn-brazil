@@ -8,7 +8,7 @@
    escalonado 260ms entre arcos.
    ========================================================================== */
 
-import { svgEl, tempo, curva, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261113';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261129b';
 
 /** Quebra `texto` em até `maxLinhas` linhas de até `maxChars` caracteres; a última ganha "…" se sobrar texto. */
 function quebrar(texto, maxChars, maxLinhas) {
@@ -68,7 +68,8 @@ export function desenharGauges(raiz, cfg) {
     if (animado) return;
     animado = true;
     const d = tempo('--mov-arco', 2400), ease = curva('--curva', 'cubic-bezier(.33,0,.15,1)');
-    arcos.forEach((a, i) => a.el.animate([{ strokeDasharray: `0 ${a.C}` }, { strokeDasharray: `${a.C * a.fracao} ${a.C}` }], { duration: d, delay: i * 260, easing: ease, fill: 'forwards' }));
+    const { f, atraso } = compasso(d, (arcos.length - 1) * 260);
+    arcos.forEach((a, i) => a.el.animate([{ strokeDasharray: `0 ${a.C}` }, { strokeDasharray: `${a.C * a.fracao} ${a.C}` }], { duration: d * f, delay: atraso(i * 260), easing: ease, fill: 'forwards' }));
   }
 
   desenhar();

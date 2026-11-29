@@ -2,8 +2,11 @@
    Utilidades comuns aos gráficos: SVG, tokens de movimento, observador de
    viewport e escala de eixo. Sem biblioteca.
 
-   Movimento (brief, seção 4): cada gráfico anima quando entra na viewport
-   (threshold 0.35), uma vez; com prefers-reduced-motion nasce no estado final.
+   Movimento: desde 29/11/2026 todos os gráficos começam a animar assim que são
+   desenhados, sem esperar entrar na tela, e terminam em até 5 segundos a
+   partir da abertura da página (pedido da Andrea). O mais longo é o de linhas:
+   3,6 s quando nada atrasa. Quem cuida do prazo é compasso(), mais abaixo.
+   Com prefers-reduced-motion nascem no estado final.
    ========================================================================== */
 
 export const NS = 'http://www.w3.org/2000/svg';
@@ -29,16 +32,35 @@ export function curva(token, padrao) {
   return getComputedStyle(document.documentElement).getPropertyValue(token).trim() || padrao;
 }
 
+/* Prazo da página: todo gráfico completo 5 segundos depois de aberta. O relógio é o da
+   navegação, não o do desenho: performance.now() conta desde que a página começou a abrir.
+   Se os dados demoraram a chegar, o que sobra do prazo é repartido e os gráficos andam mais
+   depressa. Abaixo de 30% do tempo nominal o movimento deixa de ser lido como movimento;
+   aí o piso vale mais que o prazo.
+   NOMINAL é a sequência mais longa quando nada atrasa (linhas: 3 s de traço e 0,6 s de ponta);
+   nenhum gráfico pode passar dela. */
+const PRAZO = 4700, PISO = 0.3;
+export const NOMINAL = 3600;
+
 /**
- * Chama `fn(estadoFinal)` uma única vez: de imediato com `true` se o usuário
- * prefere menos movimento; senão com `false` quando 35% do elemento entrar na tela.
+ * Compasso de quem anima agora. `f` (0,3 a 1) multiplica as durações. `atraso(ms)` devolve um
+ * atraso escalonado já multiplicado por `f` e, se preciso, apertado para que o último elemento
+ * (o de maior atraso nominal, `maiorAtraso`) ainda termine dentro de NOMINAL.
+ */
+export function compasso(duracao = 0, maiorAtraso = 0) {
+  const f = Math.max(PISO, Math.min(1, (PRAZO - performance.now()) / NOMINAL));
+  const aperto = maiorAtraso > 0 ? Math.min(1, Math.max(0, NOMINAL - duracao) / maiorAtraso) : 1;
+  return { f, atraso: ms => ms * aperto * f };
+}
+
+/**
+ * Chama `fn(estadoFinal)` uma única vez, de imediato: com `true` se o usuário
+ * prefere menos movimento, senão com `false`, e o gráfico anima.
+ * O nome ficou de quando cada gráfico esperava entrar na tela (até 29/11/2026);
+ * agora todos partem juntos, para estarem completos em 5 segundos.
  */
 export function quandoVisivel(el, fn) {
-  if (reduzMovimento) { fn(true); return; }
-  const observador = new IntersectionObserver(entradas => {
-    if (entradas.some(e => e.isIntersecting)) { observador.disconnect(); fn(false); }
-  }, { threshold: 0.35 });
-  observador.observe(el);
+  fn(reduzMovimento);
 }
 
 /** Redesenha quando a largura do contêiner muda de verdade (rotação, janela). */
