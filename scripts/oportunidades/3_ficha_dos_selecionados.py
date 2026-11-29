@@ -1,9 +1,10 @@
 import re, requests, json, pandas as pd, concurrent.futures as cf
 from bs4 import BeautifulSoup
+RAZAO_MIN, RAZAO_MAX = 0.70, 1.10   # regra da Andrea desde 29/11/2026: de 30% abaixo a 10% acima da mediana (ver LEIA-ME)
 sel=[]
 for res,tsv in [('resultado_mmj.csv','/home/claude/data/anuncios_mmj.tsv')]:
     o=pd.read_csv(res,dtype={'codigo':str,'numero':str}); t=pd.read_csv(tsv,sep='\t',dtype=str).fillna('')
-    a=o[(o.status=='avaliado')&(o.razao<=1)&o.confianca.isin(['alta','media'])].merge(t[['codigo','slug','imagens']],on='codigo')
+    a=o[(o.status=='avaliado')&o.razao.between(RAZAO_MIN,RAZAO_MAX)&o.confianca.isin(['alta','media'])].merge(t[['codigo','slug','imagens']],on='codigo')
     sel.append(a)
 sel=pd.concat(sel).drop_duplicates('codigo')
 def num(s): return float(s.replace('.','').replace(',','.'))

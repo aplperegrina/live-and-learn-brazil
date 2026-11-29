@@ -32,7 +32,7 @@ PREF={'brooklin':'BK','itaim-bibi':'IT','cidade-jardim':'CJ','moema':'MO','morum
 TIPO={'apartamento':'apartamento','cobertura':'cobertura','garden':'garden','studio':'studio','casa':'casa','casa-em-condominio':'casa_condominio','casa-de-vila':'casa_vila','casa-em-rua-fechada':'casa_rua_fechada'}
 CAR={'ar condicionado':'ar','dep':'dependencia','terraço':'terraco','depósito':'deposito','escritório':'escritorio','churrasqueira':'churrasqueira','reformado (a)':'reformado','piscina':'piscina','mobiliado (a)':'mobiliado','lavanderia':'lavanderia','varanda gourmet':'varanda_gourmet','duplex':'duplex','gerador':'gerador','copa':'copa','rua sem saída':'rua_sem_saida','esquina':'esquina','vagas para visitantes':'vagas_visitantes'}
 dados=json.load(open(f'{REPO}/dados/oportunidades.json'))
-exist={i['ref'] for i in dados['imoveis']}
+exist={i['ref'] for i in dados['imoveis']}|set(ref['Ref. vitrine'].dropna())   # a planilha guarda também os retirados: referência retirada não é reaproveitada
 cont={p:max([int(r.split('-')[1]) for r in exist if r.startswith(p+'-')],default=0) for p in PREF.values()}
 novos=[]; mapa=[]
 for _,r in sel.iterrows():

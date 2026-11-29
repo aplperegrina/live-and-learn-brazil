@@ -13,7 +13,7 @@ caminhos e nomes de arquivo estão no código e precisam ser ajustados a cada no
    localização pelo endereço (ou número vizinho da mesma rua, ou SQL do ITBI amplo), área do IPTU estimada a partir da
    área do anúncio (método A4: `estimar_area_regua`), cobertura com área do apartamento-tipo. Grava `razao` = preço pedido ÷
    valor na mediana dos comparáveis, `camada` e `confianca`.
-3. Seleção: `razao <= 1` e `confianca` alta ou média.
+3. Seleção: `0,70 <= razao <= 1,10` e `confianca` alta ou média (regra de 29/11/2026, explicada mais abaixo; até 28/11/2026 era `razao <= 1`).
 4. `3_ficha_dos_selecionados.py`: dados objetivos de cada selecionado (área útil/construída, terreno, dormitórios, suítes,
    vagas, condomínio, características da frase padrão do anúncio).
 5. `4_montar_json_e_fotos.py`: escolhe 5 fotos por imóvel (`fotos_vitrine.py`: evita planta, foto repetida e foto com a marca
@@ -51,3 +51,24 @@ caminhos e nomes de arquivo estão no código e precisam ser ajustados a cada no
   ao molde antes da remoção, e as letras não podem ficar mais escuras que o fundo ao redor (fotos retocadas depois da marca).
   Imagens pequenas (~900 px) às vezes trazem a marca em outra escala e não são reconhecidas: conferir na folha de fotos.
 - O boletim do Morumbi mostra também os imóveis do Jardim Guedala (perímetro do boletim).
+
+## Regra de seleção desde 29/11/2026
+
+A Andrea mudou a regra em 29/11/2026: "casas e aptos mais que 30% abaixo da mediana não entram; entram casas e aptos até 10% acima da mediana".
+
+- **Entra**: `0,70 <= razao <= 1,10` e `confianca` alta ou média. Vale para casas e apartamentos.
+- **Não entra**: `razao < 0,70` (mais de 30% abaixo da mediana) nem `razao > 1,10`.
+- `3_ficha_dos_selecionados.py` e `planilha_triagem.py` já usam a faixa (`RAZAO_MIN`, `RAZAO_MAX`). Na planilha de triagem, o Grupo C marca os que ficam fora por estarem mais de 30% abaixo.
+- As coberturas sem vendas comparáveis (`"avaliacao": "sem_comparaveis"`) não têm razão e não são afetadas pela regra.
+- Quando entrar o primeiro imóvel acima da mediana, os textos da página que dizem "na mediana ou abaixo" mudam junto (capa e "Como escolho os imóveis", em português e em inglês), com a redação aprovada por ela.
+- Situação em 29/11/2026: a página tinha 21 imóveis publicados pela regra antiga com `razao < 0,70` e nenhum acima da mediana. Tirar esses 21 e incluir os da faixa 1,00 a 1,10 das rodadas de 27 e 28/11/2026 depende da confirmação dela.
+
+## Retirar um imóvel da página
+
+Em 29/11/2026 a Andrea mandou tirar onze imóveis depois de ver os cartões na página: JG-02, JG-06, JG-07, MR-02, MR-03, MR-06, MR-12, MR-13, MR-26, VN-05 e VN-15. Em cada retirada:
+
+- Tirar a ficha de `dados/oportunidades.json` e apagar a pasta `fotos/<ref>/`. Os outros imóveis não mudam: referência e `ordem` ficam como estão (a página só usa `ordem` para ordenar; buraco na sequência não atrapalha). Atualizar `atualizado`.
+- Na planilha de referências a linha **fica**, com a coluna `Situação` preenchida (data e motivo). É ela que impede o imóvel de voltar numa rodada seguinte: o `5_novos.py` tira dos novos todo código que está na planilha. Imóvel retirado por ela só volta se ela pedir.
+- Referência retirada não é reaproveitada: a numeração continua pelo maior número do prefixo, contando também a planilha (o `5_novos.py` já faz isso).
+- A fileira de oportunidades dos boletins lê o mesmo JSON e muda sozinha. Conferir a página (`?bairro=`, `?ref=` de um imóvel que ficou) e o boletim do bairro.
+- A publicação pelo Git da hospedagem copia os arquivos por cima e não apaga do servidor o que saiu do repositório: as fotos do imóvel retirado continuam respondendo pelo endereço direto até serem apagadas pelo painel da hospedagem.

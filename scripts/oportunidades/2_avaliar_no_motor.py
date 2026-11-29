@@ -116,5 +116,5 @@ pd.DataFrame(out).to_csv(sys.argv[2], index=False)
 o = pd.DataFrame(out)
 print(o.status.value_counts())
 a = o[o.status == "avaliado"]
-print(a.razao.describe()); print((a.razao <= 1).sum(), "na mediana ou abaixo")
+print(a.razao.describe()); print((a.razao <= 1).sum(), "na mediana ou abaixo;", a.razao.between(0.70, 1.10).sum(), "na faixa da vitrine (0,70 a 1,10, regra de 29/11/2026)")
 print(a.groupby(["camada"]).size()); print(a.metodo_area.value_counts()); print(a.localizacao.value_counts())
