@@ -340,44 +340,55 @@ table.visually-hidden { display: block; }
 .quadro-nota-cel { display: none; }   /* no celular a mesma nota abre com um toque, como as legendas dos gráficos */
 
 /* 3b. Oportunidades raras (18/11/2026): bloco quadrado no estilo dos blocos dos boletins, com o ingresso
-   rasgado; fio rosé dourado, fundo branco frio. Cada bairro, grifado em rosé dourado, abre a seção
-   Oportunidades do seu boletim (#vitrine). Desde 29/11/2026 fica centralizado na altura da faixa
-   ardósia, com título e uma linha de apoio no idioma da página. */
+   rasgado; fio rosé dourado, fundo branco frio. Desde 29/11/2026 fica centralizado na altura da faixa
+   ardósia, é pequeno (só o título, uma linha de apoio e o ingresso) e é um link só, para a página de
+   oportunidades: os nomes dos bairros saíram, porque a lista tem outros bairros e vai crescer.
+   À direita e embaixo corre uma régua em L de 20px, bronze rosé, com traços que alternam curto e
+   longo: a seleção dos imóveis é feita medindo (pedido da Andrea).
+   .oferta é o link e a régua (o fundo dele, que aparece nos 20px de sobra à direita e embaixo);
+   .oferta-cartao é o bloco claro por cima. Assim a régua entra no clique, no foco e na centralização. */
 .oferta {
   --rose-gold: #DDB194;
-  position: relative;
+  --regua: 20px;                            /* largura da régua */
+  --regua-fundo: #D4A47E;                   /* amarelo de régua puxado para o bronze rosé */
+  --regua-traco: rgba(78, 31, 57, 0.8);     /* amora, a tinta do texto do bloco */
   grid-column: 10 / -1;
   align-self: center;
   justify-self: center;
+  display: block;
+  width: min(100%, 196px);
+  padding: 0 var(--regua) var(--regua) 0;
+  color: var(--amora);
+  /* os traços saem da borda que encosta no bloco e são contados a partir do canto dele:
+     um longo (11px) a cada 12px e um curto (6px) no meio; o canto da régua fica liso */
+  background-color: var(--regua-fundo);
+  background-repeat: no-repeat;
+  background-image:
+    repeating-linear-gradient(to top, var(--regua-traco) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(to top, transparent 0 6px, var(--regua-traco) 6px 7px, transparent 7px 12px),
+    repeating-linear-gradient(to left, var(--regua-traco) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(to left, transparent 0 6px, var(--regua-traco) 6px 7px, transparent 7px 12px);
+  background-size:
+    11px calc(100% - var(--regua)), 6px calc(100% - var(--regua)),
+    calc(100% - var(--regua)) 11px, calc(100% - var(--regua)) 6px;
+  background-position:
+    right 9px top, right 14px top,
+    left bottom 9px, left bottom 14px;
+}
+.oferta-cartao {
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: min(100%, 232px);
   aspect-ratio: 1;
-  padding: 16px 16px 14px;
+  padding: 13px 14px 11px;
   background: var(--azul-gelo);
   border: 2px solid var(--rose-gold);
-  color: var(--amora);
 }
-.oferta :focus-visible { outline-color: var(--amora); }   /* foco sobre o branco frio */
-.oferta-titulo { font-family: var(--fonte-titulo); font-size: 21px; line-height: 1.15; text-wrap: balance; }
-.oferta-sub { margin-top: 7px; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
-.oferta-bairros { list-style: none; margin: auto 0 0; padding: 0; display: grid; justify-items: start; gap: 2px; }
-.oferta-bairros a {
-  display: inline-block;
-  padding: 5px 2px 3px;
-  font-family: var(--fonte-menu);
-  font-weight: 700;
-  font-size: 14.5px;
-  line-height: 1.2;
-  letter-spacing: 0.03em;
-  color: var(--amora);
-  background: linear-gradient(transparent 62%, var(--rose-gold) 62%, var(--rose-gold) 88%, transparent 88%);   /* o grifo */
-  transition: background-size 0.25s ease, color 0.25s ease;
-}
-.oferta-bairros a:hover { color: var(--ardosia); }
-.oferta-ticket { position: absolute; right: 12px; bottom: 12px; width: 58px; height: auto; transition: transform 0.3s; pointer-events: none; }
+.oferta-titulo { display: block; font-family: var(--fonte-titulo); font-size: 20px; line-height: 1.15; text-wrap: balance; }
+.oferta-sub { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; text-wrap: balance; }
+.oferta-ticket { position: absolute; right: 11px; bottom: 10px; width: 48px; height: auto; transition: transform 0.3s; pointer-events: none; }
 .oferta:hover .oferta-ticket { transform: rotate(-3deg); }
-@media (prefers-reduced-motion: reduce) { .oferta-ticket, .oferta-bairros a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .oferta-ticket { transition: none; } }
 
 /* --------------------------------------------------------------------------
    10. Painel: tinta dos gráficos novos e o bloco da corretagem, na terceira
@@ -491,11 +502,11 @@ table.visually-hidden { display: block; }
   .abertura-titulo, .quadro, .oferta { grid-column: 1 / -1; grid-row: auto; }
   .abertura-titulo { order: 1; }
   .abertura-apoio { margin-top: 0; }
-  /* no celular o bloco ocupa a largura toda, mais baixo: título ao lado do ingresso, bairros numa linha */
-  .oferta { order: 2; justify-self: stretch; width: auto; aspect-ratio: auto; margin-top: 18px; padding: 14px 16px 12px; }
-  .oferta-titulo, .oferta-sub { padding-right: 70px; }
-  .oferta-ticket { top: 14px; bottom: auto; width: 56px; }
-  .oferta-bairros { margin-top: 12px; grid-auto-flow: column; justify-content: start; gap: 4px 18px; }
+  /* no celular o bloco ocupa a largura toda, baixo: título e apoio à esquerda, ingresso à direita, no meio da altura */
+  .oferta { order: 2; justify-self: stretch; width: auto; margin-top: 18px; }
+  .oferta-cartao { aspect-ratio: auto; padding: 13px 16px 13px; }
+  .oferta-titulo, .oferta-sub { padding-right: 66px; }
+  .oferta-ticket { top: 0; bottom: 0; right: 14px; margin-block: auto; width: 52px; }
   .quadro { order: 3; margin-top: 24px; }
   .quadro-nota { display: none; }
   .quadro-nota-cel { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--texto-sobre-ardosia); }
