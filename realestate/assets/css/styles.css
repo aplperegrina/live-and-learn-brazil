@@ -81,14 +81,14 @@
   --dado-verde-esc: #3E5F4E;
 
   /* Movimento dos gráficos: lento e contínuo, uma vez, só em tinta de dado */
-  --mov-linha: 20s;    /* traçado das linhas longas */
-  --mov-area: 6s;      /* preenchimento do degradê sob a linha */
+  --mov-linha: 13.3s;  /* traçado das linhas longas (29/11/2026: 50% mais rápido; eram 20s) */
+  --mov-area: 4s;      /* preenchimento do degradê sob a linha (eram 6s) */
   --mov-barra: 1.6s;   /* crescimento de barra */
   --mov-arco: 2.4s;    /* gauge radial */
   --mov-bloco: 0.9s;   /* treemap, fatias de rosca */
   --mov-ponto: 0.012s; /* atraso entre pontos do mapa */
   --curva: cubic-bezier(.33, 0, .15, 1);
-  --curva-linha: cubic-bezier(.2, 0, .35, 1); /* quase linear: em 20s, aceleração forte fica estranha */
+  --curva-linha: cubic-bezier(.2, 0, .35, 1); /* quase linear: num traçado longo, aceleração forte fica estranha */
 }
 
 /* --------------------------------------------------------------------------

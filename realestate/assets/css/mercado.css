@@ -341,12 +341,13 @@ table.visually-hidden { display: block; }
 
 /* 3b. Oportunidades raras (18/11/2026): bloco quadrado no estilo dos blocos dos boletins, com o ingresso
    rasgado; fio rosé dourado, fundo branco frio. Cada bairro, grifado em rosé dourado, abre a seção
-   Oportunidades do seu boletim (#vitrine). */
+   Oportunidades do seu boletim (#vitrine). Desde 29/11/2026 fica centralizado na altura da faixa
+   ardósia, com título e uma linha de apoio no idioma da página. */
 .oferta {
   --rose-gold: #DDB194;
   position: relative;
   grid-column: 10 / -1;
-  align-self: start;
+  align-self: center;
   justify-self: center;
   display: flex;
   flex-direction: column;
@@ -359,6 +360,7 @@ table.visually-hidden { display: block; }
 }
 .oferta :focus-visible { outline-color: var(--amora); }   /* foco sobre o branco frio */
 .oferta-titulo { font-family: var(--fonte-titulo); font-size: 21px; line-height: 1.15; text-wrap: balance; }
+.oferta-sub { margin-top: 7px; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
 .oferta-bairros { list-style: none; margin: auto 0 0; padding: 0; display: grid; justify-items: start; gap: 2px; }
 .oferta-bairros a {
   display: inline-block;
@@ -379,10 +381,10 @@ table.visually-hidden { display: block; }
 
 /* --------------------------------------------------------------------------
    10. Painel: tinta dos gráficos novos e o bloco da corretagem, na terceira
-      coluna. O bloco é igual aos dos gráficos (mesmo fundo, mesmo fio, cantos
-      retos); só o título e o botão do WhatsApp ficam em amora. Acompanha a
-      rolagem no desktop. Com os quatro gráficos novos, o painel tem dez
-      gráficos em quatro fileiras.
+      coluna. O bloco tem o tamanho e o fundo dos blocos dos gráficos, cantos
+      retos; o título, o botão do WhatsApp e, desde 29/11/2026, o fio fino em
+      volta ficam em amora. Acompanha a rolagem no desktop. Com os quatro
+      gráficos novos, o painel tem dez gráficos em quatro fileiras.
    -------------------------------------------------------------------------- */
 .painel { position: relative; }
 /* tinta de interface dos gráficos novos (barras horizontais e linha de referência) */
@@ -400,13 +402,12 @@ table.visually-hidden { display: block; }
   min-height: calc(var(--linha-base) * 5 + var(--vao) * 4);   /* a altura de um bloco de gráfico */
   padding: 14px 16px;
   background: var(--azul-gelo);
-  border: 1px solid var(--linha);
+  border: 1px solid var(--amora);   /* fio fino amora: o único bloco do painel com contorno de cor */
   color: var(--grafite);
 }
 .corretagem-corpo { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .corretagem-quadro h2 { font-size: 22px; line-height: 1.2; color: var(--amora); text-wrap: balance; }
 .corretagem-frase { margin-top: 12px; font-family: var(--fonte-titulo); font-size: 18px; line-height: 1.3; color: var(--grafite); text-wrap: balance; }
-.corretagem-en { font-size: 12.5px; line-height: 1.4; color: var(--texto-secundario); }
 .corretagem-acoes { display: grid; gap: 10px; justify-items: start; margin-top: 14px; }
 /* o botão é um link direto para a conversa no WhatsApp, com a mensagem pronta do site */
 .corretagem-btn {
@@ -429,9 +430,10 @@ table.visually-hidden { display: block; }
 .corretagem-mail { font-size: 13.5px; line-height: 1.5; color: var(--ardosia); text-decoration: underline; text-decoration-color: var(--bronze); text-decoration-thickness: 2px; text-underline-offset: 5px; overflow-wrap: anywhere; }
 .corretagem-mail:hover { color: var(--amora); }
 .corretagem-assina { margin-top: auto; padding-top: 14px; font-family: var(--fonte-menu); font-size: 13.5px; line-height: 1.4; letter-spacing: 0.04em; color: var(--texto-secundario); }
-/* quem chega pelo item "Brokerage" do menu vê o fio do bloco acender uma vez */
+/* quem chega pelo item "Brokerage" do menu vê o fio do bloco engrossar uma vez */
 .corretagem:target .corretagem-quadro { animation: chamada 1.8s var(--curva) 1; }
-@keyframes chamada { 0%, 100% { border-color: var(--linha); } 35% { border-color: var(--amora); } }
+@keyframes chamada { 0%, 100% { box-shadow: 0 0 0 0 var(--amora); } 35% { box-shadow: 0 0 0 2px var(--amora); } }
+@media (prefers-reduced-motion: reduce) { .corretagem:target .corretagem-quadro { animation: none; } }
 
 /* links e foco sobre ardósia */
 .fecho a { color: var(--neve); text-decoration: underline; text-decoration-color: var(--champagne); text-underline-offset: 4px; }
@@ -490,7 +492,7 @@ table.visually-hidden { display: block; }
   .abertura-apoio { margin-top: 0; }
   /* no celular o bloco ocupa a largura toda, mais baixo: título ao lado do ingresso, bairros numa linha */
   .oferta { order: 2; justify-self: stretch; width: auto; aspect-ratio: auto; margin-top: 18px; padding: 14px 16px 12px; }
-  .oferta-titulo { padding-right: 70px; font-size: 21px; }
+  .oferta-titulo, .oferta-sub { padding-right: 70px; }
   .oferta-ticket { top: 14px; bottom: auto; width: 56px; }
   .oferta-bairros { margin-top: 12px; grid-auto-flow: column; justify-content: start; gap: 4px 18px; }
   .quadro { order: 3; margin-top: 24px; }
