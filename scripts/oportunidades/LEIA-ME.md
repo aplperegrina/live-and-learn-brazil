@@ -60,7 +60,7 @@ A Andrea mudou a regra em 29/11/2026: "casas e aptos mais que 30% abaixo da medi
 - **Não entra**: `razao < 0,70` (mais de 30% abaixo da mediana) nem `razao > 1,10`.
 - `3_ficha_dos_selecionados.py` e `planilha_triagem.py` já usam a faixa (`RAZAO_MIN`, `RAZAO_MAX`). Na planilha de triagem, o Grupo C marca os que ficam fora por estarem mais de 30% abaixo.
 - As coberturas sem vendas comparáveis (`"avaliacao": "sem_comparaveis"`) não têm razão e não são afetadas pela regra.
-- Quando entrar o primeiro imóvel acima da mediana, os textos da página que dizem "na mediana ou abaixo" mudam junto (capa e "Como escolho os imóveis", em português e em inglês), com a redação aprovada por ela.
+- Quando entrar o primeiro imóvel acima da mediana, os textos da página que dizem "na mediana ou abaixo" mudam junto (capa e descrições da página nos metadados, em português e em inglês), com a redação aprovada por ela. O bloco "Como é feita a seleção de oportunidades" (antes "Como escolho os imóveis") foi reescrito por ela em 30/11/2026 e não cita mais a mediana.
 - A regra vale das próximas triagens em diante (decisão dela em 29/11/2026: "só nas próximas"). Os imóveis já publicados pela regra antiga ficam na página, inclusive os 21 que estavam com `razao < 0,70` naquela data; só saem se ela pedir. Os anúncios da faixa 1,00 a 1,10 das rodadas de 27 e 28/11/2026 não foram incluídos: passam pela regra nova quando o bairro tiver busca nova.
 
 ## Retirar um imóvel da página

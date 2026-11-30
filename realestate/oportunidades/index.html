@@ -50,9 +50,16 @@
 @media (max-width:640px){.op-grid{grid-template-columns:minmax(0,1fr)}}
 .op-card{scroll-margin-top:calc(var(--gbar) + 16px)}
 .gbar .g-bairros{display:contents}
-.gbar .g-sep{flex:0 0 1px;align-self:stretch;margin:12px 10px;background:var(--fio,#ccc)}
-.gbar .g-rot{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2,#666);white-space:nowrap;margin-right:2px}
-.gbar a.g.g-bol{font-size:14px;color:var(--ink2,#555)}
+/* Barra do topo: os bairros rolam dentro de .g-rola; o botão dos boletins fica preso à direita */
+.gbar .wrap{overflow:visible}
+.gbar .g-rola{flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.gbar .g-rola::-webkit-scrollbar{display:none}
+.gbar a.g{padding-inline:9px}
+.gbar .g-btn{flex:none;margin-left:10px;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:0 16px;background:var(--vinho);border:2px solid var(--vinho);border-radius:2px;color:#fff;font:400 16px/1.15 var(--ui);text-decoration:none;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.gbar .g-btn:hover,.gbar .g-btn:focus-visible{background:#6F1424;border-color:#6F1424;color:#fff}
+@media (max-width:1199px){.gbar .g-rola{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:20px}}
+.contact h2{line-height:1.3}
+.contact h2 .op-creci{font-size:max(18px,.55em);white-space:nowrap}
 
 .vt-selo.vt-nota{color:#555;border-color:#999;background:#F4F4F4}
 #op-lista-topo{scroll-margin-top:calc(var(--gbar) + 12px)}
@@ -92,6 +99,8 @@
 .op-seta[aria-disabled="true"]{opacity:0!important;pointer-events:none}
 .contact .lines span:last-child{display:inline!important}
 @media (max-width:640px){
+  .gbar .wrap{-webkit-mask-image:none;mask-image:none;padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .gbar .g-btn{width:min-content;white-space:normal;font-size:13.5px;line-height:1.1;min-height:40px;padding:0 10px;margin-left:4px}
   .op-capa{padding-block:20px 0}.op-capa .lado p+p{display:none}
   .op-filtros{gap:10px;padding:12px 0 14px;margin-top:16px}
   .op-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:2px}
@@ -113,10 +122,11 @@
 <header class="top"><div class="wrap"><span>ANDREA LONGOBARDI · CRECI-SP 338018-F</span><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" lang="pt">PORTUGUÊS</button><button type="button" data-l="en" lang="en">ENGLISH</button></span></div></header>
 
 <nav class="gbar" aria-label="Bairros e boletins / Neighborhoods and bulletins"><div class="wrap">
+  <div class="g-rola">
   <a class="nome" href="./"><span class="so-pt">Oportunidades</span><span class="so-en" lang="en">Opportunities</span></a>
   <span id="g-bairros" class="g-bairros"><a class="g" href="./" data-menu-bairro=""><span class="so-pt">Todos</span><span class="so-en" lang="en">All</span></a><a class="g" href="?bairro=brooklin" data-menu-bairro="brooklin">Brooklin</a><a class="g" href="?bairro=cidade-jardim" data-menu-bairro="cidade-jardim">Cidade Jardim</a><a class="g" href="?bairro=itaim-bibi" data-menu-bairro="itaim-bibi">Itaim Bibi</a><a class="g" href="?bairro=jardim-guedala" data-menu-bairro="jardim-guedala">Jardim Guedala</a><a class="g" href="?bairro=moema" data-menu-bairro="moema">Moema</a><a class="g" href="?bairro=morumbi" data-menu-bairro="morumbi">Morumbi</a><a class="g" href="?bairro=vila-nova-conceicao" data-menu-bairro="vila-nova-conceicao">Vila Nova Conceição</a></span>
-  <span class="g-sep" aria-hidden="true"></span><span class="g-rot"><span class="so-pt">Boletins</span><span class="so-en" lang="en">Bulletins</span></span>
-  <a class="g g-bol" href="../brooklin/" data-boletim>Brooklin</a><a class="g g-bol" href="../morumbi/" data-boletim>Morumbi</a><a class="g g-bol" href="../cidadejardim/" data-boletim>Cidade Jardim</a><a class="g g-bol" href="../" data-boletim><span class="so-pt">Painel de São Paulo</span><span class="so-en" lang="en">São Paulo panel</span></a>
+  </div>
+  <a class="g-btn" href="../"><span class="so-pt">Boletins Imobiliários</span><span class="so-en" lang="en">Real&nbsp;Estate Bulletins</span></a>
 </div></nav>
 
 <main id="conteudo">
@@ -146,9 +156,8 @@
 
   <div class="op-metodo">
     <div>
-      <h2><span class="so-pt">Como escolho os imóveis</span><span class="so-en" lang="en">How I choose the homes</span></h2>
-      <p><span class="so-pt">Comparo o preço pedido de cada imóvel com as vendas registradas na Prefeitura (guias de ITBI) de imóveis do mesmo tipo e tamanho, no mesmo prédio, na mesma quadra ou nas quadras vizinhas. Ficam nesta página os que pedem um preço na mediana dessas vendas ou abaixo, quando a comparação tem boa confiança. Coberturas de grande metragem, para as quais não há vendas comparáveis registradas, aparecem identificadas no cartão.</span><span class="so-en" lang="en">I compare each home's asking price with sales recorded by the City (ITBI records) of homes of the same type and size, in the same building, on the same block or on nearby blocks. This page shows the ones asking a price at or below the median of those sales, when the comparison is reliable. Large penthouses with no comparable recorded sales are marked on the card.</span></p>
-      <p><span class="so-pt">A triagem é feita com o meu motor de avaliação e, em alguns casos, com uma avaliação feita por mim no imóvel. Preço de oportunidade não substitui a visita: conservação, andar, vaga e documentação também pesam no valor.</span><span class="so-en" lang="en">The screening uses my valuation engine and, in some cases, a valuation I make in person. A good price does not replace a visit: condition, floor, parking and paperwork also weigh on value.</span></p>
+      <h2><span class="so-pt">Como é feita a seleção de oportunidades</span><span class="so-en" lang="en">How opportunities are selected</span></h2>
+      <p><span class="so-pt">Comparo o preço pedido de cada imóvel com as vendas registradas de imóveis do mesmo tipo e tamanho, no mesmo prédio, na mesma quadra ou em duas quadras vizinhas. Há também oportunidades especiais de pregão. Preço de oportunidade não substitui a visita: conservação, andar, vaga e documentação também pesam no valor.</span><span class="so-en" lang="en">I compare each home's asking price with recorded sales of homes of the same type and size, in the same building, on the same block or on two neighboring blocks. There are also special opportunities from the brokers' listing session (<i lang="pt">pregão</i>). A good price does not replace a visit: condition, floor, parking and paperwork also weigh on value.</span></p>
     </div>
     <div>
       <h2><span class="so-pt">Sobre os anúncios</span><span class="so-en" lang="en">About the listings</span></h2>
@@ -161,8 +170,7 @@
 <section class="sec band-blue" id="contato"><div class="wrap contact">
   <img alt="Andrea Longobardi" src="../assets/img/andrea-longobardi.jpg" width="160" height="160" loading="lazy">
   <div style="display:grid;gap:8px;min-width:0">
-    <h2>Andrea Longobardi</h2>
-    <p><span class="so-pt">Corretora de imóveis em São Paulo, especializada em estratégia de compra e venda.</span><span class="so-en" lang="en">Real estate broker in São Paulo, specialized in buying and selling strategy.</span></p>
+    <h2>Andrea Longobardi, <span class="op-creci">CRECI 338018-F</span></h2>
     <div class="lines"><span>CRECI-SP 338018-F · Coelho da Fonseca</span><span class="ph num">+55 11 95439-5027</span></div>
   </div>
   <div style="display:grid;gap:10px"><a class="btn red" style="text-decoration:none;text-align:center" href="https://wa.me/5511954395027" target="_blank" rel="noopener" data-wa-geral><span class="so-pt">Falar com Andrea no WhatsApp</span><span class="so-en" lang="en">Message Andrea on WhatsApp</span></a><a class="btn alt" style="text-decoration:none;text-align:center" href="mailto:reception@liveandlearnbrazil.com">reception@liveandlearnbrazil.com</a></div>
@@ -398,7 +406,6 @@ $('op-mais').addEventListener('click', () => {
 function idioma(l){
   L = l; document.documentElement.lang = L === 'en' ? 'en' : 'pt-BR';
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
-  document.querySelectorAll('a[data-boletim]').forEach(a => { const u = new URL(a.getAttribute('href'), location.href); if (L === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); a.href = u.pathname + u.search; });
   const canon = document.querySelector('link[rel=canonical]'); if (canon) canon.href = 'https://realestate.liveandlearnbrazil.com/oportunidades/' + (L === 'en' ? '?lang=en' : '');
   const desc = document.querySelector('meta[name=description]'); if (desc) desc.content = L === 'en' ? 'Homes for sale in São Paulo asking a price at or below recorded sales of comparable homes: apartments and houses in Brooklin, Itaim Bibi, Moema, Morumbi, Jardim Guedala, Vila Nova Conceição and Cidade Jardim. Selected by Andrea Longobardi, broker (CRECI-SP 338018-F).' : 'Imóveis à venda em São Paulo com preço pedido na mediana ou abaixo das vendas registradas de imóveis comparáveis: apartamentos e casas no Brooklin, no Itaim Bibi, em Moema, no Morumbi, no Jardim Guedala, na Vila Nova Conceição e em Cidade Jardim. Seleção de Andrea Longobardi, corretora (CRECI-SP 338018-F).';
   document.title = L === 'en' ? 'Opportunities: well-priced homes in Brooklin, Itaim Bibi, Moema, Morumbi, Jardim Guedala, Vila Nova Conceição and Cidade Jardim · Andrea Longobardi' : 'Oportunidades: imóveis bem precificados no Brooklin, Itaim Bibi, Moema, Morumbi, Jardim Guedala, Vila Nova Conceição e Cidade Jardim · Andrea Longobardi';
