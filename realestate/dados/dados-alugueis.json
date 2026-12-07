@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-03T12:08:57.467Z",
+ "atualizadoEm": "2026-12-07T23:27:23.415Z",
  "fontes": {
   "ivar": {
    "nome": "FGV IBRE, Índice de Variação de Aluguéis Residenciais (IVAR)",
@@ -19,10 +19,10 @@
    "unidade": "% a.m.",
    "fonte": "FGV IBRE, Índice de Variação de Aluguéis Residenciais (IVAR)",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-12T10:20:27.742Z",
+   "obtidoEm": "2026-12-07T23:27:23.415Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": -0.01
+    "data": "2026-11-01",
+    "valor": 0.57
    },
    "historico": [
     [
@@ -116,6 +116,10 @@
     [
      "2026-10-01",
      -0.01
+    ],
+    [
+     "2026-11-01",
+     0.57
     ]
    ]
   },
@@ -124,10 +128,10 @@
    "unidade": "% 12m",
    "fonte": "FGV IBRE, Índice de Variação de Aluguéis Residenciais (IVAR)",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-12T10:20:27.742Z",
+   "obtidoEm": "2026-12-07T23:27:23.415Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 4.47
+    "data": "2026-11-01",
+    "valor": 4.68
    },
    "historico": [
     [
@@ -221,6 +225,10 @@
     [
      "2026-10-01",
      4.47
+    ],
+    [
+     "2026-11-01",
+     4.68
     ]
    ]
   },
