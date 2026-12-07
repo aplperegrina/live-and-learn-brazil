@@ -72,3 +72,20 @@ Em 29/11/2026 a Andrea mandou tirar onze imóveis depois de ver os cartões na p
 - Referência retirada não é reaproveitada: a numeração continua pelo maior número do prefixo, contando também a planilha (o `5_novos.py` já faz isso).
 - A fileira de oportunidades dos boletins lê o mesmo JSON e muda sozinha. Conferir a página (`?bairro=`, `?ref=` de um imóvel que ficou) e o boletim do bairro.
 - A publicação pelo Git da hospedagem copia os arquivos por cima e não apaga do servidor o que saiu do repositório: as fotos do imóvel retirado continuam respondendo pelo endereço direto até serem apagadas pelo painel da hospedagem.
+
+## Retomada em 07/12/2026: faixa de −20% a +15% da mediana
+
+A página voltou ao ar só com apartamentos da avaliação primária de 04/12/2026 (270 imóveis lidos das telas do sistema da Coelho):
+preço pedido entre 20% abaixo e 15% acima da mediana do próprio prédio (4 ou mais vendas no período da base) ou, sem isso,
+da mediana das vendas de área e época parecidas a até 300 m. São 70 imóveis (Brooklin, Itaim Bibi e Vila Olímpia, prefixo novo VO).
+As referências continuam a numeração antiga (BK a partir de 24, IT a partir de 62) para não repetir códigos já usados em anúncios.
+
+- Cada anúncio é aberto pelo código: `https://www.coelhodafonseca.com.br/cf<código>` redireciona para a página do imóvel.
+- Três fotos por imóvel, de três cômodos (sala, varanda ou cozinha, suíte), escolhidas olhando as fotos do anúncio; o campo
+  `description` de cada imagem no JSON da página diz o cômodo e `category` 1 é a unidade (2 é o condomínio).
+- Marca d'água: as fotos atuais (3240×2160) trazem a marca em linha única também em 3:2. `marca_linha_2026_12.py` usa o molde
+  `molde_2026_12b.npz`, reestimado com 781 fotos (`estimar_molde_marca.py`), confere a posição e ajusta a opacidade foto a foto.
+  Fotos fora de 3:2 em que esse molde não encaixa caem no `marca_linha.py`. Fotos pequenas (menos de ~900 px) não ficam limpas.
+- `8_tratar_fotos_escolhidas.py`: tira a marca e trata luz, contraste e cor por código. `9_montar_json_faixa_mediana.py`: monta o JSON,
+  copia as fotos e gera a planilha de referências. Cada imóvel tem o campo `chamada` (pt/en), mostrado no cartão.
+- Os caminhos dentro desses scripts são os da sessão em que rodaram; ajustar antes de reaproveitar.
