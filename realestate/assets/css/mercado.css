@@ -655,3 +655,59 @@ table.visually-hidden { display: block; }
   .t-cidade { grid-column: span 12; }
   .chave--livre { flex-direction: row; gap: 4px 14px; }
 }
+
+/* --------------------------------------------------------------------------
+   14. Abertura nova (10/12/2026): no lugar da lista dos boletins, um link só,
+       "Boletins Imobiliários por Bairro", que abre o mapa da cidade (bairros/),
+       com o minimapa ao lado; embaixo, dentro da ardósia, a faixa clara
+       "Oportunidades Especiais" (cerca de 150px), com a lupa, que abre oportunidades/.
+   -------------------------------------------------------------------------- */
+.abertura-titulo { grid-column: 1 / span 5; }
+.boletins { grid-column: 7 / -1; align-self: end; min-width: 0; }
+.boletins-link {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 26px; align-items: center; column-gap: 22px;
+  padding: 18px 0 20px; border-top: 1px solid var(--bronze); border-bottom: 1px solid var(--linha-champagne);
+  color: var(--branco); transition: background-color .2s ease;
+}
+.boletins-link:hover { background: var(--veu-claro); }
+.boletins-texto { display: grid; gap: 6px; }
+.boletins-titulo { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; color: var(--branco); text-wrap: balance; }
+.boletins-sub { font-family: var(--fonte-titulo); font-style: italic; font-size: 17px; line-height: 1.3; color: var(--champagne); }
+.boletins-mapa { display: block; width: 92px; }
+.bol-mini { display: block; width: 100%; height: auto; }
+.bol-mini path { vector-effect: non-scaling-stroke; }
+.bol-mini-cidade { fill: rgba(255, 255, 255, .06); stroke: var(--champagne); stroke-width: 1; }
+.bol-mini-nucleo { fill: none; stroke: rgba(220, 199, 146, .55); stroke-width: 1; }
+.boletins-seta { font-size: 22px; line-height: 1; color: var(--champagne); transition: transform .35s var(--curva); }
+.boletins-link:hover .boletins-seta { transform: translateX(5px); }
+
+.especiais {
+  grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 26px;
+  height: 150px; margin-top: 28px; padding: 0 36px 0 28px;
+  background: var(--azul-gelo); border-left: 4px solid var(--bronze); color: var(--ardosia);
+  transition: background-color .25s ease;
+}
+.especiais:hover { background: var(--branco); }
+.especiais-lupa { flex: none; width: 112px; height: 112px; filter: drop-shadow(0 4px 4px rgba(20, 24, 33, .22)); transition: transform .45s var(--curva); }
+.especiais:hover .especiais-lupa { transform: rotate(-8deg) scale(1.05); }
+.especiais-titulo { font-family: var(--fonte-menu); font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.05; letter-spacing: .12em; text-transform: uppercase; color: var(--ardosia); }
+.especiais-seta { margin-left: auto; font-size: 30px; line-height: 1; color: var(--amora); transition: transform .35s var(--curva); }
+.especiais:hover .especiais-seta { transform: translateX(6px); }
+.especiais:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .especiais-lupa, .especiais-seta, .boletins-seta { transition: none; } }
+
+@media (max-width: 1100px) {
+  .abertura-titulo { grid-column: 1 / -1; grid-row: auto; }
+  .boletins { grid-column: 1 / -1; margin-top: 24px; }
+}
+@media (max-width: 760px) {
+  .boletins { order: 2; margin-top: 20px; }
+  .boletins-link { column-gap: 14px; padding: 14px 0 16px; }
+  .boletins-titulo { font-size: 22px; }
+  .boletins-sub { font-size: 15.5px; }
+  .boletins-mapa { width: 64px; }
+  .especiais { order: 3; height: 110px; gap: 16px; margin-top: 22px; padding: 0 18px 0 14px; }
+  .especiais-lupa { width: 76px; height: 76px; }
+  .especiais-titulo { font-size: 21px; letter-spacing: .08em; }
+  .especiais-seta { font-size: 24px; }
+}
