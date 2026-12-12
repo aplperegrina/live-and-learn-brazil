@@ -844,10 +844,12 @@ fetch('quadras.json').then(r=>r.json()).then(q=>{
 
 /* perímetros dos boletins (perimetros.json: {morumbi:[anel], brooklin:[anel]}, em [lat,lng]) */
 let PERB=null; const PERC={},CENT={};
-/* versão no endereço: o navegador não reaproveita o perimetros.json antigo, sem Cidade Jardim */
-const perReady=fetch('perimetros.json?v=20261120').then(r=>r.ok?r.json():null).then(j=>{
+/* versão no endereço: o navegador não reaproveita o perimetros.json antigo
+   12/12/2026: o arquivo tem também os boletins sem radar (Itaim, Vila Nova Conceição e Moema, Pinheiros); o radar
+   desenha só os perímetros das visões (VISOES) e, na visão geral, só Morumbi e Brooklin */
+const perReady=fetch('perimetros.json?v=20261212').then(r=>r.ok?r.json():null).then(j=>{
   if(!j)return; const st={color:'rgba(220,230,236,.55)',weight:1.2,dashArray:'6 5',fill:false,interactive:false};
-  Object.entries(j).forEach(([k,rings])=>{ PER[k]=rings; if(BAIRRO&&k!==BAIRRO)return; if(!BAIRRO&&k==='cidadejardim')return; const pl=L.polygon(rings,st).addTo(map); const cc=pl.getBounds().getCenter(); PERC[k]=[cc.lat,cc.lng]; if(k===BAIRRO)PERB=pl.getBounds(); });
+  Object.entries(j).forEach(([k,rings])=>{ PER[k]=rings; if(!VISOES.includes(k))return; if(BAIRRO&&k!==BAIRRO)return; if(!BAIRRO&&k==='cidadejardim')return; const pl=L.polygon(rings,st).addTo(map); const cc=pl.getBounds().getCenter(); PERC[k]=[cc.lat,cc.lng]; if(k===BAIRRO)PERB=pl.getBounds(); });
 }).catch(()=>{});
 
 /* sonar: um por bairro, centrado nos pontos encontrados */

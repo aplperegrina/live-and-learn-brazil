@@ -42,6 +42,11 @@ BOLETINS = [
     {'k': 'brooklin', 'n': 'Brooklin', 'cor': '#93132D', 'rot': 'Brooklin Paulista'},
     {'k': 'cidadejardim', 'n': 'Cidade Jardim', 'cor': '#8AB4B5', 'rot': 'Cidade Jardim'},
     {'k': 'morumbi', 'n': 'Morumbi', 'cor': '#DAAC92', 'rot': 'Jardim Guedala'},
+    # boletins de 12/12/2026: no mapa, rótulo curto ('txt') e, se preciso, deslocado ('dy', em unidades do SVG),
+    # para não cobrir os rótulos vizinhos (Cidade Jardim e Brooklin); o nome inteiro fica na lista ao lado
+    {'k': 'itaimbibi', 'n': 'Itaim Bibi e Vila Olímpia', 'cor': '#023537', 'rot': 'Itaim Bibi', 'txt': 'Itaim', 'dy': -5},
+    {'k': 'vilanovaconceicao', 'n': 'Vila Nova Conceição e Moema', 'cor': '#B97E5E', 'rot': 'Moema', 'txt': 'Moema'},
+    {'k': 'pinheiros', 'n': 'Pinheiros e Vila Madalena', 'cor': '#4F8586', 'rot': 'Pinheiros', 'txt': 'Pinheiros'},
 ]
 
 # Projeção: equiretangular centrada na cidade, 1 unidade ≈ 50 m
@@ -158,7 +163,8 @@ def main():
                f'aria-labelledby="mapa-tit mapa-desc" preserveAspectRatio="xMidYMid meet">')
     out.append('<title id="mapa-tit">Mapa de São Paulo por bairros e distritos</title>')
     out.append('<desc id="mapa-desc">A cidade inteira desenhada em linhas finas. No centro expandido e na zona sudoeste '
-               'aparecem os bairros; no resto da cidade, os distritos. Brooklin, Cidade Jardim e Morumbi, que têm boletim, '
+               'aparecem os bairros; no resto da cidade, os distritos. Os bairros que têm boletim ('
+               + ', '.join(b['n'] for b in BOLETINS[:-1]) + ' e ' + BOLETINS[-1]['n'] + ') '
                'estão coloridos e levam ao boletim.</desc>')
     out.append(f'<path class="m-cidade" d="{caminho(cidade, ox, oy, 0.0004)}"/>')
 
@@ -196,7 +202,7 @@ def main():
         alvo = max(aneis(alvo), key=lambda q: q.area)
         c = alvo.centroid if alvo.centroid.within(alvo) else alvo.representative_point()
         cx, cy = xy(c.x, c.y)
-        rotulos.append((b['n'], cx - ox, cy - oy))
+        rotulos.append((b.get('txt', b['n']), cx - ox, cy - oy + b.get('dy', 0)))
         print(b['n'], '→', [p['n'] for p in meus])
     out.append('</g>')
 

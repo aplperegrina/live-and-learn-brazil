@@ -1,12 +1,15 @@
 # Boletins imobiliários de São Paulo · Andrea Longobardi
 
-> Boletins do mercado imobiliário do Brooklin, do Morumbi e de Cidade Jardim, em São Paulo, com vendas reais registradas nas guias de ITBI da Prefeitura, mapa de preço do m² por quadra, notícias conferidas em duas fontes e dicas para quem compra ou vende. Feitos por Andrea Longobardi, corretora de imóveis (CRECI-SP 338018-F), e atualizados a cada dois meses. A página inicial traz, em inglês, um painel com juros, câmbio e aluguel que movem o mercado de São Paulo, atualizado nos dias úteis com dados do Banco Central, da FGV e da Fipe.
+> Boletins do mercado imobiliário do Brooklin, do Morumbi, de Cidade Jardim, do Itaim Bibi e da Vila Olímpia, da Vila Nova Conceição e de Moema e de Pinheiros e da Vila Madalena, em São Paulo, com vendas reais registradas nas guias de ITBI da Prefeitura, mapa de preço do m² por quadra, notícias conferidas em duas fontes e dicas para quem compra ou vende. Feitos por Andrea Longobardi, corretora de imóveis (CRECI-SP 338018-F), e atualizados a cada dois meses. A página inicial traz, em inglês, um painel com juros, câmbio e aluguel que movem o mercado de São Paulo, atualizado nos dias úteis com dados do Banco Central, da FGV e da Fipe.
 
 ## Boletins de bairro
 
 - [Boletim Imobiliário do Brooklin e da Chácara Santo Antônio](https://realestate.liveandlearnbrazil.com/brooklin/): Informações sobre negócios imobiliários, casas, apartamentos e características do Brooklin e Chácara Santo Antônio. Dados do boletim: m² mediano dos apartamentos R$ 12.537 (alta de 4,7% em 12 meses até agosto de 2026), 250 vendas por mês, apartamento típico R$ 856 mil; perguntas frequentes sobre venda, preço, aluguel, casas e zoneamento.
 - [Boletim Imobiliário do Morumbi, Jardim Guedala, Caxingui e Jardim Previdência](https://realestate.liveandlearnbrazil.com/morumbi/): Informações sobre negócios imobiliários, casas, apartamentos e características do Morumbi, Jardim Guedala, Caxingui e Jardim Previdência. Dados do boletim: m² mediano dos apartamentos R$ 10.349 (alta de 6,8% em 12 meses até agosto de 2026), 34 vendas por mês, apartamento típico R$ 1,16 milhão.
 - [Boletim Imobiliário de Cidade Jardim, Jardim Guedala e Jardim Panorama](https://realestate.liveandlearnbrazil.com/cidadejardim/): Informações sobre negócios imobiliários, casas, apartamentos e características de Cidade Jardim, Jardim Guedala e Jardim Panorama. Dados do boletim: m² mediano dos apartamentos R$ 24.101 (alta de 2,0% em 12 meses até agosto de 2026), 13 vendas por mês, apartamento típico R$ 4,26 milhões.
+- [Boletim Imobiliário do Itaim Bibi, da Vila Olímpia e da Chácara Itaim](https://realestate.liveandlearnbrazil.com/itaimbibi/): Informações sobre negócios imobiliários, casas, apartamentos e características do Itaim Bibi, da Vila Olímpia e da Chácara Itaim. Dados do boletim: m² mediano dos apartamentos R$ 15.895 (alta de 2,7% em 12 meses até setembro de 2026), 140 vendas por mês, apartamento típico R$ 1,09 milhão.
+- [Boletim Imobiliário da Vila Nova Conceição, Moema, Indianópolis e Vila Uberabinha](https://realestate.liveandlearnbrazil.com/vilanovaconceicao/): Informações sobre negócios imobiliários, casas, apartamentos e características da Vila Nova Conceição, de Moema, de Indianópolis e da Vila Uberabinha. Dados do boletim: m² mediano dos apartamentos R$ 14.961 (alta de 6,3% em 12 meses até setembro de 2026), 189 vendas por mês, apartamento típico R$ 1,09 milhão.
+- [Boletim Imobiliário de Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano](https://realestate.liveandlearnbrazil.com/pinheiros/): Informações sobre negócios imobiliários, casas, apartamentos e características de Pinheiros, da Vila Madalena, do Jardim das Bandeiras, do Sumarezinho e do Jardim Paulistano. Dados do boletim: m² mediano dos apartamentos R$ 13.628 (alta de 2,9% em 12 meses até setembro de 2026), 198 vendas por mês, apartamento típico R$ 830 mil.
 
 ## Painel do mercado
 
@@ -14,5 +17,5 @@
 
 ## Autora e contato
 
-- Andrea Longobardi, corretora de imóveis, CRECI-SP 338018-F. Corretora de imóveis especializada em estratégia de venda no Brooklin, no Morumbi e em Cidade Jardim. Doutora em Educação e História. Atende em português, inglês, chinês e italiano.
+- Andrea Longobardi, corretora de imóveis, CRECI-SP 338018-F. Corretora de imóveis com atendimento consultivo, associada a uma imobiliária com mais de 20 mil imóveis no portfólio e parceira de outros corretores e imobiliárias. Doutora em Educação e História. Atende em português, inglês, chinês e italiano.
 - WhatsApp +55 11 95439-5027 · reception@liveandlearnbrazil.com

@@ -18,7 +18,7 @@ $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) { http_response_code(400); echo '{"erro":"json"}'; exit; }
 $site = preg_replace('/[^a-z]/', '', strtolower($in['site'] ?? ''));
 $enq  = $in['enquete'] ?? '';
-$SITES = ['brooklin', 'cidadejardim', 'morumbi', 'osasco', 'chacara'];
+$SITES = ['brooklin', 'cidadejardim', 'morumbi', 'osasco', 'chacara', 'itaimbibi', 'vilanovaconceicao', 'pinheiros'];
 $PLANOS = ['ficar', 'maior', 'menor', 'investir', 'vender', 'alugar'];
 if (!in_array($site, $SITES, true) || !in_array($enq, ['adivinhe', 'planos'], true)) { http_response_code(400); echo '{"erro":"param"}'; exit; }
 
