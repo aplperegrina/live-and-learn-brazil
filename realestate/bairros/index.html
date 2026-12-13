@@ -25,6 +25,13 @@
   .mapa-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
   .mapa-barra button { font: 700 13.5px/1 var(--fonte-menu); letter-spacing: .08em; text-transform: uppercase; min-height: 40px; padding: 0 16px; border: 1px solid var(--ardosia); background: transparent; color: var(--ardosia); cursor: pointer; }
   .mapa-barra button[aria-pressed="true"] { background: var(--ardosia); color: var(--branco); }
+  .mapa-lupa { display: inline-flex; }
+  .mapa-lupa button { width: 40px; padding: 0; font: 400 22px/1 var(--fonte-menu); letter-spacing: 0; }
+  .mapa-lupa button + button { border-left: 0; }
+  .mapa-lupa button:disabled { opacity: .35; cursor: default; }
+  .mapa-svg { cursor: grab; }
+  .mapa-svg.arrastando { cursor: grabbing; }
+  .mapa-moldura.arrastavel .mapa-svg { touch-action: none; }
   .mapa-info { margin-left: auto; min-height: 1.4em; font-size: 14px; color: var(--grafite); }
   .mapa-info b { font-family: var(--fonte-titulo); font-size: 17px; }
   .mapa-info span { color: var(--texto-secundario); }
@@ -110,13 +117,14 @@
     <div class="mapa-grade">
       <div>
         <div class="mapa-barra" role="group" aria-label="Enquadramento do mapa">
-          <button type="button" id="ver-cidade" aria-pressed="true">Cidade toda</button>
-          <button type="button" id="ver-zoom" aria-pressed="false">Oeste e Sul</button>
+          <button type="button" id="ver-zoom" aria-pressed="true">Bairros com boletim</button>
+          <button type="button" id="ver-cidade" aria-pressed="false">Cidade toda</button>
+          <span class="mapa-lupa"><button type="button" id="zoom-mais" aria-label="Aproximar o mapa" title="Aproximar">+</button><button type="button" id="zoom-menos" aria-label="Afastar o mapa" title="Afastar">−</button></span>
           <p class="mapa-info" id="mapa-info" aria-live="polite"></p>
         </div>
-        <div class="mapa-moldura mapa-cidade-toda" id="mapa-moldura">
+        <div class="mapa-moldura" id="mapa-moldura">
 <!-- MAPA:INICIO -->
-<svg class="mapa-svg" id="mapa-svg" viewBox="0 0 857 1312" data-cidade="0 0 857 1312" data-zoom="-2 245 514 411" role="img" aria-labelledby="mapa-tit mapa-desc" preserveAspectRatio="xMidYMid meet">
+<svg class="mapa-svg" id="mapa-svg" viewBox="90 344 330 264" data-cidade="0 0 857 1312" data-zoom="90 344 330 264" role="img" aria-labelledby="mapa-tit mapa-desc" preserveAspectRatio="xMidYMid meet">
 <title id="mapa-tit">Mapa de São Paulo por bairros e distritos</title>
 <desc id="mapa-desc">A cidade inteira desenhada em linhas finas. No centro expandido e na zona sudoeste aparecem os bairros; no resto da cidade, os distritos. Os bairros que têm boletim (Brooklin, Cidade Jardim, Morumbi, Itaim Bibi e Vila Olímpia, Vila Nova Conceição e Moema e Pinheiros e Vila Madalena) estão coloridos e levam ao boletim.</desc>
 <path class="m-cidade" d="M6.0,108.2L9.2,105.0L8.6,98.5L10.5,97.2L12.0,92.5L13.8,92.5L15.7,94.4L15.2,93.3L17.2,93.2L16.6,91.8L17.5,90.9L20.8,89.3L22.1,90.0L22.8,88.8L27.9,90.9L30.2,90.1L31.5,88.0L35.6,89.9L40.2,89.2L39.8,88.0L41.2,87.3L39.9,86.4L43.6,84.1L48.7,83.7L46.3,81.5L48.8,81.2L49.2,79.9L56.1,87.7L56.2,90.9L52.9,93.2L54.8,95.9L57.0,94.5L57.6,95.6L60.5,95.9L58.9,93.9L65.4,89.8L67.9,90.4L69.3,93.1L68.7,95.2L75.1,95.7L76.0,96.6L73.7,97.8L75.8,99.1L76.1,97.8L79.3,100.4L81.1,98.7L85.0,98.5L85.7,95.7L83.1,89.5L84.3,88.1L86.9,88.2L88.9,86.7L97.3,88.2L95.6,86.1L98.9,84.2L107.5,85.4L107.2,81.3L108.7,77.4L107.3,76.1L109.0,74.9L108.1,71.4L109.0,67.8L110.5,67.1L112.9,69.0L113.2,65.3L119.9,60.3L119.5,62.9L124.5,64.5L127.0,62.5L127.8,63.7L130.2,63.0L138.3,65.5L139.5,68.9L142.9,70.9L145.9,69.0L160.9,69.6L172.5,66.8L181.5,78.6L190.8,80.2L198.2,83.4L200.2,87.2L199.9,93.9L201.3,98.5L206.4,104.4L212.2,105.2L217.6,102.6L220.7,110.2L220.2,120.4L222.6,123.5L233.1,125.5L236.4,124.8L236.6,135.1L241.1,138.7L246.7,139.1L252.4,136.3L259.9,144.0L262.5,144.0L263.7,142.5L265.4,134.2L263.7,131.1L265.0,128.5L267.0,128.2L270.0,125.4L274.4,124.7L278.8,120.7L287.8,128.4L290.0,128.9L292.6,127.4L294.7,128.4L298.5,131.6L304.3,139.5L313.7,143.9L313.1,146.8L316.8,151.5L318.8,152.4L322.0,151.9L320.7,151.7L327.2,147.5L329.2,148.8L333.6,148.9L343.1,145.4L349.6,144.9L356.1,146.1L358.9,148.1L363.5,146.9L364.0,143.5L382.3,132.5L380.2,123.8L398.8,124.4L395.2,114.5L400.7,110.5L404.3,94.5L406.7,89.0L412.3,83.5L417.3,83.6L422.0,79.2L423.2,74.8L419.0,70.3L419.8,66.6L430.0,60.6L436.2,59.8L446.5,49.5L449.6,48.4L452.0,44.4L456.4,43.3L456.3,39.6L457.9,36.5L471.8,41.2L479.4,41.6L485.3,32.1L501.1,21.2L505.6,13.7L513.2,6.0L522.2,8.1L537.8,17.8L535.2,23.4L535.6,29.1L520.4,43.5L522.3,51.6L522.1,58.6L518.7,64.4L514.5,70.3L507.9,75.6L500.7,85.2L494.0,90.9L497.8,94.7L501.7,95.3L502.2,103.3L500.8,109.3L497.8,112.1L495.1,111.4L490.2,116.6L487.6,116.4L481.6,121.0L480.0,127.7L482.2,130.6L483.8,145.1L478.6,156.1L480.1,156.4L482.4,160.6L485.5,162.8L484.4,173.4L482.0,174.9L481.2,176.9L482.8,180.0L481.6,181.4L482.3,182.6L479.6,186.0L477.3,192.3L478.9,193.8L475.2,197.5L475.4,202.3L474.3,204.3L479.9,219.8L482.0,221.3L483.7,225.1L483.4,227.6L487.4,230.6L493.1,240.5L491.5,259.0L492.2,265.1L494.8,270.1L494.4,277.6L491.6,281.2L490.4,290.7L495.4,299.3L495.9,304.7L502.4,311.2L504.3,307.7L510.5,304.6L517.3,303.7L520.9,301.5L535.1,285.4L540.3,281.1L543.0,277.0L554.0,271.1L563.6,259.4L567.7,258.7L570.0,255.4L583.5,248.3L616.0,242.4L625.6,245.8L636.6,244.5L648.8,246.6L660.4,252.6L675.0,256.6L680.8,255.5L681.9,256.4L713.3,248.6L713.7,250.3L718.7,249.9L723.2,247.6L720.7,243.3L721.6,242.0L725.4,242.7L726.6,245.1L730.8,246.4L729.5,243.7L733.0,242.3L732.6,237.8L738.2,234.6L748.2,236.8L753.0,239.6L753.9,239.0L753.8,236.8L756.7,235.5L760.2,239.2L761.8,237.7L759.7,236.2L760.3,235.2L765.5,231.4L768.8,231.7L768.9,233.7L773.2,234.8L773.6,235.9L769.3,239.1L769.4,240.7L774.4,240.6L775.0,241.7L772.5,242.3L772.7,244.4L775.4,245.9L777.5,243.0L779.6,247.1L777.2,248.7L780.3,252.2L776.3,253.6L776.1,261.7L778.9,262.6L781.3,260.5L784.9,264.6L785.9,264.3L786.0,261.5L788.6,256.4L793.5,259.2L802.2,251.7L807.2,255.0L809.8,254.4L812.5,249.8L811.3,244.7L812.5,241.9L812.0,239.8L817.5,241.5L818.3,240.0L816.2,238.8L820.6,234.6L821.8,241.4L826.9,249.1L827.2,253.9L829.2,259.0L842.6,280.4L843.3,284.5L851.1,296.6L849.1,314.9L836.8,313.1L833.1,316.4L835.5,318.1L834.1,318.6L835.0,319.8L834.3,321.5L823.5,323.7L816.9,330.6L816.8,332.3L811.4,330.7L813.0,336.2L816.6,337.5L811.8,342.8L806.6,346.0L802.8,351.0L801.4,351.6L796.4,350.0L795.5,352.4L797.8,354.9L798.7,358.1L799.2,366.3L807.1,375.9L810.0,384.3L802.0,389.3L797.2,388.8L795.2,390.4L800.4,395.2L801.2,405.2L804.7,410.5L808.0,413.1L817.5,416.5L824.9,415.6L824.1,420.5L820.3,422.4L820.3,426.8L817.6,428.5L817.8,431.5L818.5,434.1L822.3,437.9L827.5,439.5L826.0,443.6L817.7,446.3L817.3,448.9L817.8,451.1L820.4,452.0L823.6,456.8L825.4,462.3L829.2,465.5L829.7,470.3L824.0,467.5L820.1,472.5L818.7,479.3L816.7,483.3L818.9,488.1L817.3,491.1L813.1,492.7L809.2,492.5L802.2,496.2L799.7,494.4L796.0,494.8L792.7,499.3L788.2,502.7L789.5,505.8L794.5,508.7L797.1,515.4L794.5,520.7L791.3,522.8L791.3,528.3L787.0,531.3L785.8,534.3L781.6,537.8L777.7,536.5L774.7,538.5L772.9,543.9L775.7,549.8L775.0,554.6L768.0,558.8L766.0,561.4L762.6,562.1L760.9,568.9L758.2,571.5L754.1,573.3L749.8,572.7L748.7,577.6L744.9,580.8L742.6,577.6L742.3,570.4L737.2,565.5L732.6,563.1L729.6,565.4L728.6,568.4L730.6,571.3L727.5,574.0L721.5,573.2L714.2,574.2L708.5,578.4L702.3,578.6L691.3,575.4L687.8,572.3L680.8,574.3L671.7,568.1L665.2,567.3L664.5,568.3L655.0,568.2L649.3,558.1L649.2,552.3L647.2,549.9L645.7,542.5L637.8,538.6L633.7,538.3L631.6,536.5L628.8,536.2L622.7,539.9L618.1,539.1L616.5,541.3L611.9,539.2L608.6,540.2L606.6,538.1L603.6,538.1L599.1,541.3L592.8,542.1L586.0,537.9L579.8,528.3L572.5,526.1L570.4,522.7L565.9,520.8L564.5,518.3L550.6,518.2L547.2,519.8L545.2,518.7L540.9,519.1L522.2,506.6L518.7,501.9L516.1,502.7L512.6,501.7L505.1,511.5L500.0,514.6L498.0,514.3L466.7,492.5L459.3,489.5L458.7,499.8L451.8,542.3L454.9,548.7L453.4,554.9L448.9,558.6L448.4,560.3L451.3,572.8L448.4,580.0L449.0,580.9L427.2,596.1L422.3,596.4L417.0,599.1L414.6,602.4L408.1,603.6L402.4,607.4L394.1,610.8L392.9,608.0L390.5,606.5L391.2,606.0L387.6,606.0L384.2,607.9L386.0,609.7L381.6,609.8L380.3,614.2L372.2,613.3L371.3,627.5L368.2,632.7L363.8,636.8L365.3,641.0L370.0,644.6L367.2,645.6L362.4,650.8L359.0,658.1L360.3,659.0L359.2,666.2L355.3,670.7L355.3,674.0L355.8,672.0L361.8,674.9L361.4,676.5L363.8,679.6L361.6,683.2L367.6,686.4L368.3,692.0L371.2,692.9L372.2,695.0L376.5,695.4L377.0,697.9L375.2,701.1L376.6,702.3L379.4,702.1L381.4,704.8L387.1,705.6L386.8,706.4L389.5,707.4L390.5,710.3L388.3,715.1L382.0,720.6L378.5,722.6L371.4,723.2L352.8,741.8L346.2,745.5L325.4,752.2L331.9,771.1L335.9,802.2L378.8,860.2L378.8,890.6L374.8,903.5L376.4,923.8L358.7,948.0L360.2,988.0L361.9,995.4L365.0,998.3L374.1,1001.9L379.5,1007.1L388.2,1011.6L392.0,1015.5L390.6,1019.2L390.0,1027.0L391.4,1032.2L390.3,1054.5L388.6,1062.5L389.7,1070.8L393.4,1081.8L392.4,1083.7L393.1,1089.9L395.6,1091.9L395.3,1094.3L405.3,1099.7L397.9,1107.1L400.1,1111.3L399.6,1118.7L405.4,1119.3L405.5,1121.4L402.9,1127.1L404.8,1130.7L404.8,1135.9L401.5,1139.6L403.3,1141.2L403.5,1143.4L400.2,1146.4L399.8,1149.5L397.4,1150.1L397.2,1152.0L390.8,1151.1L391.0,1155.0L392.8,1156.5L391.2,1161.1L392.6,1163.3L395.0,1163.3L398.0,1166.0L400.9,1165.8L403.0,1163.8L405.7,1163.9L408.0,1166.5L406.8,1171.8L405.2,1172.3L408.2,1179.5L406.8,1181.4L407.6,1183.9L407.0,1187.0L404.5,1187.1L403.7,1189.3L400.8,1189.9L401.3,1192.2L408.0,1197.8L407.8,1201.6L409.3,1203.4L407.5,1206.7L405.4,1207.5L406.2,1209.4L404.0,1210.4L406.4,1217.3L401.6,1219.9L402.1,1222.2L399.4,1224.1L399.4,1229.4L397.3,1229.2L397.4,1227.2L394.4,1224.7L391.9,1224.3L390.8,1225.9L388.4,1225.1L386.1,1229.4L383.0,1232.2L376.6,1232.9L375.0,1235.5L371.5,1235.7L370.3,1237.6L367.0,1237.3L364.8,1240.7L355.7,1245.1L356.9,1247.6L356.9,1252.0L359.7,1257.2L360.0,1265.9L367.4,1271.0L367.1,1272.1L364.4,1274.3L359.2,1275.4L356.4,1279.8L351.7,1278.7L346.7,1285.9L342.8,1285.9L333.0,1290.3L328.9,1293.5L327.0,1292.2L325.0,1286.8L318.7,1278.5L312.7,1276.5L308.2,1266.1L292.8,1267.6L287.6,1266.6L283.8,1268.9L280.0,1266.5L273.5,1268.6L266.1,1265.8L266.5,1262.9L263.3,1259.1L254.1,1259.9L250.6,1258.0L246.3,1268.1L238.3,1270.7L218.5,1280.7L204.6,1282.3L198.5,1276.2L196.9,1276.0L194.0,1278.1L178.5,1282.1L165.6,1274.5L158.4,1273.8L157.7,1277.0L148.0,1278.5L147.3,1280.8L144.2,1283.5L141.6,1282.0L142.1,1285.5L137.2,1290.2L136.5,1293.7L127.8,1294.6L124.3,1296.3L123.3,1299.4L114.9,1298.4L110.8,1306.3L107.0,1305.5L102.1,1300.4L100.9,1296.9L101.5,1292.4L111.4,1287.5L109.6,1282.6L123.1,1261.8L125.7,1255.1L129.6,1250.3L128.9,1246.3L135.5,1240.7L137.2,1235.7L134.1,1234.4L132.5,1236.2L130.3,1234.9L127.8,1236.8L126.7,1235.0L127.3,1230.6L125.9,1228.0L122.6,1227.6L121.4,1226.0L120.5,1221.8L122.5,1219.5L122.7,1217.1L117.9,1213.8L116.4,1214.7L115.3,1212.5L112.6,1214.0L111.2,1213.9L110.1,1211.9L107.3,1213.4L104.5,1210.5L104.1,1207.5L102.4,1205.5L100.6,1205.4L99.1,1202.1L101.7,1197.4L100.1,1195.9L101.3,1191.6L97.7,1189.9L95.2,1190.7L89.6,1189.1L83.6,1182.9L84.6,1179.2L81.4,1177.6L78.7,1173.6L74.3,1173.0L68.3,1177.1L65.6,1177.4L63.0,1175.5L61.4,1170.5L58.9,1170.7L55.4,1168.5L52.8,1169.6L51.2,1167.6L48.8,1167.3L42.7,1169.3L40.8,1166.9L41.3,1160.6L38.7,1153.5L39.4,1148.7L37.7,1147.9L36.1,1136.4L34.0,1130.3L34.8,1126.7L35.9,1126.3L32.6,1124.6L32.4,1122.8L33.9,1120.6L32.4,1114.8L34.3,1112.8L32.2,1112.7L34.0,1103.3L37.3,1100.4L36.9,1099.4L38.1,1099.4L38.7,1095.7L42.0,1093.2L41.5,1090.0L43.9,1086.9L46.0,1080.2L45.1,1076.6L46.6,1076.1L44.3,1073.2L43.3,1074.9L41.9,1071.4L41.0,1071.4L41.8,1069.0L40.7,1068.9L40.9,1066.5L42.1,1066.8L42.2,1065.7L40.2,1064.8L40.7,1063.6L44.4,1065.7L50.3,1066.8L52.6,1071.0L52.5,1076.1L55.1,1078.1L60.7,1076.6L63.3,1078.1L76.3,1080.1L96.8,1076.5L98.1,1001.4L91.7,993.3L92.5,990.4L91.5,987.6L93.0,983.0L90.9,975.2L93.6,973.7L103.0,978.1L113.9,977.8L119.6,975.7L121.7,971.2L121.3,968.0L122.8,962.6L121.0,959.1L117.6,960.3L117.4,957.2L120.7,955.0L122.5,944.9L115.4,939.2L111.9,934.0L106.0,930.3L101.5,925.6L99.9,926.0L96.5,924.1L86.6,917.1L63.6,911.5L61.8,912.9L51.9,909.8L50.5,906.4L50.8,902.6L53.2,900.7L53.3,893.8L61.0,889.5L60.6,885.5L64.6,877.8L68.4,876.3L69.7,872.3L71.5,873.0L73.9,870.6L73.6,869.1L72.3,869.6L72.0,865.5L73.5,866.1L74.5,864.6L75.0,865.8L76.2,864.6L75.7,863.2L73.0,862.8L73.1,859.3L68.4,857.7L69.7,856.1L67.7,855.4L68.2,853.7L67.1,854.4L66.1,852.8L67.0,849.2L65.7,848.2L65.7,846.4L73.3,838.7L73.4,835.6L75.3,837.5L76.0,834.8L85.2,834.1L91.3,829.7L97.1,823.1L104.2,820.6L107.5,817.6L111.1,810.5L111.2,803.0L95.3,799.0L97.2,795.6L96.3,791.7L90.8,789.3L87.6,793.9L84.9,788.1L76.5,785.1L77.2,784.4L76.4,782.6L73.7,782.1L73.3,780.1L70.5,778.0L70.8,776.5L68.3,775.7L68.7,773.9L66.2,770.8L66.6,769.6L64.8,770.2L61.4,767.6L62.0,763.8L60.5,763.1L61.4,762.0L61.0,759.9L59.4,758.7L56.7,752.7L58.5,746.4L56.4,737.0L59.1,732.9L57.7,730.9L57.8,724.0L59.3,720.6L63.9,720.3L67.3,715.1L68.1,712.5L66.5,711.3L69.8,700.2L69.0,693.7L67.8,692.6L51.2,687.5L51.6,684.7L54.3,683.0L57.7,683.6L58.7,678.1L57.4,673.4L50.7,662.8L52.3,661.7L52.5,656.7L53.5,653.3L54.6,652.8L54.2,647.0L62.5,630.5L63.4,624.7L62.5,621.4L64.8,616.1L64.4,609.8L66.3,606.8L65.8,602.8L67.0,602.2L69.1,594.0L67.5,584.8L73.5,580.0L74.6,575.3L76.9,571.7L80.8,569.8L81.7,567.4L88.3,565.9L95.2,560.9L94.9,558.9L97.3,552.5L110.5,545.0L114.0,538.0L125.8,525.1L126.7,520.7L131.0,516.1L135.3,513.3L137.7,513.7L140.5,512.1L142.6,507.9L143.5,512.1L142.6,504.3L145.5,502.8L147.2,499.3L145.1,498.9L143.1,494.4L130.8,489.3L128.8,486.8L129.1,484.7L126.6,479.4L123.6,484.7L118.3,487.0L113.4,491.4L110.1,490.5L102.7,491.3L102.3,494.9L97.5,498.8L97.8,496.6L96.1,495.9L95.3,497.3L93.1,495.7L89.0,498.5L84.1,497.2L76.6,500.5L73.7,503.6L71.5,501.5L66.6,500.7L64.0,502.6L60.7,499.8L57.1,500.0L55.3,502.9L55.3,505.4L51.6,508.1L48.6,509.1L46.5,507.9L38.0,508.7L40.3,498.9L37.6,487.6L41.3,475.5L43.3,473.6L39.8,469.2L40.8,467.4L39.9,464.6L41.1,460.1L50.3,456.9L62.4,455.3L64.5,456.4L65.2,452.5L70.0,446.6L76.5,444.5L80.5,438.7L86.4,439.2L90.6,434.5L90.2,432.1L91.2,431.8L92.8,433.8L95.5,432.2L104.5,431.0L103.2,426.6L107.3,419.3L111.3,416.6L116.4,418.2L118.0,417.2L119.2,408.6L124.0,403.5L128.1,401.3L131.3,392.2L126.9,381.1L129.2,359.5L127.7,349.0L133.2,343.4L134.5,339.9L142.4,341.8L148.4,338.5L151.3,331.3L143.0,332.0L139.9,330.2L140.2,325.0L131.2,321.9L131.9,318.4L130.7,316.4L128.0,315.6L126.6,312.2L123.7,310.9L125.5,309.5L122.2,306.8L120.2,302.5L124.8,293.7L127.9,290.5L132.6,289.7L132.8,285.8L135.8,282.9L134.7,280.4L129.9,278.8L129.2,277.3L123.4,276.8L115.9,273.0L113.4,264.7L108.4,257.3L108.9,241.4L106.2,237.9L94.5,232.8L93.1,230.5L94.8,224.8L94.7,220.3L89.6,220.6L89.1,218.2L87.6,218.1L85.0,221.9L80.9,222.8L78.1,221.8L73.6,216.8L68.6,213.2L65.0,215.6L61.5,216.2L59.1,230.4L55.0,233.1L52.9,231.2L53.1,225.7L44.0,214.3L43.1,201.7L37.9,193.6L36.6,175.5L32.8,172.2L32.7,164.1L30.3,159.8L28.8,160.3L27.0,158.5L22.8,150.2L16.8,147.3L12.6,141.3L11.5,135.3L13.1,131.8L16.9,130.5L18.1,126.5L16.7,120.9L13.8,117.8L13.1,113.5L9.1,112.8Z"/>
@@ -418,14 +426,33 @@
   const bCidade = document.getElementById('ver-cidade');
   const bZoom = document.getElementById('ver-zoom');
   const parse = s => s.split(' ').map(Number);
+  const bMais = document.getElementById('zoom-mais');
+  const bMenos = document.getElementById('zoom-menos');
   const cidade = parse(svg.dataset.cidade), zoom = parse(svg.dataset.zoom);
-  let atual = cidade.slice(), anim = 0;
+  // abre já nos bairros com boletim; a cidade toda fica a um botão
+  let atual = zoom.slice(), anim = 0;
+  svg.setAttribute('viewBox', zoom.join(' '));
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MIN_L = zoom[2] / 5;                                   // aproximação máxima: 5 vezes o enquadramento de abertura
+  const MAX_L = Math.max(cidade[2], cidade[3] * zoom[2] / zoom[3]); // afastamento máximo: a cidade inteira cabe
 
-  function vai(alvo, cidadeToda) {
-    bCidade.setAttribute('aria-pressed', cidadeToda);
-    bZoom.setAttribute('aria-pressed', !cidadeToda);
-    moldura.classList.toggle('mapa-cidade-toda', cidadeToda);
+  // mantém o centro dentro da cidade e a largura entre os limites, na proporção do enquadramento atual
+  function limita(v) {
+    const r = v[3] / v[2];
+    let l = Math.min(MAX_L, Math.max(MIN_L, v[2])), a = l * r;
+    let cx = v[0] + v[2] / 2, cy = v[1] + v[3] / 2;
+    cx = Math.min(cidade[2], Math.max(0, cx)); cy = Math.min(cidade[3], Math.max(0, cy));
+    return [cx - l / 2, cy - a / 2, l, a];
+  }
+  function estado(qual) {
+    bCidade.setAttribute('aria-pressed', qual === 'cidade');
+    bZoom.setAttribute('aria-pressed', qual === 'zoom');
+    bMais.disabled = atual[2] <= MIN_L * 1.01;
+    bMenos.disabled = qual === 'cidade' || atual[2] >= MAX_L * 0.99;
+    moldura.classList.toggle('arrastavel', atual[2] < zoom[2] * 0.99);
+  }
+  function vai(alvo, qual) {
+    estado(qual);
     cancelAnimationFrame(anim);
     const de = atual.slice(), t0 = performance.now(), dur = parado ? 0 : 650;
     const passo = t => {
@@ -433,10 +460,36 @@
       atual = de.map((v, i) => v + (alvo[i] - v) * e);
       svg.setAttribute('viewBox', atual.map(v => v.toFixed(1)).join(' '));
       rotulos();
-      if (k < 1) anim = requestAnimationFrame(passo);
+      if (k < 1) anim = requestAnimationFrame(passo); else estado(qual);
     };
     anim = requestAnimationFrame(passo);
   }
+  function lupa(f) {
+    const v = atual.slice(), l = v[2] * f, a = v[3] * f;
+    vai(limita([v[0] + (v[2] - l) / 2, v[1] + (v[3] - a) / 2, l, a]), '');
+  }
+
+  // arrastar para mover o mapa (mouse sempre; no toque, só depois de aproximar, para não prender a rolagem da página)
+  let arr = null, arrastou = false;
+  svg.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || (e.pointerType !== 'mouse' && !moldura.classList.contains('arrastavel'))) return;
+    arr = {x: e.clientX, y: e.clientY, v: atual.slice(), id: e.pointerId}; arrastou = false;
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!arr || e.pointerId !== arr.id) return;
+    const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+    if (!arrastou && Math.hypot(dx, dy) < 5) return;
+    if (!arrastou) { arrastou = true; svg.setPointerCapture(e.pointerId); svg.classList.add('arrastando'); cancelAnimationFrame(anim); }
+    const k = arr.v[2] / svg.getBoundingClientRect().width;
+    atual = limita([arr.v[0] - dx * k, arr.v[1] - dy * k, arr.v[2], arr.v[3]]);
+    svg.setAttribute('viewBox', atual.map(v => v.toFixed(1)).join(' '));
+    bCidade.setAttribute('aria-pressed', false); bZoom.setAttribute('aria-pressed', false);
+  });
+  const solta = () => { arr = null; svg.classList.remove('arrastando'); };
+  svg.addEventListener('pointerup', solta);
+  svg.addEventListener('pointercancel', solta);
+  // depois de arrastar, o clique que vem junto não abre o boletim
+  svg.addEventListener('click', e => { if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; } }, true);
   // os rótulos ficam do mesmo tamanho na tela em qualquer enquadramento
   function rotulos() {
     const px = svg.getBoundingClientRect().width / atual[2] || 1;
@@ -444,10 +497,11 @@
     svg.querySelectorAll('.m-rotulos text').forEach(t => { t.style.fontSize = tam.toFixed(2) + 'px'; t.style.strokeWidth = (3.5 / px).toFixed(2) + 'px'; });
   }
   addEventListener('resize', rotulos);
-  bCidade.addEventListener('click', () => vai(cidade, true));
-  bZoom.addEventListener('click', () => vai(zoom, false));
-  // no celular a zona com boletins é pequena demais na cidade toda: abre já no recorte
-  if (matchMedia('(max-width: 760px)').matches) { atual = zoom.slice(); svg.setAttribute('viewBox', zoom.join(' ')); bCidade.setAttribute('aria-pressed', false); bZoom.setAttribute('aria-pressed', true); moldura.classList.remove('mapa-cidade-toda'); }
+  bCidade.addEventListener('click', () => vai(cidade, 'cidade'));
+  bZoom.addEventListener('click', () => vai(zoom, 'zoom'));
+  bMais.addEventListener('click', () => lupa(1 / 1.6));
+  bMenos.addEventListener('click', () => lupa(1.6));
+  estado('zoom');
   rotulos();
 
   const esc = s => s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));

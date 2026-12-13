@@ -147,18 +147,18 @@ def main():
     ox, oy = x0 - pad, y0 - pad
     W, H = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad
 
-    # recorte "Oeste e Sul": os boletins com folga em volta, em proporção 5:4
+    # recorte "Bairros com boletim" (enquadramento de abertura): os boletins com pouca folga, em proporção 5:4
     bb = unary_union([b['g'] for b in BOLETINS]).bounds
     nx0, ny1 = xy(bb[0], bb[1])
     nx1, ny0 = xy(bb[2], bb[3])
-    cx, cy = (nx0 + nx1) / 2 - ox, (ny0 + ny1) / 2 - oy - 25
-    zh = (ny1 - ny0) * 1.9
-    zw = max((nx1 - nx0) * 1.9, zh * 1.25)
+    cx, cy = (nx0 + nx1) / 2 - ox, (ny0 + ny1) / 2 - oy
+    zh = (ny1 - ny0) * 1.22
+    zw = max((nx1 - nx0) * 1.22, zh * 1.25)
     zh = zw / 1.25
     zoom = (cx - zw / 2, cy - zh / 2, zw, zh)
 
     out = []
-    out.append(f'<svg class="mapa-svg" id="mapa-svg" viewBox="0 0 {W:.0f} {H:.0f}" data-cidade="0 0 {W:.0f} {H:.0f}" '
+    out.append(f'<svg class="mapa-svg" id="mapa-svg" viewBox="{zoom[0]:.0f} {zoom[1]:.0f} {zoom[2]:.0f} {zoom[3]:.0f}" data-cidade="0 0 {W:.0f} {H:.0f}" '
                f'data-zoom="{zoom[0]:.0f} {zoom[1]:.0f} {zoom[2]:.0f} {zoom[3]:.0f}" role="img" '
                f'aria-labelledby="mapa-tit mapa-desc" preserveAspectRatio="xMidYMid meet">')
     out.append('<title id="mapa-tit">Mapa de São Paulo por bairros e distritos</title>')
