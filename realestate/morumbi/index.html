@@ -2063,6 +2063,8 @@ function renderV3(){
   const rn = $('radar-num');
   if (rn) rn.innerHTML = RAD ? [[RAD.f[0], en ? 'permits and pre-launches' : 'alvarás e pré-lançamentos'], [RAD.f[1], en ? 'launches' : 'lançamentos'], [RAD.f[2], en ? 'handovers' : 'entregas']]
       .map(([n, t]) => `<div><b class="num">${nf(n)}</b><span>${t}</span></div>`).join('') : '';
+  // números do cartão do radar na capa: mesma conta da seção, lida da base publicada
+  if (RAD) document.querySelectorAll('.c-radar .rn4 .num').forEach((b, i) => { if (i < 3) b.textContent = nf(RAD.f[i]); });
   const av = $('vt-aviso');
   if (av) av.innerHTML = en
     ? `A price at or below comparable sales does not by itself make the best opportunity: a property's value also depends on its condition, floor, parking, building and paperwork. For a careful assessment of an opportunity, <a href="${waLink()}" target="_blank" rel="noopener">contact Andrea directly on WhatsApp</a>.`
