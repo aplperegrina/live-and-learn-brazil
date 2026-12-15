@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-07T23:27:23.415Z",
+ "atualizadoEm": "2026-12-15T07:11:22.836Z",
  "fontes": {
   "ivar": {
    "nome": "FGV IBRE, Índice de Variação de Aluguéis Residenciais (IVAR)",
@@ -9,7 +9,7 @@
    "nome": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "planilha": "https://downloads.fipe.org.br/indices/fipezap/fipezap-serieshistoricas.xlsx",
    "aba": "São Paulo",
-   "modificadaEm": "Wed, 02 Dec 2026 13:55:26 GMT",
+   "modificadaEm": "Mon, 14 Dec 2026 23:23:34 GMT",
    "nota": "Os preços são médias móveis de três meses (nota da planilha). 1D a 4D = número de dormitórios; 4D inclui 4 ou mais."
   }
  },
@@ -237,16 +237,12 @@
    "unidade": "R$/m² por mês",
    "fonte": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-17T18:52:17.285Z",
+   "obtidoEm": "2026-12-15T07:11:22.836Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 66.16
+    "data": "2026-11-01",
+    "valor": 66.54
    },
    "historico": [
-    [
-     "2024-09-01",
-     56.82
-    ],
     [
      "2024-10-01",
      57.11
@@ -346,6 +342,10 @@
     [
      "2026-10-01",
      66.16
+    ],
+    [
+     "2026-11-01",
+     66.54
     ]
    ]
   },
@@ -354,16 +354,12 @@
    "unidade": "R$/m² por mês",
    "fonte": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-17T18:52:17.285Z",
+   "obtidoEm": "2026-12-15T07:11:22.836Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 86.14
+    "data": "2026-11-01",
+    "valor": 86.42
    },
    "historico": [
-    [
-     "2024-09-01",
-     74.86
-    ],
     [
      "2024-10-01",
      75.41
@@ -463,6 +459,10 @@
     [
      "2026-10-01",
      86.14
+    ],
+    [
+     "2026-11-01",
+     86.42
     ]
    ]
   },
@@ -471,16 +471,12 @@
    "unidade": "R$/m² por mês",
    "fonte": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-17T18:52:17.285Z",
+   "obtidoEm": "2026-12-15T07:11:22.836Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 61.39
+    "data": "2026-11-01",
+    "valor": 61.88
    },
    "historico": [
-    [
-     "2024-09-01",
-     52.58
-    ],
     [
      "2024-10-01",
      52.75
@@ -580,6 +576,10 @@
     [
      "2026-10-01",
      61.39
+    ],
+    [
+     "2026-11-01",
+     61.88
     ]
    ]
   },
@@ -588,16 +588,12 @@
    "unidade": "R$/m² por mês",
    "fonte": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-17T18:52:17.285Z",
+   "obtidoEm": "2026-12-15T07:11:22.836Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 56.74
+    "data": "2026-11-01",
+    "valor": 57.09
    },
    "historico": [
-    [
-     "2024-09-01",
-     48.26
-    ],
     [
      "2024-10-01",
      48.48
@@ -697,6 +693,10 @@
     [
      "2026-10-01",
      56.74
+    ],
+    [
+     "2026-11-01",
+     57.09
     ]
    ]
   },
@@ -705,16 +705,12 @@
    "unidade": "R$/m² por mês",
    "fonte": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-17T18:52:17.285Z",
+   "obtidoEm": "2026-12-15T07:11:22.836Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 58.6
+    "data": "2026-11-01",
+    "valor": 58.82
    },
    "historico": [
-    [
-     "2024-09-01",
-     49.8
-    ],
     [
      "2024-10-01",
      50.1
@@ -814,6 +810,10 @@
     [
      "2026-10-01",
      58.6
+    ],
+    [
+     "2026-11-01",
+     58.82
     ]
    ]
   },
@@ -822,16 +822,12 @@
    "unidade": "% 12m",
    "fonte": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-17T18:52:17.285Z",
+   "obtidoEm": "2026-12-15T07:11:22.836Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 6.63
+    "data": "2026-11-01",
+    "valor": 6.66
    },
    "historico": [
-    [
-     "2024-09-01",
-     11.14
-    ],
     [
      "2024-10-01",
      11.18
@@ -931,6 +927,10 @@
     [
      "2026-10-01",
      6.63
+    ],
+    [
+     "2026-11-01",
+     6.66
     ]
    ]
   },
@@ -939,16 +939,12 @@
    "unidade": "% a.a.",
    "fonte": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-11-17T18:52:17.285Z",
+   "obtidoEm": "2026-12-15T07:11:22.836Z",
    "ultimo": {
-    "data": "2026-10-01",
-    "valor": 6.44
+    "data": "2026-11-01",
+    "valor": 6.46
    },
    "historico": [
-    [
-     "2024-09-01",
-     6.04
-    ],
     [
      "2024-10-01",
      6.03
@@ -1048,6 +1044,10 @@
     [
      "2026-10-01",
      6.44
+    ],
+    [
+     "2026-11-01",
+     6.46
     ]
    ]
   }
