@@ -248,10 +248,7 @@ R('<figcaption>Survival Portuguese app, as it is today. Every line recorded by a
 
 # ------------------------------------------------------------------ sobre
 R('<small>Real estate broker · CRECI-SP 338018-F</small>', '<small>房地产经纪人 · CRECI-SP 338018-F</small>')
-R('<p class="mono">About</p>', '<p class="mono">关于</p>')
-R('<h2 id="sobre-t">Live &amp; Learn Brazil is Andrea Longobardi.</h2>', '<h2 id="sobre-t">Live &amp; Learn Brazil 由安臻（Andrea Longobardi）主理。</h2>')
-R('<p>You talk to the person who studies the data, walks the streets and sits at the negotiating table. When a case needs a lawyer, an accountant or an interpreter, I bring in people I have worked with for years.</p>',
-  '<p>研究数据、实地走访街区、坐上谈判桌的，始终是同一个人。需要律师、会计师或翻译时，我们会引荐合作多年的专业人士。</p>')
+R('<p class="mono" id="sobre-t">About</p>', '<p class="mono" id="sobre-t">关于</p>')
 R('<tr><th scope="row">Real estate</th><td>Licensed broker, CRECI-SP 338018-F; technical training in real estate transactions</td></tr>',
   '<tr><th scope="row">房地产</th><td>圣保罗州持证房地产经纪人（CRECI-SP 338018-F），受过房地产交易专业技术培训</td></tr>')
 R('<tr><th scope="row">Building</th><td>Technical training in building construction and interior design</td></tr>',
