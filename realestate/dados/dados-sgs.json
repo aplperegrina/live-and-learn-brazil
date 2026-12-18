@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-17T16:09:32.780Z",
+ "atualizadoEm": "2026-12-18T16:00:16.532Z",
  "fonte": "Banco Central do Brasil, Sistema Gerenciador de Séries Temporais (api.bcb.gov.br)",
  "seriesObtidas": 12,
  "seriesTotal": 12,
@@ -9,9 +9,9 @@
    "nome": "Selic, meta definida pelo Copom",
    "unidade": "% a.a.",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-17T16:09:18.640Z",
+   "obtidoEm": "2026-12-18T15:59:26.115Z",
    "ultimo": {
-    "data": "2026-12-17",
+    "data": "2026-12-18",
     "valor": 13.75
    },
    "historico": [
@@ -2326,12 +2326,16 @@
     [
      "2026-12-17",
      13.75
+    ],
+    [
+     "2026-12-18",
+     13.75
     ]
    ],
    "dezAnos": {
     "desde": "2016-12",
     "ate": "2026-12",
-    "obtidoEm": "2026-12-17T16:09:32.780Z",
+    "obtidoEm": "2026-12-18T16:00:16.532Z",
     "meses": [
      [
       "2016-12",
@@ -2825,9 +2829,9 @@
    "nome": "CDI, taxa diária",
    "unidade": "% a.d.",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-17T16:09:18.846Z",
+   "obtidoEm": "2026-12-18T15:59:27.054Z",
    "ultimo": {
-    "data": "2026-12-16",
+    "data": "2026-12-17",
     "valor": 0.050788
    },
    "historico": [
@@ -5046,6 +5050,10 @@
     [
      "2026-12-16",
      0.050788
+    ],
+    [
+     "2026-12-17",
+     0.050788
     ]
    ]
   },
@@ -5054,10 +5062,10 @@
    "nome": "TR, taxa referencial diária",
    "unidade": "% a.m.",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-17T16:09:19.122Z",
+   "obtidoEm": "2026-12-18T15:59:31.856Z",
    "ultimo": {
-    "data": "2026-12-16",
-    "valor": 0.1689
+    "data": "2026-12-17",
+    "valor": 0.1417
    },
    "historico": [
     [
@@ -7367,6 +7375,10 @@
     [
      "2026-12-16",
      0.1689
+    ],
+    [
+     "2026-12-17",
+     0.1417
     ]
    ]
   },
@@ -7375,10 +7387,10 @@
    "nome": "Dólar PTAX, venda",
    "unidade": "BRL por USD",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-17T16:09:20.295Z",
+   "obtidoEm": "2026-12-18T15:59:40.450Z",
    "ultimo": {
-    "data": "2026-12-16",
-    "valor": 5.7691
+    "data": "2026-12-17",
+    "valor": 5.7256
    },
    "historico": [
     [
@@ -9596,6 +9608,10 @@
     [
      "2026-12-16",
      5.7691
+    ],
+    [
+     "2026-12-17",
+     5.7256
     ]
    ]
   },
@@ -9604,7 +9620,7 @@
    "nome": "IPCA, variação mensal",
    "unidade": "% a.m.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:20.791Z",
+   "obtidoEm": "2026-12-18T15:59:41.203Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 0.36
@@ -9721,7 +9737,7 @@
    "nome": "IPCA, acumulado em 12 meses",
    "unidade": "% 12m",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:20.937Z",
+   "obtidoEm": "2026-12-18T15:59:41.410Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 4.82
@@ -9838,7 +9854,7 @@
    "nome": "IGP-M, variação mensal",
    "unidade": "% a.m.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:21.233Z",
+   "obtidoEm": "2026-12-18T15:59:41.878Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 1.24
@@ -10003,7 +10019,7 @@
    "nome": "INCC, variação mensal",
    "unidade": "% a.m.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:21.555Z",
+   "obtidoEm": "2026-12-18T15:59:42.829Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 0.19
@@ -10168,107 +10184,111 @@
    "nome": "IVG-R, índice de valores de garantia de imóveis residenciais",
    "unidade": "índice",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:22.885Z",
+   "obtidoEm": "2026-12-18T15:59:44.251Z",
    "ultimo": {
-    "data": "2026-09-01",
-    "valor": 803.77
+    "data": "2026-10-01",
+    "valor": 811.29
    },
    "historico": [
     [
      "2024-10-01",
-     722.73
+     722.55
     ],
     [
      "2024-11-01",
-     725.99
+     725.83
     ],
     [
      "2024-12-01",
-     729.2
+     729.06
     ],
     [
      "2025-01-01",
-     732.36
+     732.25
     ],
     [
      "2025-02-01",
-     735.49
+     735.42
     ],
     [
      "2025-03-01",
-     738.59
+     738.58
     ],
     [
      "2025-04-01",
-     741.7
+     741.75
     ],
     [
      "2025-05-01",
-     744.82
+     744.94
     ],
     [
      "2025-06-01",
-     747.98
+     748.18
     ],
     [
      "2025-07-01",
-     751.19
+     751.49
     ],
     [
      "2025-08-01",
-     754.47
+     754.88
     ],
     [
      "2025-09-01",
-     757.83
+     758.37
     ],
     [
      "2025-10-01",
-     761.28
+     761.95
     ],
     [
      "2025-11-01",
-     764.81
+     765.64
     ],
     [
      "2025-12-01",
-     768.44
+     769.44
     ],
     [
      "2026-01-01",
-     772.15
+     773.35
     ],
     [
      "2026-02-01",
-     775.95
+     777.35
     ],
     [
      "2026-03-01",
-     779.82
+     781.45
     ],
     [
      "2026-04-01",
-     783.75
+     785.61
     ],
     [
      "2026-05-01",
-     787.72
+     789.84
     ],
     [
      "2026-06-01",
-     791.72
+     794.1
     ],
     [
      "2026-07-01",
-     795.74
+     798.39
     ],
     [
      "2026-08-01",
-     799.76
+     802.69
     ],
     [
      "2026-09-01",
-     803.77
+     806.99
+    ],
+    [
+     "2026-10-01",
+     811.29
     ]
    ]
   },
@@ -10277,7 +10297,7 @@
    "nome": "Juros médios, financiamento imobiliário PF",
    "unidade": "% a.a.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:23.191Z",
+   "obtidoEm": "2026-12-18T15:59:44.597Z",
    "ultimo": {
     "data": "2026-10-01",
     "valor": 9.04
@@ -10390,7 +10410,7 @@
    "nome": "Crédito imobiliário PF (ver CONFERIR no script)",
    "unidade": "R$ bilhões",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:23.550Z",
+   "obtidoEm": "2026-12-18T15:59:45.456Z",
    "ultimo": {
     "data": "2026-10-01",
     "valor": 20.3
@@ -10503,7 +10523,7 @@
    "nome": "IBC-Br, índice de atividade econômica",
    "unidade": "índice",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-17T16:09:23.920Z",
+   "obtidoEm": "2026-12-18T15:59:45.788Z",
    "ultimo": {
     "data": "2026-10-01",
     "valor": 109.21477
