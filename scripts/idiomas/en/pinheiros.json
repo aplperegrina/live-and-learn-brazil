@@ -1,0 +1,11 @@
+{
+  "_leia": "Correções do boletim em inglês. 'nome' é o nome do bairro em inglês (título, dados estruturados, mapa de bairros).",
+  "nome": "Pinheiros and Vila Madalena",
+  "trocas": [
+    {
+      "de": "Pinheiros e Vila Madalena",
+      "n": "*",
+      "para": "Pinheiros and Vila Madalena"
+    }
+  ]
+}

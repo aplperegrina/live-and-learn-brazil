@@ -62,3 +62,6 @@ analises/
 realestate/matchmaking/lib/config.php
 realestate/matchmaking/f/
 realestate/matchmaking/_dados/
+
+# Geração de idiomas (scripts/idiomas): dependências locais
+scripts/idiomas/node_modules/

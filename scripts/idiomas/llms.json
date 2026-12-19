@@ -1,0 +1,49 @@
+{
+  "_leia": "Texto do realestate/llms.txt, gravado por gerar.mjs. Campos entre chaves vêm de cada boletim: {m2_pt} {m2_en} {var_pt} {var_en} {mes_pt} {mes_en} {vendas} {ticket_pt} {ticket_en}; nas Oportunidades, {n} (imóveis na vitrine).",
+  "titulo": "São Paulo real estate bulletins · Andrea Longobardi",
+  "resumo": "Neighborhood real estate bulletins for São Paulo, Brazil, in English and Portuguese: apartment prices per m² from City of São Paulo ITBI property-transfer records, block-by-block price maps, news checked against two sources, a new developments radar and a selection of competitively priced homes for sale. By Andrea Longobardi, licensed real estate broker (CRECI-SP 338018-F), affiliated with Coelho da Fonseca. Boletins imobiliários de São Paulo em português e inglês, com vendas registradas nas guias de ITBI da Prefeitura.",
+  "secoes": [
+    {
+      "titulo": "English",
+      "itens": [
+        { "id": "painel", "lang": "en", "titulo": "São Paulo Real Estate, by the numbers", "descricao": "market panel for foreign executives and investors: interest rates, mortgage financing, exchange rate, rents (IVAR and FipeZap) and price per m² by neighborhood, updated on business days." },
+        { "id": "bairros", "lang": "en", "titulo": "Real estate bulletins by neighborhood", "descricao": "map of São Paulo by neighborhood and district, with the latest apartment price per m² for each neighborhood that has a bulletin." },
+        { "id": "brooklin", "lang": "en", "titulo": "Brooklin and Chácara Santo Antônio real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
+        { "id": "morumbi", "lang": "en", "titulo": "Morumbi, Jardim Guedala, Caxingui and Jardim Previdência real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
+        { "id": "cidadejardim", "lang": "en", "titulo": "Cidade Jardim, Jardim Panorama and Real Parque real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
+        { "id": "itaimbibi", "lang": "en", "titulo": "Itaim Bibi, Vila Olímpia and Chácara Itaim real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
+        { "id": "vilanovaconceicao", "lang": "en", "titulo": "Vila Nova Conceição, Moema, Indianópolis and Vila Uberabinha real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
+        { "id": "pinheiros", "lang": "en", "titulo": "Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho and Jardim Paulistano real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
+        { "id": "oportunidades", "lang": "en", "titulo": "Opportunities: well-priced homes in São Paulo", "descricao": "{n} apartments and houses for sale in Brooklin, Itaim Bibi, Vila Olímpia and nearby, each asking price compared with the market price from ITBI-recorded sales." },
+        { "id": "vnc-330m2", "lang": "en", "titulo": "330 m² apartment in Vila Nova Conceição", "descricao": "listing near Ibirapuera Park: 4 suites, 5 parking spaces, living room with fireplace and glazed balcony; asking price in BRL." },
+        { "id": "radar", "lang": "en", "titulo": "New developments radar", "descricao": "map of new residential projects in the bulletin neighborhoods, by phase (building permit, launch, delivery), from public sources, updated weekly." }
+      ]
+    },
+    {
+      "titulo": "Português",
+      "itens": [
+        { "id": "bairros", "lang": "pt", "titulo": "Boletins imobiliários por bairro", "descricao": "mapa de São Paulo por bairros e distritos, com o m² de apartamento de cada bairro que tem boletim." },
+        { "id": "brooklin", "lang": "pt", "titulo": "Boletim imobiliário do Brooklin e da Chácara Santo Antônio", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
+        { "id": "morumbi", "lang": "pt", "titulo": "Boletim imobiliário do Morumbi, Jardim Guedala, Caxingui e Jardim Previdência", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
+        { "id": "cidadejardim", "lang": "pt", "titulo": "Boletim imobiliário de Cidade Jardim, Jardim Panorama e Real Parque", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
+        { "id": "itaimbibi", "lang": "pt", "titulo": "Boletim imobiliário do Itaim Bibi, da Vila Olímpia e da Chácara Itaim", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
+        { "id": "vilanovaconceicao", "lang": "pt", "titulo": "Boletim imobiliário da Vila Nova Conceição, Moema, Indianópolis e Vila Uberabinha", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
+        { "id": "pinheiros", "lang": "pt", "titulo": "Boletim imobiliário de Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
+        { "id": "oportunidades", "lang": "pt", "titulo": "Oportunidades: imóveis bem precificados em São Paulo", "descricao": "{n} apartamentos e casas à venda no Brooklin, no Itaim Bibi, na Vila Olímpia e arredores, cada preço pedido comparado ao preço de mercado das vendas registradas no ITBI." },
+        { "id": "vnc-330m2", "lang": "pt", "titulo": "Apartamento de 330 m² na Vila Nova Conceição", "descricao": "anúncio a 300 m do Parque Ibirapuera: 4 suítes, 5 vagas, living com lareira e varanda envidraçada." },
+        { "id": "radar", "lang": "pt", "titulo": "Radar de empreendimentos novos", "descricao": "mapa dos novos empreendimentos residenciais nos bairros dos boletins, por fase (alvará, lançamento, entrega), com fontes públicas e atualização semanal." }
+      ]
+    }
+  ],
+  "rodape": [
+    "## Author and contact",
+    "",
+    "- Andrea Longobardi, licensed real estate broker in São Paulo (CRECI-SP 338018-F), affiliated with Coelho da Fonseca. Service in Portuguese, English, Chinese and Italian. Holds a joint PhD in Education and History (University of São Paulo and University of Bologna).",
+    "- WhatsApp +55 11 95439-5027 · reception@liveandlearnbrazil.com",
+    "",
+    "## Data notes",
+    "",
+    "- Prices per m² are medians of sales recorded in City of São Paulo ITBI property-transfer records, using estimated private area. They describe each area as a whole and do not value any specific property.",
+    "- Currency is the Brazilian real (BRL, R$). Street numbers of properties for sale are never published."
+  ]
+}

@@ -8,9 +8,14 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Andrea Longobardi, CRECI-SP 338018-F">
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/oportunidades/">
+<!-- idiomas:inicio (scripts/idiomas/gerar.mjs) -->
 <link rel="alternate" hreflang="pt-BR" href="https://realestate.liveandlearnbrazil.com/oportunidades/">
-<link rel="alternate" hreflang="en" href="https://realestate.liveandlearnbrazil.com/oportunidades/?lang=en">
+<link rel="alternate" hreflang="en" href="https://realestate.liveandlearnbrazil.com/en/oportunidades/">
 <link rel="alternate" hreflang="x-default" href="https://realestate.liveandlearnbrazil.com/oportunidades/">
+<!-- idiomas:fim -->
+
+
+
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://realestate.liveandlearnbrazil.com/oportunidades/">
@@ -116,11 +121,24 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://realestate.liveandlearnbrazil.com/oportunidades/","url":"https://realestate.liveandlearnbrazil.com/oportunidades/","name":"Oportunidades: imóveis bem precificados em São Paulo","inLanguage":["pt-BR","en"],"description":"Oportunidades de imóveis com preço competitivo no Brooklin, no Itaim Bibi e na Vila Olímpia: cada valor pedido é comparado ao preço de mercado das vendas registradas no ITBI.","author":{"@id":"https://realestate.liveandlearnbrazil.com/#andrea"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"São Paulo Real Estate","item":"https://realestate.liveandlearnbrazil.com/"},{"@type":"ListItem","position":2,"name":"Oportunidades","item":"https://realestate.liveandlearnbrazil.com/oportunidades/"}]}},{"@type":"Person","@id":"https://realestate.liveandlearnbrazil.com/#andrea","name":"Andrea Longobardi","jobTitle":"Corretora de imóveis","identifier":{"@type":"PropertyValue","propertyID":"CRECI-SP","value":"338018-F"},"telephone":"+55 11 95439-5027","email":"reception@liveandlearnbrazil.com"}]}</script>
 <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer></script>
+<style id="idiomas-css">
+.lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
+.lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
+.idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
+.idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}
+@media (max-width:560px){.idioma .seg a{padding:0 14px;font-size:15px}}
+.idioma-links{display:inline-flex;gap:10px;align-items:center}
+.idioma-link{font:700 13px/1 var(--fonte-menu,inherit);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:10px 4px;min-height:40px;display:inline-flex;align-items:center}
+.geo-resumo{max-width:62rem;margin:0 auto;padding:18px max(20px,env(safe-area-inset-left,0px)) 4px;font:400 17px/1.6 var(--sans,inherit);color:var(--ink2,inherit)}
+.geo-resumo b{font-weight:700;color:var(--ink,inherit)}
+.geo-resumo small{display:block;margin-top:6px;font-size:13.5px;color:var(--muted,inherit)}
+</style>
 </head>
 <body>
 <a class="pular" href="#conteudo"><span class="so-pt">Pular para o conteúdo</span><span class="so-en" lang="en">Skip to content</span></a>
 
-<header class="top"><div class="wrap"><span>ANDREA LONGOBARDI · CRECI-SP 338018-F</span><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" lang="pt">PORTUGUÊS</button><button type="button" data-l="en" lang="en">ENGLISH</button></span></div></header>
+<header class="top"><div class="wrap"><span>ANDREA LONGOBARDI · CRECI-SP 338018-F</span><span class="lang" role="group" aria-label="Idioma / Language"><a href="/oportunidades/" hreflang="pt-BR" lang="pt-BR" data-l="pt" aria-current="page">PORTUGUÊS</a><a href="/en/oportunidades/" hreflang="en" lang="en" data-l="en">ENGLISH</a></span></div></header>
 
 <nav class="gbar" aria-label="Bairros e boletins / Neighborhoods and bulletins"><div class="wrap">
   <div class="g-rola">
@@ -195,7 +213,7 @@
 const WA = '5511954395027', EMAIL = 'reception@liveandlearnbrazil.com', POR_PAGINA = 12;
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
-let L = Q.get('lang') === 'en' ? 'en' : 'pt';
+let L = document.documentElement.lang === 'en' ? 'en' : 'pt'; // idioma fixo pela página (scripts/idiomas)
 const tx = o => o == null ? '' : (typeof o === 'string' ? o : (o[L] ?? o.pt));
 const nf = v => v == null ? '' : Number(v).toLocaleString(L === 'en' ? 'en-US' : 'pt-BR');
 const R = v => 'R$ ' + nf(v);
@@ -330,8 +348,8 @@ function cartao(i){
 // título, descrição e endereço canônico (página geral e página por bairro)
 function cabeca(b){
   const en = L === 'en', nb = b ? BAIRROS[b] : '';
-  const q = new URLSearchParams(); if (b) q.set('bairro', b); if (en) q.set('lang', 'en');
-  const canon = document.querySelector('link[rel=canonical]'); if (canon) canon.href = 'https://realestate.liveandlearnbrazil.com/oportunidades/' + (q.toString() ? '?' + q : '');
+  const q = new URLSearchParams(); if (b) q.set('bairro', b);
+  const canon = document.querySelector('link[rel=canonical]'); if (canon) canon.href = 'https://realestate.liveandlearnbrazil.com' + location.pathname; // página com ?bairro= tem canonical na página base (scripts/idiomas)
   const onde = b ? NO(b) : 'no Brooklin, no Itaim Bibi e na Vila Olímpia', where = b ? `${nb}, São Paulo` : 'Brooklin, Itaim Bibi and Vila Olímpia, São Paulo';
   const d = en
     ? `Opportunities: homes for sale in ${where}, competitively priced. Each asking price is compared with the market price of recorded sales (ITBI, the city's property transfer records). Selected by Andrea Longobardi, broker (CRECI-SP 338018-F).`
@@ -349,7 +367,7 @@ function render(){
   const bs = bairrosComImoveis();
   const contagem = b => DADOS.imoveis.filter(i => !b || i.bairro === b).length;
   const sel = bairrosComImoveis().includes(F.bairro) ? F.bairro : '';
-  document.querySelectorAll('[data-menu-bairro]').forEach(a => { const b = a.dataset.menuBairro; a.hidden = !!b && !bs.includes(b); a.setAttribute('aria-current', b === sel ? 'true' : 'false'); const q = new URLSearchParams(); if (b) q.set('bairro', b); if (L === 'en') q.set('lang', 'en'); a.href = './' + (q.toString() ? '?' + q : ''); });
+  document.querySelectorAll('[data-menu-bairro]').forEach(a => { const b = a.dataset.menuBairro; a.hidden = !!b && !bs.includes(b); a.setAttribute('aria-current', b === sel ? 'true' : 'false'); const q = new URLSearchParams(); if (b) q.set('bairro', b); a.href = './' + (q.toString() ? '?' + q : ''); });
   $('f-bairro').innerHTML = ['', ...bs].map(b => `<option value="${b}"${sel === b ? ' selected' : ''}>${esc(b ? BAIRROS[b] : (L === 'en' ? 'All neighborhoods' : 'Todos os bairros'))} (${contagem(b)})</option>`).join('');
   $('f-tipo').innerHTML = TIPOF.map(t => `<option value="${t.k}"${F.tipo === t.k ? ' selected' : ''}>${esc(tx(t.t))}</option>`).join('');
   const {l, temBairro} = lista();
@@ -464,7 +482,7 @@ $('vi-form').addEventListener('submit', e => {
   const nome = $('vi-nome').value.trim(), en = L === 'en', i = ATUAL;
   $('vi-nome').removeAttribute('aria-invalid'); $('vi-email').removeAttribute('aria-invalid');
   if (!nome){ $('vi-erro').textContent = tx(VI.faltaNome); $('vi-nome').setAttribute('aria-invalid', 'true'); $('vi-nome').focus(); return; }
-  const imovel = `${i.ref} (${resumo(i)})`, link = `${location.origin}${location.pathname}?ref=${i.ref}${en ? '&lang=en' : ''}`;
+  const imovel = `${i.ref} (${resumo(i)})`, link = `${location.origin}${location.pathname}?ref=${i.ref}`;
   let msg;
   if (MODO === 'visita'){
     const dia = diaTxt($('vi-dia').value), per = $('vi-per').value;

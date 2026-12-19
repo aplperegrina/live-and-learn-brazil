@@ -1,0 +1,152 @@
+{
+  "_leia": "Registro das páginas de realestate.liveandlearnbrazil.com e das línguas de cada uma. Lido por gerar.mjs e verificar.mjs. Para acrescentar o chinês: criar a entrada \"zh\" em idiomas, a pasta zh/ com os textos e pôr \"zh\" na lista de idiomas de cada página.",
+  "base": "https://realestate.liveandlearnbrazil.com",
+  "x_default": "pt",
+  "idiomas": {
+    "pt": {
+      "prefixo": "",
+      "hreflang": "pt-BR",
+      "html_lang": "pt-BR",
+      "og_locale": "pt_BR",
+      "seletor": "PORTUGUÊS",
+      "sig": "PT",
+      "nome": "Português"
+    },
+    "en": {
+      "prefixo": "en/",
+      "hreflang": "en",
+      "html_lang": "en",
+      "og_locale": "en_US",
+      "seletor": "ENGLISH",
+      "sig": "EN",
+      "nome": "English"
+    }
+  },
+  "paginas": [
+    {
+      "id": "brooklin",
+      "caminho": "brooklin/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "morumbi",
+      "caminho": "morumbi/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "cidadejardim",
+      "caminho": "cidadejardim/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "itaimbibi",
+      "caminho": "itaimbibi/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "vilanovaconceicao",
+      "caminho": "vilanovaconceicao/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "pinheiros",
+      "caminho": "pinheiros/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "bairros",
+      "caminho": "bairros/",
+      "tipo": "bairros",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly",
+      "seletor_antes": "<a class=\"whats\""
+    },
+    {
+      "id": "oportunidades",
+      "caminho": "oportunidades/",
+      "tipo": "oportunidades",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "weekly"
+    },
+    {
+      "id": "vnc-330m2",
+      "caminho": "oportunidades/vila-nova-conceicao-330m2/",
+      "tipo": "anuncio",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.8,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "radar",
+      "caminho": "radar/",
+      "tipo": "radar",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.6,
+      "frequencia": "weekly",
+      "seletor_antes": "</div>\n    <div class=\"card\" id=\"card\"",
+      "seletor_prefixo": "<span class=\"sep\"> &nbsp;·&nbsp; </span>"
+    },
+    {
+      "id": "painel",
+      "caminho": "",
+      "tipo": "painel",
+      "idiomas": [
+        "en"
+      ],
+      "fixa": true,
+      "prioridade": 1.0,
+      "frequencia": "daily",
+      "_leia": "A home é só em inglês e fica na raiz; não é gerada. /en/ redireciona para cá."
+    }
+  ]
+}

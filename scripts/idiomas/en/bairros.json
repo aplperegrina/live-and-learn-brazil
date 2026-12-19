@@ -1,0 +1,38 @@
+{
+  "_leia": "Tradução de /bairros/ (mapa de bairros). Trocas {de, para} com o texto exato da página em português; {re, para} para trechos que mudam a cada boletim (preços, mês dos dados). {{mes:setembro}} vira o mês em inglês.",
+  "cabeca": {
+    "titulo": "São Paulo neighborhood map: real estate bulletins by neighborhood · Andrea Longobardi",
+    "descricao": "Map of São Paulo by neighborhood and district with Andrea Longobardi's real estate bulletins: apartment price per m² from City ITBI records and local information for Brooklin, Cidade Jardim, Morumbi, Itaim Bibi and Vila Olímpia, Vila Nova Conceição and Moema, and Pinheiros and Vila Madalena.",
+    "og_titulo": "Real estate bulletins by neighborhood · São Paulo",
+    "og_descricao": "Pick a neighborhood on the São Paulo map to see apartment prices per m², local information and current opportunities."
+  },
+  "trocas": [
+    { "de": "<a class=\"pular\" href=\"#mapa\">Pular para o mapa</a>", "para": "<a class=\"pular\" href=\"#mapa\">Skip to the map</a>" },
+    { "de": "<a href=\"#mapa\" aria-current=\"true\">Bairros</a>", "para": "<a href=\"#mapa\" aria-current=\"true\">Neighborhoods</a>" },
+    { "de": "<a href=\"../oportunidades/\">Oportunidades</a>", "para": "<a href=\"../oportunidades/\">Opportunities</a>" },
+    { "de": "?text=Ol%C3%A1%2C%20vi%20o%20mapa%20dos%20boletins%20e%20quero%20conversar%20sobre%20um%20im%C3%B3vel.", "para": "?text=Hi%20Andrea%2C%20I%20saw%20the%20neighborhood%20bulletin%20map%20and%20would%20like%20to%20talk%20about%20a%20property." },
+    { "de": "<a class=\"volta-boletim\" href=\"../\">Painel do mercado</a>", "para": "<a class=\"volta-boletim\" href=\"../\">Market panel</a>" },
+    { "de": "<h1 id=\"t-bairros\">Boletins Imobiliários por Bairro</h1>", "para": "<h1 id=\"t-bairros\">Real Estate Bulletins by Neighborhood</h1>" },
+    { "de": "      <p class=\"bairros-en\">Neighborhood real estate bulletins</p>\n", "para": "" },
+    { "de": "Toque num bairro colorido para abrir o boletim, com preços, informações e novas oportunidades. Tap a colored neighborhood to open its bulletin.", "para": "Tap a colored neighborhood to open its bulletin, with prices per m², local information and new opportunities." },
+    { "de": "aria-label=\"Mapa\"", "para": "aria-label=\"Map\"" },
+    { "de": "aria-label=\"Enquadramento do mapa\"", "para": "aria-label=\"Map view\"" },
+    { "de": ">Bairros com boletim</button>", "para": ">Neighborhoods with a bulletin</button>" },
+    { "de": ">Cidade toda</button>", "para": ">Whole city</button>" },
+    { "de": "aria-label=\"Aproximar o mapa\" title=\"Aproximar\"", "para": "aria-label=\"Zoom in\" title=\"Zoom in\"" },
+    { "de": "aria-label=\"Afastar o mapa\" title=\"Afastar\"", "para": "aria-label=\"Zoom out\" title=\"Zoom out\"" },
+    { "de": "<title id=\"mapa-tit\">Mapa de São Paulo por bairros e distritos</title>", "para": "<title id=\"mapa-tit\">Map of São Paulo by neighborhood and district</title>" },
+    { "re": "<desc id=\"mapa-desc\">A cidade inteira desenhada em linhas finas\\. No centro expandido e na zona sudoeste aparecem os bairros; no resto da cidade, os distritos\\. Os bairros que têm boletim \\(([^)]*)\\) estão coloridos e levam ao boletim\\.</desc>", "n": 1, "para": "<desc id=\"mapa-desc\">The whole city drawn in thin lines. The expanded center and the southwest zone are shown by neighborhood, the rest of the city by district. Neighborhoods with a bulletin ($1) are colored and link to it.</desc>" },
+    { "re": "aria-label=\"Boletim ([^:\"]+):", "para": "aria-label=\"$1 bulletin:" },
+    { "de": "Dentro do contorno mais escuro, os bairros; fora dele, os distritos. Inside the darker outline, neighborhoods; outside it, districts.", "para": "Inside the darker outline, neighborhoods; outside it, districts." },
+    { "de": "<h2 class=\"bol-cab\" id=\"t-lista\">Boletins</h2>", "para": "<h2 class=\"bol-cab\" id=\"t-lista\">Bulletins</h2>" },
+    { "de": "<p class=\"bol-unidade\">m² de apartamento, últimos 12 meses*</p>", "para": "<p class=\"bol-unidade\">Apartment price per m², last 12 months*</p>" },
+    { "re": "(<a href=\"\\.\\./\\w+/\">[^<]*) e ([^<]*</a>)", "para": "$1 and $2" },
+    { "re": "(<p class=\"bol-valor\">R\\$ \\d+)\\.(\\d{3})", "n": 6, "para": "$1,$2" },
+    { "re": "(<p class=\"bol-chamada\">[^<]*) e ([^<]*</p>)", "n": 6, "para": "$1 and $2" },
+    { "re": "\\* Vendas registradas no ITBI da Prefeitura de São Paulo: mediana do preço por m² de área privativa estimada nos 12 meses até ([a-zç]+) de (\\d{4}), registros no valor de referência da Prefeitura ou acima\\. Os números descrevem a região, não o valor de um imóvel específico\\.", "n": 1, "para": "* Sales recorded in City of São Paulo ITBI property-transfer records: median price per m² of estimated private area over the 12 months to {{mes:$1}} $2, counting records at or above the City's reference value. The figures describe each area as a whole and do not value any specific property." },
+    { "de": "Bairros dos Correios traçados a partir do CNEFE 2022 (IBGE), por <a href=\"https://github.com/vmvaz1935/bairros-sp\">bairros-sp</a>; limites © colaboradores do <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL). São Paulo não tem limite oficial de bairro: as linhas são aproximadas.", "para": "Postal-service neighborhoods traced from the 2022 CNEFE address register (IBGE) by <a href=\"https://github.com/vmvaz1935/bairros-sp\">bairros-sp</a>; boundaries © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors (ODbL). São Paulo has no official neighborhood boundaries, so the lines are approximate." },
+    { "de": "<span>· boletim ' + esc(b) + ' →</span>'", "para": "<span>· ' + esc(b) + ' bulletin →</span>'" },
+    { "de": "(t === 'distrito' ? 'distrito' : 'distrito ' + esc(d || ''))", "para": "(t === 'distrito' ? 'district' : esc(d || '') + ' district')" }
+  ]
+}

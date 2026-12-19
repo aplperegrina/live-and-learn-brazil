@@ -21,6 +21,10 @@ caminhos e nomes de arquivo estão no código e precisam ser ajustados a cada no
    `realestate/oportunidades/fotos/<ref>/` e o `realestate/oportunidades/dados/oportunidades.json`.
    Também gera a planilha de referências (ref da vitrine ↔ código e link da Coelho), que fica só com a Andrea.
 6. `planilha_triagem.py`: planilha da triagem completa (selecionados, todos avaliados, não avaliados).
+7. **Versão em inglês (desde 19/12/2026).** Todo imóvel novo precisa da chamada nos dois idiomas (`"chamada": {"pt": ..., "en": ...}`;
+   inglês natural, para estrangeiros que se mudam para São Paulo, sem número de endereço). Depois de gravar o JSON, rodar
+   `cd scripts/idiomas && node gerar.mjs` (na primeira vez, `npm install`): ele regrava `realestate/en/oportunidades/` com os
+   imóveis do JSON (texto e dados estruturados), o `sitemap.xml` e o `llms.txt`. Publicar `realestate/en/` no mesmo commit.
 
 ## Ao reaproveitar (nova rodada, outros bairros)
 

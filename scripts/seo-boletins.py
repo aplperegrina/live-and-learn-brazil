@@ -11,7 +11,7 @@ não roda JavaScript. Este script grava no próprio HTML o que esses robôs prec
     sempre entre <!--pre--> e <!--/pre-->;
   - o subtítulo da capa, a bio da autora com a data de atualização e, quando o
     boletim tem perguntas no arquivo de configuração, a seção de perguntas frequentes;
-  - na pasta realestate/: robots.txt, sitemap.xml e llms.txt.
+  - na pasta realestate/: robots.txt (sitemap.xml e llms.txt agora saem de scripts/idiomas/gerar.mjs).
 
 Textos fixos ficam em scripts/seo-boletins.json. Os números vêm dos blocos D e C de
 cada boletim e de realestate/dados/dados-alugueis.json, então basta rodar o script de
@@ -409,28 +409,10 @@ def main():
         f'Sitemap: {BASE}/sitemap.xml',
         '']))
 
-    urls = [(BASE + '/', atu_dados, 'daily', '1.0')] + [(b['url'], b['atu'], 'monthly', '0.9') for b in bs]
-    escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-             ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n'
-                     for u, d, c, p in urls) + '</urlset>\n')
+    # sitemap.xml e llms.txt passaram (19/12/2026) para scripts/idiomas/gerar.mjs, que conhece as versões em
+    # inglês (/en/) e grava os pares de idioma no sitemap. Rode aquele script depois deste.
+    print('sitemap.xml e llms.txt: rode scripts/idiomas/gerar.mjs (node gerar.mjs) para regravar.')
 
-    linhas = [
-        '# Boletins imobiliários de São Paulo · Andrea Longobardi', '',
-        '> Boletins do mercado imobiliário do Brooklin, do Morumbi e de Cidade Jardim, em São Paulo, com vendas reais '
-        'registradas nas guias de ITBI da Prefeitura, mapa de preço do m² por quadra, notícias conferidas em duas fontes '
-        'e dicas para quem compra ou vende. Feitos por Andrea Longobardi, corretora de imóveis (CRECI-SP 338018-F), '
-        'e atualizados a cada dois meses. A página inicial traz, em inglês, um painel com juros, câmbio e aluguel que '
-        'movem o mercado de São Paulo, atualizado nos dias úteis com dados do Banco Central, da FGV e da Fipe.', '',
-        '## Boletins de bairro', '']
-    for b in bs:
-        linhas.append(f"- [{b['titulo']}]({b['url']}): {b['sub']}. Dados do boletim: {b['llms']}.")
-    linhas += ['', '## Painel do mercado', '',
-               f'- [São Paulo Real Estate, by the numbers]({BASE}/): juros, financiamento, câmbio, aluguel (IVAR e FipeZap) '
-               f'e o m² dos bairros, em inglês, para executivos estrangeiros. Dados de {data_pt(atu_dados)}.', '',
-               '## Autora e contato', '',
-               f"- {P['nome']}, {P['cargo'].lower()}, {P['creci']}. {P['bio']}",
-               f"- WhatsApp {P['telefone']} · {P['email']}", '']
-    escrever('llms.txt', '\n'.join(linhas))
 
 
 if __name__ == '__main__':
