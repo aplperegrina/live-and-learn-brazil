@@ -1,0 +1,38 @@
+{
+  "_leia": "Textos em inglês comuns a várias páginas. 'agente' vai para os dados estruturados (JSON-LD). Em 'grupos', cada troca {de, para, n} vale para as páginas dos tipos listados; n = número exato de ocorrências na página (padrão 1) ou \"*\" (uma ou mais). Se o português mudar e o trecho não for achado, gerar.mjs para e avisa.",
+  "agente": {
+    "descricao": "Real estate consultancy run by Andrea Longobardi, a licensed broker in São Paulo (CRECI-SP 338018-F) affiliated with Coelho da Fonseca. Neighborhood market bulletins built from City of São Paulo ITBI transfer records, block-by-block price maps and a selection of homes for sale, with service in Portuguese, English, Chinese and Italian.",
+    "bio": "Andrea Longobardi is a real estate broker in São Paulo (CRECI-SP 338018-F), affiliated with an agency that has more than 20,000 properties in its portfolio and working in partnership with other brokers and agencies. She advises Brazilian and international buyers, sellers and investors in Portuguese, English, Italian and Mandarin. She holds a joint PhD in Education and History from the University of São Paulo and the University of Bologna, and has technical training in real estate transactions and building construction. For ten years she has supported international executives and families relocating to São Paulo through Live & Learn Brazil.",
+    "areas": [
+      "Brooklin",
+      "Chácara Santo Antônio",
+      "Morumbi",
+      "Cidade Jardim",
+      "Itaim Bibi",
+      "Vila Olímpia",
+      "Vila Nova Conceição",
+      "Moema",
+      "Pinheiros",
+      "Vila Madalena"
+    ]
+  },
+  "grupos": [
+    {
+      "nome": "boletins",
+      "tipos": [
+        "boletim"
+      ],
+      "trocas": [
+        {
+          "de": "<a class=\"pular\" href=\"#boletim-view\">Pular para o conteúdo · Skip to content</a>",
+          "para": "<a class=\"pular\" href=\"#boletim-view\">Skip to content</a>",
+          "opcional": true
+        },
+        {
+          "de": "<div class=\"lines\"><span>Corretora de imóveis · CRECI-SP 338018-F</span>",
+          "para": "<div class=\"lines\"><span>Real estate broker · CRECI-SP 338018-F</span>"
+        }
+      ]
+    }
+  ]
+}

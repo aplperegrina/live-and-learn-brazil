@@ -1,0 +1,11 @@
+{
+  "_leia": "Correções do boletim em inglês. 'nome' é o nome do bairro em inglês (título, dados estruturados, mapa de bairros).",
+  "nome": "Itaim Bibi and Vila Olímpia",
+  "trocas": [
+    {
+      "de": "Itaim Bibi e Vila Olímpia",
+      "n": "*",
+      "para": "Itaim Bibi and Vila Olímpia"
+    }
+  ]
+}

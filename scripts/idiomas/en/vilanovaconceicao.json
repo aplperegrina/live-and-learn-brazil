@@ -1,0 +1,11 @@
+{
+  "_leia": "Correções do boletim em inglês. 'nome' é o nome do bairro em inglês (título, dados estruturados, mapa de bairros).",
+  "nome": "Vila Nova Conceição and Moema",
+  "trocas": [
+    {
+      "de": "Vila Nova Conceição e Moema",
+      "n": "*",
+      "para": "Vila Nova Conceição and Moema"
+    }
+  ]
+}

@@ -10,13 +10,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://realestate.liveandlearnbrazil.com/vilanovaconceicao/">
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/vilanovaconceicao/">
+<!-- idiomas:inicio (scripts/idiomas/gerar.mjs) -->
+<link rel="alternate" hreflang="pt-BR" href="https://realestate.liveandlearnbrazil.com/vilanovaconceicao/">
+<link rel="alternate" hreflang="en" href="https://realestate.liveandlearnbrazil.com/en/vilanovaconceicao/">
+<link rel="alternate" hreflang="x-default" href="https://realestate.liveandlearnbrazil.com/vilanovaconceicao/">
+<!-- idiomas:fim -->
 <title>Preço do m² e lançamentos na Vila Nova Conceição e Moema · Boletim imobiliário · Andrea Longobardi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="Andrea Longobardi, CRECI-SP 338018-F">
-<link rel="alternate" hreflang="pt-BR" href="https://realestate.liveandlearnbrazil.com/vilanovaconceicao/">
-<link rel="alternate" hreflang="en" href="https://realestate.liveandlearnbrazil.com/vilanovaconceicao/?lang=en">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -1074,12 +1077,25 @@ html[lang="en"] #vt .vt-cod::after{content:' · Coelho da Fonseca listing'}
 <meta name="boletim-v6" content="2026-11-29">
 <meta name="boletim-v7" content="2026-12-12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23DCC48E' stroke='%238E1B2E' stroke-width='4'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%238E1B2E'%3ESP%3C/text%3E%3C/svg%3E">
+<style id="idiomas-css">
+.lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
+.lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
+.idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
+.idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}
+@media (max-width:560px){.idioma .seg a{padding:0 14px;font-size:15px}}
+.idioma-links{display:inline-flex;gap:10px;align-items:center}
+.idioma-link{font:700 13px/1 var(--fonte-menu,inherit);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:10px 4px;min-height:40px;display:inline-flex;align-items:center}
+.geo-resumo{max-width:62rem;margin:0 auto;padding:18px max(20px,env(safe-area-inset-left,0px)) 4px;font:400 17px/1.6 var(--sans,inherit);color:var(--ink2,inherit)}
+.geo-resumo b{font-weight:700;color:var(--ink,inherit)}
+.geo-resumo small{display:block;margin-top:6px;font-size:13.5px;color:var(--muted,inherit)}
+</style>
 </head>
 <body>
 <a class="pular" href="#boletim-view">Pular para o conteúdo · Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34425E" stop-opacity=".30"/><stop offset="1" stop-color="#34425E" stop-opacity="0"/></linearGradient></defs></svg>
-<div class="top"><div class="wrap"><span id="t-top">ANDREA LONGOBARDI · CRECI-SP 338018-F</span><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" lang="pt">PORTUGUÊS</button><button type="button" data-l="en" lang="en">ENGLISH</button></span></div></div>
+<div class="top"><div class="wrap"><span id="t-top">ANDREA LONGOBARDI · CRECI-SP 338018-F</span><span class="lang" role="group" aria-label="Idioma / Language"><a href="/vilanovaconceicao/" hreflang="pt-BR" lang="pt-BR" data-l="pt" aria-current="page">PORTUGUÊS</a><a href="/en/vilanovaconceicao/" hreflang="en" lang="en" data-l="en">ENGLISH</a></span></div></div>
 
 <nav class="gbar" id="gbar" aria-label="Seções"><div class="wrap">
   <a class="nome" href="#capa" id="gb-nome"></a>
@@ -1374,9 +1390,7 @@ const MODO = D.modo === 'anuncios';
 const API = '../api/enquete.php';
 const NS = 'http://www.w3.org/2000/svg';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let L = 'pt';
-try { const s = localStorage.getItem('lang'); if (s === 'en' || s === 'pt') L = s; } catch (e) {}
-{ const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'pt') L = q; }
+let L = document.documentElement.lang === 'en' ? 'en' : 'pt'; // idioma fixo pela página (scripts/idiomas)
 const tx = o => o == null ? '' : (typeof o === 'string' ? o : (o[L] ?? o.pt));
 const nf = (v, d=0) => v == null ? '—' : v.toLocaleString(L === 'en' ? 'en-US' : 'pt-BR', {maximumFractionDigits:d, minimumFractionDigits:d});
 const R = v => 'R$ ' + nf(v);
@@ -1837,7 +1851,7 @@ $('cm-v').addEventListener('focus', e => { cmTouch(); setTimeout(() => e.target.
 $('cm-v').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('cm-r').addEventListener('input', e => { cmTouch(); cmSet(cmVal(+e.target.value/1000), 'r'); });
 $('cm-lab').addEventListener('click', () => $('cm-v').focus());
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; try { localStorage.setItem('lang', L); } catch (e) {} renderText(); }));
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; renderText(); }));
 
 // ---------- lugares especiais ----------
 let LCAT = 'todos';

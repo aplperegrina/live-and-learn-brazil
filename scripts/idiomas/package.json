@@ -1,0 +1,13 @@
+{
+  "name": "idiomas-realestate",
+  "private": true,
+  "type": "module",
+  "description": "Gera as versões traduzidas (hoje /en/) das páginas de realestate a partir das páginas em português.",
+  "scripts": {
+    "gerar": "node gerar.mjs --lang en",
+    "verificar": "node verificar.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.57.0"
+  }
+}
