@@ -1,0 +1,34 @@
+# Avisa os buscadores (IndexNow: Bing, Yandex e outros) das páginas do site imobiliário que mudaram.
+# Roda a cada push em main que mexe em realestate/. A integração Git da Hostinger publica o push;
+# o passo espera 2 minutos para o aviso chegar com a página nova já no ar.
+# Pushes feitos pelo próprio GitHub Actions (a atualização diária de dados) não disparam este workflow.
+# Botão "Run workflow": avisa todas as páginas do sitemap.
+
+name: Avisar buscadores
+
+on:
+  push:
+    branches: [main]
+    paths: ['realestate/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Esperar a publicação na Hostinger
+        run: sleep 120
+      - name: Avisar IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "${{ github.event.before }}" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            python3 scripts/indexnow.py --todas
+          else
+            python3 scripts/indexnow.py $(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- realestate)
+          fi
