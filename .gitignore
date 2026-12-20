@@ -65,3 +65,5 @@ realestate/matchmaking/_dados/
 
 # Geração de idiomas (scripts/idiomas): dependências locais
 scripts/idiomas/node_modules/
+
+__pycache__/
