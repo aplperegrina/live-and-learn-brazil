@@ -22,9 +22,10 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="../assets/css/mercado.css?v=20261220a">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261220a">
-  <link rel="modulepreload" href="../assets/js/predio.js?v=20261220a">
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261220b">
+  <link rel="modulepreload" href="../assets/js/predio.js?v=20261220b">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer></script>
+  <script src="/assets/js/medicao.js?v=20261220b" defer></script>
 </head>
 <body>
 <div class="page">
@@ -98,7 +99,7 @@
         <input type="hidden" name="bairro">
         <label class="alerta-campo"><span>Nome</span><input name="nome" type="text" autocomplete="name" maxlength="80"></label>
         <label class="alerta-campo"><span>WhatsApp ou e-mail</span><input name="contato" type="text" autocomplete="email" maxlength="120" required></label>
-        <label class="alerta-marca"><input name="proprietario" type="checkbox" value="1"> <span>Tenho imóvel neste prédio</span></label>
+        <label class="alerta-campo alerta-campo--larga"><span>Neste prédio, eu sou</span><select name="papel" id="alerta-papel"><option value="">Prefiro não dizer</option><option value="mora">proprietário e moro</option><option value="aluga">proprietário e alugo</option><option value="inquilino">inquilino</option><option value="comprar">pesquiso para comprar</option><option value="corretor">corretor de imóveis</option></select></label>
         <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>Autorizo Andrea Longobardi a guardar este contato só para enviar os avisos deste prédio. Posso cancelar quando quiser, respondendo a qualquer aviso.</span></label>
         <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="alerta-botao" type="submit">Quero o aviso</button>
@@ -125,6 +126,6 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 </div>
-<script type="module" src="../assets/js/predio.js?v=20261220a"></script>
+<script type="module" src="../assets/js/predio.js?v=20261220b"></script>
 </body>
 </html>

@@ -78,12 +78,31 @@
 .outras { margin-top: 22px; }
 .outras > summary { cursor: pointer; font-family: var(--fonte-menu); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; color: var(--amora); }
 
-/* leitura técnica: o próximo passo */
-.leitura { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 28px; margin-top: 28px; padding: 22px 24px; background: var(--ardosia); color: var(--branco); }
-.leitura h3 { font-size: 22px; line-height: 1.25; color: var(--champagne); }
-.leitura p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--branco); max-width: 64ch; }
-.leitura-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; background: var(--champagne); color: var(--ardosia); font-family: var(--fonte-menu); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s ease; }
-.leitura-btn:hover { background: var(--gelo); }
+/* do dado ao estudo: o que o site mostra e o que o estudo acrescenta (20/12/2026; antes, "leitura técnica") */
+.estudo { margin-top: 28px; padding: 26px 26px 24px; background: var(--ardosia); color: var(--branco); }
+.estudo-olho { font-family: var(--fonte-menu); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--champagne); }
+.estudo h3 { margin-top: 4px; font-size: 24px; line-height: 1.22; color: var(--branco); max-width: 30ch; }
+.estudo-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; margin-top: 18px; }
+.estudo-col { padding: 16px 18px 14px; border: 1px solid var(--linha-champagne); }
+.estudo-col--andrea { background: var(--gelo); border-color: var(--gelo); color: var(--grafite); }
+.estudo-col h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: 20px; line-height: 1.2; color: var(--champagne); }
+.estudo-col--andrea h4 { color: var(--ardosia); }
+.estudo-col h4 small { display: block; margin-top: 2px; font-family: var(--fonte-menu); font-weight: 700; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-sobre-ardosia); }
+.estudo-col--andrea h4 small { color: var(--amora); }
+.estudo-col ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+.estudo-col li { position: relative; padding-left: 18px; }
+.estudo-col li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--champagne); }
+.estudo-col--andrea li::before { background: var(--amora); }
+.papel { margin: 20px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.papel legend { padding: 0; margin-bottom: 8px; font-size: 14px; color: var(--texto-sobre-ardosia); }
+.papel label { position: relative; cursor: pointer; }
+.papel input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.papel span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--champagne); color: var(--branco); font-size: 14.5px; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.papel input:checked + span { background: var(--champagne); color: var(--ardosia); font-weight: 600; }
+.papel input:focus-visible + span { outline: 2px solid var(--branco); outline-offset: 2px; }
+.estudo-btn { display: inline-flex; align-items: center; min-height: 50px; margin-top: 18px; padding: 0 24px; background: var(--champagne); color: var(--ardosia); font-family: var(--fonte-menu); font-weight: 700; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s ease; }
+.estudo-btn:hover { background: var(--gelo); }
+.estudo-nota { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--texto-sobre-ardosia); max-width: 62ch; }
 
 /* lançamentos do radar perto do prédio */
 .perto { margin-top: 30px; }
@@ -104,6 +123,9 @@
 .alerta-campo { display: grid; gap: 4px; font-size: 13px; color: var(--texto-secundario); }
 .alerta-campo input { height: 46px; padding: 0 12px; border: 1px solid var(--texto-secundario); border-radius: 0; background: var(--branco); font: 15px var(--fonte-texto); color: var(--grafite); }
 .alerta-campo input:focus-visible { outline: 2px solid var(--amora); outline-offset: 1px; }
+.alerta-campo--larga { grid-column: 1 / -1; }
+.alerta-campo select { height: 46px; padding: 0 10px; border: 1px solid var(--texto-secundario); border-radius: 0; background: var(--branco); font: 15px var(--fonte-texto); color: var(--grafite); }
+.alerta-campo select:focus-visible { outline: 2px solid var(--amora); outline-offset: 1px; }
 .alerta-marca { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: var(--grafite); }
 .alerta-marca input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--amora); }
 .alerta-isca { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -116,11 +138,13 @@
 
 @media (max-width: 860px) {
   .alerta-in { grid-template-columns: 1fr; }
-  .leitura { grid-template-columns: 1fr; }
-  .leitura-btn { justify-self: start; }
+  .estudo-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .alerta-form { grid-template-columns: 1fr; }
   .predio-kpis b { font-size: 26px; }
   .planta { padding: 14px 14px 12px; }
+  .estudo { padding: 22px 16px 20px; }
+  .estudo h3 { font-size: 22px; }
+  .estudo-btn { width: 100%; justify-content: center; }
 }

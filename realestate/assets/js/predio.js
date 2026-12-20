@@ -112,6 +112,16 @@ const saida = document.getElementById('resultado-in');
 const alerta = document.getElementById('alerta');
 let D = null, RUAS = [], RADAR = null;
 
+/* Medição (assets/js/medicao.js): com o pixel da Meta aceito, o endereço pesquisado não fica na barra
+   de endereço (?q=), para não seguir junto com a página; a busca fica só no navegador, até fechar a aba. */
+const medir = (evento, dados) => { try { if (window.llMedir) window.llMedir(evento, dados); } catch (e) {} };
+const matomo = (...ev) => { try { (window._paq = window._paq || []).push(['trackEvent', ...ev]); } catch (e) {} };
+function gravarBusca(q) {
+  try { sessionStorage.setItem('ll-predio-q', q); } catch (e) {}
+  if (window.llSemEnderecoNaUrl) return;
+  const u = new URL(location.href); u.searchParams.set('q', q); history.replaceState(null, '', u);
+}
+
 const pedirDados = fetch(URL_PREDIOS).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   D = d;
   RUAS = d.ruas.map((r, i) => ({ i, r, w: palavras(r, true), bonita: ruaBonita(r), predios: [] }));
@@ -174,7 +184,7 @@ form.addEventListener('submit', ev => { ev.preventDefault(); fecharSugestoes(); 
 async function buscar(q, gravar) {
   q = (q || '').trim();
   if (!q) return;
-  if (gravar !== false) { const u = new URL(location.href); u.searchParams.set('q', q); history.replaceState(null, '', u); }
+  if (gravar !== false) gravarBusca(q);
   await pedirDados.catch(() => null);
   if (!D) { saida.innerHTML = `<p class="predio-aviso">${tx('The sales data could not be loaded right now. Try again in a few minutes.', 'Os dados de vendas não carregaram agora. Tente de novo em alguns minutos.')}</p>`; return; }
   alerta.hidden = true;
@@ -216,9 +226,40 @@ function escolher(ks, frase) {
   saida.querySelectorAll('button[data-k]').forEach(b => b.addEventListener('click', () => {
     const r = rotuloPredio(+b.dataset.k);
     campo.value = r.titulo;
-    const u = new URL(location.href); u.searchParams.set('q', r.titulo); history.replaceState(null, '', u);
+    gravarBusca(r.titulo);
     mostrarPredio(+b.dataset.k);
   }));
+}
+
+/* ---------------------------------------------------------------- "Neste prédio, eu sou" e o pedido do estudo */
+const PAPEIS = [
+  { v: 'mora', estudo: true, rotulo: tx('owner, living here', 'proprietário e moro'), frase: tx('I own a property in this building and live in it.', 'Tenho um imóvel neste prédio e moro nele.') },
+  { v: 'aluga', estudo: true, rotulo: tx('owner, renting it out', 'proprietário e alugo'), frase: tx('I own a property in this building and rent it out.', 'Tenho um imóvel alugado neste prédio.') },
+  { v: 'inquilino', rotulo: tx('tenant', 'inquilino'), frase: tx('I am a tenant in this building.', 'Sou inquilino neste prédio.') },
+  { v: 'comprar', estudo: true, rotulo: tx('looking to buy', 'pesquiso para comprar'), frase: tx('I am looking to buy in this building.', 'Pesquiso para comprar neste prédio.') },
+  { v: 'corretor', rotulo: tx('real estate broker', 'corretor de imóveis'), frase: '' },
+];
+let papelAtual = '';
+function linkEstudo(endereco) {
+  const p = PAPEIS.find(x => x.v === papelAtual);
+  const msg = tx(`Hi Andrea, I saw the sales of ${endereco} on your site. ${p && p.frase ? p.frase + ' ' : ''}I would like the study of my property holdings.`,
+    `Olá, Andrea. Vi as vendas do prédio da ${endereco} no site. ${p && p.frase ? p.frase + ' ' : ''}Quero o estudo do meu patrimônio.`);
+  return `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+}
+function marcarPapel(v) {
+  papelAtual = v || '';
+  document.querySelectorAll('input[name="papel-estudo"]').forEach(i => { i.checked = i.value === papelAtual; });
+  const sel = document.getElementById('alerta-papel'); if (sel && sel.value !== papelAtual) sel.value = papelAtual;
+}
+function ligarEstudo(endereco) {
+  const botao = document.getElementById('estudo-btn');
+  if (!botao) return;
+  const acertar = () => { botao.href = linkEstudo(endereco); };
+  document.querySelectorAll('input[name="papel-estudo"]').forEach(i => i.addEventListener('change', () => { marcarPapel(i.value); acertar(); }));
+  const sel = document.getElementById('alerta-papel');
+  if (sel) sel.onchange = () => { marcarPapel(sel.value); acertar(); };
+  marcarPapel(papelAtual); acertar();
+  botao.addEventListener('click', () => matomo('Estudo', 'Pedido', papelAtual || 'sem resposta'));
 }
 
 /* ---------------------------------------------------------------- o prédio */
@@ -246,15 +287,42 @@ function mostrarPredio(k) {
   html.push(...blocos.slice(0, 4));
   if (blocos.length > 4) html.push(`<details class="outras"><summary>${tx('Other floor plans', 'Outras plantas')} (${blocos.length - 4})</summary>${blocos.slice(4).join('')}</details>`);
 
-  const msg = encodeURIComponent(tx(`Hi Andrea, I saw the sales of ${endereco} on your site and would like a technical reading of my apartment.`, `Olá, Andrea. Vi as vendas do prédio da ${endereco} no site e quero a leitura técnica do meu apartamento.`));
-  html.push(`<aside class="leitura"><div><h3>${tx('Where does your apartment sit in this range?', 'Onde o seu apartamento fica nessa faixa?')}</h3><p>${tx(
-    'The tax record shows the price; the difference comes from what it does not record: floor, view, renovation, parking and condition. I read your apartment on site, with the sales of the building, and show where it fits.',
-    'A guia mostra o preço; a diferença vem do que ela não registra: andar, vista, reforma, vaga e conservação. Eu faço a leitura técnica do seu apartamento, com as vendas do prédio, e mostro onde ele se encaixa.')}</p></div>
-    <a class="leitura-btn" href="https://wa.me/${WHATS}?text=${msg}">${tx('Ask for the reading', 'Pedir a leitura')}</a></aside>`);
+  html.push(`<section class="estudo" aria-labelledby="t-estudo">
+    <p class="estudo-olho">${tx('From data to study', 'Do dado ao estudo')}</p>
+    <h3 id="t-estudo">${tx('The study of your property holdings starts with this data', 'O estudo do seu patrimônio começa por estes dados')}</h3>
+    <div class="estudo-cols">
+      <div class="estudo-col">
+        <h4>${tx('On this site', 'Neste site')} <small>${tx('open, no sign-up', 'aberto, sem cadastro')}</small></h4>
+        <ul>
+          <li>${tx('Recorded sales of the building, plan by plan', 'Vendas registradas do prédio, planta por planta')}</li>
+          <li>${tx('Price range of each floor plan', 'Faixa de preço de cada planta')}</li>
+          <li>${tx('New developments within 1 km', 'Lançamentos a até 1 km')}</li>
+          <li>${tx('Alert when a new sale is recorded', 'Aviso de venda nova no prédio')}</li>
+        </ul>
+      </div>
+      <div class="estudo-col estudo-col--andrea">
+        <h4>${tx('In the study', 'No estudo')} <small>${tx('prepared by me, Andrea Longobardi', 'feito por mim, Andrea Longobardi')}</small></h4>
+        <ul>
+          <li>${tx('Technical reading of your property: floor, view, renovation, parking and condition', 'Leitura técnica do seu imóvel: andar, vista, reforma, vaga e conservação')}</li>
+          <li>${tx('Where it sits in the range of the building and against the new developments nearby', 'Posição dele na faixa do prédio e diante dos lançamentos próximos')}</li>
+          <li>${tx('The rent it can earn and what it costs to keep', 'Aluguel possível e custo de manter o imóvel')}</li>
+          <li>${tx('An overall picture to decide: keep, rent out, sell or buy', 'Panorama para decidir: manter, alugar, vender ou comprar')}</li>
+        </ul>
+      </div>
+    </div>
+    <fieldset class="papel">
+      <legend>${tx('In this building, I am', 'Neste prédio, eu sou')}</legend>
+      ${PAPEIS.filter(p => p.estudo).map(p => `<label><input type="radio" name="papel-estudo" value="${p.v}"><span>${p.rotulo}</span></label>`).join('')}
+    </fieldset>
+    <a class="estudo-btn" id="estudo-btn" data-medir="estudo" href="#">${tx('Ask for the study', 'Pedir o estudo')}</a>
+    <p class="estudo-nota">${tx('In the message, say how many properties you have and what you intend to do: keep, rent out, sell or buy.', 'Na mensagem, diga quantos imóveis tem e o que pretende: manter, alugar, vender ou comprar.')}</p>
+  </section>`);
   html.push(`<section class="perto" id="perto" hidden></section>`);
   saida.innerHTML = html.join('');
   desenharFaixas();
   lancamentosPerto(lat, lng);
+  ligarEstudo(endereco);
+  medir('Search', { content_category: bairro });   /* só o bairro do boletim; o endereço não sai do site */
 
   /* aviso de venda nova */
   alerta.hidden = false;
@@ -364,14 +432,16 @@ fa.addEventListener('submit', async ev => {
   const botao = fa.querySelector('button'); botao.disabled = true;
   try {
     const r = await fetch(URL_ALERTA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      predio: fa.predio.value, bairro: fa.bairro.value, nome: fa.nome.value.trim(), contato, proprietario: fa.proprietario.checked, consentimento: true,
+      predio: fa.predio.value, bairro: fa.bairro.value, nome: fa.nome.value.trim(), contato, papel: fa.papel.value, proprietario: ['mora', 'aluga'].includes(fa.papel.value), consentimento: true,
       idioma: PT ? 'pt' : 'en', site: fa.site.value, endereco: document.querySelector('[data-alerta-predio]').textContent,
     }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.erro || r.status);
     ret.className = 'alerta-retorno ok';
     ret.textContent = tx('Done. You will get a message whenever a new sale is recorded in this building.', 'Pronto. Você recebe uma mensagem sempre que houver venda nova registrada neste prédio.');
-    fa.reset();
+    medir('Lead', { content_name: 'aviso-predio', content_category: fa.bairro.value });   /* sem nome nem contato */
+    const predioAviso = fa.predio.value, bairroAviso = fa.bairro.value;
+    fa.reset(); fa.predio.value = predioAviso; fa.bairro.value = bairroAviso; marcarPapel(papelAtual);
   } catch (e) {
     ret.className = 'alerta-retorno erro';
     ret.innerHTML = tx(`It did not go through. Try again, or <a href="https://wa.me/${WHATS}">send me a WhatsApp</a>.`, `Não foi possível registrar. Tente de novo ou <a href="https://wa.me/${WHATS}">me chame no WhatsApp</a>.`);
@@ -379,6 +449,9 @@ fa.addEventListener('submit', async ev => {
 });
 
 /* ---------------------------------------------------------------- começo: ?q= no endereço */
-const q0 = new URLSearchParams(location.search).get('q');
+let q0 = window.llQ0 || new URLSearchParams(location.search).get('q');
+if (!q0 && window.llSemEnderecoNaUrl) {   /* recarregou a página com a busca fora da URL */
+  try { if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') q0 = sessionStorage.getItem('ll-predio-q'); } catch (e) {}
+}
 if (q0) { campo.value = q0; buscar(q0, false); }
 pedirDados.catch(() => {});

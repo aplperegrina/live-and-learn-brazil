@@ -289,6 +289,28 @@ def home(atu_dados):
             print(f'home ({lg}): sem mudança')
 
 
+MEDICAO = '<script src="/assets/js/medicao.js?v=20261220b" defer></script>'
+PAGINAS_MEDICAO = ['', 'bairros/', 'oportunidades/', 'oportunidades/vila-nova-conceicao-330m2/', 'radar/', 'predio/', 'privacidade/',
+                   'brooklin/', 'morumbi/', 'cidadejardim/', 'itaimbibi/', 'vilanovaconceicao/', 'pinheiros/', 'osasco/']
+
+
+def medicao():
+    """Aviso de cookies e pixel da Meta (assets/js/medicao.js, 20/12/2026) em todas as páginas públicas, em
+    português e em inglês. A vitrine privada e o matchmaking ficam de fora. Roda sempre, porque um boletim
+    regravado pelo modelo volta sem a linha."""
+    for lg in ('', 'en/'):
+        for c in PAGINAS_MEDICAO:
+            arq = os.path.join(PASTA, lg + c, 'index.html')
+            if not os.path.exists(arq):
+                continue
+            h = open(arq, encoding='utf-8').read()
+            if 'assets/js/medicao.js' in h or '</head>' not in h:
+                continue
+            h = h.replace('</head>', '  ' + MEDICAO + '\n</head>', 1)
+            open(arq, 'w', encoding='utf-8').write(h)
+            print(f'{lg + c or "home"}: medição incluída')
+
+
 def escrever(nome, texto):
     arq = os.path.join(PASTA, nome)
     antigo = open(arq, encoding='utf-8').read() if os.path.exists(arq) else None
@@ -311,6 +333,7 @@ def main():
             falhas.append(f'{slug}: {e}')
             print(f'{slug}: NÃO atualizado ({e})')
     home(atu_dados)
+    medicao()
 
     escrever('robots.txt', '\n'.join([
         '# realestate.liveandlearnbrazil.com',

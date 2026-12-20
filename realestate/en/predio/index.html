@@ -22,9 +22,10 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="../assets/css/mercado.css?v=20261220a">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261220a">
-  <link rel="modulepreload" href="../assets/js/predio.js?v=20261220a">
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261220b">
+  <link rel="modulepreload" href="../assets/js/predio.js?v=20261220b">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer></script>
+  <script src="/assets/js/medicao.js?v=20261220b" defer></script>
 </head>
 <body>
 <div class="page">
@@ -98,7 +99,7 @@
         <input type="hidden" name="bairro">
         <label class="alerta-campo"><span>Name</span><input name="nome" type="text" autocomplete="name" maxlength="80"></label>
         <label class="alerta-campo"><span>WhatsApp or e-mail</span><input name="contato" type="text" autocomplete="email" maxlength="120" required></label>
-        <label class="alerta-marca"><input name="proprietario" type="checkbox" value="1"> <span>I own a home in this building</span></label>
+        <label class="alerta-campo alerta-campo--larga"><span>In this building, I am</span><select name="papel" id="alerta-papel"><option value="">I would rather not say</option><option value="mora">owner, living here</option><option value="aluga">owner, renting it out</option><option value="inquilino">tenant</option><option value="comprar">looking to buy</option><option value="corretor">real estate broker</option></select></label>
         <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to keep this contact only to send alerts for this building. I can cancel at any time by replying to any alert.</span></label>
         <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="alerta-botao" type="submit">Send me alerts</button>
@@ -125,6 +126,6 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 </div>
-<script type="module" src="../assets/js/predio.js?v=20261220a"></script>
+<script type="module" src="../assets/js/predio.js?v=20261220b"></script>
 </body>
 </html>
