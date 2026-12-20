@@ -30,8 +30,15 @@
     ]
   },
   "home": {
-    "titulo": "São Paulo Real Estate, by the numbers · Live & Learn Brazil",
-    "descricao": "The rates, prices and currency that move São Paulo property, explained for the foreign executive and refreshed every weekday from Central Bank data, plus neighborhood bulletins for Brooklin, Morumbi and Cidade Jardim."
+    "_leia": "Home em português (realestate/index.html, desde 20/12/2026) e em inglês (realestate/en/index.html).",
+    "pt": {
+      "titulo": "Mercado imobiliário de São Paulo, prédio a prédio · Andrea Longobardi",
+      "descricao": "Quanto o seu prédio vendeu: vendas reais registradas nas guias de ITBI da Prefeitura de São Paulo, prédio a prédio, boletins imobiliários por bairro (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Nova Conceição, Moema e Pinheiros), radar de lançamentos e as taxas que movem o preço dos imóveis, atualizadas todo dia útil."
+    },
+    "en": {
+      "titulo": "São Paulo Real Estate, by the numbers · Live & Learn Brazil",
+      "descricao": "What your building sold for, from City of São Paulo ITBI records, plus the rates, prices and currency that move São Paulo property, explained for the foreign executive and refreshed every weekday from Central Bank data, with neighborhood bulletins and a new developments radar."
+    }
   },
   "boletins": {
     "brooklin": {

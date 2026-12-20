@@ -354,31 +354,40 @@ def boletim(slug, cfg):
 
 
 def home(atu_dados):
-    arq = os.path.join(PASTA, 'index.html')
-    h = open(arq, encoding='utf-8').read()
-    orig = h
-    t = CFG['home']
-    url = BASE + '/'
+    """Home do painel: português na raiz (desde 20/12/2026) e inglês em /en/."""
+    LINGUAS = {
+        'pt': {'arq': os.path.join(PASTA, 'index.html'), 'url': BASE + '/', 'lang': 'pt-BR', 'locale': 'pt_BR',
+               'site': 'Andrea Longobardi · Mercado imobiliário de São Paulo', 'alt': 'Andrea Longobardi, corretora de imóveis'},
+        'en': {'arq': os.path.join(PASTA, 'en', 'index.html'), 'url': BASE + '/en/', 'lang': 'en', 'locale': 'en_US',
+               'site': 'Live & Learn Brazil · São Paulo Real Estate', 'alt': 'Andrea Longobardi, real estate broker'},
+    }
     foto = BASE + P['foto']
-    grafo = [pessoa(), corretora(), site(), {
-        '@type': 'WebPage', '@id': url + '#painel', 'url': url, 'name': t['titulo'], 'description': t['descricao'],
-        'inLanguage': 'en', 'isPartOf': {'@id': BASE + '/#site'}, 'author': {'@id': BASE + '/#andrea'},
-        'dateModified': atu_dados, 'about': {'@type': 'City', 'name': 'São Paulo'},
-    }]
-    bloco = '\n'.join(['<!-- seo:inicio · gerado por scripts/seo-boletins.py; os textos ficam em scripts/seo-boletins.json -->'] + meta_tags({
-        'titulo': t['titulo'], 'descricao': t['descricao'],
-        'og': [('og:type', 'website'), ('og:site_name', 'Live & Learn Brazil · São Paulo Real Estate'), ('og:locale', 'en_US'),
-               ('og:title', t['titulo']), ('og:description', t['descricao']), ('og:url', url), ('og:image', foto),
-               ('og:image:width', '560'), ('og:image:height', '560'), ('og:image:alt', 'Andrea Longobardi, real estate broker'),
-               ('article:modified_time', atu_dados)],
-        'tw': [('twitter:card', 'summary'), ('twitter:title', t['titulo']), ('twitter:description', t['descricao']), ('twitter:image', foto)],
-    }) + [f'<script type="application/ld+json">{json_ld({"@context": "https://schema.org", "@graph": grafo})}</script>', '<!-- seo:fim -->'])
-    h = trocar_head(h, '  ' + bloco.replace('\n', '\n  '))
-    if h != orig:
-        open(arq, 'w', encoding='utf-8').write(h)
-        print('home: atualizada')
-    else:
-        print('home: sem mudança')
+    for lg, L in LINGUAS.items():
+        if not os.path.exists(L['arq']):
+            continue
+        h = open(L['arq'], encoding='utf-8').read()
+        orig = h
+        t = CFG['home'][lg]
+        url = L['url']
+        grafo = [pessoa(), corretora(), site(), {
+            '@type': 'WebPage', '@id': url + '#painel', 'url': url, 'name': t['titulo'], 'description': t['descricao'],
+            'inLanguage': L['lang'], 'isPartOf': {'@id': BASE + '/#site'}, 'author': {'@id': BASE + '/#andrea'},
+            'dateModified': atu_dados, 'about': {'@type': 'City', 'name': 'São Paulo'},
+        }]
+        bloco = '\n'.join(['<!-- seo:inicio · gerado por scripts/seo-boletins.py; os textos ficam em scripts/seo-boletins.json -->'] + meta_tags({
+            'titulo': t['titulo'], 'descricao': t['descricao'],
+            'og': [('og:type', 'website'), ('og:site_name', L['site']), ('og:locale', L['locale']),
+                   ('og:title', t['titulo']), ('og:description', t['descricao']), ('og:url', url), ('og:image', foto),
+                   ('og:image:width', '560'), ('og:image:height', '560'), ('og:image:alt', L['alt']),
+                   ('article:modified_time', atu_dados)],
+            'tw': [('twitter:card', 'summary'), ('twitter:title', t['titulo']), ('twitter:description', t['descricao']), ('twitter:image', foto)],
+        }) + [f'<script type="application/ld+json">{json_ld({"@context": "https://schema.org", "@graph": grafo})}</script>', '<!-- seo:fim -->'])
+        h = trocar_head(h, '  ' + bloco.replace('\n', '\n  '))
+        if h != orig:
+            open(L['arq'], 'w', encoding='utf-8').write(h)
+            print(f'home ({lg}): atualizada')
+        else:
+            print(f'home ({lg}): sem mudança')
 
 
 def escrever(nome, texto):
@@ -394,7 +403,14 @@ def main():
         atu_dados = json.load(open(os.path.join(PASTA, 'dados', 'dados-sgs.json'), encoding='utf-8'))['atualizadoEm'][:10]
     except Exception:
         atu_dados = date.today().isoformat()
-    bs = [boletim(slug, cfg) for slug, cfg in CFG['boletins'].items()]
+    # um boletim com HTML diferente do esperado não pode impedir os outros nem a home (20/12/2026)
+    bs, falhas = [], []
+    for slug, cfg in CFG['boletins'].items():
+        try:
+            bs.append(boletim(slug, cfg))
+        except (AssertionError, ValueError, KeyError, SystemExit) as e:
+            falhas.append(f'{slug}: {e}')
+            print(f'{slug}: NÃO atualizado ({e})')
     home(atu_dados)
 
     escrever('robots.txt', '\n'.join([
@@ -412,6 +428,8 @@ def main():
     # sitemap.xml e llms.txt passaram (19/12/2026) para scripts/idiomas/gerar.mjs, que conhece as versões em
     # inglês (/en/) e grava os pares de idioma no sitemap. Rode aquele script depois deste.
     print('sitemap.xml e llms.txt: rode scripts/idiomas/gerar.mjs (node gerar.mjs) para regravar.')
+    if falhas:
+        sys.exit('boletins não atualizados: ' + '; '.join(falhas))
 
 
 

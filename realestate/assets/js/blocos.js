@@ -11,11 +11,11 @@
    aluguel para o menor.
    ========================================================================== */
 
-import { tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261129b';
-import { ligarDica, nf } from './dica.js?v=20261129b';
+import { tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261220a';
+import { ligarDica, nf } from './dica.js?v=20261220a';
 
 const RAMPA = ['#B4CBE0', '#8FA9CE', '#7086B8', '#7A4F86', '#A8505A'];   /* nos três primeiros a letra é escura */
-const MESES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+import { MESES, tx } from './idioma.js?v=20261220a';
 
 export function desenharBlocos(raiz, dados, card) {
   const itens = [...dados.bairros].sort((a, b) => b.valor - a.valor);
@@ -26,7 +26,7 @@ export function desenharBlocos(raiz, dados, card) {
   const caixa = document.createElement('div');
   caixa.className = 'blocos';
   caixa.setAttribute('role', 'img');
-  caixa.setAttribute('aria-label', `Asking rent by neighborhood, ${mes}. Highest: ${itens[0].nome}, R$ ${nf(itens[0].valor, 1)} per m². Lowest: ${itens[itens.length - 1].nome}, R$ ${nf(itens[itens.length - 1].valor, 1)}. City average R$ ${nf(dados.cidade, 2)}.`);
+  caixa.setAttribute('aria-label', tx(`Asking rent by neighborhood, ${mes}. Highest: ${itens[0].nome}, R$ ${nf(itens[0].valor, 1)} per m². Lowest: ${itens[itens.length - 1].nome}, R$ ${nf(itens[itens.length - 1].valor, 1)}. City average R$ ${nf(dados.cidade, 2)}.`, `Aluguel pedido por bairro, ${mes}. Mais alto: ${itens[0].nome}, R$ ${nf(itens[0].valor, 1)} por m². Mais baixo: ${itens[itens.length - 1].nome}, R$ ${nf(itens[itens.length - 1].valor, 1)}. Média da cidade: R$ ${nf(dados.cidade, 2)}.`));
   const blocos = [];
   const terco = Math.ceil(itens.length / 3.34);   /* 10 bairros: fileiras de 3, 3 e 4 */
   [itens.slice(0, terco), itens.slice(terco, 2 * terco), itens.slice(2 * terco)].forEach(fila => {
@@ -43,7 +43,8 @@ export function desenharBlocos(raiz, dados, card) {
       b.style.background = RAMPA[passo];
       b.innerHTML = `<span class="bl-n">${i.nome}</span><span class="bl-v">R$ ${nf(i.valor, 1)}</span><span class="bl-a">${sinal(i.var12m)}</span>`;
       const dif = 100 * i.valor / dados.cidade - 100;
-      const texto = `<b>${i.nome}</b><i>R$ ${nf(i.valor, 1)}</i> per m² a month<br><i>${sinal(i.var12m)}</i> in twelve months<br><i>${nf(Math.abs(dif))}%</i> ${dif >= 0 ? 'above' : 'below'} the city average`;
+      const texto = tx(`<b>${i.nome}</b><i>R$ ${nf(i.valor, 1)}</i> per m² a month<br><i>${sinal(i.var12m)}</i> in twelve months<br><i>${nf(Math.abs(dif))}%</i> ${dif >= 0 ? 'above' : 'below'} the city average`,
+        `<b>${i.nome}</b><i>R$ ${nf(i.valor, 1)}</i> por m² ao mês<br><i>${sinal(i.var12m)}</i> em doze meses<br><i>${nf(Math.abs(dif))}%</i> ${dif >= 0 ? 'acima' : 'abaixo'} da média da cidade`);
       ligarDica(b, texto, true);
       linha.appendChild(b);
       blocos.push(b);
@@ -57,7 +58,7 @@ export function desenharBlocos(raiz, dados, card) {
   card.querySelectorAll('[data-cidade]').forEach(e => { e.textContent = `R$ ${nf(dados.cidade, 2)}`; });
   const tabela = card.querySelector('[data-tabela-propria]');
   if (tabela) {
-    tabela.innerHTML = `<caption>Asking rent by neighborhood, ${mes}</caption><thead><tr><th scope="col">Neighborhood</th><th scope="col">R$ per m² a month</th><th scope="col">Change in 12 months</th></tr></thead><tbody>` +
+    tabela.innerHTML = tx(`<caption>Asking rent by neighborhood, ${mes}</caption><thead><tr><th scope="col">Neighborhood</th><th scope="col">R$ per m² a month</th><th scope="col">Change in 12 months</th></tr></thead><tbody>`, `<caption>Aluguel pedido por bairro, ${mes}</caption><thead><tr><th scope="col">Bairro</th><th scope="col">R$ por m² ao mês</th><th scope="col">Variação em 12 meses</th></tr></thead><tbody>`) +
       itens.map(i => `<tr><th scope="row">${i.nome}</th><td>${nf(i.valor, 1)}</td><td>${sinal(i.var12m)}</td></tr>`).join('') + '</tbody>';
   }
 

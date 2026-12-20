@@ -29,7 +29,7 @@
   <meta name="robots" content="index,follow">
               <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261129b">
-  <link rel="stylesheet" href="../assets/css/mercado.css?v=20261210b">
+  <link rel="stylesheet" href="../assets/css/mercado.css?v=20261220a">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer=""></script>
   <style>
   /* ===== Mapa de bairros (10/12/2026): a cidade toda em fios de 1px; bairros no centro expandido e na
@@ -133,9 +133,16 @@
   <main>
   <section class="abertura bairros-abertura" aria-labelledby="t-bairros">
     <div class="abertura-in">
-      <a class="volta-boletim" href="/">Market panel</a>
+      <a class="volta-boletim" href="/en/">Market panel</a>
       <h1 id="t-bairros">Real Estate Bulletins by Neighborhood</h1>
       <p class="abertura-lead">Tap a colored neighborhood to open its bulletin, with prices per m², local information and new opportunities.</p>
+      <form class="busca bairros-busca" action="../predio/" method="get" role="search">
+        <label class="busca-rotulo" for="busca-campo">What has your building sold for?</label>
+        <div class="busca-linha">
+          <input class="busca-campo" id="busca-campo" name="q" type="search" autocomplete="street-address" placeholder="Street and number of your building" required>
+          <button class="busca-botao" type="submit">See sales</button>
+        </div>
+      </form>
     </div>
   </section>
 

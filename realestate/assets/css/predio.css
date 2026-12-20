@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Página "Seu prédio" (predio/, 20/12/2026): busca por endereço e as vendas
+   do prédio nas guias de ITBI, planta por planta, com a faixa de preço em
+   pontos; aviso de venda nova; lançamentos do radar perto do prédio.
+   Tokens, cabeçalho, abertura e fecho vêm de styles.css e mercado.css.
+   ========================================================================== */
+
+.predio-abertura .abertura-in { display: block; padding-block: 30px 34px; }
+.predio-topo { display: grid; gap: 14px; max-width: 760px; }
+.predio-topo h1 { font-size: clamp(30px, 3.2vw, 42px); }
+.predio-topo .volta-boletim { margin: 0 0 -4px; }
+
+/* sugestões de rua, abaixo do campo */
+.busca-linha--sugere { position: relative; }
+.sugestoes {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 30;
+  margin: 2px 0 0; padding: 4px 0; list-style: none;
+  background: var(--gelo); border: 1px solid var(--champagne); box-shadow: 0 8px 18px rgba(20, 24, 33, .28);
+  max-height: 320px; overflow-y: auto;
+}
+.sugestoes li { padding: 10px 16px; cursor: pointer; color: var(--grafite); font-size: 15px; line-height: 1.35; }
+.sugestoes li small { display: block; font-size: 12.5px; color: var(--texto-secundario); }
+.sugestoes li[aria-selected="true"], .sugestoes li:hover { background: var(--azul-gelo); color: var(--amora); }
+
+/* área do resultado */
+.predio-resultado { background: var(--gelo); padding: 34px var(--margem) 44px; scroll-margin-top: calc(var(--altura-barra) + 8px); }
+.predio-in { max-width: 1100px; margin-inline: auto; }
+.predio-vazio h2, .predio-cab h2 { font-size: 26px; line-height: 1.2; color: var(--ardosia); }
+.predio-passos { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 10px; max-width: 72ch; font-size: 15px; line-height: 1.6; color: var(--grafite); }
+.predio-passos b { color: var(--ardosia); }
+
+.predio-aviso { padding: 18px 20px; border-left: 4px solid var(--bronze); background: var(--azul-gelo); font-size: 15px; line-height: 1.6; max-width: 80ch; }
+.predio-aviso + .predio-lista { margin-top: 16px; }
+.predio-lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.predio-lista button {
+  width: 100%; text-align: left; padding: 12px 14px; cursor: pointer;
+  background: var(--azul-gelo); border: 1px solid var(--linha); color: var(--grafite); font: inherit; line-height: 1.35;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.predio-lista button:hover, .predio-lista button:focus-visible { border-color: var(--amora); background: var(--branco); }
+.predio-lista b { display: block; font-family: var(--fonte-titulo); font-size: 18px; font-weight: 400; color: var(--ardosia); }
+.predio-lista small { font-size: 13px; color: var(--texto-secundario); }
+
+/* cabeçalho do prédio */
+.predio-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 14px; border-bottom: 2px solid var(--champagne); }
+.predio-cab h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.predio-meta { font-size: 14px; line-height: 1.5; color: var(--texto-secundario); }
+.predio-meta a { color: var(--amora); text-decoration: underline; text-underline-offset: 3px; }
+.predio-kpis { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 18px 0 6px; padding: 0; list-style: none; }
+.predio-kpis li { display: grid; gap: 2px; }
+.predio-kpis b { font-family: var(--fonte-titulo); font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--ardosia); font-variant-numeric: tabular-nums; }
+.predio-kpis span { font-size: 13px; color: var(--texto-secundario); }
+
+/* uma planta: título, faixa em pontos e lista das vendas */
+.planta { margin-top: 22px; padding: 18px 20px 14px; background: var(--azul-gelo); border: 1px solid var(--linha); }
+.planta-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 18px; }
+.planta-cab h3 { font-size: 20px; line-height: 1.25; color: var(--ardosia); }
+.planta-faixa-txt { font-size: 15px; color: var(--grafite); }
+.planta-faixa-txt b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.fx { display: block; width: 100%; height: 100px; margin-top: 8px; overflow: visible; }
+.fx-trilho { stroke: var(--linha); stroke-width: 10; stroke-linecap: round; }
+.fx-banda { stroke: rgba(191, 148, 84, .38); stroke-width: 10; stroke-linecap: round; }
+.fx-ponto { stroke: var(--gelo); stroke-width: 1.5; }
+.fx-ponto--2024 { fill: #8FA9CE; }
+.fx-ponto--2025 { fill: #3E495F; }
+.fx-ponto--2026 { fill: #A8505A; }
+.fx-mediana { stroke: var(--amora); stroke-width: 2; stroke-dasharray: 3 3; }
+.fx-rot { font-family: var(--fonte-menu); font-size: 12px; letter-spacing: .06em; fill: var(--texto-secundario); }
+.fx-rot--forte { fill: var(--grafite); font-weight: 700; }
+.fx-legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--texto-secundario); }
+.fx-legenda i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; vertical-align: 0; }
+.planta details { margin-top: 10px; border-top: 1px solid var(--linha); padding-top: 8px; }
+.planta summary { cursor: pointer; font-size: 13.5px; color: var(--verde); }
+.planta-vendas { columns: 3 180px; column-gap: 24px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.planta-vendas li { break-inside: avoid; }
+.planta-vendas .lote { color: var(--texto-secundario); text-decoration: line-through; }
+.planta-nota { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--texto-secundario); }
+.outras { margin-top: 22px; }
+.outras > summary { cursor: pointer; font-family: var(--fonte-menu); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; color: var(--amora); }
+
+/* leitura técnica: o próximo passo */
+.leitura { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 28px; margin-top: 28px; padding: 22px 24px; background: var(--ardosia); color: var(--branco); }
+.leitura h3 { font-size: 22px; line-height: 1.25; color: var(--champagne); }
+.leitura p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--branco); max-width: 64ch; }
+.leitura-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; background: var(--champagne); color: var(--ardosia); font-family: var(--fonte-menu); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s ease; }
+.leitura-btn:hover { background: var(--gelo); }
+
+/* lançamentos do radar perto do prédio */
+.perto { margin-top: 30px; }
+.perto h3 { font-size: 20px; color: var(--ardosia); }
+.perto > p { margin-top: 4px; font-size: 14px; color: var(--texto-secundario); }
+.perto ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.perto a { display: grid; gap: 4px; height: 100%; padding: 12px 14px; background: var(--azul-gelo); border: 1px solid var(--linha); border-left: 4px solid var(--fase, var(--bronze)); color: var(--grafite); transition: border-color .2s ease; }
+.perto a:hover { border-color: var(--amora); border-left-color: var(--fase, var(--bronze)); }
+.perto b { font-family: var(--fonte-titulo); font-weight: 400; font-size: 17px; line-height: 1.25; color: var(--ardosia); }
+.perto small { font-size: 12.5px; line-height: 1.45; color: var(--texto-secundario); }
+
+/* aviso de venda nova */
+.alerta { background: var(--azul-gelo); border-top: 1px solid var(--linha); padding: 34px var(--margem) 40px; }
+.alerta-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px 40px; align-items: start; }
+.alerta h2 { font-size: 24px; line-height: 1.2; color: var(--ardosia); }
+.alerta-texto p { margin-top: 8px; font-size: 15px; line-height: 1.6; }
+.alerta-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.alerta-campo { display: grid; gap: 4px; font-size: 13px; color: var(--texto-secundario); }
+.alerta-campo input { height: 46px; padding: 0 12px; border: 1px solid var(--texto-secundario); border-radius: 0; background: var(--branco); font: 15px var(--fonte-texto); color: var(--grafite); }
+.alerta-campo input:focus-visible { outline: 2px solid var(--amora); outline-offset: 1px; }
+.alerta-marca { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: var(--grafite); }
+.alerta-marca input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--amora); }
+.alerta-isca { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.alerta-botao { grid-column: 1 / -1; justify-self: start; min-height: 48px; padding: 0 22px; border: 1px solid var(--amora); background: var(--amora); color: var(--gelo); cursor: pointer; font-family: var(--fonte-menu); font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; transition: background-color .25s ease, color .25s ease; }
+.alerta-botao:hover { background: var(--gelo); color: var(--amora); }
+.alerta-botao[disabled] { opacity: .6; cursor: wait; }
+.alerta-retorno { grid-column: 1 / -1; min-height: 1.5em; font-size: 14px; line-height: 1.5; }
+.alerta-retorno.ok { color: #2F5D46; font-weight: 600; }
+.alerta-retorno.erro { color: #A8505A; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .alerta-in { grid-template-columns: 1fr; }
+  .leitura { grid-template-columns: 1fr; }
+  .leitura-btn { justify-self: start; }
+}
+@media (max-width: 560px) {
+  .alerta-form { grid-template-columns: 1fr; }
+  .predio-kpis b { font-size: 26px; }
+  .planta { padding: 14px 14px 12px; }
+}

@@ -15,7 +15,7 @@
 
 const URL_DADOS = new URL('../../dados/dados-sgs.json', import.meta.url);
 const URL_ALUGUEIS = new URL('../../dados/dados-alugueis.json', import.meta.url);
-const MESES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+import { PT, tx, MESES, num, curto } from './idioma.js?v=20261220a';
 const JANELA = 24; /* meses mostrados nos gráficos de linha */
 
 /** Baixa o JSON sem deixar o navegador servir uma cópia velha. */
@@ -61,16 +61,16 @@ export function rotuloBusca(isoDataHora) {
 }
 
 /* ---- formatos de valor ---- */
-export const fmtPct = v => v.toFixed(2) + '%';
-export const fmtPct1 = v => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
-export const fmtIndice = v => v.toFixed(1);
-export const fmtCambio = v => 'R$ ' + v.toFixed(3);
-export const fmtReais = v => 'R$ ' + v.toFixed(2);
+export const fmtPct = v => num(v, 2) + '%';
+export const fmtPct1 = v => (v > 0 ? '+' : '') + num(v, 2) + '%';
+export const fmtIndice = v => num(v, 1);
+export const fmtCambio = v => 'R$ ' + num(v, 3);
+export const fmtReais = v => 'R$ ' + num(v, 2);
 /* rótulos de eixo: menos casas, para não competir com o dado */
-const eixoPct = v => +v.toFixed(2) + '%';
-const eixoPctSinal = v => (v > 0 ? '+' : '') + +v.toFixed(2) + '%';
+const eixoPct = v => curto(+v.toFixed(2)) + '%';
+const eixoPctSinal = v => (v > 0 ? '+' : '') + curto(+v.toFixed(2)) + '%';
 const eixoInteiro = v => String(Math.round(v));
-const eixoCambio = v => 'R$ ' + v.toFixed(2);
+const eixoCambio = v => 'R$ ' + num(v, 2);
 
 /* ---- transformações ---- */
 
@@ -163,11 +163,11 @@ export function montarCustoDoDinheiro(dados) {
     desdeZero: true,
     formato: fmtPct,
     formatoEixo: eixoPct,
-    descricao: 'Benchmark rates, percent per year, month-end values',
+    descricao: tx('Benchmark rates, percent per year, month-end values', 'Taxas de referência, em % ao ano, valor do fim de cada mês'),
     /* ordem de desenho: a primeira fica embaixo, a última por cima */
     series: [
       serie(s.cdi, 'cdi', 'CDI', 'CDI', 'amarelo', '% a.a.', anualizar, false, 2),
-      serie(s.jurosImob, 'financiamento', 'Taxa de financiamento imobiliário', 'Mortgage', 'verde', '% a.a.', undefined, true, 2),
+      serie(s.jurosImob, 'financiamento', 'Taxa de financiamento imobiliário', tx('Mortgage', 'Financiamento'), 'verde', '% a.a.', undefined, true, 2),
       serie(s.ipca12m, 'ipca', 'IPCA', 'IPCA 12m', 'coral', '% 12m', undefined, true, 2),
       serie(s.selic, 'selic', 'Selic', 'Selic', 'ardosia', '% a.a.', undefined, true, 2.5),
     ],
@@ -186,7 +186,7 @@ export function montarVariacaoMensal(dados) {
     meses,
     formato: fmtPct1,
     formatoEixo: eixoPctSinal,
-    descricao: 'Monthly change of three price indices, percent',
+    descricao: tx('Monthly change of three price indices, percent', 'Variação mensal de três índices de preços, em %'),
     series: [
       serie(s.ipca, 'ipca', 'IPCA', 'IPCA', 'ardosia'),
       serie(s.igpm, 'igpm', 'IGP-M', 'IGP-M', 'verde'),
@@ -208,28 +208,31 @@ export function montarGauges(dados) {
     const fracao = abaixo / dez.meses.length;
     const valores = dez.meses.map(([, v]) => v);
     itens.push({
-      id: 'percentil', rotulo: 'Selic against the last ten years', valor: `${Math.round(fracao * 100)}%`, fracao, cor: 'coral',
-      curto: `Above ${Math.round(fracao * 100)}% of the last ten years`,
-      detalhe: `Higher than ${Math.round(fracao * 100)}% of month-ends since ${rotuloMes(dez.desde + '-01')} (range ${fmtPct(Math.min(...valores))} to ${fmtPct(Math.max(...valores))}). Selic ${fmtPct(atual)} on ${rotuloDia(s.selic.ultimo.data)}.`,
+      id: 'percentil', rotulo: tx('Selic against the last ten years', 'Selic diante dos últimos dez anos'), valor: `${Math.round(fracao * 100)}%`, fracao, cor: 'coral',
+      curto: tx(`Above ${Math.round(fracao * 100)}% of the last ten years`, `Acima de ${Math.round(fracao * 100)}% dos últimos dez anos`),
+      detalhe: tx(`Higher than ${Math.round(fracao * 100)}% of month-ends since ${rotuloMes(dez.desde + '-01')} (range ${fmtPct(Math.min(...valores))} to ${fmtPct(Math.max(...valores))}). Selic ${fmtPct(atual)} on ${rotuloDia(s.selic.ultimo.data)}.`,
+        `Mais alta que ${Math.round(fracao * 100)}% dos fins de mês desde ${rotuloMes(dez.desde + '-01')} (de ${fmtPct(Math.min(...valores))} a ${fmtPct(Math.max(...valores))}). Selic de ${fmtPct(atual)} em ${rotuloDia(s.selic.ultimo.data)}.`),
     });
   }
 
   const real = s.selic.ultimo.valor - s.ipca12m.ultimo.valor;
   itens.push({
-    id: 'juro-real', rotulo: 'Real interest rate', valor: fmtPct(real), fracao: Math.max(0, Math.min(1, real / 12)), cor: 'ardosia',
-    curto: `Selic ${fmtPct(s.selic.ultimo.valor)} minus IPCA ${fmtPct(s.ipca12m.ultimo.valor)}`,
-    detalhe: `Selic ${fmtPct(s.selic.ultimo.valor)} (${rotuloDia(s.selic.ultimo.data)}) minus IPCA 12m ${fmtPct(s.ipca12m.ultimo.valor)} (${rotuloMes(s.ipca12m.ultimo.data)}). Arc full at 12 points.`,
+    id: 'juro-real', rotulo: tx('Real interest rate', 'Juro real'), valor: fmtPct(real), fracao: Math.max(0, Math.min(1, real / 12)), cor: 'ardosia',
+    curto: tx(`Selic ${fmtPct(s.selic.ultimo.valor)} minus IPCA ${fmtPct(s.ipca12m.ultimo.valor)}`, `Selic ${fmtPct(s.selic.ultimo.valor)} menos IPCA ${fmtPct(s.ipca12m.ultimo.valor)}`),
+    detalhe: tx(`Selic ${fmtPct(s.selic.ultimo.valor)} (${rotuloDia(s.selic.ultimo.data)}) minus IPCA 12m ${fmtPct(s.ipca12m.ultimo.valor)} (${rotuloMes(s.ipca12m.ultimo.data)}). Arc full at 12 points.`,
+      `Selic de ${fmtPct(s.selic.ultimo.valor)} (${rotuloDia(s.selic.ultimo.data)}) menos IPCA de 12 meses de ${fmtPct(s.ipca12m.ultimo.valor)} (${rotuloMes(s.ipca12m.ultimo.data)}). Arco cheio em 12 pontos.`),
   });
 
   const teto = 4.5, piso = 1.5;
   const ipca = s.ipca12m.ultimo.valor;
   itens.push({
-    id: 'meta', rotulo: 'Inflation against the target ceiling', valor: fmtPct(ipca), fracao: Math.max(0, Math.min(1, ipca / teto)), cor: ipca > teto || ipca < piso ? 'coral' : 'verde',
-    curto: `${rotuloMes(s.ipca12m.ultimo.data)}; ceiling ${+teto.toFixed(1)}%, target 3%`,
-    detalhe: `IPCA 12m ${fmtPct(ipca)} in ${rotuloMes(s.ipca12m.ultimo.data)}; the Central Bank targets 3% with a tolerance band of ${fmtPct(piso)} to ${fmtPct(teto)}. Arc full at the ${fmtPct(teto)} ceiling.`,
+    id: 'meta', rotulo: tx('Inflation against the target ceiling', 'Inflação diante do teto da meta'), valor: fmtPct(ipca), fracao: Math.max(0, Math.min(1, ipca / teto)), cor: ipca > teto || ipca < piso ? 'coral' : 'verde',
+    curto: tx(`${rotuloMes(s.ipca12m.ultimo.data)}; ceiling ${+teto.toFixed(1)}%, target 3%`, `${rotuloMes(s.ipca12m.ultimo.data)}; teto de ${curto(+teto.toFixed(1))}%, meta de 3%`),
+    detalhe: tx(`IPCA 12m ${fmtPct(ipca)} in ${rotuloMes(s.ipca12m.ultimo.data)}; the Central Bank targets 3% with a tolerance band of ${fmtPct(piso)} to ${fmtPct(teto)}. Arc full at the ${fmtPct(teto)} ceiling.`,
+      `IPCA de 12 meses de ${fmtPct(ipca)} em ${rotuloMes(s.ipca12m.ultimo.data)}; a meta do Banco Central é 3%, com tolerância de ${fmtPct(piso)} a ${fmtPct(teto)}. Arco cheio no teto de ${fmtPct(teto)}.`),
   });
 
-  return { id: 'gauges', descricao: 'Three gauges: Selic percentile, real interest rate and inflation against the target ceiling', itens };
+  return { id: 'gauges', descricao: tx('Three gauges: Selic percentile, real interest rate and inflation against the target ceiling', 'Três medidores: a Selic diante dos últimos dez anos, o juro real e a inflação diante do teto da meta'), itens };
 }
 
 /** 4. Collateral values, construction costs and inflation, indexed to 100 at the start of the window. */
@@ -263,7 +266,7 @@ export function montarValoresIndexados(dados) {
     desdeZero: false,
     formato: fmtIndice,
     formatoEixo: eixoInteiro,
-    descricao: `Index, ${rotuloMes(meses[0] + '-01')} = 100`,
+    descricao: tx(`Index, ${rotuloMes(meses[0] + '-01')} = 100`, `Índice, ${rotuloMes(meses[0] + '-01')} = 100`),
     series: [
       serie(s.ipca, 'ipca-acum', 'IPCA acumulado', 'IPCA', 'coral', acumular(s.ipca), false, 2),
       serie(s.incc, 'incc-acum', 'INCC acumulado', 'INCC', 'verde', acumular(s.incc), false, 2),
@@ -286,7 +289,7 @@ export function montarCambio(dados) {
     desdeZero: false,
     formato: fmtCambio,
     formatoEixo: eixoCambio,
-    descricao: 'Reais per US dollar, PTAX selling rate, daily',
+    descricao: tx('Reais per US dollar, PTAX selling rate, daily', 'Reais por dólar, PTAX de venda, diário'),
     series: [{ ...base(s.ptax, 'ptax', 'PTAX', 'USD/BRL', 'ardosia', 'BRL'), pontos, area: true, largura: 2 }],
   };
 }
@@ -302,7 +305,7 @@ export function montarAtividade(dados) {
     desdeZero: false,
     formato: fmtIndice,
     formatoEixo: eixoInteiro,
-    descricao: 'IBC-Br economic activity index, seasonally adjusted',
+    descricao: tx('IBC-Br economic activity index, seasonally adjusted', 'Índice de atividade econômica IBC-Br, com ajuste sazonal'),
     series: [{ ...base(s.ibcbr, 'ibcbr', 'IBC-Br', 'IBC-Br', 'verde-esc', 'index'), valores: mensal(s.ibcbr, meses), area: true, largura: 2.2 }],
   };
 }
@@ -324,12 +327,12 @@ export function montarIndexadores(dados) {
     desdeZero: false,
     formato: fmtPct,
     formatoEixo: eixoPct,
-    descricao: 'IPCA and IGP-M accumulated in 12 months, percent',
+    descricao: tx('IPCA and IGP-M accumulated in 12 months, percent', 'IPCA e IGP-M acumulados em 12 meses, em %'),
     /* ordem de desenho: a primeira fica embaixo, a última por cima */
     series: [
       {
         id: 'igpm12', nome: 'IGP-M acumulado em 12 meses', nomeCurto: 'IGP-M', cor: 'verde', unidade: '% 12m',
-        codigoSgs: s.igpm.codigo, fonte: `BCB/SGS ${s.igpm.codigo}, ${s.igpm.nome}, compounded over 12 months`,
+        codigoSgs: s.igpm.codigo, fonte: `BCB/SGS ${s.igpm.codigo}, ${s.igpm.nome}, ${tx('compounded over 12 months', 'acumulado em 12 meses')}`,
         valores: vIgpm, ultimo: uIgpm, area: false, largura: 2,
       },
       { ...base(s.ipca12m, 'ipca12', 'IPCA acumulado em 12 meses', 'IPCA', 'ardosia', '% 12m'), valores: vIpca, ultimo: uIpca, area: true, largura: 2.5 },
@@ -341,28 +344,28 @@ export function montarIndexadores(dados) {
     (barras horizontais), com a média da cidade como linha de referência. */
 export function montarAluguel(alugueis) {
   const s = alugueis.series || {};
-  const quebras = [['aluguelSp1d', '1 bedroom'], ['aluguelSp2d', '2 bedrooms'], ['aluguelSp3d', '3 bedrooms'], ['aluguelSp4d', '4 or more']];
+  const quebras = [['aluguelSp1d', tx('1 bedroom', '1 dormitório')], ['aluguelSp2d', tx('2 bedrooms', '2 dormitórios')], ['aluguelSp3d', tx('3 bedrooms', '3 dormitórios')], ['aluguelSp4d', tx('4 or more', '4 ou mais')]];
   if (!s.aluguelSp || quebras.some(([id]) => !s[id])) return null;
   const mes = s.aluguelSp.ultimo.data;
   if (quebras.some(([id]) => s[id].ultimo.data !== mes)) return null;   /* leituras de meses diferentes não se comparam */
   const quando = rotuloMes(mes);
   const media = s.aluguelSp.ultimo.valor;
   const doze = s.aluguelSp12m && s.aluguelSp12m.ultimo.data === mes ? s.aluguelSp12m.ultimo.valor : null;
-  const categorias = quebras.map(([id, rotulo]) => ({ rotulo, valor: s[id].ultimo.valor, detalhe: `${fmtReais(s[id].ultimo.valor)} per m² a month, ${quando}` }));
-  const descricao = 'Asking rent per square metre a month in the city of São Paulo, by number of bedrooms';
+  const categorias = quebras.map(([id, rotulo]) => ({ rotulo, valor: s[id].ultimo.valor, detalhe: tx(`${fmtReais(s[id].ultimo.valor)} per m² a month, ${quando}`, `${fmtReais(s[id].ultimo.valor)} por m² ao mês, ${quando}`) }));
+  const descricao = tx('Asking rent per square metre a month in the city of São Paulo, by number of bedrooms', 'Aluguel pedido por m² ao mês na cidade de São Paulo, por número de dormitórios');
   return {
     id: 'aluguel',
     cor: 'verde',
     formato: fmtReais,
     descricao,
     categorias,
-    referencia: { rotulo: 'All sizes', valor: media },
+    referencia: { rotulo: tx('All sizes', 'Todos'), valor: media },
     /* leituras da chave que não são barras: a média da cidade e a variação em 12 meses */
     chaves: [
       { id: 'aluguel-media', valor: fmtReais(media), rotulo: quando },
       ...(doze == null ? [] : [{ id: 'aluguel-12', valor: fmtPct(doze), rotulo: quando }]),
     ],
-    rotuloAcessivel: `${descricao}, ${quando}. ${categorias.map(g => `${g.rotulo}: ${fmtReais(g.valor)}`).join('; ')}. City average for all sizes: ${fmtReais(media)}${doze == null ? '' : `, ${fmtPct(doze)} in 12 months`}.`,
+    rotuloAcessivel: `${descricao}, ${quando}. ${categorias.map(g => `${g.rotulo}: ${fmtReais(g.valor)}`).join('; ')}. ${tx('City average for all sizes', 'Média da cidade, todos os tamanhos')}: ${fmtReais(media)}${doze == null ? '' : `, ${fmtPct(doze)} ${tx('in 12 months', 'em 12 meses')}`}.`,
   };
 }
 
@@ -380,13 +383,13 @@ export function montarIvar(alugueis) {
     meses,
     formato: fmtPct1,
     formatoEixo: eixoPctSinal,
-    descricao: 'IVAR, change on the previous month, percent',
+    descricao: tx('IVAR, change on the previous month, percent', 'IVAR, variação sobre o mês anterior, em %'),
     series: [{
       id: 'ivar', nome: 'IVAR', nomeCurto: 'IVAR', cor: 'ardosia', unidade: '% a.m.', fonte: s.ivar.fonte,
       valores: mensal(s.ivar, meses), ultimo: { valor: s.ivar.ultimo.valor, data: mes, rotulo: quando },
     }],
     chaves: doze == null ? [] : [{ id: 'ivar12', valor: fmtPct(doze), rotulo: quando }],
-    complemento: doze == null ? '' : `${fmtPct(doze)} in 12 months`,
+    complemento: doze == null ? '' : `${fmtPct(doze)} ${tx('in 12 months', 'em 12 meses')}`,
   };
 }
 
@@ -403,10 +406,10 @@ export function montarCustoDeConstrucao(dados) {
     meses,
     formato: fmtPct,
     formatoEixo: eixoPct,
-    descricao: 'INCC accumulated in 12 months, percent',
+    descricao: tx('INCC accumulated in 12 months, percent', 'INCC acumulado em 12 meses, em %'),
     series: [{
       id: 'incc12', nome: 'INCC acumulado em 12 meses', nomeCurto: 'INCC', cor: 'verde-esc', unidade: '% 12m',
-      codigoSgs: s.incc.codigo, fonte: `BCB/SGS ${s.incc.codigo}, ${s.incc.nome}, compounded over 12 months`,
+      codigoSgs: s.incc.codigo, fonte: `BCB/SGS ${s.incc.codigo}, ${s.incc.nome}, ${tx('compounded over 12 months', 'acumulado em 12 meses')}`,
       valores, ultimo,
     }],
   };

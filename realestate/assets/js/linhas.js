@@ -13,9 +13,9 @@
    sequência mais longa do painel (NOMINAL, em animacao.js).
    ========================================================================== */
 
-import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261129b';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261220a';
 
-const MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+import { MESES_EIXO as MESES } from './idioma.js?v=20261220a';
 
 export function desenharLinhas(raiz, cfg) {
   const n = cfg.meses.length;

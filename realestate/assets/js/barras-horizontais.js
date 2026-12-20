@@ -10,7 +10,7 @@
    de SVG sem unidade são descartadas.
    ========================================================================== */
 
-import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261129b';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261220a';
 
 export function desenharBarrasH(raiz, cfg) {
   const maior = Math.max(...cfg.categorias.map(g => g.valor), cfg.referencia ? cfg.referencia.valor : 0);

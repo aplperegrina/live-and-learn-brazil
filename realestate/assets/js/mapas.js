@@ -22,8 +22,9 @@
    escalonados em --mov-ponto.
    ========================================================================== */
 
-import { svgEl, tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261129b';
-import { mostrarDica, esconderDica, ligarDica, nf } from './dica.js?v=20261129b';
+import { svgEl, tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261220a';
+import { mostrarDica, esconderDica, ligarDica, nf } from './dica.js?v=20261220a';
+import { tx } from './idioma.js?v=20261220a';
 
 const CALOR = ['#3A5788', '#6F92C2', '#A9C0E0', '#F5E6AE', '#F0AC5C', '#E26A4B', '#A8332A'];   /* do frio ao quente */
 const NEUTRO = '#E2E6EE';                                                                     /* sem moradores ou sem dado */
@@ -54,16 +55,16 @@ function enfeites(svg, d) {
 
 /* ---------- 1. renda em cores ---------- */
 const MEDIDAS = {
-  dens: { unidade: 'Income of household heads per km², R$ million a month', rot: v => nf(v, v < 10 ? 1 : 0), botao: 'Per km²',
-          faixa: (a, b) => a === undefined ? `under R$ ${nf(b, 1)} million per km²` : b === undefined ? `over R$ ${nf(a)} million per km²` : `R$ ${nf(a, a < 10 ? 1 : 0)} to ${nf(b)} million per km²` },
-  rm: { unidade: 'Average income per household head, R$ a month', rot: v => `${nf(v / 1000, v < 10000 ? 1 : 0)}k`, botao: 'Per household',
-        faixa: (a, b) => a === undefined ? `under R$ ${nf(b)} per household head` : b === undefined ? `over R$ ${nf(a)} per household head` : `R$ ${nf(a)} to ${nf(b)} per household head` },
+  dens: { unidade: tx('Income of household heads per km², R$ million a month', 'Renda dos responsáveis por domicílio por km², em R$ milhões ao mês'), rot: v => nf(v, v < 10 ? 1 : 0), botao: tx('Per km²', 'Por km²'),
+          faixa: (a, b) => a === undefined ? tx(`under R$ ${nf(b, 1)} million per km²`, `menos de R$ ${nf(b, 1)} milhão por km²`) : b === undefined ? tx(`over R$ ${nf(a)} million per km²`, `mais de R$ ${nf(a)} milhões por km²`) : tx(`R$ ${nf(a, a < 10 ? 1 : 0)} to ${nf(b)} million per km²`, `de R$ ${nf(a, a < 10 ? 1 : 0)} a ${nf(b)} milhões por km²`) },
+  rm: { unidade: tx('Average income per household head, R$ a month', 'Renda média por responsável pelo domicílio, em R$ ao mês'), rot: v => `${nf(v / 1000, v < 10000 ? 1 : 0)}${tx('k', ' mil')}`, botao: tx('Per household', 'Por domicílio'),
+        faixa: (a, b) => a === undefined ? tx(`under R$ ${nf(b)} per household head`, `menos de R$ ${nf(b)} por responsável`) : b === undefined ? tx(`over R$ ${nf(a)} per household head`, `mais de R$ ${nf(a)} por responsável`) : tx(`R$ ${nf(a)} to ${nf(b)} per household head`, `de R$ ${nf(a)} a ${nf(b)} por responsável`) },
 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 
 export function desenharMapaRenda(raiz, d, card) {
   let medida = 'dens';
-  const svg = base(raiz, d, false, 'Map of the income of household heads by census tract, 15 km around Av. Paulista');
+  const svg = base(raiz, d, false, tx('Map of the income of household heads by census tract, 15 km around Av. Paulista', 'Mapa da renda dos responsáveis por domicílio por setor censitário, 15 km em volta da Av. Paulista'));
   const imagem = svgEl('image', { x: 0, y: 0, width: d.W, height: d.H, preserveAspectRatio: 'none', class: 'm-raster' }, svg);
   const camada = svgEl('g', { class: 'm-referencias' }, svg);
   for (const b of d.bairros) { svgEl('path', { d: b.d, class: 'm-bairro-fundo' }, camada); svgEl('path', { d: b.d, class: 'm-bairro' }, camada); }
@@ -94,8 +95,8 @@ export function desenharMapaRenda(raiz, d, card) {
     if (c === ' ' || di < 0) return sair();
     marca.setAttribute('x', i * d.CEL); marca.setAttribute('y', j * d.CEL); marca.setAttribute('visibility', 'visible');
     const dist = d.distritos[di], q = d.quebras[medida];
-    const aqui = c === 'n' || c === 'u' ? 'No residents or no published data here' : `Here: <i>${MEDIDAS[medida].faixa(q[+c - 1], q[+c])}</i>`;
-    mostrarDica(`<b>${dist.n}</b>${aqui}<br>District average: <i>R$ ${nf(dist.dens, 1)} million</i> per km², <i>R$ ${nf(dist.rm)}</i> per household head`, ev.clientX, ev.clientY);
+    const aqui = c === 'n' || c === 'u' ? tx('No residents or no published data here', 'Sem moradores ou sem dado publicado aqui') : `${tx('Here', 'Aqui')}: <i>${MEDIDAS[medida].faixa(q[+c - 1], q[+c])}</i>`;
+    mostrarDica(tx(`<b>${dist.n}</b>${aqui}<br>District average: <i>R$ ${nf(dist.dens, 1)} million</i> per km², <i>R$ ${nf(dist.rm)}</i> per household head`, `<b>${dist.n}</b>${aqui}<br>Média do distrito: <i>R$ ${nf(dist.dens, 1)} milhões</i> por km², <i>R$ ${nf(dist.rm)}</i> por responsável`), ev.clientX, ev.clientY);
   };
   svg.addEventListener('pointermove', apontar);
   svg.addEventListener('pointerdown', apontar);
@@ -118,16 +119,16 @@ export function desenharMapaRenda(raiz, d, card) {
     }
     ctx.putImageData(pixels, 0, 0);
     imagem.setAttribute('href', tela.toDataURL());
-    if (unidade) unidade.textContent = `${m.unidade} · 2022 Census`;
+    if (unidade) unidade.textContent = `${m.unidade} · ${tx('2022 Census', 'Censo 2022')}`;
     if (chave) {
       chave.innerHTML = `<li class="escala" aria-hidden="true"><span class="esc-faixas">${CALOR.map(c => `<i style="background:${c}"></i>`).join('')}</span><span class="esc-rot">${quebras.map(v => `<b>${m.rot(v)}</b>`).join('')}</span></li>` +
-        '<li aria-hidden="true"><span class="amostra-neutra"></span>no data</li>' +
-        `<li class="chave-botoes"><span class="seg" role="group" aria-label="Measure">${Object.entries(MEDIDAS).map(([k, x]) => `<button type="button" data-medida="${k}" aria-pressed="${k === medida}">${x.botao}</button>`).join('')}</span></li>`;
+        `<li aria-hidden="true"><span class="amostra-neutra"></span>${tx('no data', 'sem dado')}</li>` +
+        `<li class="chave-botoes"><span class="seg" role="group" aria-label="${tx('Measure', 'Medida')}">${Object.entries(MEDIDAS).map(([k, x]) => `<button type="button" data-medida="${k}" aria-pressed="${k === medida}">${x.botao}</button>`).join('')}</span></li>`;
       chave.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { medida = b.dataset.medida; pintar(); chave.querySelector(`button[data-medida="${medida}"]`).focus(); }));
     }
     if (tabela) {
       const ordem = [...d.distritos].sort((a, b) => b[medida] - a[medida]).slice(0, 12);
-      tabela.innerHTML = `<caption>${m.unidade}: the twelve highest districts (district averages, 2022 Census)</caption><thead><tr><th scope="col">District</th><th scope="col">Per km², R$ million a month</th><th scope="col">Per household head, R$ a month</th></tr></thead><tbody>` +
+      tabela.innerHTML = tx(`<caption>${m.unidade}: the twelve highest districts (district averages, 2022 Census)</caption><thead><tr><th scope="col">District</th><th scope="col">Per km², R$ million a month</th><th scope="col">Per household head, R$ a month</th></tr></thead><tbody>`, `<caption>${m.unidade}: os doze distritos mais altos (médias dos distritos, Censo 2022)</caption><thead><tr><th scope="col">Distrito</th><th scope="col">Por km², R$ milhões ao mês</th><th scope="col">Por responsável, R$ ao mês</th></tr></thead><tbody>`) +
         ordem.map(x => `<tr><th scope="row">${x.n}</th><td>${nf(x.dens, 1)}</td><td>${nf(x.rm)}</td></tr>`).join('') + '</tbody>';
     }
   }
@@ -151,7 +152,7 @@ export function desenharMapaRenda(raiz, d, card) {
 const RAIO = 15;   /* raio do maior círculo, em unidades do quadro */
 
 export function desenharMapaEmpresas(raiz, d, card) {
-  const svg = base(raiz, d, true, 'Map of formal businesses by district, 15 km around Av. Paulista');
+  const svg = base(raiz, d, true, tx('Map of formal businesses by district, 15 km around Av. Paulista', 'Mapa das empresas formais por distrito, 15 km em volta da Av. Paulista'));
   const g = svgEl('g', {}, svg);
   const visiveis = d.visiveis.map(i => d.distritos[i]);
   const max = Math.max(...visiveis.map(x => x.est));
@@ -160,7 +161,7 @@ export function desenharMapaEmpresas(raiz, d, card) {
   const circulos = [];
   for (const x of lista) {
     const c = svgEl('circle', { cx: x.x, cy: x.y, r: (RAIO * Math.sqrt(x.est / max)).toFixed(2), class: 'm-bolha', 'fill-opacity': x.km <= km ? .68 : .3 }, g);
-    const texto = `<b>${x.n}</b><i>${nf(x.est)}</i> formal businesses<br><i>${nf(100 * x.est / d.rais.cidade, 1)}%</i> of the city · ${nf(x.estkm)} per km²<br>${nf(x.km, 1)} km from Av. Paulista`;
+    const texto = tx(`<b>${x.n}</b><i>${nf(x.est)}</i> formal businesses<br><i>${nf(100 * x.est / d.rais.cidade, 1)}%</i> of the city · ${nf(x.estkm)} per km²<br>${nf(x.km, 1)} km from Av. Paulista`, `<b>${x.n}</b><i>${nf(x.est)}</i> empresas formais<br><i>${nf(100 * x.est / d.rais.cidade, 1)}%</i> da cidade · ${nf(x.estkm)} por km²<br>${nf(x.km, 1)} km da Av. Paulista`);
     ligarDica(c, texto);
     circulos.push(c);
   }
@@ -175,13 +176,13 @@ export function desenharMapaEmpresas(raiz, d, card) {
   const legenda = () => {   /* as amostras têm o tamanho real dos círculos na tela */
     if (!chave) return;
     const escala = svg.getBoundingClientRect().width / d.W;
-    chave.innerHTML = [2000, 8000, 20000].map(v => { const t = (2 * RAIO * Math.sqrt(v / max) * escala).toFixed(1); return `<li aria-hidden="true"><span class="amostra-bolha" style="width:${t}px;height:${t}px"></span><b>${nf(v)}</b></li>`; }).join('') + '<li aria-hidden="true">businesses</li>';
+    chave.innerHTML = [2000, 8000, 20000].map(v => { const t = (2 * RAIO * Math.sqrt(v / max) * escala).toFixed(1); return `<li aria-hidden="true"><span class="amostra-bolha" style="width:${t}px;height:${t}px"></span><b>${nf(v)}</b></li>`; }).join('') + `<li aria-hidden="true">${tx('businesses', 'empresas')}</li>`;
   };
   legenda();
   if ('ResizeObserver' in window) new ResizeObserver(legenda).observe(raiz);
   if (tabela) {
     const ordem = [...d.distritos].sort((a, b) => b.est - a.est).slice(0, 12);
-    tabela.innerHTML = `<caption>Formal businesses by district, ${d.rais.ano}: the twelve highest</caption><thead><tr><th scope="col">District</th><th scope="col">Businesses</th><th scope="col">Share of the city</th></tr></thead><tbody>` +
+    tabela.innerHTML = tx(`<caption>Formal businesses by district, ${d.rais.ano}: the twelve highest</caption><thead><tr><th scope="col">District</th><th scope="col">Businesses</th><th scope="col">Share of the city</th></tr></thead><tbody>`, `<caption>Empresas formais por distrito, ${d.rais.ano}: as doze maiores</caption><thead><tr><th scope="col">Distrito</th><th scope="col">Empresas</th><th scope="col">Parte da cidade</th></tr></thead><tbody>`) +
       ordem.map(x => `<tr><th scope="row">${x.n}</th><td>${nf(x.est)}</td><td>${nf(100 * x.est / d.rais.cidade, 1)}%</td></tr>`).join('') + '</tbody>';
   }
 

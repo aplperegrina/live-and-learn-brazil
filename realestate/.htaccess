@@ -11,14 +11,14 @@ ErrorDocument 404 /index.html
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
 
   # Versões em outras línguas (19/12/2026; scripts/idiomas/gerar.mjs, páginas em paginas.json).
-  # A home já é em inglês: /en/ volta para a raiz.
-  RewriteRule ^en/?$ / [L,R=301]
+  # Desde 20/12/2026 a home é em português na raiz e em inglês em /en/ (realestate/en/index.html).
+  RewriteRule ^en$ /en/ [L,R=301]
   # Links antigos com ?lang=en vão para a página em inglês (/en/...). Só ?lang=en: sem parâmetro no destino;
   # com outros parâmetros (?bairro=...), eles seguem junto.
   RewriteCond %{QUERY_STRING} ^lang=en$ [NC]
-  RewriteRule ^(brooklin|morumbi|cidadejardim|itaimbibi|vilanovaconceicao|pinheiros|bairros|oportunidades|oportunidades/vila-nova-conceicao-330m2|radar)/$ /en/$1/? [L,R=301]
+  RewriteRule ^(brooklin|morumbi|cidadejardim|itaimbibi|vilanovaconceicao|pinheiros|bairros|oportunidades|oportunidades/vila-nova-conceicao-330m2|radar|predio)/$ /en/$1/? [L,R=301]
   RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
-  RewriteRule ^(brooklin|morumbi|cidadejardim|itaimbibi|vilanovaconceicao|pinheiros|bairros|oportunidades|oportunidades/vila-nova-conceicao-330m2|radar)/$ /en/$1/ [L,R=301]
+  RewriteRule ^(brooklin|morumbi|cidadejardim|itaimbibi|vilanovaconceicao|pinheiros|bairros|oportunidades|oportunidades/vila-nova-conceicao-330m2|radar|predio)/$ /en/$1/ [L,R=301]
   # ?lang=pt sozinho: a mesma página, sem o parâmetro.
   RewriteCond %{QUERY_STRING} ^lang=pt$ [NC]
   RewriteRule ^(.+/)?$ /$1? [L,R=301]

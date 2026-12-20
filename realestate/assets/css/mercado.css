@@ -711,3 +711,58 @@ table.visually-hidden { display: block; }
   .especiais-titulo { font-size: 21px; letter-spacing: .08em; }
   .especiais-seta { font-size: 24px; }
 }
+
+/* --------------------------------------------------------------------------
+   15. Busca do prédio no topo, radar de lançamentos e troca de língua (20/12/2026).
+       A home ganhou versão em português (/) e a inglesa foi para /en/. Na abertura,
+       a coluna do título leva o campo "endereço do seu prédio", que abre predio/;
+       a coluna da direita leva dois atalhos com o mesmo desenho: boletins por bairro
+       e radar de lançamentos.
+   -------------------------------------------------------------------------- */
+.abertura-titulo { grid-column: 1 / span 6; }
+.boletins { display: grid; }
+.boletins-link + .boletins-link { border-top: 0; }
+.radar-icone { display: block; width: 92px; height: auto; overflow: visible; }
+.radar-icone circle { fill: none; stroke: var(--champagne); vector-effect: non-scaling-stroke; }
+.radar-icone .r-anel { stroke-opacity: .45; }
+.radar-icone .r-ponto { fill: var(--champagne); stroke: none; }
+.radar-icone .r-ponto--lanc { fill: #C9843F; }
+.radar-icone .r-ponto--entr { fill: #A2516F; }
+.radar-icone .r-varredura { fill: rgba(220, 199, 146, .16); stroke: none; transform-origin: 50px 50px; animation: radar-gira 6s linear infinite; }
+@keyframes radar-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .radar-icone .r-varredura { animation: none; } }
+
+.busca { display: grid; gap: 8px; margin-top: 4px; }
+.busca-rotulo { font-family: var(--fonte-menu); font-weight: 700; font-size: 14px; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--champagne); }
+.busca-linha { display: flex; }
+.busca-campo {
+  flex: 1 1 auto; min-width: 0; height: 54px; padding: 0 16px;
+  border: 1px solid var(--champagne); border-right: 0; border-radius: 0;
+  background: var(--gelo); color: var(--grafite); font: 16px/1.2 var(--fonte-texto);
+}
+.busca-campo::placeholder { color: var(--texto-secundario); }
+.busca-campo:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.busca-botao {
+  flex: none; height: 54px; padding: 0 22px; border: 1px solid var(--champagne); border-radius: 0;
+  background: var(--champagne); color: var(--ardosia); cursor: pointer;
+  font-family: var(--fonte-menu); font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase;
+  transition: background-color .25s ease;
+}
+.busca-botao:hover { background: var(--gelo); }
+.busca-nota { font-size: 12.5px; line-height: 1.5; color: var(--texto-sobre-ardosia); text-wrap: pretty; }
+
+.idioma-links { display: inline-flex; gap: 10px; align-items: center; flex: none; }
+.idioma-link { font: 700 13px/1 var(--fonte-menu); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; color: var(--ardosia); padding: 10px 4px; min-height: 40px; display: inline-flex; align-items: center; }
+.idioma-link:hover { color: var(--amora); }
+
+@media (max-width: 1100px) {
+  .abertura-titulo { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .busca-linha { flex-direction: column; gap: 8px; }
+  .busca-campo { border-right: 1px solid var(--champagne); }
+  .busca-botao { height: 48px; }
+  .radar-icone { width: 64px; }
+}
+/* busca do prédio também no mapa de bairros (bairros/) */
+.bairros-busca { max-width: 640px; margin-top: 18px; }

@@ -234,7 +234,7 @@ async function montar(browser, lang, pag) {
   });
   await pg.goto(`http://127.0.0.1:${PORTA}/${REG.idiomas[lang].prefixo}${pag.caminho}`, { waitUntil: 'networkidle', timeout: 90000 });
   await pg.waitForTimeout(1200);
-  const comVersao = REG.paginas.filter(p => !p.fixa && p.idiomas.includes(lang)).map(p => '/' + REG.idiomas[lang].prefixo + p.caminho);
+  const comVersao = REG.paginas.filter(p => p.idiomas.includes(lang)).map(p => '/' + REG.idiomas[lang].prefixo + p.caminho);
   const info = await pg.evaluate(({ lang, limpar, prefixo, comVersao }) => {
     // tira o português que ficou escondido
     if (lang !== 'pt') document.querySelectorAll('.so-pt').forEach(e => e.remove());
@@ -465,12 +465,13 @@ function sitemap() {
   const linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Gerado por scripts/idiomas/gerar.mjs a partir de scripts/idiomas/paginas.json; não editar à mão. -->', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
   for (const p of REG.paginas) {
     for (const l of p.idiomas) {
-      const f = p.fixa ? path.join(SITE, 'index.html') : arquivo(l, p);
+      // páginas fixas (a home e a busca do prédio, desde 20/12/2026) também têm as duas línguas, cada uma no seu arquivo
+      const f = arquivo(l, p);
       if (!fs.existsSync(f)) continue;
-      const loc = p.fixa ? BASE + '/' : url(l, p);
+      const loc = url(l, p);
       const mod = dataModificada(p, ler(p.fixa ? f : arquivo('pt', p)));
       linhas.push(`  <url><loc>${loc}</loc><lastmod>${mod}</lastmod><changefreq>${p.frequencia}</changefreq><priority>${p.prioridade.toFixed(1)}</priority>`);
-      if (!p.fixa && p.idiomas.length > 1) {
+      if (p.idiomas.length > 1) {
         for (const l2 of p.idiomas) linhas.push(`    <xhtml:link rel="alternate" hreflang="${REG.idiomas[l2].hreflang}" href="${url(l2, p)}"/>`);
         linhas.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${url(REG.x_default, p)}"/>`);
       }
@@ -491,7 +492,7 @@ function llms(resumos) {
       const p = REG.paginas.find(x => x.id === it.id);
       const r = resumos[it.id] || {};
       const desc = (it.descricao || '').replace(/\{(\w+)\}/g, (_, k) => r[k] ?? `{${k}}`);
-      out.push(linha(p.fixa ? BASE + '/' : url(it.lang, p), it.titulo, desc));
+      out.push(linha(url(it.lang, p), it.titulo, desc));
     }
     out.push('');
   }

@@ -4,7 +4,8 @@
 
 ## English
 
-- [São Paulo Real Estate, by the numbers](https://realestate.liveandlearnbrazil.com/): market panel for foreign executives and investors: interest rates, mortgage financing, exchange rate, rents (IVAR and FipeZap) and price per m² by neighborhood, updated on business days.
+- [São Paulo Real Estate, by the numbers](https://realestate.liveandlearnbrazil.com/en/): market panel for foreign executives and investors: interest rates, mortgage financing, exchange rate, rents (IVAR and FipeZap) and price per m² by neighborhood, updated on business days, plus a search for the recorded sales of any building in the bulletin neighborhoods.
+- [What your building sold for](https://realestate.liveandlearnbrazil.com/en/predio/): type a street and number to see every apartment sale recorded in City of São Paulo ITBI records since 2024 in that building, grouped by floor plan, with the price range; Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena.
 - [Real estate bulletins by neighborhood](https://realestate.liveandlearnbrazil.com/en/bairros/): map of São Paulo by neighborhood and district, with the latest apartment price per m² for each neighborhood that has a bulletin.
 - [Brooklin and Chácara Santo Antônio real estate bulletin](https://realestate.liveandlearnbrazil.com/en/brooklin/): median apartment price R$ 12,655 per m² in the 12 months to September 2026 (up 5.4% year on year), about 247 sales a month, median apartment price R$ 868k; block-by-block price map, news and FAQ.
 - [Morumbi, Jardim Guedala, Caxingui and Jardim Previdência real estate bulletin](https://realestate.liveandlearnbrazil.com/en/morumbi/): median apartment price R$ 10,465 per m² in the 12 months to September 2026 (up 8.8% year on year), about 33 sales a month, median apartment price R$ 1.23 million; block-by-block price map, news and FAQ.
@@ -18,6 +19,8 @@
 
 ## Português
 
+- [Mercado imobiliário de São Paulo, prédio a prédio](https://realestate.liveandlearnbrazil.com/): painel do mercado com juros, financiamento imobiliário, câmbio, aluguéis (IVAR e FipeZap) e preço por m² por bairro, atualizado todo dia útil, e a busca das vendas registradas de cada prédio nos bairros dos boletins.
+- [Quanto o seu prédio vendeu](https://realestate.liveandlearnbrazil.com/predio/): digite rua e número e veja cada venda de apartamento registrada nas guias de ITBI da Prefeitura de São Paulo desde 2024 naquele prédio, planta por planta, com a faixa de preço; Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena.
 - [Boletins imobiliários por bairro](https://realestate.liveandlearnbrazil.com/bairros/): mapa de São Paulo por bairros e distritos, com o m² de apartamento de cada bairro que tem boletim.
 - [Boletim imobiliário do Brooklin e da Chácara Santo Antônio](https://realestate.liveandlearnbrazil.com/brooklin/): m² mediano dos apartamentos R$ 12.655 nos 12 meses até setembro de 2026 (alta de 5,4% em 12 meses), cerca de 247 vendas por mês, apartamento mediano R$ 868 mil; mapa de preço por quadra, notícias e perguntas frequentes.
 - [Boletim imobiliário do Morumbi, Jardim Guedala, Caxingui e Jardim Previdência](https://realestate.liveandlearnbrazil.com/morumbi/): m² mediano dos apartamentos R$ 10.465 nos 12 meses até setembro de 2026 (alta de 8,8% em 12 meses), cerca de 33 vendas por mês, apartamento mediano R$ 1,23 milhões; mapa de preço por quadra, notícias e perguntas frequentes.

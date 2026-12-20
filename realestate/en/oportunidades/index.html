@@ -77,6 +77,11 @@
 .contact h2 .op-creci{font-size:max(18px,.55em);white-space:nowrap}
 
 .vt-selo.vt-nota{color:#555;border-color:#999;background:#F4F4F4}
+/* selo de preço (20/12/2026) */
+.op-selo{display:inline-flex;align-items:center;gap:6px;cursor:help;width:fit-content;align-self:flex-start}
+.op-selo span{font-size:12px}
+.op-selo--abaixo{color:#2F5D46;border-color:#2F5D46;background:#EEF5F0}
+.op-selo--mercado,.op-selo--conferido{color:#3E495F;border-color:#3E495F;background:#F2F5FA}
 #op-lista-topo{scroll-margin-top:calc(var(--gbar) + 12px)}
 .op-card.destaque{outline:3px solid var(--vinho);outline-offset:3px}
 .op-fotos{position:relative;margin:0;aspect-ratio:3/2;background:var(--soft2)}
@@ -154,7 +159,7 @@
   <a class="nome" href="./"><span class="so-en" lang="en">Opportunities</span></a>
   <span id="g-bairros" class="g-bairros"><a class="g" href="./" data-menu-bairro="" aria-current="true"><span class="so-en" lang="en">All</span></a><a class="g" href="./?bairro=brooklin" data-menu-bairro="brooklin" aria-current="false">Brooklin</a><a class="g" href="./?bairro=cidade-jardim" data-menu-bairro="cidade-jardim" hidden="" aria-current="false">Cidade Jardim</a><a class="g" href="./?bairro=itaim-bibi" data-menu-bairro="itaim-bibi" aria-current="false">Itaim Bibi</a><a class="g" href="./?bairro=jardim-guedala" data-menu-bairro="jardim-guedala" hidden="" aria-current="false">Jardim Guedala</a><a class="g" href="./?bairro=moema" data-menu-bairro="moema" hidden="" aria-current="false">Moema</a><a class="g" href="./?bairro=morumbi" data-menu-bairro="morumbi" hidden="" aria-current="false">Morumbi</a><a class="g" href="./?bairro=vila-nova-conceicao" data-menu-bairro="vila-nova-conceicao" hidden="" aria-current="false">Vila Nova Conceição</a><a class="g" href="./?bairro=vila-olimpia" data-menu-bairro="vila-olimpia" aria-current="false">Vila Olímpia</a></span>
   </div>
-  <a class="g-btn" href="/"><span class="so-en" lang="en">Real&nbsp;Estate Bulletins</span></a>
+  <a class="g-btn" href="/en/"><span class="so-en" lang="en">Real&nbsp;Estate Bulletins</span></a>
 </div></nav>
 
 <main id="conteudo">
@@ -473,7 +478,12 @@ const T = {
   imob: {pt:'Imóvel Coelho da Fonseca', en:'Coelho da Fonseca listing'},
   ref: {pt:'Ref.', en:'Ref.'},
   avAndrea: {pt:'Avaliado pessoalmente por Andrea', en:'Valued in person by Andrea'},
-  semComp: {pt:'Metragem sem vendas comparáveis no ITBI', en:'No comparable recorded sales for this size'}
+  semComp: {pt:'Metragem sem vendas comparáveis no ITBI', en:'No comparable recorded sales for this size'},
+  // selo de preço (20/12/2026): a conferência pelo motor de avaliação, sem mostrar a mediana
+  seloAbaixo: {pt:'Abaixo do preço de mercado', en:'Below market price'},
+  seloMercado: {pt:'No preço de mercado', en:'At market price'},
+  seloConferido: {pt:'Preço conferido com vendas reais', en:'Price checked against recorded sales'},
+  seloComo: {pt:'Comparado com as vendas registradas na Prefeitura no mesmo prédio ou a até 300 m, de área e época parecidas.', en:'Compared with sales recorded by the City in the same building or within 300 m, of similar size and date.'}
 };
 const VI = {
   hVisita: {pt:'Agendar uma visita', en:'Book a visit'}, hDossie: {pt:'Pedir o dossiê do imóvel', en:'Request the property dossier'},
@@ -517,6 +527,16 @@ function lista(){
   return {l, temBairro};
 }
 
+/* Selo de preço (20/12/2026). desvio = preço pedido ÷ mediana das vendas comparáveis − 1, gravado no JSON por
+   scripts/oportunidades/10_selo_desvio.py. Até 10% abaixo da mediana das vendas reais, "abaixo do preço de mercado";
+   até 15% acima, "no preço de mercado" (o preço pedido costuma ficar 15 a 20% acima do preço pago). Sem o desvio, o
+   selo diz só que o preço foi conferido. A mediana nunca aparece na página. */
+function seloPreco(i){
+  const d = typeof i.desvio === 'number' ? i.desvio : null;
+  const [cls, txt] = d == null ? ['op-selo op-selo--conferido', T.seloConferido] : d <= -0.10 ? ['op-selo op-selo--abaixo', T.seloAbaixo] : d <= 0.15 ? ['op-selo op-selo--mercado', T.seloMercado] : [null, null];
+  return cls ? `<p class="vt-selo ${cls}" title="${esc(tx(T.seloComo))}"><span aria-hidden="true">✓</span> ${esc(tx(txt))}</p>` : '';
+}
+
 function cartao(i){
   const n = i.fotos.length, alt = resumo(i);
   const fatos = [
@@ -540,6 +560,7 @@ function cartao(i){
       <p class="vt-fatos">${esc(fatos)}</p>
       <p class="vt-preco num">${R(i.preco)}${i.condominio ? `<small>${esc(tx(T.cond))} ${R(i.condominio)}${esc(tx(T.mes))}</small>` : ''}</p>
       ${car ? `<p class="vt-car">${esc(car)}</p>` : ''}
+      ${i.avaliacao === 'motor' ? seloPreco(i) : ''}
       ${i.avaliacao === 'andrea' ? `<p class="vt-selo">${esc(tx(T.avAndrea))}</p>` : ''}
       ${i.avaliacao === 'sem_comparaveis' ? `<p class="vt-selo vt-nota">${esc(tx(T.semComp))}</p>` : ''}
       <div class="op-acoes"><button type="button" class="btn red" data-acao="visita" data-ref="${esc(i.ref)}">${esc(tx(T.visita))}</button><button type="button" class="btn alt" data-acao="dossie" data-ref="${esc(i.ref)}">${esc(tx(T.dossie))}</button></div>

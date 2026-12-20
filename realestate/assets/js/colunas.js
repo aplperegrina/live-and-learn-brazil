@@ -10,9 +10,9 @@
    geométricas de SVG sem unidade são descartadas.
    ========================================================================== */
 
-import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261129b';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento, cabeAnoNoInicio } from './animacao.js?v=20261220a';
 
-const MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+import { MESES_EIXO as MESES } from './idioma.js?v=20261220a';
 
 export function desenharColunas(raiz, cfg) {
   const serie = cfg.series[0], n = cfg.meses.length;

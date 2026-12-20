@@ -141,12 +141,26 @@
       "caminho": "",
       "tipo": "painel",
       "idiomas": [
+        "pt",
         "en"
       ],
       "fixa": true,
       "prioridade": 1.0,
       "frequencia": "daily",
-      "_leia": "A home é só em inglês e fica na raiz; não é gerada. /en/ redireciona para cá."
+      "_leia": "A home é fixa (não é gerada por este script): português na raiz (realestate/index.html) e inglês em /en/ (realestate/en/index.html), desde 20/12/2026. O <head> das duas é gravado por scripts/seo-boletins.py."
+    },
+    {
+      "id": "predio",
+      "caminho": "predio/",
+      "tipo": "predio",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "fixa": true,
+      "prioridade": 0.9,
+      "frequencia": "monthly",
+      "_leia": "Busca \"Seu prédio\" (20/12/2026): página fixa nas duas línguas (realestate/predio/ e realestate/en/predio/), mesmos textos em assets/js/predio.js; dados em dados/predios.json (scripts/predios/gerar-indice.py)."
     }
   ]
 }

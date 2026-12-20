@@ -8,7 +8,7 @@
    escalonado 260ms entre arcos.
    ========================================================================== */
 
-import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261129b';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, reduzMovimento } from './animacao.js?v=20261220a';
 
 /** Quebra `texto` em até `maxLinhas` linhas de até `maxChars` caracteres; a última ganha "…" se sobrar texto. */
 function quebrar(texto, maxChars, maxLinhas) {

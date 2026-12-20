@@ -20,7 +20,7 @@
   <meta property="og:description" content="Escolha o bairro no mapa de São Paulo e consulte preços do m², informações e oportunidades em detalhes.">
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261129b">
-  <link rel="stylesheet" href="../assets/css/mercado.css?v=20261210b">
+  <link rel="stylesheet" href="../assets/css/mercado.css?v=20261220a">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer></script>
   <style>
   /* ===== Mapa de bairros (10/12/2026): a cidade toda em fios de 1px; bairros no centro expandido e na
@@ -128,6 +128,13 @@
       <h1 id="t-bairros">Boletins Imobiliários por Bairro</h1>
       <p class="bairros-en">Neighborhood real estate bulletins</p>
       <p class="abertura-lead">Toque num bairro colorido para abrir o boletim, com preços, informações e novas oportunidades. Tap a colored neighborhood to open its bulletin.</p>
+      <form class="busca bairros-busca" action="../predio/" method="get" role="search">
+        <label class="busca-rotulo" for="busca-campo">Quanto o seu prédio vendeu?</label>
+        <div class="busca-linha">
+          <input class="busca-campo" id="busca-campo" name="q" type="search" autocomplete="street-address" placeholder="Rua e número do seu prédio" required>
+          <button class="busca-botao" type="submit">Ver as vendas</button>
+        </div>
+      </form>
     </div>
   </section>
 

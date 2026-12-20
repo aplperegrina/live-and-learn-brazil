@@ -6,7 +6,8 @@
     {
       "titulo": "English",
       "itens": [
-        { "id": "painel", "lang": "en", "titulo": "São Paulo Real Estate, by the numbers", "descricao": "market panel for foreign executives and investors: interest rates, mortgage financing, exchange rate, rents (IVAR and FipeZap) and price per m² by neighborhood, updated on business days." },
+        { "id": "painel", "lang": "en", "titulo": "São Paulo Real Estate, by the numbers", "descricao": "market panel for foreign executives and investors: interest rates, mortgage financing, exchange rate, rents (IVAR and FipeZap) and price per m² by neighborhood, updated on business days, plus a search for the recorded sales of any building in the bulletin neighborhoods." },
+        { "id": "predio", "lang": "en", "titulo": "What your building sold for", "descricao": "type a street and number to see every apartment sale recorded in City of São Paulo ITBI records since 2024 in that building, grouped by floor plan, with the price range; Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena." },
         { "id": "bairros", "lang": "en", "titulo": "Real estate bulletins by neighborhood", "descricao": "map of São Paulo by neighborhood and district, with the latest apartment price per m² for each neighborhood that has a bulletin." },
         { "id": "brooklin", "lang": "en", "titulo": "Brooklin and Chácara Santo Antônio real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
         { "id": "morumbi", "lang": "en", "titulo": "Morumbi, Jardim Guedala, Caxingui and Jardim Previdência real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
@@ -22,6 +23,8 @@
     {
       "titulo": "Português",
       "itens": [
+        { "id": "painel", "lang": "pt", "titulo": "Mercado imobiliário de São Paulo, prédio a prédio", "descricao": "painel do mercado com juros, financiamento imobiliário, câmbio, aluguéis (IVAR e FipeZap) e preço por m² por bairro, atualizado todo dia útil, e a busca das vendas registradas de cada prédio nos bairros dos boletins." },
+        { "id": "predio", "lang": "pt", "titulo": "Quanto o seu prédio vendeu", "descricao": "digite rua e número e veja cada venda de apartamento registrada nas guias de ITBI da Prefeitura de São Paulo desde 2024 naquele prédio, planta por planta, com a faixa de preço; Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena." },
         { "id": "bairros", "lang": "pt", "titulo": "Boletins imobiliários por bairro", "descricao": "mapa de São Paulo por bairros e distritos, com o m² de apartamento de cada bairro que tem boletim." },
         { "id": "brooklin", "lang": "pt", "titulo": "Boletim imobiliário do Brooklin e da Chácara Santo Antônio", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
         { "id": "morumbi", "lang": "pt", "titulo": "Boletim imobiliário do Morumbi, Jardim Guedala, Caxingui e Jardim Previdência", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },

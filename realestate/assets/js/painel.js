@@ -7,7 +7,7 @@
    Em cada tile, a chave de séries também mostra a última leitura com a data
    da própria observação; nada de número sem data ao lado.
 
-   Versão dos módulos: o servidor guarda .js por 7 dias no navegador. Por isso
+   Versão dos módulos (20261220a: língua do painel em idioma.js): o servidor guarda .js por 7 dias no navegador. Por isso
    todo import leva ?v=AAAAMMDD, o mesmo valor em todos os arquivos desta
    pasta e, no index.html, nas tags <script> e nas <link rel="modulepreload">. Ao mudar qualquer módulo, troque o
    valor em todos de uma vez; senão quem já visitou a página mistura módulo
@@ -18,15 +18,16 @@ import {
   carregarDados, carregarAlugueis, carregarBairros, carregarMapa, rotuloBusca, rotuloMes, fmtPct, fmtPct1, fmtIndice, fmtCambio,
   montarCustoDoDinheiro, montarVariacaoMensal, montarGauges, montarValoresIndexados, montarCambio, montarAtividade,
   montarIndexadores, montarAluguel, montarIvar, montarCustoDeConstrucao,
-} from './marketData.js?v=20261129b';
-import { preencherTabela } from './animacao.js?v=20261129b';
-import { desenharLinhas } from './linhas.js?v=20261129b';
-import { desenharBarras } from './barras-divergentes.js?v=20261129b';
-import { desenharGauges } from './gauges.js?v=20261129b';
-import { desenharColunas } from './colunas.js?v=20261129b';
-import { desenharBarrasH } from './barras-horizontais.js?v=20261129b';
-import { desenharBlocos } from './blocos.js?v=20261129b';
-import { desenharMapaRenda, desenharMapaEmpresas } from './mapas.js?v=20261129b';
+} from './marketData.js?v=20261220a';
+import { preencherTabela } from './animacao.js?v=20261220a';
+import { tx } from './idioma.js?v=20261220a';
+import { desenharLinhas } from './linhas.js?v=20261220a';
+import { desenharBarras } from './barras-divergentes.js?v=20261220a';
+import { desenharGauges } from './gauges.js?v=20261220a';
+import { desenharColunas } from './colunas.js?v=20261220a';
+import { desenharBarrasH } from './barras-horizontais.js?v=20261220a';
+import { desenharBlocos } from './blocos.js?v=20261220a';
+import { desenharMapaRenda, desenharMapaEmpresas } from './mapas.js?v=20261220a';
 
 /* origem: de que arquivo o gráfico lê. Sem origem, é o do Banco Central (sgs).
    proprio: o quadro não é série no tempo; recebe o arquivo como veio e cuida ele mesmo
@@ -48,16 +49,16 @@ const GRAFICOS = {
 };
 
 const AVISOS = {
-  sgs: 'The Central Bank data could not be loaded right now. Try again in a few minutes.',
-  alugueis: 'This reading could not be loaded right now. Try again in a few minutes.',
-  bairros: 'The neighborhood rents could not be loaded right now. Try again in a few minutes.',
-  mapa: 'The map could not be loaded right now. Try again in a few minutes.',
+  sgs: tx('The Central Bank data could not be loaded right now. Try again in a few minutes.', 'Os dados do Banco Central não carregaram agora. Tente de novo em alguns minutos.'),
+  alugueis: tx('This reading could not be loaded right now. Try again in a few minutes.', 'Esta leitura não carregou agora. Tente de novo em alguns minutos.'),
+  bairros: tx('The neighborhood rents could not be loaded right now. Try again in a few minutes.', 'Os aluguéis por bairro não carregaram agora. Tente de novo em alguns minutos.'),
+  mapa: tx('The map could not be loaded right now. Try again in a few minutes.', 'O mapa não carregou agora. Tente de novo em alguns minutos.'),
 };
 
 function indisponivel(card, raiz, origem) {
   raiz.innerHTML = `<p class="grafico-indisponivel">${AVISOS[origem] || AVISOS.sgs}</p>`;
   card.querySelectorAll('[data-valor]').forEach(e => { e.textContent = '—'; });
-  card.querySelectorAll('[data-data]').forEach(e => { e.textContent = 'no data'; });
+  card.querySelectorAll('[data-data]').forEach(e => { e.textContent = tx('no data', 'sem dado'); });
 }
 
 /** Chave de séries: preenche valor e data da última observação de cada série,
@@ -79,16 +80,16 @@ function preencherChave(card, cfg, formato) {
     const elValor = item.querySelector('[data-valor]'), elData = item.querySelector('[data-data]');
     if (!elValor || elValor.textContent) return;
     elValor.textContent = '—';
-    if (elData) elData.textContent = 'no data';
+    if (elData) elData.textContent = tx('no data', 'sem dado');
   });
 }
 
 /** Descrição do gráfico para leitor de tela, com as últimas leituras e datas. */
 function rotuloAcessivel(cfg, formato) {
   if (cfg.itens) return `${cfg.descricao}. ${cfg.itens.map(g => `${g.rotulo}: ${g.valor}. ${g.detalhe}`).join(' ')}`;
-  const periodo = cfg.meses ? `${rotuloMes(cfg.meses[0] + '-01')} to ${rotuloMes(cfg.meses[cfg.meses.length - 1] + '-01')}` : '';
-  const leituras = cfg.series.map(s => `${s.nomeCurto} ${formato(s.ultimo.valor)} on ${s.ultimo.rotulo}`).join('; ');
-  return `${cfg.descricao}, ${periodo}. Latest: ${leituras}${cfg.complemento ? `; ${cfg.complemento}` : ''}.`;
+  const periodo = cfg.meses ? `${rotuloMes(cfg.meses[0] + '-01')} ${tx('to', 'a')} ${rotuloMes(cfg.meses[cfg.meses.length - 1] + '-01')}` : '';
+  const leituras = cfg.series.map(s => `${s.nomeCurto} ${formato(s.ultimo.valor)} ${tx('on', 'em')} ${s.ultimo.rotulo}`).join('; ');
+  return `${cfg.descricao}, ${periodo}. ${tx('Latest', 'Últimas leituras')}: ${leituras}${cfg.complemento ? `; ${cfg.complemento}` : ''}.`;
 }
 
 /** Um tile: espera o arquivo de que ele depende, monta e desenha. Qualquer falha vira aviso no próprio tile. */
@@ -135,7 +136,7 @@ function montarPainel() {
   const pedidos = { sgs: pedir(carregarDados), alugueis: pedir(carregarAlugueis), bairros: pedir(carregarBairros), mapa: pedir(carregarMapa) };
 
   const carimbo = document.querySelector('[data-atualizado]');
-  if (carimbo) pedidos.sgs.then(dados => { carimbo.textContent = dados ? `Data fetched ${rotuloBusca(dados.atualizadoEm)}` : 'Data unavailable'; });
+  if (carimbo) pedidos.sgs.then(dados => { carimbo.textContent = dados ? tx(`Data fetched ${rotuloBusca(dados.atualizadoEm)}`, `Dados buscados em ${rotuloBusca(dados.atualizadoEm)}`) : tx('Data unavailable', 'Dados indisponíveis'); });
 
   for (const raiz of document.querySelectorAll('[data-grafico]')) montarTile(raiz, pedidos);
 }
