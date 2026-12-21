@@ -215,11 +215,22 @@ async function buscar(q, gravar) {
   escolher(todos.slice(0, 40), tx('Type the number too, or pick the building:', 'Digite também o número ou escolha o condomínio:'));
 }
 
+/* linha embaixo do botão da leitura gratuita (bloco do estudo e endereço não encontrado) */
+const LINHA_LEITURA = tx('For property owners · 5 slots a week', 'Para proprietários de imóveis · 5 vagas por semana');
+
 function nadaAchado(q) {
   const txt = encodeURIComponent(tx(`Hi Andrea, I searched for my building (${q}) on your site and found no sales. Could you look it up?`, `Olá, Andrea. Procurei o meu condomínio (${q}) no site e não achei vendas. Você pode pesquisar?`));
-  saida.innerHTML = `<p class="predio-aviso">${tx(
+  const leitura = encodeURIComponent(tx(`Hi Andrea, I searched for my property (${q}) on your site and would like the free initial reading. I can send photos.`,
+    `Olá, Andrea. Procurei o meu imóvel (${q}) no site e quero a leitura inicial gratuita. Posso enviar fotos.`));
+  saida.innerHTML = `<div class="predio-aviso"><p>${tx(
     `We found no recorded sales for <b>${esc(q)}</b>. The search covers the bulletin neighborhoods (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena). Check the spelling, or <a href="https://wa.me/${WHATS}?text=${txt}">ask me to look it up</a>.`,
-    `Não achamos vendas registradas para <b>${esc(q)}</b>. A busca cobre os bairros dos boletins (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena). Confira o nome da rua ou <a href="https://wa.me/${WHATS}?text=${txt}">peça a pesquisa para mim</a>.`)}</p>`;
+    `Não achamos vendas registradas para <b>${esc(q)}</b>. A busca cobre os bairros dos boletins (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena). Confira o nome da rua ou <a href="https://wa.me/${WHATS}?text=${txt}">peça a pesquisa para mim</a>.`)}</p>
+    <p class="nada-leitura">${tx('If you own a house, an office unit or a property outside these neighborhoods, you can also ask for the free initial reading.',
+      'Se você é proprietário de uma casa, de uma sala comercial ou de um imóvel fora destes bairros, também pode solicitar a leitura inicial gratuita.')}</p>
+    <div class="estudo-par estudo-par--claro">
+      <a class="estudo-btn" data-medir="leitura" href="https://wa.me/${WHATS}?text=${leitura}">${tx('Free reading of my property', 'Leitura gratuita do meu imóvel')}</a>
+      <p class="estudo-linha">${LINHA_LEITURA}</p>
+    </div></div>`;
 }
 
 function rotuloPredio(k) {
@@ -323,8 +334,14 @@ function mostrarPredio(k) {
       ${PAPEIS.filter(p => p.estudo).map(p => `<label><input type="radio" name="papel-estudo" value="${p.v}"><span>${p.rotulo}</span></label>`).join('')}
     </fieldset>
     <div class="estudo-botoes">
-      <a class="estudo-btn" id="estudo-btn" data-medir="leitura" href="#">${tx('Free reading of my property', 'Leitura gratuita do meu imóvel')}</a>
-      <a class="estudo-btn estudo-btn--2" id="estudo-cv" data-medir="compra-venda" href="#">${tx('Sell or buy with Andrea', 'Vender ou comprar com Andrea')}</a>
+      <div class="estudo-par">
+        <a class="estudo-btn" id="estudo-btn" data-medir="leitura" href="#">${tx('Free reading of my property', 'Leitura gratuita do meu imóvel')}</a>
+        <p class="estudo-linha">${LINHA_LEITURA}</p>
+      </div>
+      <div class="estudo-par">
+        <a class="estudo-btn estudo-btn--2" id="estudo-cv" data-medir="compra-venda" href="#">${tx('Sell or buy with Andrea', 'Vender ou comprar com Andrea')}</a>
+        <p class="estudo-linha">${tx('Sell, buy or rent · valuation at no cost', 'Vender, comprar ou alugar · avaliação sem custo')}</p>
+      </div>
     </div>
     <p class="estudo-nota">${tx('The full study, with a visit to the property, is paid and is ready within 48 hours of the visit. If you sell, buy or rent with me, the valuation has no cost.', 'O estudo completo, com visita ao imóvel, é pago e fica pronto em até 48 horas depois da visita. Para quem vende, compra ou aluga comigo, a avaliação não tem custo.')} <a href="#estudo-como">${tx('How it works', 'Como funciona')}</a></p>
   </section>`);

@@ -225,9 +225,18 @@ b.rg-sobe, b.rg-desce { color: inherit; }
 /* nota da área da guia, junto das plantas */
 .predio-area-nota { margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--texto-secundario); max-width: 80ch; }
 
-/* dois botões do estudo */
+/* dois botões do estudo; cada botão leva embaixo uma linha pequena */
 .estudo-botoes { display: flex; flex-wrap: wrap; gap: 10px 12px; }
 .estudo-botoes .estudo-btn { margin-top: 18px; }
+.estudo-par { display: grid; justify-items: start; align-content: start; gap: 7px; }
+.estudo-linha { margin: 0; font-size: 13px; line-height: 1.4; color: var(--texto-sobre-ardosia); }
+/* endereço não encontrado: o par fica sobre o azul-gelo do aviso */
+.predio-aviso > p { margin: 0; }
+.predio-aviso .nada-leitura { margin-top: 14px; }
+.estudo-par--claro { margin-top: 14px; }
+.estudo-par--claro .estudo-btn { margin-top: 0; }
+.estudo-par--claro .estudo-btn:hover { background: var(--ardosia); color: var(--gelo); }
+.estudo-par--claro .estudo-linha { color: var(--texto-secundario); }
 .estudo-btn.estudo-btn--2 { background: transparent; color: var(--branco); box-shadow: inset 0 0 0 1px var(--champagne); }
 .estudo-btn.estudo-btn--2:hover { background: var(--champagne); color: var(--ardosia); }
 .estudo-nota a { color: var(--champagne-claro); text-decoration: underline; text-underline-offset: 3px; }
@@ -287,6 +296,8 @@ b.rg-sobe, b.rg-desce { color: inherit; }
   .como { padding: 32px var(--margem) 34px; }
   .como h2 { font-size: 23px; }
   .como-passos { grid-template-columns: 1fr; }
-  .estudo-botoes .estudo-btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+  .estudo-botoes { flex-direction: column; gap: 4px; }
+  .estudo-par { justify-items: stretch; }
+  .estudo-par .estudo-btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
   .expat { padding: 22px 16px; }
 }
