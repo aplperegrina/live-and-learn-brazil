@@ -289,7 +289,7 @@ def home(atu_dados):
             print(f'home ({lg}): sem mudança')
 
 
-MEDICAO = '<script src="/assets/js/medicao.js?v=20261220b" defer></script>'
+MEDICAO = '<script src="/assets/js/medicao.js?v=20261221a" defer></script>'
 PAGINAS_MEDICAO = ['', 'bairros/', 'oportunidades/', 'oportunidades/vila-nova-conceicao-330m2/', 'radar/', 'predio/', 'privacidade/',
                    'brooklin/', 'morumbi/', 'cidadejardim/', 'itaimbibi/', 'vilanovaconceicao/', 'pinheiros/', 'osasco/']
 

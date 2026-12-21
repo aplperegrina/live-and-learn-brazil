@@ -64,6 +64,7 @@ const ABA_FIPEZAP = 'São Paulo';
 
 const SAIDA = path.resolve(__dirname, '..', 'realestate', 'dados', 'dados-alugueis.json');
 const MESES_DE_HISTORICO = 26;     /* como em buscar-dados.js: 24 meses de gráfico + folga */
+const MESES_LONGOS = 62;           /* 5 anos + folga: séries *5a, para a página "Seu condomínio" (predio/) */
 const MINIMO_IVAR = 6;             /* menos linhas que isso nas tabelas: a página mudou de formato */
 const TOLERANCIA_IVAR = 0.3;       /* pontos percentuais entre o acumulado publicado e o composto */
 const MESES_DE_ATRASO = 3;         /* as duas fontes saem no mês seguinte ao de referência: 3 meses é dado parado */
@@ -77,7 +78,7 @@ const FONTE_IVAR = 'FGV IBRE, Índice de Variação de Aluguéis Residenciais (I
 const FONTE_FIPEZAP = 'Fipe, Índice FipeZAP de Locação Residencial, séries históricas';
 
 const IDS_IVAR = ['ivar', 'ivar12m'];
-const IDS_FIPEZAP = ['aluguelSp', 'aluguelSp1d', 'aluguelSp2d', 'aluguelSp3d', 'aluguelSp4d', 'aluguelSp12m', 'rentabilidadeSp'];
+const IDS_FIPEZAP = ['aluguelSp', 'aluguelSp1d', 'aluguelSp2d', 'aluguelSp3d', 'aluguelSp4d', 'aluguelSp12m', 'rentabilidadeSp', 'aluguelSp5a', 'rentabilidadeSp5a'];
 
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 
@@ -340,16 +341,17 @@ async function baixarFipezap(modificadaEm) {
     const resposta = await fetch(URL_FIPEZAP, { headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (resposta.status === 304) return { igual: true };
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
-    const dados = lerLocacao(lerAba(Buffer.from(await resposta.arrayBuffer()), ABA_FIPEZAP)).slice(-MESES_DE_HISTORICO);
+    const todos = lerLocacao(lerAba(Buffer.from(await resposta.arrayBuffer()), ABA_FIPEZAP));
+    const dados = todos.slice(-MESES_DE_HISTORICO);
     if (dados.length < 12) throw new Error(`só ${dados.length} meses de locação na aba ${ABA_FIPEZAP}`);
-    return { dados, modificadaEm: resposta.headers.get('last-modified') };
+    return { dados, longos: todos.slice(-MESES_LONGOS), modificadaEm: resposta.headers.get('last-modified') };
   });
   if (!resultado) return null;
   if (resultado.igual) {
     console.log(`  igual fipezap      Fipe   planilha sem mudança desde ${modificadaEm}`);
     return resultado;
   }
-  const { dados } = resultado;
+  const { dados, longos } = resultado;
   const ultimo = dados[dados.length - 1];
   console.log(`  ok   fipezap       Fipe   ${dados.length} meses, último ${ultimo.data} = ${ultimo.precos[0]} R$/m² (1D ${ultimo.precos[1]}, 2D ${ultimo.precos[2]}, 3D ${ultimo.precos[3]}, 4D ${ultimo.precos[4]})`);
   const base = { fonte: FONTE_FIPEZAP, periodicidade: 'mensal' };
@@ -357,7 +359,7 @@ async function baixarFipezap(modificadaEm) {
     nome: `FipeZap, aluguel residencial em São Paulo, preço médio${quebra}`, unidade: 'R$/m² por mês', ...base,
     historico: dados.map(d => [d.data, d.precos[i]]),
   });
-  const medida = (campo, nome, unidade) => ({ nome, unidade, ...base, historico: dados.filter(d => d[campo] != null).map(d => [d.data, d[campo]]) });
+  const medida = (campo, nome, unidade, ds = dados) => ({ nome, unidade, ...base, historico: ds.filter(d => d[campo] != null).map(d => [d.data, d[campo]]) });
   return {
     modificadaEm: resultado.modificadaEm,
     series: {
@@ -368,6 +370,9 @@ async function baixarFipezap(modificadaEm) {
       aluguelSp4d:     preco(4, ', 4 ou mais dormitórios'),
       aluguelSp12m:    medida('doze', 'FipeZap, aluguel residencial em São Paulo, variação em 12 meses', '% 12m'),
       rentabilidadeSp: medida('rentabilidade', 'FipeZap, rentabilidade do aluguel residencial em São Paulo (taxa mensal × 12)', '% a.a.'),
+      /* os mesmos dados em 5 anos, para a página "Seu condomínio" */
+      aluguelSp5a:       { ...preco(0, ', últimos 5 anos'), historico: longos.map(d => [d.data, d.precos[0]]) },
+      rentabilidadeSp5a: medida('rentabilidade', 'FipeZap, rentabilidade do aluguel residencial em São Paulo (taxa mensal × 12), últimos 5 anos', '% a.a.', longos),
     },
   };
 }

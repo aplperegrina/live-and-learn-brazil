@@ -2,7 +2,7 @@
 /* Aviso de venda nova no prédio (página predio/, 20/12/2026)
 
    POST JSON: {predio:"R VERBO DIVINO|1061", endereco:"Rua Verbo Divino, 1061", bairro:"brooklin",
-               nome?, contato, papel?:"mora"|"aluga"|"inquilino"|"comprar"|"corretor", proprietario?:bool, consentimento:true, idioma:"pt"|"en", site:""}
+               nome?, contato, papel?:"mora"|"aluga"|"carteira"|"vender"|"inquilino"|"comprar"|"corretor", proprietario?:bool, consentimento:true, idioma:"pt"|"en", site:""}
 
    Guarda a inscrição em <pasta privada>/alertas.csv (fora da pasta pública quando possível, como a
    enquete dos boletins) e avisa a Andrea por e-mail. Quem manda os avisos de venda nova é a Andrea,
@@ -35,10 +35,10 @@ $bairro = preg_replace('/[^a-z]/', '', strtolower((string)($in['bairro'] ?? ''))
 $nome = $limpa($in['nome'] ?? '', 80);
 $contato = $limpa($in['contato'] ?? '', 120);
 /* "Neste prédio, eu sou" (20/12/2026). Vai na coluna "proprietario" do CSV, que já existia: "sim (mora)", "não (inquilino)". */
-$PAPEIS = ['mora' => 'proprietário e mora', 'aluga' => 'proprietário e aluga', 'inquilino' => 'inquilino', 'comprar' => 'pesquisa para comprar', 'corretor' => 'corretor de imóveis'];
+$PAPEIS = ['mora' => 'proprietário e mora', 'aluga' => 'proprietário e aluga', 'carteira' => 'tem este e outros imóveis', 'vender' => 'quer vender', 'inquilino' => 'inquilino', 'comprar' => 'pesquisa para comprar', 'corretor' => 'corretor de imóveis'];
 $papel = (string)($in['papel'] ?? '');
 if (!isset($PAPEIS[$papel])) $papel = '';
-$dono = $papel !== '' ? (in_array($papel, ['mora', 'aluga'], true) ? 'sim' : 'não') . " ($papel)" : (!empty($in['proprietario']) ? 'sim' : 'não');
+$dono = $papel !== '' ? (in_array($papel, ['mora', 'aluga', 'carteira', 'vender'], true) ? 'sim' : 'não') . " ($papel)" : (!empty($in['proprietario']) ? 'sim' : 'não');
 $papelTexto = $papel !== '' ? $PAPEIS[$papel] : 'não informou';
 $idioma = ($in['idioma'] ?? 'pt') === 'en' ? 'en' : 'pt';
 
@@ -77,7 +77,7 @@ fputcsv($f, [date('Y-m-d H:i'), $predio, $endereco, $bairro, $nome, $contato, $d
 flock($f, LOCK_UN); fclose($f);
 
 @mail('reception@liveandlearnbrazil.com', "Aviso de venda nova: $endereco",
-  "Nova inscrição no aviso de venda nova (página Seu prédio).\n\nPrédio: $endereco ($bairro)\nNome: $nome\nContato: $contato\nNeste prédio: $papelTexto\nIdioma: $idioma\n",
+  "Nova inscrição no aviso de venda nova (página Seu condomínio).\n\nCondomínio: $endereco ($bairro)\nNome: $nome\nContato: $contato\nNeste condomínio: $papelTexto\nIdioma: $idioma\n",
   "From: noreply@liveandlearnbrazil.com\r\nContent-Type: text/plain; charset=utf-8");
 
 echo '{"ok":true}';

@@ -1,11 +1,15 @@
 /* ==========================================================================
-   Página "Seu prédio" (predio/, 20/12/2026)
+   Página "Seu condomínio" (predio/, 20/12/2026; "condomínio" no lugar de "prédio" e a
+   região do condomínio desde 21/12/2026)
 
    Lê dados/predios.json (gerado por scripts/predios/gerar-indice.py a partir
    das guias de ITBI dos perímetros dos boletins) e mostra as vendas do prédio
    digitado, planta por planta, com a faixa de preço em pontos. Perto do
-   prédio, os lançamentos do radar (radar/empreendimentos.json). No fim, o
-   aviso de venda nova (api/alerta.php).
+   prédio, os lançamentos do radar (radar/empreendimentos.json). Ao lado das
+   vendas, a região do condomínio: liquidez e valorização da microrregião do
+   boletim (dados/regioes.json, scripts/predios/gerar-regioes.py) e o aluguel
+   da cidade em 5 anos (dados/dados-alugueis.json, FipeZap). No fim, o aviso
+   de venda nova (api/alerta.php).
 
    A mesma página existe em português (/predio/) e em inglês (/en/predio/):
    os textos saem de tx(), em idioma.js.
@@ -15,6 +19,9 @@ import { PT, tx, MESES, num } from './idioma.js?v=20261220a';
 
 const URL_PREDIOS = new URL('../../dados/predios.json', import.meta.url);
 const URL_RADAR = new URL('../../radar/empreendimentos.json', import.meta.url);
+const URL_REGIOES = new URL('../../dados/regioes.json', import.meta.url);
+const URL_ALUGUEIS = new URL('../../dados/dados-alugueis.json', import.meta.url);
+const URL_ALUGUEL_BAIRROS = new URL('../../dados/alugueis-bairros.json', import.meta.url);
 const URL_ALERTA = new URL('../../api/alerta.php', import.meta.url);
 const WHATS = '5511954395027';
 
@@ -151,7 +158,7 @@ function mostrarSugestoes() {
   lista.innerHTML = atuais.map((r, k) => {
     const n = r.predios.length;
     const bairros = [...new Set(r.predios.map(p => D.predios[p][2]))].map(nomeBoletim).join(' · ');
-    return `<li id="sug-${k}" role="option" aria-selected="false" data-k="${k}">${esc(r.bonita)}<small>${n} ${n === 1 ? tx('building with sales', 'prédio com vendas') : tx('buildings with sales', 'prédios com vendas')} · ${esc(bairros)}</small></li>`;
+    return `<li id="sug-${k}" role="option" aria-selected="false" data-k="${k}">${esc(r.bonita)}<small>${n} ${n === 1 ? tx('building with sales', 'condomínio com vendas') : tx('buildings with sales', 'condomínios com vendas')} · ${esc(bairros)}</small></li>`;
   }).join('');
   lista.hidden = false; campo.setAttribute('aria-expanded', 'true');
 }
@@ -196,20 +203,20 @@ async function buscar(q, gravar) {
     const iguais = ruas.filter(r => r.n >= 0.5 + 1e-9 && r.n === ruas[0].n);
     const achados = iguais.flatMap(r => r.predios).filter(k => D.predios[k][1] === numero);
     if (achados.length === 1) return mostrarPredio(achados[0]);
-    if (achados.length > 1) return escolher(achados, tx('More than one street matches. Which building?', 'Mais de uma rua combina com o que você digitou. Qual é o prédio?'));
+    if (achados.length > 1) return escolher(achados, tx('More than one street matches. Which building?', 'Mais de uma rua combina com o que você digitou. Qual é o condomínio?'));
     /* a rua existe, o número não: os prédios com vendas mais perto do número digitado */
     const naRua = ruas[0].predios.slice().sort((a, b) => Math.abs(D.predios[a][1] - numero) - Math.abs(D.predios[b][1] - numero)).slice(0, 8);
     return escolher(naRua, tx(`No sales recorded at number ${numero} since ${mes(D.periodo[0].replace('-', ''))}. These are the buildings with sales closest to it on ${ruas[0].bonita}:`,
-      `Não há venda registrada no número ${numero} desde ${mes(D.periodo[0].replace('-', ''))}. Estes são os prédios com vendas mais perto dele, na ${ruas[0].bonita}:`));
+      `Não há venda registrada no número ${numero} desde ${mes(D.periodo[0].replace('-', ''))}. Estes são os condomínios com vendas mais perto dele, na ${ruas[0].bonita}:`));
   }
   /* sem número: os prédios da rua */
   const todos = ruas.filter(r => r.n === ruas[0].n).flatMap(r => r.predios);
   if (todos.length === 1) return mostrarPredio(todos[0]);
-  escolher(todos.slice(0, 40), tx('Type the number too, or pick the building:', 'Digite também o número ou escolha o prédio:'));
+  escolher(todos.slice(0, 40), tx('Type the number too, or pick the building:', 'Digite também o número ou escolha o condomínio:'));
 }
 
 function nadaAchado(q) {
-  const txt = encodeURIComponent(tx(`Hi Andrea, I searched for my building (${q}) on your site and found no sales. Could you look it up?`, `Olá, Andrea. Procurei o meu prédio (${q}) no site e não achei vendas. Você pode pesquisar?`));
+  const txt = encodeURIComponent(tx(`Hi Andrea, I searched for my building (${q}) on your site and found no sales. Could you look it up?`, `Olá, Andrea. Procurei o meu condomínio (${q}) no site e não achei vendas. Você pode pesquisar?`));
   saida.innerHTML = `<p class="predio-aviso">${tx(
     `We found no recorded sales for <b>${esc(q)}</b>. The search covers the bulletin neighborhoods (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena). Check the spelling, or <a href="https://wa.me/${WHATS}?text=${txt}">ask me to look it up</a>.`,
     `Não achamos vendas registradas para <b>${esc(q)}</b>. A busca cobre os bairros dos boletins (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena). Confira o nome da rua ou <a href="https://wa.me/${WHATS}?text=${txt}">peça a pesquisa para mim</a>.`)}</p>`;
@@ -218,7 +225,7 @@ function nadaAchado(q) {
 function rotuloPredio(k) {
   const p = D.predios[k];
   const n = p[6].reduce((s, pl) => s + pl[1].length, 0);
-  return { titulo: `${ruaBonita(D.ruas[p[0]])}, ${p[1]}`, sub: `${nomeBoletim(p[2])} · ${n} ${n === 1 ? tx('sale', 'venda') : tx('sales', 'vendas')}${p[5] ? ' · ' + tx('built', 'prédio de') + ' ' + p[5] : ''}` };
+  return { titulo: `${ruaBonita(D.ruas[p[0]])}, ${p[1]}`, sub: `${nomeBoletim(p[2])} · ${n} ${n === 1 ? tx('sale', 'venda') : tx('sales', 'vendas')}${p[5] ? ' · ' + tx('built', 'construído em') + ' ' + p[5] : ''}` };
 }
 
 function escolher(ks, frase) {
@@ -233,17 +240,28 @@ function escolher(ks, frase) {
 
 /* ---------------------------------------------------------------- "Neste prédio, eu sou" e o pedido do estudo */
 const PAPEIS = [
-  { v: 'mora', estudo: true, rotulo: tx('owner, living here', 'proprietário e moro'), frase: tx('I own a property in this building and live in it.', 'Tenho um imóvel neste prédio e moro nele.') },
-  { v: 'aluga', estudo: true, rotulo: tx('owner, renting it out', 'proprietário e alugo'), frase: tx('I own a property in this building and rent it out.', 'Tenho um imóvel alugado neste prédio.') },
-  { v: 'inquilino', rotulo: tx('tenant', 'inquilino'), frase: tx('I am a tenant in this building.', 'Sou inquilino neste prédio.') },
-  { v: 'comprar', estudo: true, rotulo: tx('looking to buy', 'pesquiso para comprar'), frase: tx('I am looking to buy in this building.', 'Pesquiso para comprar neste prédio.') },
+  { v: 'mora', estudo: true, rotulo: tx('owner, living here', 'proprietário e moro'), frase: tx('I own a property in this building and live in it.', 'Tenho um imóvel neste condomínio e moro nele.') },
+  { v: 'aluga', estudo: true, rotulo: tx('owner, renting it out', 'proprietário e alugo'), frase: tx('I own a property in this building and rent it out.', 'Tenho um imóvel alugado neste condomínio.') },
+  { v: 'carteira', estudo: true, rotulo: tx('I own this and other properties', 'tenho este e outros imóveis'), frase: tx('I own a property in this building and others elsewhere.', 'Tenho um imóvel neste condomínio e outros imóveis.') },
+  { v: 'vender', estudo: true, rotulo: tx('I want to sell', 'quero vender'), frase: tx('I want to sell my property in this building.', 'Quero vender o meu imóvel neste condomínio.') },
+  { v: 'inquilino', rotulo: tx('tenant', 'inquilino'), frase: tx('I am a tenant in this building.', 'Sou inquilino neste condomínio.') },
+  { v: 'comprar', estudo: true, rotulo: tx('looking to buy', 'pesquiso para comprar'), frase: tx('I am looking to buy in this building.', 'Pesquiso para comprar neste condomínio.') },
   { v: 'corretor', rotulo: tx('real estate broker', 'corretor de imóveis'), frase: '' },
 ];
 let papelAtual = '';
 function linkEstudo(endereco) {
   const p = PAPEIS.find(x => x.v === papelAtual);
-  const msg = tx(`Hi Andrea, I saw the sales of ${endereco} on your site. ${p && p.frase ? p.frase + ' ' : ''}I would like the study of my property holdings.`,
-    `Olá, Andrea. Vi as vendas do prédio da ${endereco} no site. ${p && p.frase ? p.frase + ' ' : ''}Quero o estudo do meu patrimônio.`);
+  const venda = p && p.v === 'vender', compra = p && p.v === 'comprar';
+  const pedido = venda ? tx('I would like to know how to position it for sale.', 'Quero saber como posicionar o imóvel para a venda.')
+    : compra ? tx('I would like help with the search.', 'Quero ajuda na busca.')
+    : tx('I would like the free reading of my property. I can send photos.', 'Quero a leitura gratuita do meu imóvel. Posso enviar fotos.');
+  const msg = tx(`Hi Andrea, I saw the sales of ${endereco} on your site. ${p && p.frase ? p.frase + ' ' : ''}${pedido}`,
+    `Olá, Andrea. Vi as vendas do condomínio da ${endereco} no site. ${p && p.frase ? p.frase + ' ' : ''}${pedido}`);
+  return `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+}
+function linkCompraVenda(endereco) {
+  const msg = tx(`Hi Andrea, I saw the sales of ${endereco} on your site and I would like to sell or buy with you.`,
+    `Olá, Andrea. Vi as vendas do condomínio da ${endereco} no site e quero vender ou comprar com você.`);
   return `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
 }
 function marcarPapel(v) {
@@ -254,6 +272,7 @@ function marcarPapel(v) {
 function ligarEstudo(endereco) {
   const botao = document.getElementById('estudo-btn');
   if (!botao) return;
+  const cv = document.getElementById('estudo-cv'); if (cv) { cv.href = linkCompraVenda(endereco); cv.addEventListener('click', () => matomo('Estudo', 'Compra e venda', papelAtual || 'sem resposta')); }
   const acertar = () => { botao.href = linkEstudo(endereco); };
   document.querySelectorAll('input[name="papel-estudo"]').forEach(i => i.addEventListener('change', () => { marcarPapel(i.value); acertar(); }));
   const sel = document.getElementById('alerta-papel');
@@ -265,7 +284,7 @@ function ligarEstudo(endereco) {
 /* ---------------------------------------------------------------- o prédio */
 function mostrarPredio(k) {
   const p = D.predios[k];
-  const [iRua, numero, bairro, lat, lng, ano, plantas] = p;
+  const [iRua, numero, bairro, lat, lng, ano, plantas, sub] = p;
   const nomeRua = ruaBonita(D.ruas[iRua]);
   const endereco = `${nomeRua}, ${numero}`;
   const vendas = plantas.flatMap(([, vs]) => vs);
@@ -275,7 +294,7 @@ function mostrarPredio(k) {
   const ano26 = validas.filter(v => v[0] >= String(D.periodo[1]).slice(0, 4) + '01').length;
 
   const html = [];
-  html.push(`<header class="predio-cab"><h2>${esc(endereco)}</h2><p class="predio-meta">${tx('Bulletin', 'Boletim')}: <a href="../${bairro}/">${esc(nomeBoletim(bairro))}</a>${ano ? ' · ' + tx('built in', 'prédio de') + ' ' + ano : ''} · ${esc(tipos)}</p></header>`);
+  html.push(`<header class="predio-cab"><h2>${esc(endereco)}</h2><p class="predio-meta">${tx('Bulletin', 'Boletim')}: <a href="../${bairro}/">${esc(nomeBoletim(bairro))}</a>${ano ? ' · ' + tx('built in', 'construído em') + ' ' + ano : ''} · ${esc(tipos)}</p></header>`);
   html.push(`<ul class="predio-kpis">
     <li><b>${validas.length}</b><span>${tx('sales since', 'vendas desde')} ${mes(D.periodo[0].replace('-', ''))}</span></li>
     <li><b>${ano26}</b><span>${tx('in', 'em')} ${String(D.periodo[1]).slice(0, 4)}</span></li>
@@ -284,43 +303,39 @@ function mostrarPredio(k) {
   </ul>`);
 
   const blocos = plantas.map(([area, vs], i) => blocoPlanta(area, vs, i));
+  html.push(`<p class="predio-area-nota">${tx('Areas are the ones on the ITBI record: the built area on the property tax roll, with a share of the common areas. The private area of the apartment is usually smaller.', 'As áreas são as da guia de ITBI: a área construída do IPTU, com parte das áreas comuns. A área privativa do apartamento costuma ser menor.')}</p>`);
+  html.push('<div class="predio-grade"><div class="predio-plantas">');
   html.push(...blocos.slice(0, 4));
   if (blocos.length > 4) html.push(`<details class="outras"><summary>${tx('Other floor plans', 'Outras plantas')} (${blocos.length - 4})</summary>${blocos.slice(4).join('')}</details>`);
-
-  html.push(`<section class="estudo" aria-labelledby="t-estudo">
+  html.push(`<section class="estudo" id="estudo" aria-labelledby="t-estudo">
     <p class="estudo-olho">${tx('From data to study', 'Do dado ao estudo')}</p>
-    <h3 id="t-estudo">${tx('The study of your property holdings starts with this data', 'O estudo do seu patrimônio começa por estes dados')}</h3>
-    <div class="estudo-cols">
-      <div class="estudo-col">
-        <h4>${tx('On this site', 'Neste site')} <small>${tx('open, no sign-up', 'aberto, sem cadastro')}</small></h4>
-        <ul>
-          <li>${tx('Recorded sales of the building, plan by plan', 'Vendas registradas do prédio, planta por planta')}</li>
-          <li>${tx('Price range of each floor plan', 'Faixa de preço de cada planta')}</li>
-          <li>${tx('New developments within 1 km', 'Lançamentos a até 1 km')}</li>
-          <li>${tx('Alert when a new sale is recorded', 'Aviso de venda nova no prédio')}</li>
-        </ul>
-      </div>
-      <div class="estudo-col estudo-col--andrea">
-        <h4>${tx('In the study', 'No estudo')} <small>${tx('prepared by me, Andrea Longobardi', 'feito por mim, Andrea Longobardi')}</small></h4>
-        <ul>
-          <li>${tx('Technical reading of your property: floor, view, renovation, parking and condition', 'Leitura técnica do seu imóvel: andar, vista, reforma, vaga e conservação')}</li>
-          <li>${tx('Where it sits in the range of the building and against the new developments nearby', 'Posição dele na faixa do prédio e diante dos lançamentos próximos')}</li>
-          <li>${tx('The rent it can earn and what it costs to keep', 'Aluguel possível e custo de manter o imóvel')}</li>
-          <li>${tx('An overall picture to decide: keep, rent out, sell or buy', 'Panorama para decidir: manter, alugar, vender ou comprar')}</li>
-        </ul>
-      </div>
+    <h3 id="t-estudo">${tx('Where does your property sit in this range?', 'Onde o seu imóvel fica nessa faixa?')}</h3>
+    <div class="estudo-leitura">
+      <h4>${tx('In the free reading', 'Na leitura gratuita')} <small>${tx('30 minutes, online', '30 minutos, on-line')}</small></h4>
+      <ul>
+        <li>${tx('Online interview about the property, with the photos you send', 'Entrevista on-line sobre o imóvel, com as fotos que você enviar')}</li>
+        <li>${tx('Technical reading: floor, view, renovation, parking and condition', 'Leitura técnica: andar, vista, reforma, vaga e conservação')}</li>
+        <li>${tx('Within 24 hours, one written page on where the property sits in the neighbourhood and in the building', 'Em até 24 horas, uma página escrita com a posição do imóvel no bairro e no condomínio')}</li>
+      </ul>
     </div>
     <fieldset class="papel">
-      <legend>${tx('In this building, I am', 'Neste prédio, eu sou')}</legend>
+      <legend>${tx('In this building, I am', 'Neste condomínio, eu sou')}</legend>
       ${PAPEIS.filter(p => p.estudo).map(p => `<label><input type="radio" name="papel-estudo" value="${p.v}"><span>${p.rotulo}</span></label>`).join('')}
     </fieldset>
-    <a class="estudo-btn" id="estudo-btn" data-medir="estudo" href="#">${tx('Ask for the study', 'Pedir o estudo')}</a>
-    <p class="estudo-nota">${tx('In the message, say how many properties you have and what you intend to do: keep, rent out, sell or buy.', 'Na mensagem, diga quantos imóveis tem e o que pretende: manter, alugar, vender ou comprar.')}</p>
+    <div class="estudo-botoes">
+      <a class="estudo-btn" id="estudo-btn" data-medir="leitura" href="#">${tx('Free reading of my property', 'Leitura gratuita do meu imóvel')}</a>
+      <a class="estudo-btn estudo-btn--2" id="estudo-cv" data-medir="compra-venda" href="#">${tx('Sell or buy with Andrea', 'Vender ou comprar com Andrea')}</a>
+    </div>
+    <p class="estudo-nota">${tx('The full study, with a visit to the property, is paid and is ready within 48 hours of the visit. If you sell, buy or rent with me, the valuation has no cost.', 'O estudo completo, com visita ao imóvel, é pago e fica pronto em até 48 horas depois da visita. Para quem vende, compra ou aluga comigo, a avaliação não tem custo.')} <a href="#estudo-como">${tx('How it works', 'Como funciona')}</a></p>
   </section>`);
+  html.push('</div><aside class="regiao" id="regiao" aria-labelledby="t-regiao" hidden></aside></div>');
   html.push(`<section class="perto" id="perto" hidden></section>`);
   saida.innerHTML = html.join('');
+  const fim = document.getElementById('predio-fim');           /* lançamentos no fim, depois do aviso de venda nova */
+  if (fim) { const dentro = fim.querySelector('.predio-in'); dentro.replaceChildren(document.getElementById('perto')); }
   desenharFaixas();
-  lancamentosPerto(lat, lng);
+  mostrarRegiao(bairro, sub);
+  lancamentosPerto(lat, lng, endereco, plantas[0][0]);
   ligarEstudo(endereco);
   medir('Search', { content_category: bairro });   /* só o bairro do boletim; o endereço não sai do site */
 
@@ -403,18 +418,139 @@ function desenharFaixas() {
 let redim = 0;
 addEventListener('resize', () => { clearTimeout(redim); redim = setTimeout(desenharFaixas, 150); });
 
+/* ---------------------------------------------------------------- a região do condomínio (21/12/2026)
+   Ao lado das vendas: liquidez e valorização da microrregião do boletim (os mesmos números do boletim,
+   dados/regioes.json) e o aluguel da cidade em 5 anos (FipeZap). A Fipe não publica série por bairro;
+   quando o bairro aparece no informe do mês, entra o valor dele. */
+let REGIOES = null;
+const pedirRegioes = () => REGIOES || (REGIOES = Promise.all([URL_REGIOES, URL_ALUGUEIS, URL_ALUGUEL_BAIRROS]
+  .map(u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null))));
+const BAIRRO_FIPE = { 'vilanovaconceicao/moema': 'Moema', 'itaimbibi/itaim': 'Itaim Bibi', 'pinheiros/pinheiros': 'Pinheiros' };
+const sinal = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(v), Math.abs(v) < 10 ? 1 : 0)}%`;
+const m2 = v => `R$ ${num(v)}/m²`;
+const mesIso = d => mes(d.slice(0, 4) + d.slice(5, 7));
+
+/* barras por ano (liquidez): o último ano, incompleto, vai hachurado */
+function svgBarras(serie, parcial) {
+  const W = 320, H = 128, base = 104, topo = 22, n = serie.length, gap = 10, bw = (W - gap * (n - 1)) / n;
+  const mx = Math.max(...serie.map(r => r[1])) || 1;
+  const out = [`<svg class="rg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tx('Apartment sales per year', 'Vendas de apartamentos por ano'))}: ${serie.map(r => `${r[0]} ${r[1]}`).join(', ')}">`,
+    `<defs><pattern id="rg-hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#B9C2D3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#3E495F" stroke-width="2.4"/></pattern></defs>`];
+  serie.forEach(([ano, v], i) => {
+    const h = (base - topo) * v / mx, x = i * (bw + gap), ult = i === n - 1 && parcial;
+    out.push(`<rect class="rg-barra" x="${x}" y="${base - h}" width="${bw}" height="${h}" fill="${ult ? 'url(#rg-hach)' : '#3E495F'}"><title>${ano}: ${num(v)}</title></rect>`);
+    out.push(`<text class="rg-val" x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle">${num(v)}</text>`);
+    out.push(`<text class="rg-eixo" x="${x + bw / 2}" y="${base + 16}" text-anchor="middle">${ult ? parcial : ano}</text>`);
+  });
+  out.push(`<line class="rg-base" x1="0" x2="${W}" y1="${base}" y2="${base}"/></svg>`);
+  return out.join('');
+}
+
+/* linha (valorização por ano ou aluguel por mês), com o primeiro e o último valor escritos */
+function svgLinha(pontos, rotX, rotY, aria, marcasX) {
+  const W = 320, H = 128, esq = 6, dir = 6, topo = 24, base = 100;
+  const ys = pontos.map(p => p[1]);
+  let lo = Math.min(...ys), hi = Math.max(...ys); const folga = (hi - lo) * 0.12 || hi * 0.05; lo -= folga; hi += folga;
+  const x = i => esq + (W - esq - dir) * i / (pontos.length - 1), y = v => base - (base - topo) * (v - lo) / (hi - lo);
+  const d = pontos.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+  const area = `${d}L${x(pontos.length - 1).toFixed(1)},${base}L${x(0).toFixed(1)},${base}Z`;
+  const ult = pontos.length - 1;
+  const out = [`<svg class="rg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`,
+    `<path class="rg-area" d="${area}"/><path class="rg-linha" d="${d}"/>`,
+    `<line class="rg-base" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`,
+    `<circle class="rg-ponto" cx="${x(0)}" cy="${y(pontos[0][1])}" r="4"/><circle class="rg-ponto rg-ponto--fim" cx="${x(ult)}" cy="${y(pontos[ult][1])}" r="5"/>`,
+    `<text class="rg-val" x="${x(0)}" y="${y(pontos[0][1]) - 10}" text-anchor="start">${rotY(pontos[0][1])}</text>`,
+    `<text class="rg-val rg-val--forte" x="${x(ult)}" y="${y(pontos[ult][1]) - 10}" text-anchor="end">${rotY(pontos[ult][1])}</text>`];
+  (marcasX || pontos.map((p, i) => [i, rotX(p[0], i)])).forEach(([i, t], k, arr) => {
+    const anc = k === 0 ? 'start' : k === arr.length - 1 ? 'end' : 'middle';
+    out.push(`<text class="rg-eixo" x="${x(i)}" y="${base + 16}" text-anchor="${anc}">${t}</text>`);
+  });
+  out.push('</svg>');
+  return out.join('');
+}
+
+async function mostrarRegiao(bol, sub) {
+  const caixa = document.getElementById('regiao');
+  const [R, A, AB] = await pedirRegioes();
+  if (!caixa || !R || !R.boletins || !R.boletins[bol]) return;
+  const B = R.boletins[bol], S = (sub && B.subs[sub]) || B.todos, L = PT ? 'pt' : 'en';
+  const fimAno = Math.floor(B.periodo[1] / 100), mUlt = B.meses_ultimo_ano;
+  const parcial = mUlt < 12 ? `${MESES[0]}–${MESES[mUlt - 1]}` : '';
+  const anoIni = Math.floor(B.periodo[0] / 100);
+
+  /* liquidez */
+  const k = S.kpi;
+  const liq = `<article class="rg">
+    <h4>${tx('Liquidity', 'Liquidez')}</h4>
+    <p class="rg-def">${tx('How many apartments change hands here each year. More sales, an easier sale and a clearer price.', 'Quantos apartamentos são vendidos aqui por ano. Mais vendas, venda mais fácil e preço mais claro.')}</p>
+    <p class="rg-dado"><b>${num(k.n)}</b> ${tx('apartment sales in the last 12 months', 'vendas de apartamentos nos últimos 12 meses')}${k.n_var != null ? ` · <span class="${k.n_var >= 0 ? 'rg-sobe' : 'rg-desce'}">${sinal(k.n_var)}</span> ${tx('on the 12 months before', 'sobre os 12 meses anteriores')}` : ''}</p>
+    ${svgBarras(S.serie, parcial)}
+  </article>`;
+
+  /* valorização */
+  const V = S.valorizacao_da_regiao ? B.todos : S;
+  const sv = V.serie.filter(r => r[2]);
+  const v0 = sv[0], v1 = sv[sv.length - 1], varV = (v1[2] / v0[2] - 1) * 100;
+  const ns = S.serie.filter(r => r[0] < fimAno).map(r => r[1]);
+  const notaV = S.valorizacao_da_regiao
+    ? tx(`Few sales a year in this micro-area (${Math.min(...ns)} to ${Math.max(...ns)}): the trend shown is the whole bulletin area's, ${B.todos.nome.en}.`,
+      `Poucas vendas por ano nesta microrregião (de ${Math.min(...ns)} a ${Math.max(...ns)}): a valorização mostrada é a da região toda do boletim ${B.nome}.`)
+    : (S.obs ? S.obs[L] : '');
+  const val = `<article class="rg">
+    <h4>${tx('Price trend', 'Valorização')}</h4>
+    <p class="rg-def">${tx('Median price per m² of the apartments sold each year (estimated private area).', 'Mediana do m² dos apartamentos vendidos em cada ano (área privativa estimada).')}</p>
+    <p class="rg-dado"><b class="${varV >= 0 ? 'rg-sobe' : 'rg-desce'}">${sinal(varV)}</b> ${tx(`from ${v0[0]} to ${v1[0]}${parcial ? ' (' + parcial + ')' : ''}, before inflation`, `de ${v0[0]} a ${v1[0]}${parcial ? ' (' + parcial + ')' : ''}, sem descontar a inflação`)} · ${m2(v1[2])}</p>
+    ${svgLinha(sv.map(r => [r[0], r[2]]), (a, i) => (i === sv.length - 1 && parcial ? `${a}*` : a), v => `R$ ${num(v / 1000, 1)} ${tx('k', 'mil')}`, tx('Price per m² per year', 'm² por ano'))}
+    ${notaV ? `<p class="rg-nota">${esc(notaV)}</p>` : ''}
+  </article>`;
+
+  /* aluguel */
+  let alu = '';
+  const sa = A && A.series && (A.series.aluguelSp5a || A.series.aluguelSp), sr = A && A.series && (A.series.rentabilidadeSp5a || A.series.rentabilidadeSp);
+  if (sa && sa.historico && sa.historico.length > 12) {
+    const h = sa.historico, a0 = h[0], a1 = h[h.length - 1], varA = (a1[1] / a0[1] - 1) * 100;
+    const r1 = sr && sr.ultimo, r0 = sr && sr.historico && sr.historico[0];
+    const marcas = []; h.forEach((p, i) => { if (p[0].slice(5, 7) === '01') marcas.push([i, p[0].slice(0, 4)]); });
+    const fb = BAIRRO_FIPE[`${bol}/${sub}`], bf = fb && AB && (AB.bairros || []).find(b => b.nome === fb);
+    const notaA = tx('Average for the city of São Paulo: Fipe does not publish a series by neighborhood.', 'Média da cidade de São Paulo: a Fipe não publica a série por bairro.')
+      + (bf ? ' ' + tx(`In ${mesIso(AB.mes + '-01')}, ${fb}: R$ ${num(bf.valor, 2)}/m² a month (${sinal(bf.var12m)} in 12 months).`, `Em ${mesIso(AB.mes + '-01')}, ${fb}: R$ ${num(bf.valor, 2)}/m² por mês (${sinal(bf.var12m)} em 12 meses).`) : '');
+    alu = `<article class="rg">
+      <h4>${tx('Rent', 'Aluguel')}</h4>
+      <p class="rg-def">${tx('Asking rent per m² per month, and the gross yield: a year of rent over the sale price.', 'Aluguel pedido por m² ao mês e o rendimento bruto: um ano de aluguel sobre o preço de venda.')}</p>
+      <p class="rg-dado"><b>R$ ${num(a1[1], 2)}</b>/m² ${tx('a month', 'por mês')} · <span class="rg-sobe">${sinal(varA)}</span> ${tx('in 5 years', 'em 5 anos')}${r1 ? ` · ${tx('yields', 'rende')} <b>${num(r1.valor, 1)}%</b> ${tx('a year, gross', 'ao ano, bruto')}${r0 ? ` (${num(r0[1], 1)}% ${tx('in', 'em')} ${mesIso(r0[0])})` : ''}` : ''}</p>
+      ${svgLinha(h, () => '', v => `R$ ${num(v, 2)}`, tx('Average rent per m² in São Paulo, monthly', 'Aluguel médio por m² em São Paulo, mês a mês'), marcas)}
+      <p class="rg-nota">${esc(notaA)}</p>
+    </article>`;
+  }
+
+  caixa.innerHTML = `<p class="regiao-olho">${tx('The area around the building', 'A região do condomínio')}</p>
+    <h3 id="t-regiao">${esc(S.nome[L])}</h3>
+    <p class="regiao-meta">${tx('Micro-area of the', 'Microrregião do boletim')} <a href="../${bol}/">${esc(tx(B.nome + ' bulletin', B.nome))}</a> · ${tx('ITBI records', 'guias de ITBI')} ${anoIni}–${mes(String(B.periodo[1]))}</p>
+    ${liq}${val}${alu}
+    <p class="rg-fonte">${tx('Sales and m²: São Paulo City ITBI records, the same figures as the bulletin; m² over the estimated private area.', 'Vendas e m²: guias de ITBI da Prefeitura de São Paulo, os mesmos números do boletim; m² pela área privativa estimada.')}${parcial ? ' ' + tx(`*${fimAno}: ${parcial}.`, `*${fimAno}: ${parcial}.`) : ''} ${tx('Rent: FipeZap Residential Rent Index (Fipe).', 'Aluguel: Índice FipeZap de Locação Residencial (Fipe).')}</p>`;
+  caixa.hidden = false;
+}
+
 /* ---------------------------------------------------------------- lançamentos perto (radar) */
 const FASES = { 1: { pt: 'Fase 1 · alvará', en: 'Phase 1 · permit', cor: '#7086B8' }, 2: { pt: 'Lançamento', en: 'Launch', cor: '#C9843F' }, 3: { pt: 'Entrega', en: 'Handover', cor: '#A2516F' } };
-async function lancamentosPerto(lat, lng) {
+/* área privativa de um lançamento ("144 a 284 m²", "30 a 40 m²"): o maior número; null se não houver */
+const areaMaxLanc = e => { const t = (e.projeto && (e.projeto.area_privativa || e.projeto.tipologias)) || ''; const ns = [...String(t).matchAll(/(\d{2,4})(?=[^\d]*m²)|(\d{2,4})\s*(?:a|-|–)\s*(\d{2,4})\s*m²/g)].flatMap(m => m.slice(1).filter(Boolean).map(Number)); return ns.length ? Math.max(...ns) : null; };
+async function lancamentosPerto(lat, lng, endereco, areaGuia) {
   const j = await pedirRadar();
   const caixa = document.getElementById('perto');
   if (!j || !caixa) return;
+  /* porte parecido: a área privativa do lançamento chega a 60% da privativa estimada da planta mais vendida (área da guia ÷ 1,8) */
+  const minimo = areaGuia ? areaGuia / 1.8 * .6 : 0;
   const perto = (j.empreendimentos || []).filter(e => e.status === 'aprovado' && e.lat && e.lng)
-    .map(e => ({ e, d: distancia(lat, lng, e.lat, e.lng) })).filter(x => x.d <= 1000).sort((a, b) => a.d - b.d).slice(0, 6);
+    .map(e => ({ e, d: distancia(lat, lng, e.lat, e.lng), a: areaMaxLanc(e) })).filter(x => x.d <= 1000 && x.a != null && x.a >= minimo).sort((a, b) => a.d - b.d).slice(0, 6);
   if (!perto.length) return;
   const radar = '../radar/';   /* em /en/predio/ vira /en/radar/ */
-  caixa.innerHTML = `<h3>${tx('New developments within 1 km', 'Lançamentos a até 1 km')}</h3><p>${tx('From the new developments radar: what will compete with resale apartments here.', 'Do radar de lançamentos: o que vai disputar o comprador com os apartamentos prontos daqui.')}</p>
-    <ul>${perto.map(({ e, d }) => { const f = FASES[e.fase] || FASES[1]; return `<li><a href="${radar}#${encodeURIComponent(e.id)}" style="--fase:${f.cor}"><b>${esc(e.titulo || e.endereco?.logradouro || '')}</b><small>${f[PT ? 'pt' : 'en']} · ${num(Math.round(d / 10) * 10)} m${e.projeto && e.projeto.tipologias ? ' · ' + esc(e.projeto.tipologias) : ''}</small></a></li>`; }).join('')}</ul>`;
+  caixa.innerHTML = `<h3>${tx('New developments within 1 km, of a similar size', 'Lançamentos a até 1 km, de porte parecido')}</h3><p>${tx('From the new developments radar: units of a size close to the ones in this building, competing for the same buyer.', 'Do radar de lançamentos: unidades de tamanho próximo às deste condomínio, que disputam o mesmo comprador.')}</p>
+    <ul>${perto.map(({ e, d }) => {
+      const f = FASES[e.fase] || FASES[1], nome = e.titulo || e.endereco?.logradouro || '';
+      const msg = tx(`Hi Andrea, I saw the new development ${nome} near ${endereco} on your site and would like to know more.`, `Olá, Andrea. Vi o lançamento ${nome}, perto da ${endereco}, no site e quero conhecer.`);
+      return `<li style="--fase:${f.cor}"><a href="${radar}#${encodeURIComponent(e.id)}"><b>${esc(nome)}</b><small>${f[PT ? 'pt' : 'en']} · ${num(Math.round(d / 10) * 10)} m${e.projeto && e.projeto.tipologias ? ' · ' + esc(e.projeto.tipologias) : ''}</small></a><a class="perto-whats" data-medir="lancamento" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}">${tx('I want to know it', 'Quero conhecer')}</a></li>`;
+    }).join('')}</ul>`;
   caixa.hidden = false;
 }
 
@@ -432,13 +568,13 @@ fa.addEventListener('submit', async ev => {
   const botao = fa.querySelector('button'); botao.disabled = true;
   try {
     const r = await fetch(URL_ALERTA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      predio: fa.predio.value, bairro: fa.bairro.value, nome: fa.nome.value.trim(), contato, papel: fa.papel.value, proprietario: ['mora', 'aluga'].includes(fa.papel.value), consentimento: true,
+      predio: fa.predio.value, bairro: fa.bairro.value, nome: fa.nome.value.trim(), contato, papel: fa.papel.value, proprietario: ['mora', 'aluga', 'carteira', 'vender'].includes(fa.papel.value), consentimento: true,
       idioma: PT ? 'pt' : 'en', site: fa.site.value, endereco: document.querySelector('[data-alerta-predio]').textContent,
     }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.erro || r.status);
     ret.className = 'alerta-retorno ok';
-    ret.textContent = tx('Done. You will get a message whenever a new sale is recorded in this building.', 'Pronto. Você recebe uma mensagem sempre que houver venda nova registrada neste prédio.');
+    ret.textContent = tx('Done. You will get a message whenever a new sale is recorded in this building.', 'Pronto. Você recebe uma mensagem sempre que houver venda nova registrada neste condomínio.');
     medir('Lead', { content_name: 'aviso-predio', content_category: fa.bairro.value });   /* sem nome nem contato */
     const predioAviso = fa.predio.value, bairroAviso = fa.bairro.value;
     fa.reset(); fa.predio.value = predioAviso; fa.bairro.value = bairroAviso; marcarPapel(papelAtual);

@@ -1,4 +1,4 @@
-# Seu prédio · busca das vendas por prédio (20/12/2026)
+# Seu condomínio · busca das vendas por condomínio (20/12/2026; região do condomínio desde 21/12/2026)
 
 Página: `realestate/predio/` (português) e `realestate/en/predio/` (inglês). As duas usam
 `assets/js/predio.js` e `assets/css/predio.css`, com os textos nas duas línguas dentro do JS.
@@ -35,3 +35,22 @@ Os avisos são mandados pela Andrea; o script não envia nada.
 
 A página lê `realestate/radar/empreendimentos.json` (gerado pelo radar, só no servidor, fora do git)
 e lista os empreendimentos a até 1 km do prédio buscado, com a fase de cada um.
+
+## Região do condomínio (21/12/2026)
+
+Ao lado das vendas, a página mostra a microrregião do boletim em que o condomínio fica (Brooklin
+Paulista e Novo, Lado Berrini, Chácara Santo Antônio, Panorama e Real Parque etc.) com:
+
+- liquidez: vendas de apartamentos por ano, de 2021 até o último mês da base, e as dos últimos 12 meses;
+- valorização: mediana do m² pela área privativa estimada, ano a ano (com menos de 40 vendas em algum
+  ano, a página mostra a da região toda do boletim e avisa);
+- aluguel: FipeZap da cidade de São Paulo nos últimos 5 anos (`aluguelSp5a` e `rentabilidadeSp5a` em
+  `dados/dados-alugueis.json`, gravados por `scripts/buscar-alugueis.js`) e, quando a Fipe publica o
+  bairro no informe do mês (Pinheiros, Itaim Bibi, Moema), o valor dele.
+
+A subárea de cada condomínio vai no índice (`predios.json`, 8º campo), calculada por `gerar-indice.py`
+a partir do mapa de cada boletim. Os números de liquidez e valorização vêm dos próprios boletins:
+
+    python3 scripts/predios/gerar-regioes.py
+
+Rode os dois scripts sempre que os boletins forem atualizados.

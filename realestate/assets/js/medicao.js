@@ -29,13 +29,13 @@
   var EN = /^en/i.test(document.documentElement.lang || '');
   var PRIV = EN ? '/en/privacidade/' : '/privacidade/';
   var T = EN ? {
-    titulo: 'Advertising cookies',
-    texto: 'This site counts visits without cookies. If you accept, it uses Meta (Facebook and Instagram) cookies to measure and show Andrea Longobardi\u2019s ads. The address you search is not sent to Meta.',
-    sim: 'Accept', nao: 'Decline', mais: 'Privacy and cookies', rotulo: 'Cookie choice'
+    titulo: 'Advertising cookies.',
+    texto: 'With your consent, the site uses Meta cookies to measure and show Andrea Longobardi\u2019s ads. The address you search is not sent to Meta.',
+    sim: 'Accept', nao: 'Decline', mais: 'Privacy', rotulo: 'Cookie choice'
   } : {
-    titulo: 'Cookies de publicidade',
-    texto: 'Este site conta as visitas sem cookies. Com o seu aceite, usa cookies da Meta (Facebook e Instagram) para medir e mostrar anúncios de Andrea Longobardi. O endereço que você pesquisa não é enviado à Meta.',
-    sim: 'Aceitar', nao: 'Recusar', mais: 'Privacidade e cookies', rotulo: 'Escolha de cookies'
+    titulo: 'Cookies de publicidade.',
+    texto: 'Com o seu aceite, o site usa cookies da Meta para medir e mostrar os anúncios de Andrea Longobardi. O endereço pesquisado não vai para a Meta.',
+    sim: 'Aceitar', nao: 'Recusar', mais: 'Privacidade', rotulo: 'Escolha de cookies'
   };
 
   /* ---------------------------------------------------------------- escolha guardada */
@@ -103,22 +103,24 @@
   function estilo() {
     if (document.getElementById('ll-cookies-css')) return;
     var s = document.createElement('style'); s.id = 'll-cookies-css';
+    /* faixa baixa (21/12/2026): não cobre o botão da busca; a página ganha folga embaixo enquanto ela está aberta */
     s.textContent =
-      '.ll-cookies{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#3E495F;color:#FBFCF8;border-top:3px solid #DCC792;box-shadow:0 -8px 24px rgba(20,24,33,.28);font:15px/1.55 "Open Sans","Segoe UI",Arial,sans-serif}' +
-      '.ll-cookies-in{max-width:1100px;margin:0 auto;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center}' +
-      '.ll-cookies b{display:block;font-family:"Libertinus Sans","Segoe UI",Arial,sans-serif;font-weight:400;font-size:19px;color:#DCC792;margin-bottom:2px}' +
-      '.ll-cookies p{margin:0;font-size:14px;line-height:1.5;color:#FBFCF8}' +
-      '.ll-cookies a{color:#DCC792;text-decoration:underline;text-underline-offset:3px}' +
-      '.ll-cookies-btns{display:flex;gap:10px}' +
-      '.ll-cookies button{min-height:46px;min-width:120px;padding:0 18px;border:1px solid #DCC792;cursor:pointer;font:700 15px "PT Sans Narrow","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase}' +
+      '.ll-cookies{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#3E495F;color:#FBFCF8;border-top:2px solid #DCC792;box-shadow:0 -6px 18px rgba(20,24,33,.24);font:14px/1.45 "Open Sans","Segoe UI",Arial,sans-serif}' +
+      '.ll-cookies-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px 24px}' +
+      '.ll-cookies p{flex:1 1 auto;margin:0;font-size:13.5px;line-height:1.45;color:#FBFCF8}' +
+      '.ll-cookies b{font-weight:700;color:#DCC792}' +
+      '.ll-cookies a{color:#DCC792;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}' +
+      '.ll-cookies-btns{flex:none;display:flex;gap:8px}' +
+      '.ll-cookies button{min-height:40px;min-width:96px;padding:0 14px;border:1px solid #DCC792;cursor:pointer;font:700 14px "PT Sans Narrow","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
       '.ll-cookies button[data-v="sim"]{background:#DCC792;color:#3E495F}' +
-      '.ll-cookies button[data-v="nao"]{background:#FBFCF8;color:#3E495F}' +
+      '.ll-cookies button[data-v="nao"]{background:transparent;color:#FBFCF8}' +
       '.ll-cookies button:focus-visible{outline:2px solid #FBFCF8;outline-offset:2px}' +
       '.ll-priv{display:inline-block;margin-top:10px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:inherit}' +
-      '@media (max-width:720px){.ll-cookies-in{grid-template-columns:1fr;padding:12px 16px 14px;gap:10px}.ll-cookies b{font-size:17px}.ll-cookies p{font-size:13.5px;line-height:1.45}.ll-cookies-btns button{flex:1;min-height:44px}}';
+      '@media (max-width:720px){.ll-cookies-in{flex-wrap:wrap;padding:8px 14px 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:12.5px;line-height:1.4}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:40px}}';
     document.head.appendChild(s);
   }
-  function fechar() { if (caixa) { caixa.remove(); caixa = null; } }
+  function folga(px) { try { document.body.style.paddingBottom = px ? px + 'px' : ''; } catch (e) {} }
+  function fechar() { if (caixa) { caixa.remove(); caixa = null; folga(0); } }
   function escolher(v) {
     var antes = ler();
     gravar(v); fechar();
@@ -135,10 +137,11 @@
     estilo();
     caixa = document.createElement('div');
     caixa.className = 'll-cookies'; caixa.setAttribute('role', 'region'); caixa.setAttribute('aria-label', T.rotulo);
-    caixa.innerHTML = '<div class="ll-cookies-in"><div><b>' + T.titulo + '</b><p>' + T.texto + ' <a href="' + PRIV + '">' + T.mais + '</a></p></div>' +
+    caixa.innerHTML = '<div class="ll-cookies-in"><p><b>' + T.titulo + '</b> ' + T.texto + ' <a href="' + PRIV + '">' + T.mais + '</a></p>' +
       '<div class="ll-cookies-btns"><button type="button" data-v="nao">' + T.nao + '</button><button type="button" data-v="sim">' + T.sim + '</button></div></div>';
     caixa.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-v]'); if (b) escolher(b.getAttribute('data-v')); });
     document.body.appendChild(caixa);
+    folga(caixa.offsetHeight);
   }
   window.llCookies = { abrir: abrir, estado: ler };
 

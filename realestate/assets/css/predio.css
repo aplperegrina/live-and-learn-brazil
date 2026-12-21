@@ -78,6 +78,36 @@
 .outras { margin-top: 22px; }
 .outras > summary { cursor: pointer; font-family: var(--fonte-menu); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; color: var(--amora); }
 
+/* as vendas do condomínio e, ao lado, a região (21/12/2026) */
+.predio-grade { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 0 28px; align-items: start; }
+.regiao { margin-top: 22px; padding: 18px 18px 14px; background: var(--branco); border: 1px solid var(--linha); border-top: 4px solid var(--ardosia); box-shadow: 0 10px 28px rgba(28, 31, 38, .08); }
+.regiao-olho { font-family: var(--fonte-menu); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--amora); }
+.regiao h3 { margin-top: 2px; font-size: 22px; line-height: 1.2; color: var(--ardosia); }
+.regiao-meta { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--texto-secundario); }
+.regiao-meta a { color: var(--amora); text-decoration: underline; text-underline-offset: 3px; }
+.rg { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.rg h4 { margin: 0; font-family: var(--fonte-menu); font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--ardosia); }
+.rg-def { margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--texto-secundario); }
+.rg-dado { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--grafite); }
+.rg-dado b { font-family: var(--fonte-titulo); font-weight: 400; font-size: 24px; line-height: 1; color: var(--ardosia); font-variant-numeric: tabular-nums; }
+.rg-sobe { color: #2F5D46; font-weight: 700; }
+.rg-desce { color: #A8505A; font-weight: 700; }
+b.rg-sobe, b.rg-desce { color: inherit; }
+.rg-dado b.rg-sobe { color: #2F5D46; }
+.rg-dado b.rg-desce { color: #A8505A; }
+.rg-svg { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
+.rg-barra { transition: opacity .2s ease; }
+.rg-val { font-family: var(--fonte-menu); font-size: 12.5px; fill: var(--grafite); font-variant-numeric: tabular-nums; }
+.rg-val--forte { font-weight: 700; fill: var(--ardosia); }
+.rg-eixo { font-family: var(--fonte-menu); font-size: 12px; letter-spacing: .04em; fill: var(--texto-secundario); }
+.rg-base { stroke: var(--linha); stroke-width: 1.5; }
+.rg-linha { fill: none; stroke: var(--ardosia); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.rg-area { fill: rgba(62, 73, 95, .10); }
+.rg-ponto { fill: var(--branco); stroke: var(--ardosia); stroke-width: 2; }
+.rg-ponto--fim { fill: var(--ardosia); }
+.rg-nota { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--texto-secundario); }
+.rg-fonte { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--linha); font-size: 11.5px; line-height: 1.45; color: var(--texto-secundario); }
+
 /* do dado ao estudo: o que o site mostra e o que o estudo acrescenta (20/12/2026; antes, "leitura técnica") */
 .estudo { margin-top: 28px; padding: 26px 26px 24px; background: var(--ardosia); color: var(--branco); }
 .estudo-olho { font-family: var(--fonte-menu); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--champagne); }
@@ -109,8 +139,11 @@
 .perto h3 { font-size: 20px; color: var(--ardosia); }
 .perto > p { margin-top: 4px; font-size: 14px; color: var(--texto-secundario); }
 .perto ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
-.perto a { display: grid; gap: 4px; height: 100%; padding: 12px 14px; background: var(--azul-gelo); border: 1px solid var(--linha); border-left: 4px solid var(--fase, var(--bronze)); color: var(--grafite); transition: border-color .2s ease; }
-.perto a:hover { border-color: var(--amora); border-left-color: var(--fase, var(--bronze)); }
+.perto li { display: grid; align-content: space-between; gap: 10px; padding: 12px 14px; background: var(--azul-gelo); border: 1px solid var(--linha); border-left: 4px solid var(--fase, var(--bronze)); transition: border-color .2s ease; }
+.perto li:hover { border-color: var(--amora); border-left-color: var(--fase, var(--bronze)); }
+.perto li > a:first-child { display: grid; gap: 4px; color: var(--grafite); }
+.perto-whats { justify-self: start; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--amora); color: var(--amora); font-family: var(--fonte-menu); font-weight: 700; font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; }
+.perto-whats:hover { background: var(--amora); color: var(--gelo); }
 .perto b { font-family: var(--fonte-titulo); font-weight: 400; font-size: 17px; line-height: 1.25; color: var(--ardosia); }
 .perto small { font-size: 12.5px; line-height: 1.45; color: var(--texto-secundario); }
 
@@ -136,6 +169,10 @@
 .alerta-retorno.ok { color: #2F5D46; font-weight: 600; }
 .alerta-retorno.erro { color: #A8505A; font-weight: 600; }
 
+@media (max-width: 980px) {
+  .predio-grade { grid-template-columns: 1fr; }
+  .regiao { position: static; }
+}
 @media (max-width: 860px) {
   .alerta-in { grid-template-columns: 1fr; }
   .estudo-cols { grid-template-columns: 1fr; }
@@ -147,4 +184,109 @@
   .estudo { padding: 22px 16px 20px; }
   .estudo h3 { font-size: 22px; }
   .estudo-btn { width: 100%; justify-content: center; }
+}
+
+/* assinatura abaixo do texto de abertura (21/12/2026, pedido do revisor: quem responde pelos dados) */
+.predio-assina { font-family: var(--fonte-menu); font-weight: 700; font-size: 13.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--champagne); }
+.predio-assina .sem-quebra { white-space: nowrap; }
+
+/* ==========================================================================
+   Topo novo (21/12/2026): logo, apresentação curta e atalhos em quadrados.
+   Substitui a linha de serviços e o cabeçalho com menu nesta página.
+   ========================================================================== */
+.topo { background: var(--gelo); border-bottom: 1px solid var(--linha); }
+.topo-in { display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap; max-width: var(--largura-max); margin: 0 auto; padding: 14px var(--margem); }
+.topo-logo { flex: none; margin-left: -8px; }
+.topo-logo img { display: block; height: 34px; width: auto; }
+.topo-quem { display: grid; gap: 1px; padding-left: 20px; border-left: 1px solid var(--champagne); line-height: 1.25; }
+.topo-quem b { font-family: var(--fonte-titulo); font-weight: 400; font-size: 19px; color: var(--ardosia); }
+.topo-quem > span { font-size: 13.5px; color: var(--texto-secundario); }
+.topo-idioma { margin-left: auto; }
+@media (max-width: 640px) {
+  .topo-in { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "logo idioma" "quem quem"; }
+  .topo-logo { grid-area: logo; } .topo-idioma { grid-area: idioma; } .topo-quem { grid-area: quem; }
+}
+
+.atalhos { background: var(--gelo); border-bottom: 1px solid var(--linha); }
+.atalhos-in { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: var(--largura-max); margin: 0 auto; padding: 12px var(--margem) 14px; }
+.atalho { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 92px; padding: 12px 8px; background: var(--azul-gelo); border: 1px solid var(--linha); color: var(--ardosia); text-align: center; transition: border-color .2s ease, background-color .2s ease, transform .2s ease; }
+.atalho svg { color: var(--amora); }
+.atalho span { font-family: var(--fonte-menu); font-weight: 700; font-size: 15px; line-height: 1.15; letter-spacing: .05em; text-transform: uppercase; }
+.atalho:hover { border-color: var(--amora); transform: translateY(-2px); }
+.atalho[aria-current] { border-color: var(--ardosia); box-shadow: inset 0 -3px 0 var(--champagne); }
+.atalho--whats { background: var(--ardosia); border-color: var(--ardosia); color: var(--gelo); }
+.atalho--whats svg { color: var(--champagne); }
+.atalho--whats:hover { background: var(--amora); border-color: var(--amora); }
+@media (prefers-reduced-motion: reduce) { .atalho, .atalho:hover { transition: none; transform: none; } }
+
+/* bairros com dados acima do campo */
+.busca-nota--topo { margin: 0 0 10px; }
+
+/* nota da área da guia, junto das plantas */
+.predio-area-nota { margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--texto-secundario); max-width: 80ch; }
+
+/* dois botões do estudo */
+.estudo-botoes { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.estudo-botoes .estudo-btn { margin-top: 18px; }
+.estudo-btn.estudo-btn--2 { background: transparent; color: var(--branco); box-shadow: inset 0 0 0 1px var(--champagne); }
+.estudo-btn.estudo-btn--2:hover { background: var(--champagne); color: var(--ardosia); }
+.estudo-nota a { color: var(--champagne-claro); text-decoration: underline; text-underline-offset: 3px; }
+
+/* lançamentos no fim, depois do aviso de venda nova */
+.predio-fim { background: var(--gelo); padding: 0 var(--margem); }
+.predio-fim .perto { margin: 0; padding: 34px 0 40px; }
+
+/* o estudo dentro da coluna das vendas: só a leitura gratuita, numa coluna */
+.estudo-leitura { margin-top: 16px; padding: 16px 18px; background: var(--gelo); color: var(--grafite); }
+.estudo-leitura h4 { display: grid; gap: 2px; font-family: var(--fonte-titulo); font-weight: 400; font-size: 19px; color: var(--ardosia); }
+.estudo-leitura h4 small { font-family: var(--fonte-menu); font-weight: 700; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--amora); }
+.estudo-leitura ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.5; }
+.estudo-leitura li::marker { color: var(--amora); }
+
+/* a faixa clara entre o funil e o fecho some: os dois são ardósia */
+.como + .fecho { margin-top: 0; }
+
+/* como eu trabalho: o funil do estudo */
+.como { padding: 44px var(--margem) 46px; background: var(--ardosia); color: var(--branco); scroll-margin-top: 16px; }
+.como h2 { margin-top: 4px; font-size: 28px; line-height: 1.2; color: var(--branco); max-width: 34ch; }
+.como-passos { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
+.como-passos li { display: grid; align-content: start; gap: 8px; padding: 16px 16px 18px; border: 1px solid var(--linha-champagne); background: rgba(255, 255, 255, .03); }
+.como-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 10px; }
+.como-cab b { font-family: var(--fonte-titulo); font-weight: 400; font-size: 18px; line-height: 1.25; color: var(--branco); }
+.como-passos li > p:last-child { font-size: 14px; line-height: 1.55; color: var(--texto-sobre-ardosia); }
+.como-preco { padding: 2px 8px; font-family: var(--fonte-menu); font-weight: 700; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; }
+.como-preco--gratis { background: var(--champagne-claro); color: var(--ardosia); }
+.como-preco--pago { background: var(--champagne); color: var(--ardosia); }
+.como-preco--comissao { box-shadow: inset 0 0 0 1px var(--champagne); color: var(--champagne-claro); }
+
+/* serviços para estrangeiros, no fim */
+.expat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 26px var(--margem); background: var(--azul-gelo); border-top: 1px solid var(--linha); }
+.expat h2 { font-size: 18px; color: var(--ardosia); }
+.expat p { flex: 1 1 280px; font-size: 14px; color: var(--texto-secundario); }
+.expat-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.expat-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--ardosia); color: var(--ardosia); font-family: var(--fonte-menu); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.expat-links a:hover { background: var(--ardosia); color: var(--gelo); }
+
+@media (max-width: 980px) {
+  .atalhos-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .como-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .topo-in { padding: 12px 16px; gap: 10px 16px; }
+  .topo-logo img { height: 28px; }
+  .topo-quem { padding-left: 14px; }
+  .topo-quem b { font-size: 17px; }
+  .topo-quem > span { font-size: 12.5px; }
+  .topo-idioma { margin-left: 0; }
+  /* no celular, uma linha só que corre para o lado: a busca continua à vista */
+  .atalhos-in { display: flex; gap: 8px; padding: 10px 16px 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .atalhos-in::-webkit-scrollbar { display: none; }
+  .atalho { flex: 0 0 96px; min-height: 74px; gap: 6px; padding: 10px 4px; scroll-snap-align: start; }
+  .atalho svg { width: 22px; height: 22px; }
+  .atalho span { font-size: 13px; letter-spacing: .03em; }
+  .como { padding: 32px var(--margem) 34px; }
+  .como h2 { font-size: 23px; }
+  .como-passos { grid-template-columns: 1fr; }
+  .estudo-botoes .estudo-btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+  .expat { padding: 22px 16px; }
 }
