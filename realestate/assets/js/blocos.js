@@ -11,16 +11,16 @@
    aluguel para o menor.
    ========================================================================== */
 
-import { tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261220a';
-import { ligarDica, nf } from './dica.js?v=20261220a';
+import { tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261221s';
+import { ligarDica, nf } from './dica.js?v=20261221s';
 
 const RAMPA = ['#B4CBE0', '#8FA9CE', '#7086B8', '#7A4F86', '#A8505A'];   /* nos três primeiros a letra é escura */
-import { MESES, tx } from './idioma.js?v=20261220a';
+import { tx } from './idioma.js?v=20261221s';
+import { htmlBairros } from './painel-html.js?v=20261221s';
 
 export function desenharBlocos(raiz, dados, card) {
-  const itens = [...dados.bairros].sort((a, b) => b.valor - a.valor);
-  const mes = `${MESES[+dados.mes.slice(5, 7) - 1]} ${dados.mes.slice(0, 4)}`;
-  const sinal = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
+  /* ordem, mês, média e tabela saem de painel-html.js, os mesmos que scripts/painel-estatico.mjs grava na página */
+  const { itens, mes, cidade, tabela: htmlTabela, sinal } = htmlBairros(dados);
 
   raiz.innerHTML = '';
   const caixa = document.createElement('div');
@@ -54,13 +54,10 @@ export function desenharBlocos(raiz, dados, card) {
   raiz.appendChild(caixa);
 
   /* textos do quadro que dependem do arquivo: mês da edição, média da cidade e a tabela para leitor de tela */
-  card.querySelectorAll('[data-mes]').forEach(e => { e.textContent = mes; });
-  card.querySelectorAll('[data-cidade]').forEach(e => { e.textContent = `R$ ${nf(dados.cidade, 2)}`; });
+  card.querySelectorAll('[data-mes]').forEach(e => { e.textContent = mes; if (e.tagName === 'TIME') e.dateTime = dados.mes; });
+  card.querySelectorAll('[data-cidade]').forEach(e => { e.textContent = cidade; });
   const tabela = card.querySelector('[data-tabela-propria]');
-  if (tabela) {
-    tabela.innerHTML = tx(`<caption>Asking rent by neighborhood, ${mes}</caption><thead><tr><th scope="col">Neighborhood</th><th scope="col">R$ per m² a month</th><th scope="col">Change in 12 months</th></tr></thead><tbody>`, `<caption>Aluguel pedido por bairro, ${mes}</caption><thead><tr><th scope="col">Bairro</th><th scope="col">R$ por m² ao mês</th><th scope="col">Variação em 12 meses</th></tr></thead><tbody>`) +
-      itens.map(i => `<tr><th scope="row">${i.nome}</th><td>${nf(i.valor, 1)}</td><td>${sinal(i.var12m)}</td></tr>`).join('') + '</tbody>';
-  }
+  if (tabela) tabela.innerHTML = htmlTabela;
 
   if (reduzMovimento) return;
   const d = tempo('--mov-bloco', 900), ease = curva('--curva', 'cubic-bezier(.33,0,.15,1)');

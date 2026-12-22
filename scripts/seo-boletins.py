@@ -12,7 +12,11 @@ marcados que ele mesmo troca a cada rodada:
 Página inicial (português na raiz, inglês em /en/): cabeçalho completo entre <!-- seo:inicio --> e
 <!-- seo:fim -->, com os textos de scripts/seo-boletins.json ("home").
 
-Na pasta realestate/: robots.txt. O sitemap.xml e o llms.txt saem de scripts/idiomas/gerar.mjs.
+Seu condomínio (predio/ e en/predio/, desde 21/12/2026): a linha do JSON-LD e a frase da cobertura, com o
+período de realestate/dados/predios.json (textos em scripts/seo-boletins.json, "predio").
+
+Na pasta realestate/: robots.txt. O sitemap.xml e o llms.txt saem de scripts/idiomas/gerar.mjs; daqui só sai o
+lastmod da home e do Seu condomínio (/, /en/, /predio/, /en/predio/), igual ao dateModified do JSON-LD.
 
     python3 scripts/seo-boletins.py
 
@@ -82,11 +86,32 @@ def tx(o):
 
 
 # ---------- dados estruturados ----------
-def pessoa():
-    return {
-        '@type': 'Person', '@id': BASE + '/#andrea', 'name': P['nome'], 'jobTitle': P['cargo'],
-        'description': P['bio'], 'image': BASE + P['foto'], 'telephone': P['telefone'], 'email': P['email'],
-        'url': BASE + '/', 'knowsLanguage': P['idiomas'],
+# Pessoa, corretora e site saem daqui para a home e para o Seu condomínio, nas duas línguas (21/12/2026).
+# identifier, alumniOf e sameAs repetem o que os boletins já publicam no mesmo @id. Em inglês, cargo, nome da
+# corretora e biografia são os de /en/brooklin/ (biografia: scripts/idiomas/en/comum.json, agente.bio).
+# Vínculo com a imobiliária (worksFor/employee), bairros atendidos (areaServed) e a descrição da corretora
+# ficam como estavam até a decisão dela.
+def _bio_en():
+    try:
+        return json.load(open(os.path.join(RAIZ, 'scripts', 'idiomas', 'en', 'comum.json'), encoding='utf-8'))['agente']['bio']
+    except Exception:
+        return P['bio']
+
+
+PEN = CFG.get('pessoa_en', {})
+
+
+def _creci():
+    i = P.get('identificador') or {'propertyID': 'CRECI-SP', 'value': P['creci'].replace('CRECI-SP', '').strip()}
+    return {'@type': 'PropertyValue', 'propertyID': i['propertyID'], 'value': i['value']}
+
+
+def pessoa(lg='pt'):
+    en = lg == 'en'
+    n = {
+        '@type': 'Person', '@id': BASE + '/#andrea', 'name': P['nome'], 'jobTitle': PEN.get('cargo', P['cargo']) if en else P['cargo'],
+        'description': _bio_en() if en else P['bio'], 'image': BASE + P['foto'], 'telephone': P['telefone'], 'email': P['email'],
+        'url': BASE + '/', 'knowsLanguage': P['idiomas'], 'identifier': _creci(),
         'worksFor': {'@type': 'Organization', 'name': P['imobiliaria']},
         'hasCredential': [
             {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'Registro profissional de corretor de imóveis',
@@ -94,22 +119,57 @@ def pessoa():
             {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'degree', 'name': P['formacao']},
         ],
     }
+    if P.get('alumni'):
+        n['alumniOf'] = [{'@type': 'CollegeOrUniversity', 'name': u} for u in P['alumni']]
+    if P.get('sameAs'):
+        n['sameAs'] = P['sameAs']
+    return n
 
 
-def corretora():
-    return {
-        '@type': 'RealEstateAgent', '@id': BASE + '/#corretora', 'name': f"{P['nome']} · {P['cargo']}",
+def corretora(lg='pt'):
+    n = {
+        '@type': 'RealEstateAgent', '@id': BASE + '/#corretora',
+        'name': PEN.get('nome_corretora', f"{P['nome']} · {P['cargo']}") if lg == 'en' else f"{P['nome']} · {P['cargo']}",
         'description': P['bio'], 'url': BASE + '/', 'image': BASE + P['foto'],
-        'telephone': P['telefone'], 'email': P['email'], 'knowsLanguage': P['idiomas'],
+        'telephone': P['telefone'], 'email': P['email'], 'knowsLanguage': P['idiomas'], 'identifier': _creci(),
         'address': {'@type': 'PostalAddress', 'addressLocality': 'São Paulo', 'addressRegion': 'SP', 'addressCountry': 'BR'},
         'areaServed': [{'@type': 'Place', 'name': f'{a}, São Paulo'} for a in P['areas']],
         'employee': {'@id': BASE + '/#andrea'},
     }
+    if P.get('sameAs_corretora'):
+        n['sameAs'] = P['sameAs_corretora']
+    return n
 
 
-def site():
+def site(lg='pt'):
+    # o nome do site por língua espera a aprovação dela (S4); até lá, um nome só
     return {'@type': 'WebSite', '@id': BASE + '/#site', 'url': BASE + '/', 'name': 'Boletins imobiliários de São Paulo · Andrea Longobardi',
             'inLanguage': ['pt-BR', 'en'], 'publisher': {'@id': BASE + '/#corretora'}}
+
+
+# ---------- datas: JSON-LD, meta de data e sitemap com a mesma data (21/12/2026) ----------
+SITEMAP = os.path.join(PASTA, 'sitemap.xml')
+
+
+def lastmod(url):
+    """lastmod da entrada `url` no sitemap.xml, ou None."""
+    if not os.path.exists(SITEMAP):
+        return None
+    m = re.search(r'<loc>%s</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>' % re.escape(url), open(SITEMAP, encoding='utf-8').read())
+    return m.group(1) if m else None
+
+
+def gravar_lastmod(datas):
+    """Troca só o lastmod das entradas dadas ({url: data}); o resto do sitemap é do scripts/idiomas/gerar.mjs."""
+    if not os.path.exists(SITEMAP):
+        return
+    s = open(SITEMAP, encoding='utf-8').read()
+    novo = s
+    for url, d in datas.items():
+        novo = re.sub(r'(<loc>%s</loc><lastmod>)\d{4}-\d{2}-\d{2}(</lastmod>)' % re.escape(url), r'\g<1>%s\g<2>' % d, novo)
+    if novo != s:
+        open(SITEMAP, 'w', encoding='utf-8').write(novo)
+        print('sitemap.xml: lastmod de ' + ', '.join(u.replace(BASE, '') for u in datas) + ' atualizado')
 
 
 # ---------- cabeçalho ----------
@@ -261,6 +321,9 @@ def home(atu_dados):
                'site': 'Live & Learn Brazil · São Paulo Real Estate', 'alt': 'Andrea Longobardi, real estate broker'},
     }
     foto = BASE + P['foto']
+    # uma data só para a home nas duas línguas: a maior entre a dos dados e o lastmod do sitemap, gravada no
+    # JSON-LD, na meta de data e no sitemap (21/12/2026)
+    data = max([atu_dados] + [d for d in (lastmod(L['url']) for L in LINGUAS.values()) if d])
     for lg, L in LINGUAS.items():
         if not os.path.exists(L['arq']):
             continue
@@ -268,17 +331,22 @@ def home(atu_dados):
         orig = h
         t = CFG['home'][lg]
         url = L['url']
-        grafo = [pessoa(), corretora(), site(), {
+        # trava (21/12/2026): se alguém mudou a descrição direto no HTML, o JSON vale; o aviso aparece no resumo da execução
+        m = re.search(r'<meta name="description" content="([^"]*)"', h)
+        if m and html.unescape(m.group(1)) != t['descricao']:
+            print(f'::warning::home ({lg}): a descrição do HTML difere do JSON; vale o JSON (scripts/seo-boletins.json)')
+        grafo = [pessoa(lg), corretora(lg), site(lg), {
             '@type': 'WebPage', '@id': url + '#painel', 'url': url, 'name': t['titulo'], 'description': t['descricao'],
             'inLanguage': L['lang'], 'isPartOf': {'@id': BASE + '/#site'}, 'author': {'@id': BASE + '/#andrea'},
-            'dateModified': atu_dados, 'about': {'@type': 'City', 'name': 'São Paulo'},
+            'dateModified': data, 'about': {'@type': 'City', 'name': 'São Paulo'},
         }]
         bloco = '\n'.join(['<!-- seo:inicio · gerado por scripts/seo-boletins.py; os textos ficam em scripts/seo-boletins.json -->'] + meta_tags({
             'titulo': t['titulo'], 'descricao': t['descricao'],
             'og': [('og:type', 'website'), ('og:site_name', L['site']), ('og:locale', L['locale']),
+                   ('og:locale:alternate', 'en_US' if lg == 'pt' else 'pt_BR'),
                    ('og:title', t['titulo']), ('og:description', t['descricao']), ('og:url', url), ('og:image', foto),
                    ('og:image:width', '560'), ('og:image:height', '560'), ('og:image:alt', L['alt']),
-                   ('article:modified_time', atu_dados)],
+                   ('og:updated_time', data)],
             'tw': [('twitter:card', 'summary'), ('twitter:title', t['titulo']), ('twitter:description', t['descricao']), ('twitter:image', foto)],
         }) + [f'<script type="application/ld+json">{json_ld({"@context": "https://schema.org", "@graph": grafo})}</script>', '<!-- seo:fim -->'])
         h = trocar_head(h, '  ' + bloco.replace('\n', '\n  '))
@@ -287,6 +355,68 @@ def home(atu_dados):
             print(f'home ({lg}): atualizada')
         else:
             print(f'home ({lg}): sem mudança')
+    gravar_lastmod({L['url']: data for L in LINGUAS.values()})
+
+
+# ---------- Seu condomínio (predio/ e en/predio/), 21/12/2026 ----------
+# Regrava só duas coisas das páginas, feitas à mão no resto:
+#   - a linha do <script type="application/ld+json">: página e conjunto de dados (textos em
+#     scripts/seo-boletins.json, "predio"), mais pessoa, corretora e site, das mesmas funções da home;
+#   - a frase da cobertura (#cobertura), entre <!-- base:inicio --> e <!-- base:fim -->, com o período da
+#     base e um link para o boletim de cada bairro. É a frase que o predio.js escrevia depois de carregar.
+# O período e a data saem de realestate/dados/predios.json: quando a base muda, a página acompanha.
+def predio():
+    cfg = CFG.get('predio')
+    try:
+        base = json.load(open(os.path.join(PASTA, 'dados', 'predios.json'), encoding='utf-8'))
+        ini, fim = base['periodo']
+        atu = str(base['atualizado'])[:10]
+    except Exception as e:
+        print(f'predio: sem dados/predios.json legível ({e}); páginas sem mudança')
+        return
+    if not cfg:
+        return
+    meses_en = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    mes = {'pt': lambda a: f'{MESES_C[int(a[5:7]) - 1]}/{a[:4]}', 'en': lambda a: f'{meses_en[int(a[5:7]) - 1]} {a[:4]}'}
+    # uma data só nas duas línguas: a maior entre a da base e o lastmod do sitemap, gravada no JSON-LD e no sitemap
+    atu = max([atu] + [d for d in (lastmod(f'{BASE}/{p}predio/') for p in ('', 'en/')) if d])
+    datas = {}
+    for lg, pre, lang in (('pt', '', 'pt-BR'), ('en', 'en/', 'en')):
+        arq = os.path.join(PASTA, pre, 'predio', 'index.html')
+        if not os.path.exists(arq):
+            continue
+        t = cfg[lg]
+        url = f'{BASE}/{pre}predio/'
+        h = open(arq, encoding='utf-8', newline='').read()   # mantém o fim de linha do arquivo
+        orig = h
+        pagina = {'@type': 'WebPage', '@id': url + '#pagina', 'url': url, 'name': t['pagina_nome'], 'description': t['pagina_descricao'],
+                  'inLanguage': lang, 'isPartOf': {'@id': BASE + '/#site'}, 'author': {'@id': BASE + '/#andrea'},
+                  'publisher': {'@id': BASE + '/#corretora'}, 'mainEntity': {'@id': url + '#dados'}, 'dateModified': atu}
+        dados = {'@type': 'Dataset', '@id': url + '#dados', 'url': url, 'name': t['dados_nome'], 'description': t['dados_descricao'],
+                 'creator': {'@id': BASE + '/#andrea'}, 'publisher': {'@id': BASE + '/#corretora'}, 'isAccessibleForFree': True,
+                 'isBasedOn': cfg['fonte'], 'spatialCoverage': {'@type': 'Place', 'name': t['lugar']},
+                 'temporalCoverage': f'{ini}/{fim}', 'dateModified': atu, 'inLanguage': lang}
+        grafo = [pagina, dados, pessoa(lg), corretora(lg), site(lg)]
+        linha = f'<script type="application/ld+json">{json_ld({"@context": "https://schema.org", "@graph": grafo})}</script>'
+        if len(re.findall(r'<script type="application/ld\+json">.*?</script>', h, flags=re.S)) != 1:
+            print(f'predio ({lg}): NÃO atualizado (esperava um bloco ld+json)')
+            continue
+        h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda _: linha, h, flags=re.S)
+        nomes = cfg['bairros']
+        sep = ' e ' if lg == 'pt' else ' and '
+        links = [f'<a href="../{slug}/">{esc(nome)}</a>' for nome, slug in nomes]
+        lista = ', '.join(links[:-1]) + sep + links[-1]
+        frase = t['cobertura'].format(de=mes[lg](ini), ate=mes[lg](fim), bairros=lista)
+        h, n = re.subn(r'(<!-- base:inicio[^>]*-->).*?(<!-- base:fim -->)', lambda m: m.group(1) + frase + m.group(2), h, flags=re.S)
+        if n != 1:
+            print(f'predio ({lg}): sem as marcas <!-- base:inicio --> e <!-- base:fim --> na cobertura')
+        if h != orig:
+            open(arq, 'w', encoding='utf-8', newline='').write(h)
+            print(f'predio ({lg}): atualizado')
+        else:
+            print(f'predio ({lg}): sem mudança')
+        datas[url] = atu
+    gravar_lastmod(datas)
 
 
 MEDICAO = '<script src="/assets/js/medicao.js?v=20261221a" defer></script>'
@@ -333,6 +463,7 @@ def main():
             falhas.append(f'{slug}: {e}')
             print(f'{slug}: NÃO atualizado ({e})')
     home(atu_dados)
+    predio()
     medicao()
 
     escrever('robots.txt', '\n'.join([

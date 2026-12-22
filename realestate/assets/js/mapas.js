@@ -22,9 +22,10 @@
    escalonados em --mov-ponto.
    ========================================================================== */
 
-import { svgEl, tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261220a';
-import { mostrarDica, esconderDica, ligarDica, nf } from './dica.js?v=20261220a';
-import { tx } from './idioma.js?v=20261220a';
+import { svgEl, tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261221s';
+import { mostrarDica, esconderDica, ligarDica, nf } from './dica.js?v=20261221s';
+import { tx } from './idioma.js?v=20261221s';
+import { unidadeRenda, htmlTabelaRenda, htmlTabelaEmpresas } from './painel-html.js?v=20261221s';
 
 const CALOR = ['#3A5788', '#6F92C2', '#A9C0E0', '#F5E6AE', '#F0AC5C', '#E26A4B', '#A8332A'];   /* do frio ao quente */
 const NEUTRO = '#E2E6EE';                                                                     /* sem moradores ou sem dado */
@@ -55,9 +56,9 @@ function enfeites(svg, d) {
 
 /* ---------- 1. renda em cores ---------- */
 const MEDIDAS = {
-  dens: { unidade: tx('Income of household heads per km², R$ million a month', 'Renda dos responsáveis por domicílio por km², em R$ milhões ao mês'), rot: v => nf(v, v < 10 ? 1 : 0), botao: tx('Per km²', 'Por km²'),
+  dens: { unidade: unidadeRenda('dens'), rot: v => nf(v, v < 10 ? 1 : 0), botao: tx('Per km²', 'Por km²'),
           faixa: (a, b) => a === undefined ? tx(`under R$ ${nf(b, 1)} million per km²`, `menos de R$ ${nf(b, 1)} milhão por km²`) : b === undefined ? tx(`over R$ ${nf(a)} million per km²`, `mais de R$ ${nf(a)} milhões por km²`) : tx(`R$ ${nf(a, a < 10 ? 1 : 0)} to ${nf(b)} million per km²`, `de R$ ${nf(a, a < 10 ? 1 : 0)} a ${nf(b)} milhões por km²`) },
-  rm: { unidade: tx('Average income per household head, R$ a month', 'Renda média por responsável pelo domicílio, em R$ ao mês'), rot: v => `${nf(v / 1000, v < 10000 ? 1 : 0)}${tx('k', ' mil')}`, botao: tx('Per household', 'Por domicílio'),
+  rm: { unidade: unidadeRenda('rm'), rot: v => `${nf(v / 1000, v < 10000 ? 1 : 0)}${tx('k', ' mil')}`, botao: tx('Per household', 'Por domicílio'),
         faixa: (a, b) => a === undefined ? tx(`under R$ ${nf(b)} per household head`, `menos de R$ ${nf(b)} por responsável`) : b === undefined ? tx(`over R$ ${nf(a)} per household head`, `mais de R$ ${nf(a)} por responsável`) : tx(`R$ ${nf(a)} to ${nf(b)} per household head`, `de R$ ${nf(a)} a ${nf(b)} por responsável`) },
 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -126,11 +127,7 @@ export function desenharMapaRenda(raiz, d, card) {
         `<li class="chave-botoes"><span class="seg" role="group" aria-label="${tx('Measure', 'Medida')}">${Object.entries(MEDIDAS).map(([k, x]) => `<button type="button" data-medida="${k}" aria-pressed="${k === medida}">${x.botao}</button>`).join('')}</span></li>`;
       chave.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { medida = b.dataset.medida; pintar(); chave.querySelector(`button[data-medida="${medida}"]`).focus(); }));
     }
-    if (tabela) {
-      const ordem = [...d.distritos].sort((a, b) => b[medida] - a[medida]).slice(0, 12);
-      tabela.innerHTML = tx(`<caption>${m.unidade}: the twelve highest districts (district averages, 2022 Census)</caption><thead><tr><th scope="col">District</th><th scope="col">Per km², R$ million a month</th><th scope="col">Per household head, R$ a month</th></tr></thead><tbody>`, `<caption>${m.unidade}: os doze distritos mais altos (médias dos distritos, Censo 2022)</caption><thead><tr><th scope="col">Distrito</th><th scope="col">Por km², R$ milhões ao mês</th><th scope="col">Por responsável, R$ ao mês</th></tr></thead><tbody>`) +
-        ordem.map(x => `<tr><th scope="row">${x.n}</th><td>${nf(x.dens, 1)}</td><td>${nf(x.rm)}</td></tr>`).join('') + '</tbody>';
-    }
+    if (tabela) tabela.innerHTML = htmlTabelaRenda(d, medida);   /* o mesmo HTML que scripts/painel-estatico.mjs grava */
   }
   pintar();
 
@@ -180,11 +177,7 @@ export function desenharMapaEmpresas(raiz, d, card) {
   };
   legenda();
   if ('ResizeObserver' in window) new ResizeObserver(legenda).observe(raiz);
-  if (tabela) {
-    const ordem = [...d.distritos].sort((a, b) => b.est - a.est).slice(0, 12);
-    tabela.innerHTML = tx(`<caption>Formal businesses by district, ${d.rais.ano}: the twelve highest</caption><thead><tr><th scope="col">District</th><th scope="col">Businesses</th><th scope="col">Share of the city</th></tr></thead><tbody>`, `<caption>Empresas formais por distrito, ${d.rais.ano}: as doze maiores</caption><thead><tr><th scope="col">Distrito</th><th scope="col">Empresas</th><th scope="col">Parte da cidade</th></tr></thead><tbody>`) +
-      ordem.map(x => `<tr><th scope="row">${x.n}</th><td>${nf(x.est)}</td><td>${nf(100 * x.est / d.rais.cidade, 1)}%</td></tr>`).join('') + '</tbody>';
-  }
+  if (tabela) tabela.innerHTML = htmlTabelaEmpresas(d);   /* o mesmo HTML que scripts/painel-estatico.mjs grava */
 
   if (reduzMovimento) return;
   const dur = tempo('--mov-bloco', 900), passo = tempo('--mov-ponto', 12), ease = curva('--curva', 'cubic-bezier(.33,0,.15,1)');

@@ -750,6 +750,11 @@ table.visually-hidden { display: block; }
 }
 .busca-botao:hover { background: var(--gelo); }
 .busca-nota { font-size: 12.5px; line-height: 1.5; color: var(--texto-sobre-ardosia); text-wrap: pretty; }
+/* Links no texto da abertura e na nota da busca (21/12/2026): para o Seu condomínio, os bairros e cada boletim.
+   Mesma cor do texto, sublinhado fino; só a home e o Seu condomínio têm links nesses parágrafos. */
+.abertura-apoio .abertura-lead a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.busca .busca-nota a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.abertura-apoio .abertura-lead a:hover, .busca .busca-nota a:hover { text-decoration-thickness: 2px; }
 
 .idioma-links { display: inline-flex; gap: 10px; align-items: center; flex: none; }
 .idioma-link { font: 700 13px/1 var(--fonte-menu); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; color: var(--ardosia); padding: 10px 4px; min-height: 40px; display: inline-flex; align-items: center; }

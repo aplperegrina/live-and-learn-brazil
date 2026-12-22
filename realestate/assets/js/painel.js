@@ -7,7 +7,8 @@
    Em cada tile, a chave de séries também mostra a última leitura com a data
    da própria observação; nada de número sem data ao lado.
 
-   Versão dos módulos (20261220a: língua do painel em idioma.js): o servidor guarda .js por 7 dias no navegador. Por isso
+   Versão dos módulos (20261221s: números, listas e tabelas também gravados no HTML por
+   scripts/painel-estatico.mjs, com as funções de painel-html.js): o servidor guarda .js por 7 dias no navegador. Por isso
    todo import leva ?v=AAAAMMDD, o mesmo valor em todos os arquivos desta
    pasta e, no index.html, nas tags <script> e nas <link rel="modulepreload">. Ao mudar qualquer módulo, troque o
    valor em todos de uma vez; senão quem já visitou a página mistura módulo
@@ -18,16 +19,17 @@ import {
   carregarDados, carregarAlugueis, carregarBairros, carregarMapa, rotuloBusca, rotuloMes, fmtPct, fmtPct1, fmtIndice, fmtCambio,
   montarCustoDoDinheiro, montarVariacaoMensal, montarGauges, montarValoresIndexados, montarCambio, montarAtividade,
   montarIndexadores, montarAluguel, montarIvar, montarCustoDeConstrucao,
-} from './marketData.js?v=20261220a';
-import { preencherTabela } from './animacao.js?v=20261220a';
-import { tx } from './idioma.js?v=20261220a';
-import { desenharLinhas } from './linhas.js?v=20261220a';
-import { desenharBarras } from './barras-divergentes.js?v=20261220a';
-import { desenharGauges } from './gauges.js?v=20261220a';
-import { desenharColunas } from './colunas.js?v=20261220a';
-import { desenharBarrasH } from './barras-horizontais.js?v=20261220a';
-import { desenharBlocos } from './blocos.js?v=20261220a';
-import { desenharMapaRenda, desenharMapaEmpresas } from './mapas.js?v=20261220a';
+} from './marketData.js?v=20261221s';
+import { preencherTabela } from './animacao.js?v=20261221s';
+import { htmlLista, dataIso } from './painel-html.js?v=20261221s';
+import { tx } from './idioma.js?v=20261221s';
+import { desenharLinhas } from './linhas.js?v=20261221s';
+import { desenharBarras } from './barras-divergentes.js?v=20261221s';
+import { desenharGauges } from './gauges.js?v=20261221s';
+import { desenharColunas } from './colunas.js?v=20261221s';
+import { desenharBarrasH } from './barras-horizontais.js?v=20261221s';
+import { desenharBlocos } from './blocos.js?v=20261221s';
+import { desenharMapaRenda, desenharMapaEmpresas } from './mapas.js?v=20261221s';
 
 /* origem: de que arquivo o gráfico lê. Sem origem, é o do Banco Central (sgs).
    proprio: o quadro não é série no tempo; recebe o arquivo como veio e cuida ele mesmo
@@ -55,32 +57,41 @@ const AVISOS = {
   mapa: tx('The map could not be loaded right now. Try again in a few minutes.', 'O mapa não carregou agora. Tente de novo em alguns minutos.'),
 };
 
+/* Desde 21/12/2026 o HTML da página já chega com os números, as listas e as tabelas da última busca,
+   gravados por scripts/painel-estatico.mjs com as mesmas funções daqui. Se o JSON não carregar no
+   navegador, ficam os valores gravados, cada um com a data da própria observação; só o que está vazio
+   recebe '—'. */
 function indisponivel(card, raiz, origem) {
   raiz.innerHTML = `<p class="grafico-indisponivel">${AVISOS[origem] || AVISOS.sgs}</p>`;
-  card.querySelectorAll('[data-valor]').forEach(e => { e.textContent = '—'; });
-  card.querySelectorAll('[data-data]').forEach(e => { e.textContent = tx('no data', 'sem dado'); });
+  card.querySelectorAll('[data-valor]').forEach(e => { if (!e.textContent.trim()) e.textContent = '—'; });
+  card.querySelectorAll('[data-data]').forEach(e => { if (!e.textContent.trim()) e.textContent = tx('no data', 'sem dado'); });
 }
 
 /** Chave de séries: preenche valor e data da última observação de cada série,
     e das leituras avulsas (cfg.chaves), que já chegam formatadas. */
 function preencherChave(card, cfg, formato) {
-  const escrever = (id, valor, rotulo) => {
+  const escrever = (id, valor, rotulo, iso) => {
     const item = card.querySelector(`[data-serie="${id}"]`);
-    if (!item) return;
+    if (!item || valor == null) return;
     const elValor = item.querySelector('[data-valor]'), elData = item.querySelector('[data-data]');
-    if (elValor && valor != null) elValor.textContent = valor;
-    if (elData && rotulo) elData.textContent = rotulo;
+    if (elValor) elValor.textContent = valor;
+    if (elData && rotulo) {
+      elData.textContent = rotulo;
+      if (iso) elData.dateTime = dataIso(iso, rotulo);
+    }
+    item.dataset.lido = '1';
   };
   for (const s of cfg.series || []) {
-    if (s.ultimo) escrever(s.id, s.ultimo.valor != null ? formato(s.ultimo.valor) : null, s.ultimo.rotulo);
+    if (s.ultimo) escrever(s.id, s.ultimo.valor != null ? formato(s.ultimo.valor) : null, s.ultimo.rotulo, s.ultimo.data);
   }
-  for (const c of cfg.chaves || []) escrever(c.id, c.valor, c.rotulo);
-  /* item da chave que ficou sem leitura: diz isso, em vez de mostrar um rótulo sozinho */
+  for (const c of cfg.chaves || []) escrever(c.id, c.valor, c.rotulo, null);
+  /* item da chave que ficou sem leitura hoje: diz isso, em vez de manter o valor gravado na véspera */
   card.querySelectorAll('[data-serie]').forEach(item => {
+    if (item.dataset.lido) return;
     const elValor = item.querySelector('[data-valor]'), elData = item.querySelector('[data-data]');
-    if (!elValor || elValor.textContent) return;
+    if (!elValor) return;
     elValor.textContent = '—';
-    if (elData) elData.textContent = tx('no data', 'sem dado');
+    if (elData) { elData.textContent = tx('no data', 'sem dado'); elData.removeAttribute('datetime'); }
   });
 }
 
@@ -113,11 +124,11 @@ async function montarTile(raiz, pedidos) {
       /* gauges: lista com o detalhe de cada leitura */
       for (const g of cfg.itens) g.detalheCurto = g.curto || g.detalhe.split('. ')[0];
       const lista = card.querySelector('[data-gauges]');
-      if (lista) lista.innerHTML = cfg.itens.map(g => `<li><b>${g.rotulo}</b>: ${g.detalhe}</li>`).join('');
+      if (lista) lista.innerHTML = htmlLista(cfg.itens);
     } else if (cfg.categorias) {
       /* barras por categoria: lista com o valor de cada uma */
       const lista = card.querySelector('[data-lista]');
-      if (lista) lista.innerHTML = cfg.categorias.map(g => `<li><b>${g.rotulo}</b>: ${g.detalhe}</li>`).join('');
+      if (lista) lista.innerHTML = htmlLista(cfg.categorias);
       preencherChave(card, cfg, formato);
     } else {
       preencherChave(card, cfg, formato);

@@ -133,9 +133,8 @@ const pedirDados = fetch(URL_PREDIOS).then(r => { if (!r.ok) throw new Error(r.s
   D = d;
   RUAS = d.ruas.map((r, i) => ({ i, r, w: palavras(r, true), bonita: ruaBonita(r), predios: [] }));
   d.predios.forEach((p, k) => RUAS[p[0]].predios.push(k));
-  const cob = document.getElementById('cobertura');
-  if (cob) cob.textContent = tx(`Sales from ${mes(d.periodo[0].replace('-', ''))} to ${mes(d.periodo[1].replace('-', ''))} in Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena.`,
-    `Vendas de ${mes(d.periodo[0].replace('-', ''))} a ${mes(d.periodo[1].replace('-', ''))} no Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena.`);
+  /* a frase da cobertura (#cobertura) vem pronta no HTML desde 21/12/2026, com o período e um link para cada
+     boletim: scripts/seo-boletins.py a grava a partir de dados/predios.json */
   return d;
 });
 const pedirRadar = () => RADAR || (RADAR = fetch(URL_RADAR).then(r => (r.ok ? r.json() : null)).catch(() => null));

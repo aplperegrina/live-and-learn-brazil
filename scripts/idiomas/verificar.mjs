@@ -10,6 +10,11 @@
   versões, e cada destino é canônico e responde 200; JSON-LD válido, com inLanguage e dateModified nas páginas
   traduzidas. Confere também o sitemap.xml (XML válido, URLs 200, sem parâmetros, pares de hreflang), o robots.txt
   e, ao vivo, os redirecionamentos (?lang=en, /en/) e os arquivos compartilhados em /en/.
+  Desde 21/12/2026, na home e no Seu condomínio (/, /en/, /predio/, /en/predio/): números, listas e tabelas do
+  painel no HTML, a tabela do dólar completa, a description igual à de scripts/seo-boletins.json, nenhum @id solto
+  no JSON-LD, a mesma pessoa (/#andrea) que nos boletins, dateModified igual ao lastmod do sitemap, o período e os
+  nove links da cobertura, e links para predio/ na home; nas páginas em inglês, nenhum link para a versão em
+  português fora do link de idioma. CRECI no corpo e tamanho do título e da descrição saem como aviso.
   Grava a tabela em .cache/verificacao.md. Sai com erro se algo falhar.
 */
 import fs from 'node:fs';
@@ -186,6 +191,121 @@ async function confereRedirecionamentos() {
   return res;
 }
 
+// ---------- SEO e GEO da home e do Seu condomínio (21/12/2026)
+// As quatro páginas feitas à mão (/, /en/, /predio/, /en/predio/), lidas do disco na cópia local e do site
+// publicado com --ao-vivo. Falha: o que já foi aplicado e não pode voltar. Aviso: o que ainda espera a aprovação
+// de um texto (CRECI no corpo da página, tamanho do título e da descrição).
+const avisos = [];
+const aviso = (onde, msg) => avisos.push(`${onde}: ${msg}`);
+const QUATRO = [['/', 'pt', 'index.html'], ['/en/', 'en', 'en/index.html'], ['/predio/', 'pt', 'predio/index.html'], ['/en/predio/', 'en', 'en/predio/index.html']];
+async function lerArquivo(caminho, arq) {
+  if (AO_VIVO) { const r = await busca(BASE_REAL + caminho); return r.status === 200 ? r.texto : null; }
+  const f = path.join(SITE, arq);
+  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+}
+const desfazer = s => s.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const corpoSemScripts = h => h.slice(h.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+function nosDe(html) {
+  const nos = [];
+  for (const b of cabeca(html).ld) { try { const j = JSON.parse(b); nos.push(...(j['@graph'] || [j])); } catch (e) { /* JSON inválido já é falha em conferePagina */ } }
+  return nos;
+}
+/** {'@id'} soltos: referências (objeto só com @id) sem nó com o mesmo @id na página. */
+function idsSoltos(nos) {
+  const definidos = new Set(), refs = new Set();
+  const andar = (v, raiz) => {
+    if (Array.isArray(v)) return v.forEach(x => andar(x, false));
+    if (!v || typeof v !== 'object') return;
+    const chaves = Object.keys(v);
+    if (v['@id'] && chaves.length === 1 && !raiz) refs.add(v['@id']);
+    else if (v['@id']) definidos.add(v['@id']);
+    for (const k of chaves) if (k !== '@id') andar(v[k], false);
+  };
+  nos.forEach(n => andar(n, true));
+  return [...refs].filter(r => !definidos.has(r));
+}
+const MES_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MES_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const rotMes = (aaaamm, lang) => lang === 'pt' ? `${MES_PT[+aaaamm.slice(5, 7) - 1]}/${aaaamm.slice(0, 4)}` : `${MES_EN[+aaaamm.slice(5, 7) - 1]} ${aaaamm.slice(0, 4)}`;
+
+async function confereSeoGeo() {
+  const cfg = JSON.parse(fs.readFileSync(path.resolve(AQUI, '..', 'seo-boletins.json'), 'utf8'));
+  const predios = JSON.parse(AO_VIVO ? (await busca(BASE_REAL + '/dados/predios.json')).texto || '{}' : fs.readFileSync(path.join(SITE, 'dados', 'predios.json'), 'utf8'));
+  const sitemap = (await lerArquivo('/sitemap.xml', 'sitemap.xml')) || '';
+  const lastmod = u => (sitemap.match(new RegExp(`<loc>${(BASE_REAL + u).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc><lastmod>([\\d-]+)</lastmod>`)) || [])[1];
+  const andrea = {};
+  for (const [cam, lang, arq] of QUATRO) {
+    const h = await lerArquivo(cam, arq);
+    if (!h) { falha(cam, 'página não lida'); continue; }
+    const c = cabeca(h), nos = nosDe(h), corpo = corpoSemScripts(h), home = !cam.includes('predio');
+    // (c) nenhuma referência {'@id'} sem nó na própria página
+    const soltos = idsSoltos(nos);
+    if (soltos.length) falha(cam, `JSON-LD com @id sem nó na página: ${soltos.join(', ')}`);
+    const a = nos.find(n => n['@id'] === BASE_REAL + '/#andrea');
+    if (!a) falha(cam, 'JSON-LD sem a pessoa (/#andrea)'); else andrea[cam] = a;
+    const datas = [...new Set(nos.filter(n => n.dateModified).map(n => n.dateModified))];
+    if (home) {
+      // (a) números, tabelas e dólar no HTML entregue
+      const vazios = (h.match(/data-valor><\/b>/g) || []).length;
+      if (vazios) falha(cam, `${vazios} valor(es) do painel vazio(s) no HTML`);
+      const corpos = (h.match(/<tbody/g) || []).length;
+      if (corpos < 9) falha(cam, `${corpos} tabela(s) com dados no HTML, esperado 9 ou mais`);
+      const dolar = ((h.match(/<article[^>]*aria-labelledby="t-cambio"[\s\S]*?<\/article>/) || [''])[0].match(/<tbody>[\s\S]*?<\/tbody>/) || [''])[0];
+      if (!dolar || /<td>—<\/td>/.test(dolar)) falha(cam, 'tabela do dólar sem dados ou com célula —');
+      // (b) description igual à do JSON; frase antiga fora
+      const d = cfg.home[lang].descricao;
+      if (desfazer(c.desc) !== d) falha(cam, 'description diferente de scripts/seo-boletins.json');
+      if (h.includes('Quanto o seu prédio vendeu')) falha(cam, "frase antiga 'Quanto o seu prédio vendeu' no HTML");
+      // (e) registro profissional no corpo, sem scripts (espera o S3)
+      if (!corpo.includes('CRECI-SP 338018-F')) aviso(cam, "'CRECI-SP 338018-F' ainda não aparece no corpo da página (texto à espera de aprovação)");
+      // (f) links para o Seu condomínio
+      const np = (corpo.match(/href="predio\/"/g) || []).length;
+      if (np < 2) falha(cam, `${np} link(s) para predio/ no corpo, esperado 2 ou mais`);
+    } else {
+      // (d) período do #cobertura igual ao de dados/predios.json; (f) nove links nele
+      const cob = (h.match(/<p[^>]*id="cobertura"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || '';
+      const [ini, fim] = predios.periodo || [];
+      if (!ini || !cob.includes(rotMes(ini, lang)) || !cob.includes(rotMes(fim, lang))) falha(cam, `#cobertura sem o período de dados/predios.json (${ini} a ${fim})`);
+      const nl = (cob.match(/<a href="\.\.\/[a-z]+\/">/g) || []).length;
+      if (nl !== 9) falha(cam, `#cobertura com ${nl} link(s) para os boletins, esperado 9`);
+      const t = nos.find(n => n['@type'] === 'Dataset');
+      if (!t || /\.\./.test(t.temporalCoverage || '..')) falha(cam, 'Dataset sem temporalCoverage fechado');
+    }
+    // (d) dateModified do JSON-LD igual ao lastmod do sitemap
+    const lm = lastmod(cam);
+    if (datas.length !== 1 || datas[0] !== lm) falha(cam, `dateModified ${JSON.stringify(datas)} diferente do lastmod do sitemap (${lm})`);
+    // (g) tamanho do título e da descrição (espera o S9)
+    if (c.titulo.length > 65) aviso(cam, `título com ${c.titulo.length} caracteres (até 65)`);
+    if (desfazer(c.desc).length > 165) aviso(cam, `description com ${desfazer(c.desc).length} caracteres (até 165)`);
+  }
+  // (c) a mesma pessoa em todas: identifier, alumniOf e sameAs iguais na home, no Seu condomínio e num boletim
+  for (const [cam, arq] of [['/brooklin/', 'brooklin/index.html'], ['/en/brooklin/', 'en/brooklin/index.html']]) {
+    const h = await lerArquivo(cam, arq);
+    const a = h && nosDe(h).find(n => n['@id'] === BASE_REAL + '/#andrea');
+    if (a) andrea[cam] = a; else falha(cam, 'JSON-LD sem a pessoa (/#andrea)');
+  }
+  const assinatura = a => JSON.stringify(['identifier', 'alumniOf', 'sameAs'].map(k => a[k] ?? null));
+  const ref = andrea['/brooklin/'] && assinatura(andrea['/brooklin/']);
+  for (const [cam, a] of Object.entries(andrea)) if (ref && assinatura(a) !== ref) falha(cam, 'identifier, alumniOf ou sameAs de /#andrea diferente do boletim do Brooklin');
+}
+
+// Nenhuma página em inglês aponta para a raiz (páginas em português que têm versão em inglês), fora do link
+// de idioma, que leva hreflang (21/12/2026).
+async function confereLinksEn() {
+  const comEn = new Set(REG.paginas.filter(p => p.idiomas.includes('en')).map(p => '/' + p.caminho));
+  const paginas = [...REG.paginas.filter(p => p.idiomas.includes('en')).map(p => '/en/' + p.caminho), '/en/privacidade/'];
+  for (const cam of [...new Set(paginas)]) {
+    const h = await lerArquivo(cam, cam.slice(1) + 'index.html');
+    if (!h) continue;
+    for (const [tag] of corpoSemScripts(h).matchAll(/<a\b[^>]*>/g)) {
+      const href = attr(tag, 'href');
+      if (!href || !href.startsWith('/') || href.startsWith('//') || href.startsWith('/en/') || /hreflang=/.test(tag)) continue;
+      const alvo = href.replace(/[?#].*$/, '');
+      if (comEn.has(alvo)) falha(cam, `link para a versão em português (${href}) fora do link de idioma`);
+    }
+  }
+}
+
 // ---------- principal
 let srv;
 if (!AO_VIVO) { srv = servidor(); await new Promise(r => srv.listen(PORTA, '127.0.0.1', r)); }
@@ -194,6 +314,8 @@ try {
   const sm = await confereSitemap();
   const rb = await confereRobots();
   const rd = await confereRedirecionamentos();
+  await confereSeoGeo();
+  await confereLinksEn();
   const s = v => v === undefined ? '–' : v ? 'ok' : 'FALHA';
   const md = [`# Verificação das línguas · ${AO_VIVO ? 'site publicado' : 'cópia local (servidor que imita o .htaccess)'} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`, '',
     '| URL | HTTP | html lang | título na língua | canonical próprio | hreflang recíproco | destinos 200 e canônicos | JSON-LD | Título |',
@@ -203,7 +325,8 @@ try {
     `**robots.txt**: HTTP ${rb.status}, ${rb.bloqueados.length ? 'bloqueia ' + rb.bloqueados.join(', ') : 'não bloqueia GPTBot, ClaudeBot, PerplexityBot nem Google-Extended'}${rb.sitemap ? ', aponta o sitemap' : ''}`,
     '', '| Redirecionamento / arquivo | HTTP | Destino | |', '|---|---|---|---|',
     ...rd.map(r => `| ${r.p} | ${r.status} | ${r.loc || ''} | ${r.ok ? 'ok' : 'FALHA'} |`),
-    '', falhas.length ? '## Falhas\n\n' + falhas.map(f => '- ' + f).join('\n') : 'Nenhuma falha.', ''];
+    '', falhas.length ? '## Falhas\n\n' + falhas.map(f => '- ' + f).join('\n') : 'Nenhuma falha.', '',
+    ...(avisos.length ? ['## Avisos (não contam como falha)', '', ...avisos.map(a => '- ' + a), ''] : [])];
   fs.mkdirSync(path.join(AQUI, '.cache'), { recursive: true });
   fs.writeFileSync(path.join(AQUI, '.cache', 'verificacao.md'), md.join('\n'));
   console.log(md.join('\n'));

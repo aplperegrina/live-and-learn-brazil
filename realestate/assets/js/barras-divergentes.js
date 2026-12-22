@@ -10,9 +10,9 @@
    propriedades geométricas de SVG sem unidade são descartadas.
    ========================================================================== */
 
-import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento } from './animacao.js?v=20261220a';
+import { svgEl, tempo, curva, compasso, quandoVisivel, aoRedimensionar, escala, reduzMovimento } from './animacao.js?v=20261221s';
 
-import { MESES_EIXO as MESES } from './idioma.js?v=20261220a';
+import { MESES_EIXO as MESES } from './idioma.js?v=20261221s';
 
 export function desenharBarras(raiz, cfg) {
   const valores = cfg.series.flatMap(s => s.valores.filter(v => v != null));

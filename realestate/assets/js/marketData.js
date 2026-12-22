@@ -15,7 +15,7 @@
 
 const URL_DADOS = new URL('../../dados/dados-sgs.json', import.meta.url);
 const URL_ALUGUEIS = new URL('../../dados/dados-alugueis.json', import.meta.url);
-import { PT, tx, MESES, num, curto } from './idioma.js?v=20261220a';
+import { PT, tx, MESES, num, curto } from './idioma.js?v=20261221s';
 const JANELA = 24; /* meses mostrados nos gráficos de linha */
 
 /** Baixa o JSON sem deixar o navegador servir uma cópia velha. */
@@ -290,7 +290,9 @@ export function montarCambio(dados) {
     formato: fmtCambio,
     formatoEixo: eixoCambio,
     descricao: tx('Reais per US dollar, PTAX selling rate, daily', 'Reais por dólar, PTAX de venda, diário'),
-    series: [{ ...base(s.ptax, 'ptax', 'PTAX', 'USD/BRL', 'ardosia', 'BRL'), pontos, area: true, largura: 2 }],
+    /* pontos: o desenho diário; valores: a última cotação de cada mês, para a tabela "valor do fim de cada mês"
+       (até 21/12/2026 a tabela saía com as 24 células vazias, porque a série só tinha os pontos) */
+    series: [{ ...base(s.ptax, 'ptax', 'PTAX', 'USD/BRL', 'ardosia', 'BRL'), pontos, valores: mensal(s.ptax, meses), area: true, largura: 2 }],
   };
 }
 

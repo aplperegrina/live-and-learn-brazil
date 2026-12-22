@@ -51,4 +51,4 @@ export function esconderDica() {
 }
 
 /** Número no formato da página (inglês): 12,345.6 */
-export { num as nf } from './idioma.js?v=20261220a';
+export { num as nf } from './idioma.js?v=20261221s';

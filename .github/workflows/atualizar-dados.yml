@@ -64,12 +64,31 @@ jobs:
         timeout-minutes: 5
         run: node scripts/buscar-alugueis.js ${{ inputs.sem_commit && '--completo' || '' }}
 
+      # Traz o que foi publicado depois do checkout (21/12/2026) antes de gerar o HTML: sem isto, uma correção
+      # de scripts/seo-boletins.json feita no meio da execução era atropelada pelo HTML gerado com o JSON velho.
+      # --autostash guarda os JSON recém-buscados durante o rebase e os devolve depois.
+      - name: Trazer o que foi publicado durante a busca
+        if: ${{ !inputs.sem_commit }}
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main
+
       # Grava no HTML o texto e os dados estruturados que buscadores e IAs leem (scripts/seo-boletins.py).
-      # Atualiza a data do painel, os números de aluguel do FAQ, o sitemap e o llms.txt.
+      # Atualiza a data do painel, os números de aluguel do FAQ dos boletins, o JSON-LD e a cobertura do Seu
+      # condomínio e, no sitemap, o lastmod da home e do Seu condomínio (igual ao dateModified do JSON-LD).
       # Se falhar, os dados seguem o caminho normal.
       - name: Atualizar SEO dos boletins e do painel
         continue-on-error: true
         run: python3 scripts/seo-boletins.py
+
+      # Grava no HTML da home (português e inglês) os números do painel, as listas e as tabelas que hoje só
+      # aparecem depois do JavaScript, para buscadores e assistentes que não executam scripts (21/12/2026).
+      # Os gráficos continuam desenhados no navegador. Se falhar, a página fica como estava.
+      - name: Gravar os números do painel no HTML
+        continue-on-error: true
+        run: node scripts/painel-estatico.mjs pt-BR && node scripts/painel-estatico.mjs en
 
       - name: Commitar os JSON se mudaram
         id: commit
@@ -78,7 +97,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for arquivo in realestate/dados/dados-sgs.json realestate/dados/dados-alugueis.json \
-                         realestate/index.html realestate/*/index.html \
+                         realestate/index.html realestate/*/index.html realestate/en/predio/index.html \
                          realestate/sitemap.xml realestate/llms.txt realestate/robots.txt; do
             if [ -f "$arquivo" ]; then git add "$arquivo"; fi
           done

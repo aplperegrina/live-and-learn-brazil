@@ -96,17 +96,11 @@ export function cabeAnoNoInicio(distancia, ancoradoNoInicio) {
   return distancia >= LARGURA * (ancoradoNoInicio ? 1.5 : 1) + FOLGA;
 }
 
-/** Preenche uma tabela (para leitor de tela) com meses × séries. */
-import { tx } from './idioma.js?v=20261220a';
+/** Preenche uma tabela (para leitor de tela) com meses × séries. O HTML sai de painel-html.js, o mesmo
+    que scripts/painel-estatico.mjs grava na página; aqui ele só é trocado pela leitura do dia. */
+import { htmlTabela } from './painel-html.js?v=20261221s';
 export function preencherTabela(tabela, meses, series, rotuloMes, formato) {
   if (!tabela) return;
   tabela.querySelectorAll('thead, tbody, tfoot').forEach(e => e.remove());
-  const thead = `<thead><tr><th scope="col">${tx('Month', 'Mês')}</th>${series.map(s => `<th scope="col">${s.nomeCurto}</th>`).join('')}</tr></thead>`;
-  const linhas = meses.map((ym, i) =>
-    `<tr><th scope="row">${rotuloMes(ym + '-01')}</th>${series.map(s => {
-      const v = s.valores ? s.valores[i] : null;
-      return `<td>${v == null ? '—' : formato(v)}</td>`;
-    }).join('')}</tr>`).join('');
-  const fontes = `<tfoot><tr><td colspan="${series.length + 1}">${series.map(s => `${s.nomeCurto}: ${s.fonte}, ${tx('last observation', 'última observação')} ${s.ultimo.rotulo}.`).join(' ')}</td></tr></tfoot>`;
-  tabela.insertAdjacentHTML('beforeend', thead + `<tbody>${linhas}</tbody>` + fontes);
+  tabela.insertAdjacentHTML('beforeend', htmlTabela(meses, series, rotuloMes, formato));
 }

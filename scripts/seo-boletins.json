@@ -27,17 +27,95 @@
       "Jardim Previdência",
       "Cidade Jardim",
       "Jardim Panorama"
+    ],
+    "identificador": {
+      "propertyID": "CRECI-SP",
+      "value": "338018-F"
+    },
+    "alumni": [
+      "Universidade de São Paulo",
+      "Università di Bologna"
+    ],
+    "sameAs": [
+      "https://www.instagram.com/andrealongobardicorretora/",
+      "https://liveandlearnbrazil.com/"
+    ],
+    "sameAs_corretora": [
+      "https://www.instagram.com/andrealongobardicorretora/"
     ]
   },
   "home": {
     "_leia": "Home em português (realestate/index.html, desde 20/12/2026) e em inglês (realestate/en/index.html).",
     "pt": {
       "titulo": "Mercado imobiliário de São Paulo, prédio a prédio · Andrea Longobardi",
-      "descricao": "Quanto o seu prédio vendeu: vendas reais registradas nas guias de ITBI da Prefeitura de São Paulo, prédio a prédio, boletins imobiliários por bairro (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Nova Conceição, Moema e Pinheiros), radar de lançamentos e as taxas que movem o preço dos imóveis, atualizadas todo dia útil."
+      "descricao": "Quanto venderam os apartamentos do seu condomínio: vendas reais registradas nas guias de ITBI da Prefeitura de São Paulo, prédio a prédio, boletins imobiliários por bairro (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Nova Conceição, Moema e Pinheiros), radar de lançamentos e as taxas que movem o preço dos imóveis, atualizadas todo dia útil."
     },
     "en": {
       "titulo": "São Paulo Real Estate, by the numbers · Live & Learn Brazil",
       "descricao": "What your building sold for, from City of São Paulo ITBI records, plus the rates, prices and currency that move São Paulo property, explained for the foreign executive and refreshed every weekday from Central Bank data, with neighborhood bulletins and a new developments radar."
     }
+  },
+  "pessoa_en": {
+    "_leia": "Versão em inglês da pessoa e da corretora no JSON-LD da home e do Seu condomínio em inglês. Textos já publicados em /en/brooklin/ (scripts/idiomas/gerar.mjs); a biografia vem de scripts/idiomas/en/comum.json (agente.bio). A descrição da corretora em inglês, o vínculo com a Coelho da Fonseca e a lista de bairros esperam a decisão dela (S15b) e seguem como na versão em português.",
+    "cargo": "Real estate broker",
+    "nome_corretora": "Andrea Longobardi · Real Estate Consultancy"
+  },
+  "predio": {
+    "_leia": "Seu condomínio (realestate/predio/ e realestate/en/predio/): nome e descrição da página e do conjunto de dados no JSON-LD, e a frase da cobertura (#cobertura) gravada no HTML por scripts/seo-boletins.py entre <!-- base:inicio --> e <!-- base:fim -->, com o período lido de realestate/dados/predios.json. Textos copiados do que as páginas já publicavam em 21/12/2026.",
+    "fonte": "https://prefeitura.sp.gov.br/web/fazenda/w/acesso_a_informacao/31501",
+    "pt": {
+      "pagina_nome": "Vendas, valorização e liquidez do seu condomínio",
+      "pagina_descricao": "Vendas de apartamentos registradas nas guias de ITBI da Prefeitura de São Paulo desde 2024, condomínio a condomínio, com a valorização e a liquidez da microrregião desde 2021, nos bairros dos boletins de Andrea Longobardi.",
+      "dados_nome": "Vendas de apartamentos por condomínio, guias de ITBI de São Paulo",
+      "dados_descricao": "Vendas registradas nas guias de ITBI pagas na Prefeitura de São Paulo, agrupadas por condomínio e pela área da guia, nos perímetros dos boletins imobiliários: Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena. Sem unidade, andar nem data exata.",
+      "lugar": "São Paulo, SP, Brasil",
+      "cobertura": "Vendas de {de} a {ate} no {bairros}."
+    },
+    "en": {
+      "pagina_nome": "What your building sold for",
+      "pagina_descricao": "Apartment sales recorded in City of São Paulo ITBI records since 2024, building by building, in the neighborhoods covered by Andrea Longobardi's bulletins.",
+      "dados_nome": "Apartment sales by building, São Paulo ITBI records",
+      "dados_descricao": "Sales recorded in ITBI property-transfer tax records paid to the City of São Paulo, grouped by building and by recorded area, in the bulletin neighborhoods: Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena. No unit, floor or exact date.",
+      "lugar": "São Paulo, SP, Brazil",
+      "cobertura": "Sales from {de} to {ate} in {bairros}."
+    },
+    "bairros": [
+      [
+        "Brooklin",
+        "brooklin"
+      ],
+      [
+        "Morumbi",
+        "morumbi"
+      ],
+      [
+        "Cidade Jardim",
+        "cidadejardim"
+      ],
+      [
+        "Itaim Bibi",
+        "itaimbibi"
+      ],
+      [
+        "Vila Olímpia",
+        "itaimbibi"
+      ],
+      [
+        "Vila Nova Conceição",
+        "vilanovaconceicao"
+      ],
+      [
+        "Moema",
+        "vilanovaconceicao"
+      ],
+      [
+        "Pinheiros",
+        "pinheiros"
+      ],
+      [
+        "Vila Madalena",
+        "pinheiros"
+      ]
+    ]
   }
 }
