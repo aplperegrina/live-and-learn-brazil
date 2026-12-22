@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-20T22:31:16.008Z",
+ "atualizadoEm": "2026-12-22T17:18:44.367Z",
  "fontes": {
   "ivar": {
    "nome": "FGV IBRE, Índice de Variação de Aluguéis Residenciais (IVAR)",
@@ -9,7 +9,7 @@
    "nome": "Fipe, Índice FipeZAP de Locação Residencial, séries históricas",
    "planilha": "https://downloads.fipe.org.br/indices/fipezap/fipezap-serieshistoricas.xlsx",
    "aba": "São Paulo",
-   "modificadaEm": "Mon, 14 Dec 2026 23:23:34 GMT",
+   "modificadaEm": "Tue, 22 Dec 2026 10:41:14 GMT",
    "nota": "Os preços são médias móveis de três meses (nota da planilha). 1D a 4D = número de dormitórios; 4D inclui 4 ou mais."
   }
  },
