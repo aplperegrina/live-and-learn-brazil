@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar de empreendimentos novos · Brooklin, Morumbi, Itaim, Moema e Pinheiros · Andrea Longobardi</title>
-<meta name="description" content="Radar semanal de novos empreendimentos residenciais no Brooklin, na Chácara Santo Antônio, no Morumbi (Caxingui, Jardim Guedala, Jardim Previdência), no Itaim Bibi e na Vila Olímpia, na Vila Nova Conceição e em Moema e em Pinheiros e na Vila Madalena, em São Paulo: alvarás publicados, lançamentos e entregas, com dados de fonte pública.">
+<title>Radar de empreendimentos novos · 12 regiões, dos Jardins ao Morumbi · Andrea Longobardi</title>
+<meta name="description" content="Radar de novos empreendimentos residenciais em 12 regiões de São Paulo: Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Nova Conceição e Moema, Pinheiros, Jardins, Alto de Pinheiros, Vila Leopoldina, Campo Belo, Alto da Boa Vista e Vila Andrade. Alvarás publicados, lançamentos e entregas, com dados de fonte pública.">
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/radar/">
 <!-- idiomas:inicio (scripts/idiomas/gerar.mjs) -->
 <link rel="alternate" hreflang="pt-BR" href="https://realestate.liveandlearnbrazil.com/radar/">
@@ -803,7 +803,7 @@ dd{margin:0;font-weight:400}
 
   <aside class="panel">
     <h1>Radar de empreendimentos novos</h1>
-    <p class="lead">Novos empreendimentos nos perímetros dos boletins do Morumbi (com Cidade Jardim, Jardim Guedala, Caxingui e Jardim Previdência) do Brooklin (com Chácara Santo Antônio), do Itaim Bibi e Vila Olímpia, da Vila Nova Conceição e Moema e de Pinheiros e Vila Madalena. Clique num ponto ou numa fase.</p>
+    <p class="lead">Novos empreendimentos nos perímetros dos 12 boletins de bairro. Clique num ponto ou numa fase.</p>
 
     <div class="counts" id="counts">
       <div class="count" data-fase="1"><i class="f1"></i><div class="lab">Fase 1 · alvará ou pré-lançamento<small>Diário Oficial, GeoSampa e incorporadoras</small></div><div class="num" id="n1">0</div></div>
@@ -837,17 +837,17 @@ const H0=(location.hash||'').slice(1);
 /* visões: morumbi e brooklin pelo campo "bairro" da ficha; cidadejardim (20/11/2026) = fichas do Morumbi dentro do
    perímetro de Cidade Jardim (perimetros.json), o mesmo filtro que o boletim de Cidade Jardim usa nos totais;
    12/12/2026: itaimbibi, vilanovaconceicao e pinheiros pelo campo "bairro" (Itaim Bibi, Vila Nova Conceição, Pinheiros) */
-const VISOES=['morumbi','brooklin','cidadejardim','itaimbibi','vilanovaconceicao','pinheiros'];
-const GERAL=['morumbi','brooklin','itaimbibi','vilanovaconceicao','pinheiros'];   // visão geral: todos, menos Cidade Jardim (que é parte do Morumbi)
+const VISOES=['morumbi','brooklin','cidadejardim','itaimbibi','vilanovaconceicao','pinheiros','jardins','altodepinheiros','vilaleopoldina','campobelo','altodaboavista','vilaandrade'];   // os seis últimos entraram em 22/12/2026
+const GERAL=['morumbi','brooklin','itaimbibi','vilanovaconceicao','pinheiros','jardins','altodepinheiros','vilaleopoldina','campobelo','altodaboavista','vilaandrade'];   // visão geral: todos, menos Cidade Jardim (que é parte do Morumbi)
 const BAIRRO=VISOES.includes(QS.get('bairro'))?QS.get('bairro'):(VISOES.includes(H0)?H0:null);
 const EMBED=QS.get('embed')==='1';
 // sem bairro, a vista unificada saiu (21/12/2026): cada bairro tem o seu radar no boletim
 if(!BAIRRO&&!EMBED){location.replace('../bairros/');}
 if(BAIRRO){const il=document.querySelector('.idioma-link');if(il)il.href+='?bairro='+BAIRRO;}   // a outra língua abre o mesmo bairro
-const GRUPO_DO_BAIRRO={'Morumbi':'morumbi','Itaim Bibi':'itaimbibi','Vila Nova Conceição':'vilanovaconceicao','Pinheiros':'pinheiros'};
+const GRUPO_DO_BAIRRO={'Morumbi':'morumbi','Itaim Bibi':'itaimbibi','Vila Nova Conceição':'vilanovaconceicao','Pinheiros':'pinheiros','Jardins':'jardins','Alto de Pinheiros':'altodepinheiros','Vila Leopoldina':'vilaleopoldina','Campo Belo':'campobelo','Alto da Boa Vista':'altodaboavista','Vila Andrade':'vilaandrade'};
 const grupo=e=>GRUPO_DO_BAIRRO[e.bairro]||'brooklin';
-const NOME={morumbi:'Vila Progredior, Jardim Guedala, Cidade Jardim, Jardim Panorama, Real Parque, Caxingui e Jardim Previdência',brooklin:'Brooklin Paulista, Brooklin Novo, Vila Cordeiro, lado da Berrini e Chácara Santo Antônio',cidadejardim:'Cidade Jardim, Jardim Leonor, Jardim Panorama e Real Parque',itaimbibi:'Itaim Bibi, Vila Olímpia e Chácara Itaim',vilanovaconceicao:'Vila Nova Conceição, Moema, Indianópolis e Vila Uberabinha',pinheiros:'Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano'};
-const TITULO={morumbi:'Morumbi',brooklin:'Brooklin',cidadejardim:'Cidade Jardim',itaimbibi:'Itaim Bibi e Vila Olímpia',vilanovaconceicao:'Vila Nova Conceição e Moema',pinheiros:'Pinheiros e Vila Madalena'};
+const NOME={morumbi:'Morumbi, Jardim Leonor, Jardim Morumbi, Vila Progredior, Jardim Guedala, Cidade Jardim, Jardim Panorama, Real Parque, Caxingui e Jardim Previdência',brooklin:'Brooklin Paulista, Brooklin Novo, Vila Cordeiro, lado da Berrini e Chácara Santo Antônio',cidadejardim:'Cidade Jardim, Jardim Leonor, Jardim Panorama e Real Parque',itaimbibi:'Itaim Bibi, Vila Olímpia e Chácara Itaim',vilanovaconceicao:'Vila Nova Conceição, Moema, Indianópolis, Vila Uberabinha e Jardim Luzitânia',pinheiros:'Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano',jardins:'Jardim Paulista, Cerqueira César, Jardim América e Jardim Europa',altodepinheiros:'Alto de Pinheiros, Boaçava e Vila Ida',vilaleopoldina:'Vila Leopoldina, Vila Hamburguesa, Alto da Lapa e Bela Aliança',campobelo:'Campo Belo e Vila Congonhas',altodaboavista:'Alto da Boa Vista, Chácara Flora, Jardim dos Estados, Jardim Petrópolis, Jardim Cordeiro e Chácara Monte Alegre',vilaandrade:'Vila Andrade, Panamby, Jardim Fonte do Morumbi, Fazenda Morumbi e Jardim Dom Bosco'};
+const TITULO={morumbi:'Morumbi',brooklin:'Brooklin',cidadejardim:'Cidade Jardim',itaimbibi:'Itaim Bibi e Vila Olímpia',vilanovaconceicao:'Vila Nova Conceição e Moema',pinheiros:'Pinheiros e Vila Madalena',jardins:'Jardins',altodepinheiros:'Alto de Pinheiros',vilaleopoldina:'Vila Leopoldina e Alto da Lapa',campobelo:'Campo Belo',altodaboavista:'Alto da Boa Vista e Chácara Flora',vilaandrade:'Vila Andrade e Panamby'};
 const PER={};   // anéis [lat,lng] de cada perímetro, preenchidos por perimetros.json
 const noPoli=(la,lo,aneis)=>(aneis||[]).some(an=>{let d=false;for(let i=0,j=an.length-1;i<an.length;j=i++){const [yi,xi]=an[i],[yj,xj]=an[j];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/((yj-yi)||1e-12)+xi)d=!d;}return d;});
 const doGrupo=(e,g)=>g==='cidadejardim'?(grupo(e)==='morumbi'&&noPoli(e.lat,e.lng,PER.cidadejardim)):grupo(e)===g;
@@ -863,16 +863,19 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 
 /* quarteirões em branco transparente (GeoSampa, quadra viária) */
 map.createPane('quadras');map.getPane('quadras').style.zIndex=250;
-fetch('quadras.json').then(r=>r.json()).then(q=>{
+/* a varredura semanal ainda não cobre os seis bairros de 22/12/2026: neles, a frase final da nota de fontes sai */
+if(BAIRRO&&VISOES.indexOf(BAIRRO)>5){const n=document.querySelector('.legend').firstChild;n.textContent=n.textContent.trim().split('. ').slice(0,-1).join('. ')+'.';}
+/* 22/12/2026: um arquivo por bairro, para cada radar baixar só os quarteirões que mostra */
+(BAIRRO?[BAIRRO]:GERAL).forEach(b=>fetch('quadras/'+b+'.json').then(r=>r.json()).then(q=>{
   L.polygon(q,{pane:'quadras',renderer:L.canvas({pane:'quadras',padding:.4}),stroke:false,fillColor:'#FFFFFF',fillOpacity:.13,interactive:false}).addTo(map);
-}).catch(()=>{});
+}).catch(()=>{}));
 
 /* perímetros dos boletins (perimetros.json: {morumbi:[anel], brooklin:[anel]}, em [lat,lng]) */
 let PERB=null,TODOSB=null; const PERC={},CENT={};
 /* versão no endereço: o navegador não reaproveita o perimetros.json antigo
    12/12/2026: Itaim, Vila Nova Conceição e Moema e Pinheiros entram no radar; a visão geral desenha todos os perímetros
    menos o de Cidade Jardim (que fica dentro do Morumbi) e enquadra o conjunto */
-const perReady=fetch('perimetros.json?v=20261212b').then(r=>r.ok?r.json():null).then(j=>{
+const perReady=fetch('perimetros.json?v=20261222').then(r=>r.ok?r.json():null).then(j=>{
   if(!j)return; const st={color:'rgba(220,230,236,.55)',weight:1.2,dashArray:'6 5',fill:false,interactive:false};
   Object.entries(j).forEach(([k,rings])=>{ PER[k]=rings; if(!VISOES.includes(k))return; if(BAIRRO&&k!==BAIRRO)return; if(!BAIRRO&&k==='cidadejardim')return; const pl=L.polygon(rings,st).addTo(map); const cc=pl.getBounds().getCenter(); PERC[k]=[cc.lat,cc.lng]; if(k===BAIRRO)PERB=pl.getBounds(); if(!BAIRRO)TODOSB=TODOSB?TODOSB.extend(pl.getBounds()):L.latLngBounds(pl.getBounds().getSouthWest(),pl.getBounds().getNorthEast()); });
 }).catch(()=>{});
@@ -909,7 +912,7 @@ const pct=v=>v==null?null:(v>0?'+':'')+Number(v).toFixed(1).replace('.',',')+' %
 
 fetch('empreendimentos.json?v='+Date.now()).then(r=>r.json()).then(j=>perReady.then(()=>j)).then(j=>{   // a visão de Cidade Jardim precisa do perímetro antes de filtrar
   EMP=(j.empreendimentos||[]).filter(e=>e.status==='aprovado'&&e.lat&&e.lng&&(!BAIRRO||doGrupo(e,BAIRRO)));
-  const DEF={morumbi:[-23.588,-46.716],brooklin:[-23.620,-46.692],cidadejardim:[-23.600,-46.703],itaimbibi:[-23.590,-46.680],vilanovaconceicao:[-23.600,-46.665],pinheiros:[-23.560,-46.690]};
+  const DEF={morumbi:[-23.588,-46.716],brooklin:[-23.620,-46.692],cidadejardim:[-23.600,-46.703],itaimbibi:[-23.590,-46.680],vilanovaconceicao:[-23.600,-46.665],pinheiros:[-23.560,-46.690],jardins:[-23.568,-46.669],altodepinheiros:[-23.548,-46.713],vilaleopoldina:[-23.532,-46.727],campobelo:[-23.625,-46.670],altodaboavista:[-23.645,-46.689],vilaandrade:[-23.633,-46.733]};
   (BAIRRO?[BAIRRO]:GERAL).forEach((g,i)=>{
     const P=EMP.filter(e=>doGrupo(e,g)).map(e=>[e.lat,e.lng]).sort((a,b)=>a[0]-b[0]);
     // centro pela mediana, para um ponto isolado não deslocar o radar
