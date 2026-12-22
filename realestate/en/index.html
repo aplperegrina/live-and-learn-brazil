@@ -32,6 +32,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="assets/css/mercado.css?v=20261221u">
+  <link rel="stylesheet" href="assets/css/entardecer.css?v=20261222a">
   <!-- Os módulos do painel são pedidos junto com a página, todos de uma vez, para os gráficos começarem cedo
        (todo gráfico completo 5 segundos depois de a página abrir). O ?v= é o mesmo dos imports e das tags
        <script> do fim da página: ao mudar um módulo, troque o valor em todos de uma vez. -->
@@ -51,7 +52,7 @@
   <script src="/assets/js/medicao.js?v=20261221t" defer></script>
 </head>
 <body>
-<div class="page page--padrao">
+<div class="page page--padrao page--entardecer">
   <a class="pular" href="#painel">Skip to the market panel</a>
 
   <!-- ===== CABEÇALHO ÚNICO (21/12/2026, o mesmo de Seu condomínio): linha 1 com logo, marca e idioma;
@@ -60,7 +61,7 @@
        cada um some na faixa do outro. Business Portuguese e Destination Services ficam no fim da página. ===== -->
   <header class="topo">
     <div class="topo-in">
-      <a class="topo-logo" href="https://liveandlearnbrazil.com/"><img src="assets/img/live-and-learn-brazil-horizontal-light.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a>
+      <a class="topo-logo" href="https://liveandlearnbrazil.com/"><img src="assets/img/live-and-learn-brazil-horizontal-dark.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a>
       <p class="topo-quem topo-quem--secao"><b>Real Estate</b><span>São Paulo</span></p>
       <span class="idioma-links topo-idioma"><a class="idioma-link" href="/" hreflang="pt-BR" lang="pt-BR">Português</a></span>
       <a class="topo-whats" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20saw%20the%20S%C3%A3o%20Paulo%20market%20panel%20and%20would%20like%20to%20talk%20about%20a%20property." aria-label="WhatsApp +55 11 95439 5027"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
@@ -81,6 +82,11 @@
 
   <!-- ===== ABERTURA (ardósia): título, link dos boletins por bairro (mapa) e faixa das oportunidades especiais ===== -->
   <section class="abertura" aria-labelledby="titulo-painel">
+    <!-- Cidade 3D (Entardecer, 22/12/2026): montada por assets/js/cidade3d.js só a partir de 1101px -->
+    <div class="palco" id="palco">
+      <div class="cena" data-cena="hero"><canvas role="img" aria-label="Pinheiros and Vila Madalena in 3D at dusk, with the buildings that had sales on the ITBI transfer-tax records. The same data is in the list Buildings with the most sales and in the table."></canvas></div>
+      <div class="cartao" id="cartao" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </div>
     <div class="abertura-in">
       <div class="abertura-titulo">
         <a class="volta-boletim" id="volta-boletim" href="#" hidden></a>
@@ -109,6 +115,17 @@
           <p class="carimbo"><i aria-hidden="true"></i><span>Market data fetched every business day.</span></p>
         </div>
       </div>
+      <details class="painel3d" id="painel3d" open>
+        <summary>Buildings with the most sales<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ol class="mais-vendas" id="mais-vendas"></ol>
+        <div class="passo3d">
+          <button type="button" class="ic" id="ant" aria-label="Previous building, by number of sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span id="pos3d"></span>
+          <button type="button" class="ic" id="prox" aria-label="Next building, by number of sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="tab" id="abre-tabela">See table</button>
+        </div>
+      </details>
+      <p class="rotulo3d" id="rotulo3d"><b>Real buildings in Pinheiros and Vila Madalena, sales on the ITBI transfer-tax records</b><span id="legenda3d"></span></p>
 
       <!-- Boletins por bairro (10/12/2026): um link só, para o mapa da cidade em bairros (bairros/).
            O minimapa é gerado por scripts/gerar-mapa-bairros.py, junto com o mapa. -->
@@ -403,8 +420,27 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 
+  <dialog class="tabela3d" id="tabela" aria-labelledby="tb-t">
+    <div class="tb-in">
+      <div class="tb-cab">
+        <h2 id="tb-t">Buildings in Pinheiros and Vila Madalena</h2>
+        <button type="button" class="x" id="fecha-tabela" aria-label="Close the table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="tb-nota" id="tb-nota"></p>
+      <label class="tb-filtro">Filter by street <input type="search" id="tb-busca" autocomplete="off"></label>
+      <div class="tb-rola" tabindex="0" role="region" aria-labelledby="tb-t">
+        <table>
+          <thead><tr><th scope="col">Building (lights up in the scene)</th><th scope="col">Sales</th><th scope="col">Median R$/m²</th><th scope="col">Year</th></tr></thead>
+          <tbody id="tb-corpo"></tbody>
+        </table>
+      </div>
+      <p class="tb-conta" id="tb-conta" aria-live="polite"></p>
+    </div>
+  </dialog>
+
 </div>
 <script type="module" src="assets/js/painel.js?v=20261221s"></script>
 <script type="module" src="assets/js/menu.js?v=20261221t"></script>
+<script src="assets/js/cidade3d.js?v=20261222a" defer></script>
 </body>
 </html>
