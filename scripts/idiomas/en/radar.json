@@ -9,6 +9,7 @@
     { "de": ">← Boletins de bairro</a>", "para": ">← Neighborhood bulletins</a>" },
     { "de": "aria-label=\"Fechar\"", "para": "aria-label=\"Close\"" },
     { "de": "<h1>Radar de empreendimentos novos</h1>", "para": "<h1>New developments radar</h1>" },
+    { "de": "<p class=\"eixo\">Eixo Sudoeste de São Paulo</p>", "para": "<p class=\"eixo\">Southwest Corridor of São Paulo</p>" },
     { "de": "Novos empreendimentos nos perímetros dos boletins do Morumbi (com Cidade Jardim, Jardim Guedala, Caxingui e Jardim Previdência) do Brooklin (com Chácara Santo Antônio), do Itaim Bibi e Vila Olímpia, da Vila Nova Conceição e Moema e de Pinheiros e Vila Madalena. Clique num ponto ou numa fase.", "para": "New residential developments within the areas covered by the bulletins: Morumbi (with Cidade Jardim, Jardim Guedala, Caxingui and Jardim Previdência), Brooklin (with Chácara Santo Antônio), Itaim Bibi and Vila Olímpia, Vila Nova Conceição and Moema, and Pinheiros and Vila Madalena. Click a point or a phase." },
     { "de": "<div class=\"lab\">Fase 1 · alvará ou pré-lançamento<small>Diário Oficial, GeoSampa e incorporadoras</small></div>", "para": "<div class=\"lab\">Phase 1 · permit or pre-launch<small>Official Gazette, GeoSampa and developers</small></div>" },
     { "de": "<div class=\"lab\">Lançamento<small>início das vendas</small></div>", "para": "<div class=\"lab\">Launch<small>sales open</small></div>" },

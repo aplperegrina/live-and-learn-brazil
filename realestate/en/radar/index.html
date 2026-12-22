@@ -759,6 +759,8 @@ dd{margin:0;font-weight:400}
 /* ---------- PAINEL ---------- */
 .panel{background:var(--gelo);padding:30px 28px;display:flex;flex-direction:column;overflow:auto}
 .panel h1{font-size:24px;margin:0 0 4px;line-height:1.15}
+.panel .eixo{font-family:"Playfair Display SC",serif;font-weight:400;letter-spacing:.02em;font-size:20px;line-height:1.2;color:var(--amora);margin:0 0 10px}
+body.embed .panel .eixo{display:none}
 .panel .lead{font-size:14px;line-height:1.45;opacity:.8;margin:0 0 26px}
 .counts{display:flex;flex-direction:column;gap:10px}
 .count{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;background:var(--branco);padding:16px 18px;border-radius:3px;cursor:pointer;border:1px solid transparent;transition:border-color .15s}
@@ -817,6 +819,7 @@ dd{margin:0;font-weight:400}
 
   <aside class="panel">
     <h1>New developments radar</h1>
+    <p class="eixo">Southwest Corridor of São Paulo</p>
     <p class="lead">New residential developments within the areas covered by the bulletins: Morumbi (with Cidade Jardim, Jardim Guedala, Caxingui and Jardim Previdência), Brooklin (with Chácara Santo Antônio), Itaim Bibi and Vila Olímpia, Vila Nova Conceição and Moema, and Pinheiros and Vila Madalena. Click a point or a phase.</p>
 
     <div class="counts" id="counts">

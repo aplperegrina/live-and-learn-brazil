@@ -330,6 +330,10 @@ table.visually-hidden { display: block; }
 .topo-quem > span { font-size: var(--t-nota); color: var(--texto-secundario); }
 .topo-quem .sem-quebra { white-space: nowrap; }
 .topo-idioma { margin-left: auto; }
+/* idioma em quadro amora, letra branca 2pt maior (21/12/2026, pedido dela) */
+.topo-idioma .idioma-link { font-size: 16px; color: var(--branco); background: var(--amora); text-decoration: none; padding: 0 16px; min-height: 40px; transition: background-color .2s ease; }
+.topo-idioma .idioma-link:hover { color: var(--branco); background: var(--ardosia); }
+.topo-idioma .idioma-link:focus-visible { outline: 2px solid var(--amora); outline-offset: 2px; }
 .topo-whats { display: none; }
 
 .atalhos { position: relative; z-index: 20; background: var(--gelo); border-bottom: 2px solid var(--bronze); }
@@ -729,6 +733,7 @@ table.visually-hidden { display: block; }
 .especiais-lupa { flex: none; width: 40px; height: 40px; color: var(--bronze); transition: transform .45s var(--curva); }   /* traço de 1,7px, a mesma linha dos ícones do cabeçalho */
 .especiais:hover .especiais-lupa { transform: rotate(-8deg) scale(1.05); }
 .especiais-titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--t-caixa); line-height: 1.15; letter-spacing: 0; color: var(--ardosia); }
+.especiais-frase { color: var(--texto-secundario); }   /* frase depois do título, na mesma linha (21/12/2026) */
 .especiais-seta { margin-left: auto; font-size: 30px; line-height: 1; color: var(--amora); transition: transform .35s var(--curva); }
 .especiais:hover .especiais-seta { transform: translateX(6px); }
 .especiais:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
@@ -738,7 +743,9 @@ table.visually-hidden { display: block; }
   .boletins-link { column-gap: 14px; padding: 14px 0 16px; }
   .boletins-sub { font-size: 15.5px; }
   .boletins-mapa { width: 64px; }
-  .especiais { height: 64px; gap: 14px; margin-top: 20px; padding: 0 18px 0 14px; }
+  .especiais { height: auto; min-height: 64px; gap: 14px; margin-top: 20px; padding: 12px 18px 12px 14px; }
+  .especiais-frase { display: block; margin-top: 2px; font-size: var(--t-apoio); }
+  .especiais-traco { display: none; }
   .especiais-lupa { width: 32px; height: 32px; }
   .especiais-titulo { font-size: var(--t-quadro); }
   .especiais-seta { font-size: 24px; }
