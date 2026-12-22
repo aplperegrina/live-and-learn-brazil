@@ -1,0 +1,11 @@
+{
+  "_leia": "Correções do boletim em inglês. 'nome' é o nome do bairro em inglês (título, dados estruturados, mapa de bairros).",
+  "nome": "Alto da Boa Vista and Chácara Flora",
+  "trocas": [
+    {
+      "de": "Alto da Boa Vista e Chácara Flora",
+      "n": "*",
+      "para": "Alto da Boa Vista and Chácara Flora"
+    }
+  ]
+}

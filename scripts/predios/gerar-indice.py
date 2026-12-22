@@ -37,6 +37,7 @@ from datetime import date
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAIDA = os.path.join(RAIZ, 'realestate', 'dados', 'predios.json')
 PERIMETROS = os.path.join(RAIZ, 'realestate', 'radar', 'perimetros.json')
+PERIMETROS_NOVOS = os.path.join(RAIZ, 'realestate', 'dados', 'perimetros-novos-boletins.json')
 DESDE = '2024-01-01'
 TIPOS = {'apartamento': 'a', 'flat': 'f', 'comercial': 'c'}
 USOS_COMERCIAIS = ('ESCRITÓRIO/CONSULTÓRIO EM CONDOMÍNIO',)   # sala em prédio; loja e prédio inteiro ficam fora
@@ -94,7 +95,8 @@ def _resolver3(m, v):
 def mapas_dos_boletins(coords_quadra):
     """Para cada boletim: a projeção (lng, lat) → mapa e os contornos das subáreas."""
     mapas = {}
-    for slug in ('brooklin', 'morumbi', 'cidadejardim', 'itaimbibi', 'vilanovaconceicao', 'pinheiros'):
+    for slug in ('brooklin', 'morumbi', 'cidadejardim', 'itaimbibi', 'vilanovaconceicao', 'pinheiros',
+                 'jardins', 'altodepinheiros', 'vilaleopoldina', 'campobelo', 'altodaboavista', 'vilaandrade'):
         html = os.path.join(RAIZ, 'realestate', slug, 'index.html')
         if not os.path.exists(html):
             continue
@@ -145,8 +147,11 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     perim = json.load(open(PERIMETROS, encoding='utf-8'))
+    # boletins de 22/12/2026 e as áreas ampliadas do Morumbi e da Vila Nova Conceição (o radar segue com o perímetro antigo)
+    perim.update({k: v for k, v in json.load(open(PERIMETROS_NOVOS, encoding='utf-8')).items() if not k.startswith('_')})
     # ordem: o perímetro mais específico primeiro (Cidade Jardim fica dentro do Morumbi)
-    ordem = ['cidadejardim', 'morumbi', 'brooklin', 'itaimbibi', 'vilanovaconceicao', 'pinheiros']
+    ordem = ['cidadejardim', 'morumbi', 'brooklin', 'itaimbibi', 'vilanovaconceicao', 'pinheiros',
+             'jardins', 'altodepinheiros', 'vilaleopoldina', 'campobelo', 'altodaboavista', 'vilaandrade']
 
     vendas = []
     coords_quadra = defaultdict(list)

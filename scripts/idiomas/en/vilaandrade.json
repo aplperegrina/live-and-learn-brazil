@@ -1,0 +1,11 @@
+{
+  "_leia": "Correções do boletim em inglês. 'nome' é o nome do bairro em inglês (título, dados estruturados, mapa de bairros).",
+  "nome": "Vila Andrade and Panamby",
+  "trocas": [
+    {
+      "de": "Vila Andrade e Panamby",
+      "n": "*",
+      "para": "Vila Andrade and Panamby"
+    }
+  ]
+}

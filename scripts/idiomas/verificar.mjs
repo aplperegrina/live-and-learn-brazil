@@ -13,7 +13,7 @@
   Desde 21/12/2026, na home e no Seu condomínio (/, /en/, /predio/, /en/predio/): números, listas e tabelas do
   painel no HTML, a tabela do dólar completa, a description igual à de scripts/seo-boletins.json, nenhum @id solto
   no JSON-LD, a mesma pessoa (/#andrea) que nos boletins, dateModified igual ao lastmod do sitemap, o período e os
-  nove links da cobertura, e links para predio/ na home; nas páginas em inglês, nenhum link para a versão em
+  dezesseis links da cobertura, e links para predio/ na home; nas páginas em inglês, nenhum link para a versão em
   português fora do link de idioma. CRECI no corpo e tamanho do título e da descrição saem como aviso.
   Grava a tabela em .cache/verificacao.md. Sai com erro se algo falhar.
 */
@@ -262,12 +262,12 @@ async function confereSeoGeo() {
       const np = (corpo.match(/href="predio\/"/g) || []).length;
       if (np < 2) falha(cam, `${np} link(s) para predio/ no corpo, esperado 2 ou mais`);
     } else {
-      // (d) período do #cobertura igual ao de dados/predios.json; (f) nove links nele
+      // (d) período do #cobertura igual ao de dados/predios.json; (f) dezesseis links nele
       const cob = (h.match(/<p[^>]*id="cobertura"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || '';
       const [ini, fim] = predios.periodo || [];
       if (!ini || !cob.includes(rotMes(ini, lang)) || !cob.includes(rotMes(fim, lang))) falha(cam, `#cobertura sem o período de dados/predios.json (${ini} a ${fim})`);
       const nl = (cob.match(/<a href="\.\.\/[a-z]+\/">/g) || []).length;
-      if (nl !== 9) falha(cam, `#cobertura com ${nl} link(s) para os boletins, esperado 9`);
+      if (nl !== 16) falha(cam, `#cobertura com ${nl} link(s) para os boletins, esperado 16`);
       const t = nos.find(n => n['@type'] === 'Dataset');
       if (!t || /\.\./.test(t.temporalCoverage || '..')) falha(cam, 'Dataset sem temporalCoverage fechado');
     }

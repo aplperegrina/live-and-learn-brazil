@@ -421,7 +421,8 @@ def predio():
 
 MEDICAO = '<script src="/assets/js/medicao.js?v=20261221t" defer></script>'
 PAGINAS_MEDICAO = ['', 'bairros/', 'oportunidades/', 'oportunidades/vila-nova-conceicao-330m2/', 'radar/', 'predio/', 'privacidade/',
-                   'brooklin/', 'morumbi/', 'cidadejardim/', 'itaimbibi/', 'vilanovaconceicao/', 'pinheiros/', 'osasco/']
+                   'brooklin/', 'morumbi/', 'cidadejardim/', 'itaimbibi/', 'vilanovaconceicao/', 'pinheiros/',
+                   'jardins/', 'altodepinheiros/', 'vilaleopoldina/', 'campobelo/', 'altodaboavista/', 'vilaandrade/', 'osasco/']
 
 
 def medicao():

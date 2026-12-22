@@ -42,7 +42,8 @@ $dono = $papel !== '' ? (in_array($papel, ['mora', 'aluga', 'carteira', 'vender'
 $papelTexto = $papel !== '' ? $PAPEIS[$papel] : 'não informou';
 $idioma = ($in['idioma'] ?? 'pt') === 'en' ? 'en' : 'pt';
 
-$BAIRROS = ['brooklin', 'morumbi', 'cidadejardim', 'itaimbibi', 'vilanovaconceicao', 'pinheiros'];
+$BAIRROS = ['brooklin', 'morumbi', 'cidadejardim', 'itaimbibi', 'vilanovaconceicao', 'pinheiros',
+  'jardins', 'altodepinheiros', 'vilaleopoldina', 'campobelo', 'altodaboavista', 'vilaandrade'];
 $emailOk = (bool)filter_var($contato, FILTER_VALIDATE_EMAIL);
 $foneOk = strlen(preg_replace('/\D/', '', $contato)) >= 10;
 if (!preg_match('/^[A-Z0-9 .\'-]+\|\d{1,5}$/u', $predio) || !in_array($bairro, $BAIRROS, true) || !($emailOk || $foneOk) || empty($in['consentimento'])) {

@@ -48,7 +48,7 @@
     "_leia": "Home em português (realestate/index.html, desde 20/12/2026) e em inglês (realestate/en/index.html).",
     "pt": {
       "titulo": "Mercado imobiliário de São Paulo, prédio a prédio · Andrea Longobardi",
-      "descricao": "Quanto venderam os apartamentos do seu condomínio: vendas reais registradas nas guias de ITBI da Prefeitura de São Paulo, prédio a prédio, boletins imobiliários por bairro (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Nova Conceição, Moema e Pinheiros), radar de lançamentos e as taxas que movem o preço dos imóveis, atualizadas todo dia útil."
+      "descricao": "Quanto venderam os apartamentos do seu condomínio: vendas reais registradas nas guias de ITBI da Prefeitura de São Paulo, prédio a prédio, boletins imobiliários de 12 regiões, dos Jardins ao Morumbi, radar de lançamentos e as taxas que movem o preço dos imóveis, atualizadas todo dia útil."
     },
     "en": {
       "titulo": "São Paulo Real Estate, by the numbers · Live & Learn Brazil",
@@ -67,7 +67,7 @@
       "pagina_nome": "Vendas, valorização e liquidez do seu condomínio",
       "pagina_descricao": "Vendas de apartamentos registradas nas guias de ITBI da Prefeitura de São Paulo desde 2024, condomínio a condomínio, com a valorização e a liquidez da microrregião desde 2021, nos bairros dos boletins de Andrea Longobardi.",
       "dados_nome": "Vendas de apartamentos por condomínio, guias de ITBI de São Paulo",
-      "dados_descricao": "Vendas registradas nas guias de ITBI pagas na Prefeitura de São Paulo, agrupadas por condomínio e pela área da guia, nos perímetros dos boletins imobiliários: Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena. Sem unidade, andar nem data exata.",
+      "dados_descricao": "Vendas registradas nas guias de ITBI pagas na Prefeitura de São Paulo, agrupadas por condomínio e pela área da guia, nos perímetros dos boletins imobiliários: Brooklin, Campo Belo, Alto da Boa Vista, Morumbi, Cidade Jardim, Vila Andrade, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Jardins, Pinheiros, Vila Madalena, Alto de Pinheiros, Vila Leopoldina e Alto da Lapa. Sem unidade, andar nem data exata.",
       "lugar": "São Paulo, SP, Brasil",
       "cobertura": "Vendas de {de} a {ate} no {bairros}."
     },
@@ -75,7 +75,7 @@
       "pagina_nome": "What your building sold for",
       "pagina_descricao": "Apartment sales recorded in City of São Paulo ITBI records since 2024, building by building, in the neighborhoods covered by Andrea Longobardi's bulletins.",
       "dados_nome": "Apartment sales by building, São Paulo ITBI records",
-      "dados_descricao": "Sales recorded in ITBI property-transfer tax records paid to the City of São Paulo, grouped by building and by recorded area, in the bulletin neighborhoods: Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena. No unit, floor or exact date.",
+      "dados_descricao": "Sales recorded in ITBI property-transfer tax records paid to the City of São Paulo, grouped by building and by recorded area, in the bulletin neighborhoods: Brooklin, Campo Belo, Alto da Boa Vista, Morumbi, Cidade Jardim, Vila Andrade, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Jardins, Pinheiros, Vila Madalena, Alto de Pinheiros, Vila Leopoldina and Alto da Lapa. No unit, floor or exact date.",
       "lugar": "São Paulo, SP, Brazil",
       "cobertura": "Sales from {de} to {ate} in {bairros}."
     },
@@ -85,12 +85,24 @@
         "brooklin"
       ],
       [
+        "Campo Belo",
+        "campobelo"
+      ],
+      [
+        "Alto da Boa Vista",
+        "altodaboavista"
+      ],
+      [
         "Morumbi",
         "morumbi"
       ],
       [
         "Cidade Jardim",
         "cidadejardim"
+      ],
+      [
+        "Vila Andrade",
+        "vilaandrade"
       ],
       [
         "Itaim Bibi",
@@ -109,12 +121,28 @@
         "vilanovaconceicao"
       ],
       [
+        "Jardins",
+        "jardins"
+      ],
+      [
         "Pinheiros",
         "pinheiros"
       ],
       [
         "Vila Madalena",
         "pinheiros"
+      ],
+      [
+        "Alto de Pinheiros",
+        "altodepinheiros"
+      ],
+      [
+        "Vila Leopoldina",
+        "vilaleopoldina"
+      ],
+      [
+        "Alto da Lapa",
+        "vilaleopoldina"
       ]
     ]
   }

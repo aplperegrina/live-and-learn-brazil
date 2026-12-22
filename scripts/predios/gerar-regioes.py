@@ -24,7 +24,8 @@ from datetime import date
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAIDA = os.path.join(RAIZ, 'realestate', 'dados', 'regioes.json')
-BOLETINS = ['brooklin', 'morumbi', 'cidadejardim', 'itaimbibi', 'vilanovaconceicao', 'pinheiros']
+BOLETINS = ['brooklin', 'morumbi', 'cidadejardim', 'itaimbibi', 'vilanovaconceicao', 'pinheiros',
+            'jardins', 'altodepinheiros', 'vilaleopoldina', 'campobelo', 'altodaboavista', 'vilaandrade']
 MINIMO_VALORIZACAO = 40   # vendas por ano: abaixo disso, a valorização mostrada é a do boletim inteiro
 
 
