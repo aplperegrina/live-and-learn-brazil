@@ -90,6 +90,72 @@
       "frequencia": "monthly"
     },
     {
+      "id": "jardins",
+      "caminho": "jardins/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "altodepinheiros",
+      "caminho": "altodepinheiros/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "vilaleopoldina",
+      "caminho": "vilaleopoldina/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "campobelo",
+      "caminho": "campobelo/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "altodaboavista",
+      "caminho": "altodaboavista/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
+      "id": "vilaandrade",
+      "caminho": "vilaandrade/",
+      "tipo": "boletim",
+      "idiomas": [
+        "pt",
+        "en"
+      ],
+      "prioridade": 0.9,
+      "frequencia": "monthly"
+    },
+    {
       "id": "bairros",
       "caminho": "bairros/",
       "tipo": "bairros",

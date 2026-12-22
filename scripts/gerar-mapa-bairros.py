@@ -11,7 +11,8 @@ Fontes:
   - bairros e distritos: repositório github.com/vmvaz1935/bairros-sp (pasta dados/),
     bairros dos Correios traçados a partir do CNEFE 2022 (IBGE), limites do
     OpenStreetMap (licença ODbL — a página traz a atribuição);
-  - perímetros dos boletins: realestate/radar/perimetros.json.
+  - perímetros dos boletins: realestate/radar/perimetros.json e, desde 22/12/2026,
+    realestate/dados/perimetros-novos-boletins.json (que vale sobre o primeiro).
 
 Saída: o trecho entre <!-- MAPA:INICIO --> e <!-- MAPA:FIM --> em realestate/bairros/index.html.
 
@@ -20,7 +21,7 @@ uma entrada em BOLETINS abaixo e rode de novo:
     pip install shapely
     python3 scripts/gerar-mapa-bairros.py CAMINHO/bairros-sp/dados
 """
-import json, math, os, re, sys
+import json, math, os, re, sys, unicodedata
 from shapely.geometry import shape, Polygon, MultiPolygon
 from shapely.ops import unary_union
 
@@ -47,7 +48,45 @@ BOLETINS = [
     {'k': 'itaimbibi', 'n': 'Itaim Bibi e Vila Olímpia', 'cor': '#023537', 'rot': 'Itaim Bibi', 'txt': 'Itaim', 'dy': -5},
     {'k': 'vilanovaconceicao', 'n': 'Vila Nova Conceição e Moema', 'cor': '#B97E5E', 'rot': 'Moema', 'txt': 'Moema'},
     {'k': 'pinheiros', 'n': 'Pinheiros e Vila Madalena', 'cor': '#4F8586', 'rot': 'Pinheiros', 'txt': 'Pinheiros'},
+    # boletins de 22/12/2026 (eixo sudoeste e entorno do Parque Villa-Lobos)
+    {'k': 'jardins', 'n': 'Jardins', 'cor': '#C7A0AE', 'rot': 'Jardim Paulista'},
+    {'k': 'altodepinheiros', 'n': 'Alto de Pinheiros', 'cor': '#B9C7A0', 'rot': 'Alto de Pinheiros'},
+    {'k': 'vilaleopoldina', 'n': 'Vila Leopoldina e Alto da Lapa', 'cor': '#3E495F', 'rot': 'Vila Leopoldina', 'txt': 'Leopoldina'},
+    {'k': 'campobelo', 'n': 'Campo Belo', 'cor': '#9FB3CC', 'rot': 'Campo Belo'},
+    {'k': 'altodaboavista', 'n': 'Alto da Boa Vista e Chácara Flora', 'cor': '#3E5F4E', 'rot': 'Alto da Boa Vista', 'txt': 'Alto da Boa Vista'},
+    {'k': 'vilaandrade', 'n': 'Vila Andrade e Panamby', 'cor': '#6A4A63', 'rot': 'Vila Andrade', 'txt': 'Vila Andrade'},
 ]
+
+# Lista ao lado do mapa: os bairros de cada boletim. O m² sai do próprio boletim (D.kpi.m2 em <boletim>/index.html).
+CHAMADA = {
+    'brooklin': 'Brooklin Paulista, Cidade Monções, Vila Cordeiro, Chácara Santo Antônio e Granja Julieta',
+    'cidadejardim': 'Cidade Jardim, Real Parque, Jardim Panorama e Paineiras do Morumbi',
+    'itaimbibi': 'Itaim Bibi, Vila Olímpia e Chácara Itaim',
+    'morumbi': 'Morumbi, Jardim Leonor, Jardim Morumbi, Jardim Guedala, Vila Progredior, Caxingui e Instituto de Previdência',
+    'pinheiros': 'Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano',
+    'vilanovaconceicao': 'Vila Nova Conceição, Jardim Luzitânia, Moema, Indianópolis e Vila Uberabinha',
+    'jardins': 'Jardim Paulista, Cerqueira César, Jardim América e Jardim Europa',
+    'altodepinheiros': 'Alto de Pinheiros, Boaçava, Jardim Universidade Pinheiros e Vila Ida',
+    'vilaleopoldina': 'Vila Leopoldina, Vila Hamburguesa, Alto da Lapa e Bela Aliança',
+    'campobelo': 'Campo Belo e Vila Congonhas',
+    'altodaboavista': 'Alto da Boa Vista, Chácara Flora, Jardim dos Estados, Jardim Petrópolis, Jardim Cordeiro, Chácara Monte Alegre e Jardim Santo Amaro',
+    'vilaandrade': 'Vila Andrade, Panamby, Parque do Morumbi, Fazenda Morumbi, Retiro Morumbi e Jardim Dom Bosco',
+}
+
+
+def lista():
+    itens = []
+    for b in sorted(BOLETINS, key=lambda b: unicodedata.normalize('NFKD', b['n'])):
+        arq = os.path.join(RAIZ, 'realestate', b['k'], 'index.html')
+        if not os.path.exists(arq):
+            print('lista: sem a página', b['k'])
+            continue
+        D = json.loads(re.search(r'<script id="D" type="application/json">(.*?)</script>', open(arq, encoding='utf-8').read(), re.S).group(1))
+        m2 = f"{D['kpi']['m2']:,}".replace(',', '.')
+        itens.append(f'          <li class="bol-item" data-k="{b["k"]}" style="--cor:{b["cor"]}"><i class="bol-cor" aria-hidden="true"></i>'
+                     f'<h3><a href="../{b["k"]}/">{b["n"]}</a></h3><p class="bol-valor">R$ {m2}</p><p class="bol-chamada">{CHAMADA[b["k"]]}</p></li>')
+    return '<ul class="bol-lista">\n' + '\n'.join(itens) + '\n        </ul>'
+
 
 # Projeção: equiretangular centrada na cidade, 1 unidade ≈ 50 m
 LAT0, LNG0 = -23.55, -46.63
@@ -93,6 +132,9 @@ def main():
     bairros = json.load(open(os.path.join(DADOS, 'bairros_sp.geojson'), encoding='utf-8'))['features']
     distritos = json.load(open(os.path.join(DADOS, 'distritos_sp.geojson'), encoding='utf-8'))['features']
     perims = json.load(open(os.path.join(RAIZ, 'realestate', 'radar', 'perimetros.json'), encoding='utf-8'))
+    # boletins de 22/12/2026 e áreas ampliadas (fora do arquivo do radar, que só desenha o que foi pesquisado)
+    novos = json.load(open(os.path.join(RAIZ, 'realestate', 'dados', 'perimetros-novos-boletins.json'), encoding='utf-8'))
+    perims.update({k: v for k, v in novos.items() if not k.startswith('_')})
 
     D = {f['properties']['distrito']: shape(f['geometry']).buffer(0) for f in distritos}
     cidade = unary_union(list(D.values())).buffer(0.00005).buffer(-0.00005)
@@ -133,11 +175,26 @@ def main():
     #    (os perímetros se sobrepõem: Cidade Jardim fica dentro do de Morumbi; o menor, mais específico, vence)
     for b in BOLETINS:
         b['g'] = unary_union([Polygon([(lng, lat) for lat, lng in anel]).buffer(0) for anel in perims[b['k']] if len(anel) > 3])
-    for p in pecas:
-        p['b'] = None
+    # nos Correios, o Alto da Boa Vista faz parte de "Santo Amaro": o trecho dentro do boletim vira um bairro próprio no mapa
+    abv = next(b['g'] for b in BOLETINS if b['k'] == 'altodaboavista')
+    for p in [p for p in pecas if p['n'] == 'Santo Amaro']:
+        dentro = max(aneis(p['g'].intersection(abv)), key=lambda q: q.area)
+        p['g'] = p['g'].difference(dentro)
+        pecas.append({'n': 'Alto da Boa Vista', 'g': dentro, 'd': p['d']})
+    # parte por parte (22/12/2026): um bairro dividido em pedaços separados pode ter só um deles dentro do boletim
+    def boletim_de(g):
+        achado = None
         for b in sorted(BOLETINS, key=lambda b: -b['g'].area):
-            if p['g'].intersection(b['g']).area / p['g'].area >= 0.5:
-                p['b'] = b['k']
+            if g.intersection(b['g']).area / g.area >= 0.5:
+                achado = b['k']
+        return achado
+    divididas = []
+    for p in pecas:
+        grupos = {}
+        for parte in aneis(p['g']):
+            grupos.setdefault(boletim_de(parte), []).append(parte)
+        divididas += [{**p, 'g': unary_union(gs), 'b': k} for k, gs in grupos.items()]
+    pecas = divididas
 
     # 4. caixa da cidade
     minx, miny, maxx, maxy = cidade.bounds
@@ -224,13 +281,14 @@ def main():
         uni = unary_union([p['g'] for p in pecas if p['b'] == b['k']])
         mini.append(f'<path fill="{b["cor"]}" d="{caminho(uni, ox, oy, 0.0005)}"/>')
     mini.append('</svg>')
-    home = os.path.join(RAIZ, 'realestate', 'index.html')
-    h = open(home, encoding='utf-8').read()
-    h = re.sub(r'(<!-- MINIMAPA:INICIO -->).*?(<!-- MINIMAPA:FIM -->)', lambda m: m.group(1) + ''.join(mini) + m.group(2), h, flags=re.S)
-    open(home, 'w', encoding='utf-8').write(h)
+    for home in (os.path.join(RAIZ, 'realestate', 'index.html'), os.path.join(RAIZ, 'realestate', 'en', 'index.html')):
+        h = open(home, encoding='utf-8').read()
+        h = re.sub(r'(<!-- MINIMAPA:INICIO -->).*?(<!-- MINIMAPA:FIM -->)', lambda m: m.group(1) + ''.join(mini) + m.group(2), h, flags=re.S)
+        open(home, 'w', encoding='utf-8').write(h)
 
     pag = open(PAGINA, encoding='utf-8').read()
     pag = re.sub(r'(<!-- MAPA:INICIO -->).*?(<!-- MAPA:FIM -->)', lambda m: m.group(1) + '\n' + svg + '\n' + m.group(2), pag, flags=re.S)
+    pag = re.sub(r'<ul class="bol-lista">.*?</ul>', lambda _: lista(), pag, count=1, flags=re.S)
     open(PAGINA, 'w', encoding='utf-8').write(pag)
     print(f'{len(pecas)} bairros no núcleo, {96 - len(NUCLEO)} distritos fora; SVG {len(svg) // 1024} KB')
 

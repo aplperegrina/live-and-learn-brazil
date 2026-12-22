@@ -32,6 +32,12 @@ const BOLETINS = {
   itaimbibi: { pt: 'Itaim Bibi e Vila Olímpia', en: 'Itaim Bibi and Vila Olímpia' },
   vilanovaconceicao: { pt: 'Vila Nova Conceição e Moema', en: 'Vila Nova Conceição and Moema' },
   pinheiros: { pt: 'Pinheiros e Vila Madalena', en: 'Pinheiros and Vila Madalena' },
+  jardins: { pt: 'Jardins', en: 'Jardins' },
+  altodepinheiros: { pt: 'Alto de Pinheiros', en: 'Alto de Pinheiros' },
+  vilaleopoldina: { pt: 'Vila Leopoldina e Alto da Lapa', en: 'Vila Leopoldina and Alto da Lapa' },
+  campobelo: { pt: 'Campo Belo', en: 'Campo Belo' },
+  altodaboavista: { pt: 'Alto da Boa Vista e Chácara Flora', en: 'Alto da Boa Vista and Chácara Flora' },
+  vilaandrade: { pt: 'Vila Andrade e Panamby', en: 'Vila Andrade and Panamby' },
 };
 const nomeBoletim = k => (BOLETINS[k] ? BOLETINS[k][PT ? 'pt' : 'en'] : k);
 const TIPO = { a: tx('apartment', 'apartamento'), f: tx('flat', 'flat'), c: tx('office unit', 'sala comercial') };
@@ -222,8 +228,8 @@ function nadaAchado(q) {
   const leitura = encodeURIComponent(tx(`Hi Andrea, I searched for my property (${q}) on your site and would like the free initial reading. I can send photos.`,
     `Olá, Andrea. Procurei o meu imóvel (${q}) no site e quero a leitura inicial gratuita. Posso enviar fotos.`));
   saida.innerHTML = `<div class="predio-aviso"><p>${tx(
-    `We found no recorded sales for <b>${esc(q)}</b>. The search covers the bulletin neighborhoods (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros and Vila Madalena). Check the spelling, or <a href="https://wa.me/${WHATS}?text=${txt}">ask me to look it up</a>.`,
-    `Não achamos vendas registradas para <b>${esc(q)}</b>. A busca cobre os bairros dos boletins (Brooklin, Morumbi, Cidade Jardim, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Pinheiros e Vila Madalena). Confira o nome da rua ou <a href="https://wa.me/${WHATS}?text=${txt}">peça a pesquisa para mim</a>.`)}</p>
+    `We found no recorded sales for <b>${esc(q)}</b>. The search covers the bulletin neighborhoods (Brooklin, Campo Belo, Alto da Boa Vista, Morumbi, Cidade Jardim, Vila Andrade, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Jardins, Pinheiros, Vila Madalena, Alto de Pinheiros, Vila Leopoldina and Alto da Lapa). Check the spelling, or <a href="https://wa.me/${WHATS}?text=${txt}">ask me to look it up</a>.`,
+    `Não achamos vendas registradas para <b>${esc(q)}</b>. A busca cobre os bairros dos boletins (Brooklin, Campo Belo, Alto da Boa Vista, Morumbi, Cidade Jardim, Vila Andrade, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Jardins, Pinheiros, Vila Madalena, Alto de Pinheiros, Vila Leopoldina e Alto da Lapa). Confira o nome da rua ou <a href="https://wa.me/${WHATS}?text=${txt}">peça a pesquisa para mim</a>.`)}</p>
     <p class="nada-leitura">${tx('If you own a house, an office unit or a property outside these neighborhoods, you can also ask for the free initial reading.',
       'Se você é proprietário de uma casa, de uma sala comercial ou de um imóvel fora destes bairros, também pode solicitar a leitura inicial gratuita.')}</p>
     <div class="estudo-par estudo-par--claro">
