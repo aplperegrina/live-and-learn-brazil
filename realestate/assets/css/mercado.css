@@ -30,7 +30,33 @@
   --altura-barra: 60px;                      /* linha principal do cabeçalho */
   --veu-claro: rgba(255, 255, 255, 0.06);    /* linha do quadro sob o cursor, sobre ardósia */
   --sombra-folha: rgba(20, 24, 33, 0.3);     /* sombra curta sob a curva da folha */
+
+  /* Escala de letra, entreletra e entrelinha (21/12/2026): sete tamanhos para a home e Seu condomínio.
+     Os textos de dentro dos gráficos ficam fora da escala e não mudam. */
+  --t-nota: 13px;          /* notas, fontes, assinaturas, rótulos pequenos */
+  --t-apoio: 14.5px;       /* texto de apoio e listas */
+  --t-texto: 16px;         /* texto corrido, botões e atalhos */
+  --t-quadro: 18px;        /* títulos de quadro e de etapa */
+  --t-caixa: 22px;         /* títulos de caixa */
+  --t-secao: 28px;         /* títulos de seção */
+  --t-abertura: clamp(28px, 2.9vw, 42px);   /* título da abertura */
+  --tr-rotulo: .08em;      /* caixa alta de rótulos e botões */
+  --tr-estreita: .04em;    /* a mesma caixa alta em faixas apertadas */
+  --lh-abertura: 1.1;
+  --lh-titulo: 1.2;
+  --lh-texto: 1.6;
+  --lh-nota: 1.5;
+
+  /* Respiros verticais: três medidas */
+  --respiro-s: 32px;
+  --respiro-m: 48px;
+  --respiro-g: 64px;
 }
+@media (max-width: 760px) {
+  :root { --t-abertura: clamp(26px, 7.2vw, 28px); }
+}
+/* páginas no desenho de 21/12/2026 (home e Seu condomínio, nas duas línguas): a barra fixa é a dos atalhos */
+.page--padrao { --altura-barra: 58px; }
 
 /* --------------------------------------------------------------------------
    1. Base desta página, por cima da base de styles.css
@@ -139,6 +165,20 @@ html { scrollbar-color: var(--texto-secundario) var(--gelo); }
 .fecho h2 { font-size: 22px; color: var(--neve); margin-bottom: 12px; }
 .fecho p { max-width: 78ch; font-size: 14px; line-height: 1.75; }
 .fecho p + p { margin-top: 10px; }
+/* home e Seu condomínio (21/12/2026): o fecho na grade de 12 colunas; título nas colunas 1 a 3,
+   texto em duas colunas nas colunas 4 a 12 */
+.page--padrao .fecho { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); align-items: start; margin-top: var(--respiro-g); padding: var(--respiro-m) var(--margem) var(--respiro-s); }
+.page--padrao .fecho h2 { grid-column: 1 / span 3; font-size: var(--t-caixa); line-height: var(--lh-titulo); }
+.fecho-texto { grid-column: 4 / -1; columns: 2; column-gap: calc(var(--vao) * 2); }
+.fecho-texto p { max-width: none; break-inside: avoid; font-size: var(--t-apoio); line-height: var(--lh-texto); }
+.fecho-texto p + p { margin-top: 10px; }
+@media (max-width: 980px) {
+  .page--padrao .fecho { display: block; }
+  .fecho-texto { columns: 1; }
+}
+@media (max-width: 760px) {
+  .page--padrao .fecho { padding: var(--respiro-s) var(--margem) 8px; }
+}
 
 /* só para leitor de tela (tabelas dos números e lista dos gauges) */
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -272,17 +312,80 @@ table.visually-hidden { display: block; }
 }
 .whats:hover { background: var(--amora); color: var(--gelo); }
 .whats-numero { font-variant-numeric: tabular-nums; }
+/* .servicos, .cabecalho, .secoes e .whats continuam para bairros/ e privacidade/, que ainda usam o
+   cabeçalho em dois volumes. Home e Seu condomínio usam o cabeçalho único (7b). */
 
 /* --------------------------------------------------------------------------
-   8. Folha: o desenho do quadro dos imóveis com desconto. Três arestas retas
-      com fio bronze e a base em curva, a mesma curva do logotipo e do rodapé.
-      O SVG estica com o quadro; os fios mantêm a espessura.
+   7b. Cabeçalho único (21/12/2026): o mesmo na home e em Seu condomínio.
+       Linha 1 (topo): logo, marca e idioma; até 1040px, também o WhatsApp só
+       com ícone. Linha 2 (atalhos): os destinos em texto e, a partir de
+       1041px, o WhatsApp com rótulo, à direita; fixa no alto a partir de 1041px.
    -------------------------------------------------------------------------- */
-.folha { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 5px var(--sombra-folha)); }
-.folha path { vector-effect: non-scaling-stroke; }
-.folha-fundo { fill: var(--gelo); stroke: none; }
-.folha-fio { fill: none; stroke: var(--bronze); stroke-width: 2; stroke-linejoin: miter; }
-.folha-curva { fill: none; stroke: var(--bronze); stroke-width: 2.5; stroke-linecap: round; }
+.topo { background: var(--gelo); border-bottom: 1px solid var(--linha); }
+.topo-in { display: flex; align-items: center; gap: 8px 20px; max-width: var(--largura-max); min-height: 48px; margin: 0 auto; padding: 6px var(--margem); }
+.topo-logo { flex: none; display: block; margin-left: -8px; }   /* o desenho do logo traz cerca de 8px de ar à esquerda nesta altura */
+.topo-logo img { display: block; height: 34px; width: auto; }
+.topo-quem { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-width: 0; margin: 0; padding-left: 20px; border-left: 1px solid var(--champagne); line-height: 1.25; }
+.topo-quem b { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--t-quadro); color: var(--ardosia); }
+.topo-quem > span { font-size: var(--t-nota); color: var(--texto-secundario); }
+.topo-quem .sem-quebra { white-space: nowrap; }
+.topo-idioma { margin-left: auto; }
+.topo-whats { display: none; }
+
+.atalhos { position: relative; z-index: 20; background: var(--gelo); border-bottom: 2px solid var(--bronze); }
+@media (min-width: 1041px) {
+  .atalhos { position: sticky; top: 0; z-index: 30; }
+}
+/* flex-wrap só como rede de segurança: nas larguras previstas os atalhos cabem numa linha */
+.atalhos-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; max-width: var(--largura-max); min-height: 56px; margin: 0 auto; padding: 0 var(--margem) 0 calc(var(--margem) - 14px); }
+.atalho { display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 14px; background: none; border: 0; color: var(--ardosia); white-space: nowrap; transition: color .2s ease; }
+.atalho svg { flex: none; width: 18px; height: 18px; color: var(--amora); }
+.atalho > span { font-family: var(--fonte-menu); font-weight: 700; font-size: var(--t-texto); line-height: 1.15; letter-spacing: var(--tr-rotulo); text-transform: uppercase; }
+.atalho:hover { color: var(--amora); }
+.atalho[aria-current] { box-shadow: inset 0 -3px 0 var(--ardosia); }
+/* WhatsApp: o único botão cheio do cabeçalho. No hover vira contorno ardósia sobre gelo (nunca champagne sobre amora). */
+.atalho--whats { margin-left: auto; min-height: 44px; padding: 0 18px; background: var(--ardosia); color: var(--gelo); transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.atalho--whats svg { color: var(--champagne); }
+.atalho--whats .whats-numero { text-transform: none; }
+.atalho--whats:hover, .topo-whats:hover { background: var(--gelo); color: var(--ardosia); box-shadow: inset 0 0 0 1px var(--ardosia); }
+.atalho--whats:hover svg, .topo-whats:hover svg { color: var(--amora); }
+@media (min-width: 1041px) and (max-width: 1199px) {
+  .atalho:not(.atalho--whats) svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .atalho, .atalho--whats, .topo-whats { transition: none; } }
+
+@media (max-width: 1040px) {
+  .topo-in { min-height: 56px; }
+  .topo-quem { display: grid; gap: 0; }   /* nome e assinatura em duas linhas */
+  .topo-whats { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--ardosia); color: var(--gelo); transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+  .topo-whats svg { color: var(--champagne); }
+  .atalhos-in { gap: 0 16px; min-height: 48px; padding: 0 var(--margem); }
+  .atalho { min-height: 48px; padding: 0; }
+  .atalho svg, .atalho--whats { display: none; }
+}
+@media (min-width: 761px) and (max-width: 800px) {
+  .atalho > span { letter-spacing: var(--tr-estreita); }
+}
+@media (max-width: 760px) {
+  /* linha A: logo, idioma e WhatsApp; linha B: nome e assinatura */
+  .topo-in { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "logo idioma whats" "quem quem quem"; align-items: center; gap: 2px 8px; min-height: 0; padding-block: 2px 8px; }
+  .topo-logo { grid-area: logo; justify-self: start; margin-left: -6px; }
+  .topo-logo img { height: 26px; }
+  .topo-idioma { grid-area: idioma; margin-left: 0; }
+  .topo-whats { grid-area: whats; }
+  .topo-quem { grid-area: quem; padding-left: 0; border-left: 0; }
+  .topo-quem b { font-size: var(--t-texto); }
+  .topo-quem--secao { display: flex; }   /* home: só "Real Estate" ao lado do logo; "São Paulo" sai */
+  .topo-quem--secao > span { display: none; }
+  .atalhos-in { gap: 0 12px; }
+  .atalho { min-height: 44px; }
+  .atalho > span { font-size: var(--t-nota); }
+}
+@media (max-width: 380px) {
+  .atalho > span { letter-spacing: var(--tr-estreita); }
+}
+
+/* 8. (21/12/2026) A folha dos imóveis com desconto saiu: nenhuma página usava mais .folha. */
 
 /* --------------------------------------------------------------------------
    9. Abertura ardósia em três colunas, na mesma grade do painel:
@@ -293,8 +396,29 @@ table.visually-hidden { display: block; }
 .abertura :focus-visible { outline-color: var(--champagne); }
 .abertura-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); padding-block: 28px 26px; }
 
-.abertura-titulo { position: relative; grid-column: 1 / span 3; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .abertura h1 { font-size: clamp(28px, 2.4vw, 34px); line-height: 1.13; color: var(--champagne); text-wrap: balance; }   /* o dourado da marca sobre a ardósia */
+
+/* Abertura da home (21/12/2026): um bloco só no lugar das regras que se sobrepunham nas seções 9, 11,
+   14 e 15. Título, busca e apoio nas colunas 1 a 6; os dois atalhos dos boletins nas colunas 8 a 12,
+   esticados até a altura da coluna do título. */
+.abertura-titulo { position: relative; grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.boletins { grid-column: 8 / -1; align-self: stretch; display: grid; grid-auto-rows: 1fr; min-width: 0; }
+.boletins-link + .boletins-link { border-top: 0; }
+@media (max-width: 1100px) {
+  .abertura-titulo, .boletins { grid-column: 1 / -1; }
+  .boletins { grid-auto-rows: auto; margin-top: 24px; }
+}
+@media (max-width: 760px) {
+  .boletins { margin-top: 20px; }
+}
+/* home e Seu condomínio: título, apoio e respiro da abertura pela escala de 21/12/2026 */
+.page--padrao .abertura-in { padding-block: 40px; }
+.page--padrao .abertura h1 { font-size: var(--t-abertura); line-height: var(--lh-abertura); letter-spacing: -.01em; }
+.page--padrao .abertura-lead { max-width: 516px; font-size: var(--t-texto); line-height: var(--lh-texto); }
+.page--padrao .carimbo { font-size: var(--t-nota); }
+@media (max-width: 760px) {
+  .page--padrao .abertura-in { padding-block: 24px; }
+}
 .abertura-apoio { display: grid; gap: 14px; margin-top: auto; }   /* resumo e data descem até a base da coluna */
 .abertura-lead { max-width: 62ch; font-size: 15px; line-height: 1.6; color: var(--branco); }
 .carimbo { display: flex; align-items: baseline; gap: 10px; font-size: 13px; line-height: 1.5; color: var(--branco); }
@@ -306,89 +430,8 @@ table.visually-hidden { display: block; }
 .volta-boletim:hover { color: var(--champagne); }
 .volta-boletim[hidden] { display: none; }
 
-/* 3a. Quadro de preços por bairro: uma linha por boletim, valores numa coluna só */
-.quadro { position: relative; grid-column: 4 / span 6; display: flex; flex-direction: column; min-width: 0; padding-inline: 24px 44px; }
-.quadro-cab { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 20px; }
-.quadro-cab h2 { font-size: 23px; line-height: 1.2; color: var(--branco); }
-.quadro-meta { font-family: var(--fonte-menu); font-size: 14.5px; line-height: 1.3; letter-spacing: 0.04em; color: var(--texto-sobre-ardosia); }
-.quadro-unidade { margin-top: 10px; padding-right: 36px; font-size: 12px; line-height: 1.4; text-align: right; color: var(--texto-sobre-ardosia); }   /* a unidade dos preços, uma vez só, sobre a coluna dos valores */
-.quadro-lista { list-style: none; margin: 5px 0 0; padding: 0; border-top: 1px solid var(--bronze); }
-.quadro-item {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 18px;
-  grid-template-areas: "nome valor seta" "chamada valor seta";
-  column-gap: 18px;
-  align-items: center;
-  margin-inline: -10px;
-  padding: 9px 10px 10px;
-  transition: background-color 0.2s ease;
-}
-.quadro-item::before { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 1px; background: var(--linha-champagne); }   /* o fio fica na largura do título; o realce passa 10px de cada lado */
-.quadro-item:hover { background: var(--veu-claro); }
-.quadro-item h3 { grid-area: nome; align-self: end; font-size: 20px; line-height: 1.2; color: var(--branco); }
-.quadro-item h3 a::after { content: ""; position: absolute; inset: 0; }   /* a linha inteira abre o boletim */
-@supports selector(:has(a)) {
-  .quadro-item h3 a:focus-visible { outline: none; }
-  .quadro-item:has(a:focus-visible) { outline: 2px solid var(--champagne); outline-offset: -2px; }
-}
-.quadro-chamada { grid-area: chamada; align-self: start; font-size: 12.5px; line-height: 1.4; color: var(--texto-sobre-ardosia); }
-.quadro-valor { grid-area: valor; font-family: var(--fonte-titulo); font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--branco); }
-.quadro-seta { grid-area: seta; font-size: 18px; line-height: 1; color: var(--champagne); transition: transform 0.35s var(--curva); }
-.quadro-item:hover .quadro-seta { transform: translateX(5px); }
-.quadro-nota { margin-top: auto; padding-top: 10px; font-size: 12px; line-height: 1.5; color: var(--texto-sobre-ardosia); text-wrap: pretty; }
-.quadro-nota-cel { display: none; }   /* no celular a mesma nota abre com um toque, como as legendas dos gráficos */
-
-/* 3b. Oportunidades raras (18/11/2026): bloco quadrado no estilo dos blocos dos boletins, com o ingresso
-   rasgado; fio rosé dourado, fundo branco frio. Desde 29/11/2026 fica centralizado na altura da faixa
-   ardósia, é pequeno (só o título, uma linha de apoio e o ingresso) e é um link só, para a página de
-   oportunidades: os nomes dos bairros saíram, porque a lista tem outros bairros e vai crescer.
-   À direita e embaixo corre uma régua em L de 20px, bronze rosé, com traços que alternam curto e
-   longo: a seleção dos imóveis é feita medindo (pedido da Andrea).
-   .oferta é o link e a régua (o fundo dele, que aparece nos 20px de sobra à direita e embaixo);
-   .oferta-cartao é o bloco claro por cima. Assim a régua entra no clique, no foco e na centralização. */
-.oferta {
-  --rose-gold: #DDB194;
-  --regua: 20px;                            /* largura da régua */
-  --regua-fundo: #D4A47E;                   /* amarelo de régua puxado para o bronze rosé */
-  --regua-traco: rgba(78, 31, 57, 0.8);     /* amora, a tinta do texto do bloco */
-  grid-column: 10 / -1;
-  align-self: center;
-  justify-self: center;
-  display: block;
-  width: min(100%, 196px);
-  padding: 0 var(--regua) var(--regua) 0;
-  color: var(--amora);
-  /* os traços saem da borda que encosta no bloco e são contados a partir do canto dele:
-     um longo (11px) a cada 12px e um curto (6px) no meio; o canto da régua fica liso */
-  background-color: var(--regua-fundo);
-  background-repeat: no-repeat;
-  background-image:
-    repeating-linear-gradient(to top, var(--regua-traco) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(to top, transparent 0 6px, var(--regua-traco) 6px 7px, transparent 7px 12px),
-    repeating-linear-gradient(to left, var(--regua-traco) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(to left, transparent 0 6px, var(--regua-traco) 6px 7px, transparent 7px 12px);
-  background-size:
-    11px calc(100% - var(--regua)), 6px calc(100% - var(--regua)),
-    calc(100% - var(--regua)) 11px, calc(100% - var(--regua)) 6px;
-  background-position:
-    right 9px top, right 14px top,
-    left bottom 9px, left bottom 14px;
-}
-.oferta-cartao {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  aspect-ratio: 1;
-  padding: 13px 14px 11px;
-  background: var(--azul-gelo);
-  border: 2px solid var(--rose-gold);
-}
-.oferta-titulo { display: block; font-family: var(--fonte-titulo); font-size: 20px; line-height: 1.15; text-wrap: balance; }
-.oferta-sub { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; text-wrap: balance; }
-.oferta-ticket { position: absolute; right: 11px; bottom: 10px; width: 48px; height: auto; transition: transform 0.3s; pointer-events: none; }
-.oferta:hover .oferta-ticket { transform: rotate(-3deg); }
-@media (prefers-reduced-motion: reduce) { .oferta-ticket { transition: none; } }
+/* (21/12/2026) O quadro de preços por bairro (.quadro) e o bloco das oportunidades (.oferta) saíram:
+   nenhuma página usava mais essas classes. */
 
 /* --------------------------------------------------------------------------
    10. Painel: tinta dos gráficos novos e o bloco da corretagem, na terceira
@@ -418,7 +461,7 @@ table.visually-hidden { display: block; }
   color: var(--grafite);
 }
 .corretagem-corpo { flex: 1; display: flex; flex-direction: column; gap: 3px; }
-.corretagem-quadro h2 { font-size: 22px; line-height: 1.2; color: var(--amora); text-wrap: balance; }
+.corretagem-quadro h3 { font-size: var(--t-caixa); line-height: var(--lh-titulo); color: var(--amora); text-wrap: balance; }
 .corretagem-frase { margin-top: 12px; font-family: var(--fonte-titulo); font-size: 18px; line-height: 1.3; color: var(--grafite); text-wrap: balance; }
 .corretagem-acoes { display: grid; gap: 10px; justify-items: start; margin-top: 14px; }
 /* o botão é um link direto para a conversa no WhatsApp, com a mensagem pronta do site */
@@ -427,7 +470,7 @@ table.visually-hidden { display: block; }
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 7px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 16px;
   background: var(--amora);
   color: var(--branco);
@@ -439,9 +482,9 @@ table.visually-hidden { display: block; }
 }
 .corretagem-btn span { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .corretagem-btn:hover { background: var(--ardosia); }
-.corretagem-mail { font-size: 13.5px; line-height: 1.5; color: var(--ardosia); text-decoration: underline; text-decoration-color: var(--bronze); text-decoration-thickness: 2px; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.corretagem-mail { font-size: var(--t-nota); line-height: 1.5; color: var(--ardosia); text-decoration: underline; text-decoration-color: var(--bronze); text-decoration-thickness: 2px; text-underline-offset: 5px; overflow-wrap: anywhere; }
 .corretagem-mail:hover { color: var(--amora); }
-.corretagem-assina { margin-top: auto; padding-top: 14px; font-family: var(--fonte-menu); font-size: 13.5px; line-height: 1.4; letter-spacing: 0.04em; color: var(--texto-secundario); }
+.corretagem-assina { margin-top: auto; padding-top: 14px; font-family: var(--fonte-menu); font-size: var(--t-nota); line-height: 1.4; letter-spacing: 0.04em; color: var(--texto-secundario); }
 /* quem chega pelo item "Brokerage" do menu vê o fio do bloco engrossar uma vez */
 .corretagem:target .corretagem-quadro { animation: chamada 1.8s var(--curva) 1; }
 @keyframes chamada { 0%, 100% { box-shadow: 0 0 0 0 var(--amora); } 35% { box-shadow: 0 0 0 2px var(--amora); } }
@@ -451,15 +494,38 @@ table.visually-hidden { display: block; }
 .fecho a { color: var(--neve); text-decoration: underline; text-decoration-color: var(--champagne); text-underline-offset: 4px; }
 .fecho :focus-visible, .servicos-fim :focus-visible, .footer :focus-visible { outline-color: var(--champagne); }
 
-/* serviços no fim da página: só no celular, onde a linha do topo sai */
+/* serviços no fim da página: só no celular, onde a linha do topo sai (bairros/ e privacidade/) */
 .servicos-fim { display: none; }
+/* home (21/12/2026): a linha do topo saiu com o cabeçalho único; os serviços ficam aqui em todas as larguras */
+.page--padrao .servicos-fim { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; padding-block: 14px 4px; background: var(--ardosia); }
+.page--padrao .servicos-fim::before { content: ""; flex: 0 0 100%; height: 1px; margin-bottom: 8px; background: var(--linha-champagne); }
+.page--padrao .servicos-fim a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--fonte-menu); font-size: var(--t-texto); line-height: 1.3; letter-spacing: var(--tr-estreita); color: var(--champagne-claro); }
+.page--padrao .servicos-fim a:hover { color: var(--branco); }
+
+/* rodapé da home e de Seu condomínio (21/12/2026): sem a curva, logo menor e tudo à esquerda; o link
+   de privacidade (medicao.js) vai para a direita */
+.page--padrao .footer { justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 24px; padding-block: var(--respiro-m); }
+.page--padrao .footer-logo img { height: 96px; width: auto; }
+.page--padrao .footer .ll-priv { margin-left: auto; margin-top: 0; }
+@media (max-width: 760px) {
+  .page--padrao .footer { padding-block: var(--respiro-s); }
+  .page--padrao .footer-logo img { height: 64px; width: auto; }
+  .page--padrao .footer .ll-priv { margin-left: 0; }
+}
+
+/* quadros que abrem grupo no painel (câmbio, índices de reajuste e aluguel por bairro): no celular,
+   respiro maior e um fio bronze antes, para a fila única de quadros ter capítulos */
+@media (max-width: 760px) {
+  .tile--abre { margin-top: 28px; scroll-margin-top: 56px; }
+  .tile--abre::before { content: ""; position: absolute; left: -1px; right: -1px; top: -16px; height: 2px; background: var(--bronze); }
+}
 
 /* --------------------------------------------------------------------------
    11. Telas menores do modelo novo (as do painel estão nas seções 5 e 6)
    -------------------------------------------------------------------------- */
 @media (max-width: 1340px) {
   .whats-numero { display: none; }
-  .corretagem-quadro h2 { font-size: 21px; }
+  .corretagem-quadro h3 { font-size: 21px; }
   .corretagem-frase { margin-top: 8px; font-size: 17px; }
   .corretagem-acoes { margin-top: 10px; gap: 8px; }
   .corretagem-assina { padding-top: 8px; }
@@ -477,11 +543,6 @@ table.visually-hidden { display: block; }
   .secoes a::after { bottom: 6px; }
 }
 @media (max-width: 1100px) {
-  /* a abertura fica em duas linhas: título e descontos lado a lado, boletins embaixo */
-  .abertura-titulo { grid-column: 1 / span 7; grid-row: 1; }
-  .oferta { grid-column: 8 / -1; grid-row: 1; justify-self: end; }
-  .quadro { grid-column: 1 / -1; grid-row: 2; margin-top: 28px; padding-inline: 0; }
-  .quadro-nota { margin-top: 0; }
   /* a corretagem deixa de ser coluna e vem depois dos gráficos */
   .corretagem { grid-column: 1 / -1; grid-row: auto; }
   .corretagem-quadro { position: relative; top: auto; min-height: 0; padding: 18px 20px; }
@@ -499,28 +560,7 @@ table.visually-hidden { display: block; }
   .abertura-in { padding-block: 24px 22px; }
   .abertura h1 { font-size: 26px; }
   .abertura-lead { font-size: 14.5px; }
-  .abertura-titulo, .quadro, .oferta { grid-column: 1 / -1; grid-row: auto; }
-  .abertura-titulo { order: 1; }
   .abertura-apoio { margin-top: 0; }
-  /* no celular o bloco ocupa a largura toda, baixo: título e apoio à esquerda, ingresso à direita, no meio da altura */
-  .oferta { order: 2; justify-self: stretch; width: auto; margin-top: 18px; }
-  .oferta-cartao { aspect-ratio: auto; padding: 13px 16px 13px; }
-  .oferta-titulo, .oferta-sub { padding-right: 66px; }
-  .oferta-ticket { top: 0; bottom: 0; right: 14px; margin-block: auto; width: 52px; }
-  .quadro { order: 3; margin-top: 24px; }
-  .quadro-nota { display: none; }
-  .quadro-nota-cel { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--texto-sobre-ardosia); }
-  .quadro-nota-cel summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font-size: 12.5px; color: var(--branco); }
-  .quadro-nota-cel summary::-webkit-details-marker { display: none; }
-  .quadro-nota-cel summary::after { content: "+"; font-family: var(--fonte-titulo); font-size: 15px; line-height: 1; }
-  .quadro-nota-cel[open] summary::after { content: "×"; }
-  .quadro-nota-cel p { padding-bottom: 6px; }
-  .quadro-item { grid-template-columns: minmax(0, 1fr) auto 16px; grid-template-areas: "nome valor seta" "chamada chamada chamada"; column-gap: 12px; row-gap: 2px; margin-inline: 0; padding: 10px 0 11px; }
-  .quadro-item h3 { align-self: center; }
-  .quadro-item::before { left: 0; right: 0; }
-  .quadro-valor { font-size: 22px; }
-  .quadro-unidade { padding-right: 28px; }
-
   .corretagem-quadro { padding: 16px 16px 18px; }
 
   .servicos-fim { display: grid; gap: 2px; padding-block: 14px 4px; background: var(--ardosia); }
@@ -662,8 +702,6 @@ table.visually-hidden { display: block; }
        com o minimapa ao lado; embaixo, dentro da ardósia, a faixa clara
        "Oportunidades Especiais" (cerca de 150px), com a lupa, que abre oportunidades/.
    -------------------------------------------------------------------------- */
-.abertura-titulo { grid-column: 1 / span 5; }
-.boletins { grid-column: 7 / -1; align-self: end; min-width: 0; }
 .boletins-link {
   display: grid; grid-template-columns: minmax(0, 1fr) auto 26px; align-items: center; column-gap: 22px;
   padding: 18px 0 20px; border-top: 1px solid var(--bronze); border-bottom: 1px solid var(--linha-champagne);
@@ -671,7 +709,7 @@ table.visually-hidden { display: block; }
 }
 .boletins-link:hover { background: var(--veu-claro); }
 .boletins-texto { display: grid; gap: 6px; }
-.boletins-titulo { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; color: var(--branco); text-wrap: balance; }
+.boletins-titulo { font-family: var(--fonte-titulo); font-size: var(--t-caixa); line-height: 1.15; color: var(--branco); text-wrap: balance; }
 .boletins-sub { font-family: var(--fonte-titulo); font-style: italic; font-size: 17px; line-height: 1.3; color: var(--champagne); }
 .boletins-mapa { display: block; width: 92px; }
 .bol-mini { display: block; width: 100%; height: auto; }
@@ -682,33 +720,27 @@ table.visually-hidden { display: block; }
 .boletins-link:hover .boletins-seta { transform: translateX(5px); }
 
 .especiais {
-  grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 26px;
-  height: 150px; margin-top: 28px; padding: 0 36px 0 28px;
+  grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 20px;
+  height: 72px; margin-top: 20px; padding: 0 28px 0 24px;
   background: var(--azul-gelo); border-left: 4px solid var(--bronze); color: var(--ardosia);
   transition: background-color .25s ease;
 }
 .especiais:hover { background: var(--branco); }
-.especiais-lupa { flex: none; width: 112px; height: 112px; filter: drop-shadow(0 4px 4px rgba(20, 24, 33, .22)); transition: transform .45s var(--curva); }
+.especiais-lupa { flex: none; width: 40px; height: 40px; color: var(--bronze); transition: transform .45s var(--curva); }   /* traço de 1,7px, a mesma linha dos ícones do cabeçalho */
 .especiais:hover .especiais-lupa { transform: rotate(-8deg) scale(1.05); }
-.especiais-titulo { font-family: var(--fonte-menu); font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.05; letter-spacing: .12em; text-transform: uppercase; color: var(--ardosia); }
+.especiais-titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--t-caixa); line-height: 1.15; letter-spacing: 0; color: var(--ardosia); }
 .especiais-seta { margin-left: auto; font-size: 30px; line-height: 1; color: var(--amora); transition: transform .35s var(--curva); }
 .especiais:hover .especiais-seta { transform: translateX(6px); }
 .especiais:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .especiais-lupa, .especiais-seta, .boletins-seta { transition: none; } }
 
-@media (max-width: 1100px) {
-  .abertura-titulo { grid-column: 1 / -1; grid-row: auto; }
-  .boletins { grid-column: 1 / -1; margin-top: 24px; }
-}
 @media (max-width: 760px) {
-  .boletins { order: 2; margin-top: 20px; }
   .boletins-link { column-gap: 14px; padding: 14px 0 16px; }
-  .boletins-titulo { font-size: 22px; }
   .boletins-sub { font-size: 15.5px; }
   .boletins-mapa { width: 64px; }
-  .especiais { order: 3; height: 110px; gap: 16px; margin-top: 22px; padding: 0 18px 0 14px; }
-  .especiais-lupa { width: 76px; height: 76px; }
-  .especiais-titulo { font-size: 21px; letter-spacing: .08em; }
+  .especiais { height: 64px; gap: 14px; margin-top: 20px; padding: 0 18px 0 14px; }
+  .especiais-lupa { width: 32px; height: 32px; }
+  .especiais-titulo { font-size: var(--t-quadro); }
   .especiais-seta { font-size: 24px; }
 }
 
@@ -719,9 +751,6 @@ table.visually-hidden { display: block; }
        a coluna da direita leva dois atalhos com o mesmo desenho: boletins por bairro
        e radar de lançamentos.
    -------------------------------------------------------------------------- */
-.abertura-titulo { grid-column: 1 / span 6; }
-.boletins { display: grid; }
-.boletins-link + .boletins-link { border-top: 0; }
 .radar-icone { display: block; width: 92px; height: auto; overflow: visible; }
 .radar-icone circle { fill: none; stroke: var(--champagne); vector-effect: non-scaling-stroke; }
 .radar-icone .r-anel { stroke-opacity: .45; }
@@ -755,14 +784,15 @@ table.visually-hidden { display: block; }
 .abertura-apoio .abertura-lead a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .busca .busca-nota a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .abertura-apoio .abertura-lead a:hover, .busca .busca-nota a:hover { text-decoration-thickness: 2px; }
+.abertura-titulo .busca-rotulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--t-caixa); line-height: var(--lh-titulo); letter-spacing: 0; text-transform: none; color: var(--branco); }
+/* home e Seu condomínio: botão da busca na letra única dos botões; nota pela escala */
+.page--padrao .busca-botao { font-size: var(--t-texto); letter-spacing: var(--tr-rotulo); }
+.page--padrao .busca-nota { font-size: var(--t-nota); }
 
 .idioma-links { display: inline-flex; gap: 10px; align-items: center; flex: none; }
 .idioma-link { font: 700 13px/1 var(--fonte-menu); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; color: var(--ardosia); padding: 10px 4px; min-height: 40px; display: inline-flex; align-items: center; }
 .idioma-link:hover { color: var(--amora); }
 
-@media (max-width: 1100px) {
-  .abertura-titulo { grid-column: 1 / -1; }
-}
 @media (max-width: 760px) {
   .busca-linha { flex-direction: column; gap: 8px; }
   .busca-campo { border-right: 1px solid var(--champagne); }

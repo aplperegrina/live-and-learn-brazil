@@ -8,7 +8,10 @@
    ========================================================================== */
 
 const links = new Map();
-document.querySelectorAll('.secoes a[data-espia]').forEach(a => {
+/* 21/12/2026: o menu da home passou para os atalhos do cabeçalho único; só o item do painel é espiado
+   ("Bairros" leva à página bairros/). O seletor antigo continua para bairros/ e privacidade/, se um dia
+   carregarem este arquivo. */
+document.querySelectorAll('.atalhos a[data-espia], .secoes a[data-espia]').forEach(a => {
   const alvo = document.getElementById(a.getAttribute('href').slice(1) || '-');
   if (alvo) links.set(alvo, a);
 });

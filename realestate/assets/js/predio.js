@@ -317,6 +317,9 @@ function mostrarPredio(k) {
   html.push('<div class="predio-grade"><div class="predio-plantas">');
   html.push(...blocos.slice(0, 4));
   if (blocos.length > 4) html.push(`<details class="outras"><summary>${tx('Other floor plans', 'Outras plantas')} (${blocos.length - 4})</summary>${blocos.slice(4).join('')}</details>`);
+  /* ordem da grade (21/12/2026): plantas, região, estudo. No celular os dados ficam juntos e a chamada vem depois;
+     no computador a região ocupa a coluna da direita nas duas linhas (predio.css, .predio-grade) */
+  html.push('</div><aside class="regiao" id="regiao" aria-labelledby="t-regiao" hidden></aside>');
   html.push(`<section class="estudo" id="estudo" aria-labelledby="t-estudo">
     <p class="estudo-olho">${tx('From data to study', 'Do dado ao estudo')}</p>
     <h3 id="t-estudo">${tx('Where does your property sit in this range?', 'Onde o seu imóvel fica nessa faixa?')}</h3>
@@ -344,7 +347,7 @@ function mostrarPredio(k) {
     </div>
     <p class="estudo-nota">${tx('The full study, with a visit to the property, is paid and is ready within 48 hours of the visit. If you sell, buy or rent with me, the valuation has no cost.', 'O estudo completo, com visita ao imóvel, é pago e fica pronto em até 48 horas depois da visita. Para quem vende, compra ou aluga comigo, a avaliação não tem custo.')} <a href="#estudo-como">${tx('How it works', 'Como funciona')}</a></p>
   </section>`);
-  html.push('</div><aside class="regiao" id="regiao" aria-labelledby="t-regiao" hidden></aside></div>');
+  html.push('</div>');
   html.push(`<section class="perto" id="perto" hidden></section>`);
   saida.innerHTML = html.join('');
   const fim = document.getElementById('predio-fim');           /* lançamentos no fim, depois do aviso de venda nova */
