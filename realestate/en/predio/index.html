@@ -29,10 +29,11 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="../assets/css/mercado.css?v=20261221u">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261221t">
-  <link rel="modulepreload" href="../assets/js/predio.js?v=20261222r">
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261222s">
+  <link rel="modulepreload" href="../assets/js/predio.js?v=20261222s">
+  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261222s">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer></script>
-  <script src="/assets/js/medicao.js?v=20261221t" defer></script>
+  <script src="/assets/js/medicao.js?v=20261222s" defer></script>
 </head>
 <body>
 <div class="page page--padrao">
@@ -79,7 +80,7 @@
         <ol class="predio-passos">
           <li><b>Floor plan.</b> Sales are grouped by the area on the tax record. Same area, same floor plan.</li>
           <li><b>Range.</b> Each dot is a sale. The gap between the lowest and highest price shows how much more buyers pay for what the record leaves out: floor, view, renovation, parking and condition.</li>
-          <li><b>Your home.</b> Where your apartment sits in the range takes a technical reading of the property, which I do at no cost, online, from the photos you send.</li>
+          <li><b>Your home.</b> Where your apartment sits in the range takes a technical reading of the property, which I do at no cost, from photos of the IPTU and the matrícula. <a href="#leitura">Ask for the reading</a></li>
         </ol>
       </aside>
     </div>
@@ -112,20 +113,58 @@
 
   <div class="predio-fim" id="predio-fim"><div class="predio-in"></div></div>
 
+  <!-- ===== LEITURA GRATUITA: formulário (assets/js/leitura.js, api/leitura.php) ===== -->
+  <section class="leitura" id="leitura" aria-labelledby="t-leitura">
+    <div class="predio-in leitura-in">
+      <div class="leitura-texto">
+        <h2 id="t-leitura">Free reading of your property</h2>
+        <p class="leitura-vagas"><b>5 slots a week</b><span data-vagas></span></p>
+        <p>Send photos of the IPTU (property tax bill) and of the matrícula (property registry record). Within 24 hours, you get one written page by e-mail on where your property sits in the neighbourhood and in the building.</p>
+        <p>For property owners, at no cost.</p>
+      </div>
+      <div class="leitura-lado">
+        <p class="leitura-cheia" id="leitura-cheia" role="status" hidden></p>
+        <p class="leitura-ok" id="leitura-ok" tabindex="-1" hidden>Received. Within 24 hours you get the reading of your property by e-mail.</p>
+        <form class="alerta-form leitura-form" id="leitura-form" novalidate>
+          <input type="hidden" name="endereco"><input type="hidden" name="papel">
+          <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the IPTU</b><small>Cover page, with the taxpayer number and the areas</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="iptu" type="file" accept="image/*,application/pdf" required></label>
+          <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the matrícula</b><small>First page, with the description of the property</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="matricula" type="file" accept="image/*,application/pdf" required></label>
+          <fieldset class="leitura-obs">
+            <legend>Audio or text, if you like <small>optional</small></legend>
+            <div id="leitura-dica"><p class="leitura-enunciado">Tell me a little about your history with this property, and about its condition and the surroundings.</p><p>Tell me also how it has been valued, what has changed, and whether anything was built that does not appear in the matrícula or the IPTU.</p></div>
+            <div class="leitura-som">
+              <button type="button" class="leitura-bt" id="leitura-gravar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0v-5A2.5 2.5 0 0 0 12 4zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><span>Record audio</span></button>
+              <label class="leitura-bt leitura-bt--2"><span>Send an audio file</span><input name="audioArquivo" type="file" accept="audio/*,.m4a,.mp3,.ogg,.opus"></label>
+            </div>
+            <div class="leitura-ouvir" id="leitura-ouvir" hidden></div>
+            <label class="alerta-campo"><span>Or write here</span><textarea name="obs" rows="4" maxlength="4000" aria-describedby="leitura-dica"></textarea></label>
+          </fieldset>
+          <label class="alerta-campo"><span>Name</span><input name="nome" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="alerta-campo"><span>E-mail that receives the reading</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
+          <label class="alerta-campo alerta-campo--larga"><span>WhatsApp (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to use these documents and my contact only to prepare and send the reading of the property. The copy kept on the server is private and is deleted within 90 days. <a href="../privacidade/">Privacy</a></span></label>
+          <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="alerta-botao" type="submit">Send</button>
+          <p class="alerta-retorno" id="leitura-retorno" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="como" id="estudo-como" aria-labelledby="t-como">
     <div class="predio-in">
       <p class="estudo-olho">How I work</p>
       <h2 id="t-como">From the data on this site to the study of your property holdings</h2>
       <ol class="como-passos">
       <li><p class="como-cab"><b>1 · On this site</b><span class="como-preco como-preco--gratis">free</span></p><p>Sales of your building plan by plan, the area around it and the new-sale alert.</p></li>
-      <li><p class="como-cab"><b>2 · Reading of your property</b><span class="como-preco como-preco--gratis">free</span></p><p>A 30-minute online interview, with the photos of the property you send. Within 24 hours, one written page on where the property sits in the neighbourhood and in the building.</p></li>
-      <li><p class="como-cab"><b>3 · Property study</b><span class="como-preco como-preco--pago">paid</span></p><p>For one or several properties: site visit, documents, market value, possible rent, holding cost, a study of the urban context and a recommendation for each property (keep, rent out, sell or buy). Written report within 48 hours of the visit. Fee agreed in the reading.</p></li>
+      <li><p class="como-cab"><b>2 · Reading of your property</b><span class="como-preco como-preco--gratis">free</span></p><p>A form with photos of the IPTU and the matrícula, and audio or text if you like. Within 24 hours, you get one written page by e-mail on where the property sits in the neighbourhood and in the building. 5 slots a week.</p></li>
+      <li><p class="como-cab"><b>3 · Property study</b><span class="como-preco como-preco--pago">paid</span></p><p>For one or several properties: site visit, documents, market value, possible rent, holding cost, a study of the urban context and a recommendation for each property (keep, rent out, sell or buy). Written report within 48 hours of the visit. Fee agreed before the work starts.</p></li>
       <li><p class="como-cab"><b>4 · Sale, purchase and lease</b><span class="como-preco como-preco--comissao">commission</span></p><p>If you sell, buy or rent with me, the valuation and the market study have no cost. If the property study has already been paid, its fee is deducted from the commission.</p></li>
       </ol>
       <div class="estudo-botoes">
         <div class="estudo-par">
-          <a class="estudo-btn" data-medir="leitura" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20would%20like%20the%20free%20reading%20of%20my%20property.%20I%20can%20send%20photos.">Free reading of my property</a>
-          <p class="estudo-linha">For property owners · 5 slots a week</p>
+          <a class="estudo-btn" href="#leitura">Free reading · 5 slots a week</a>
+          <p class="estudo-linha">For property owners<span data-vagas></span></p>
         </div>
         <div class="estudo-par">
           <a class="estudo-btn estudo-btn--2" data-medir="compra-venda" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20would%20like%20to%20sell%20or%20buy%20with%20you.">Sell or buy with Andrea</a>
@@ -157,6 +196,6 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 </div>
-<script type="module" src="../assets/js/predio.js?v=20261222r"></script>
+<script type="module" src="../assets/js/predio.js?v=20261222s"></script>
 </body>
 </html>
