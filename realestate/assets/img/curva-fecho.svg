@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 260" preserveAspectRatio="none">
+<defs>
+<linearGradient id="m" x1="0" y1="0" x2="1440" y2="120" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FBF1DE"/><stop offset=".1" stop-color="#D8BD98"/><stop offset=".2" stop-color="#FFF7E8"/><stop offset=".33" stop-color="#C3A48D"/><stop offset=".44" stop-color="#EBD6B6"/><stop offset=".53" stop-color="#FFFAF0"/><stop offset=".66" stop-color="#B7978A"/><stop offset=".78" stop-color="#E9D2AE"/><stop offset=".88" stop-color="#FFF6E4"/><stop offset="1" stop-color="#CDB08F"/>
+</linearGradient>
+<linearGradient id="n" x1="0" y1="0" x2="1440" y2="60" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#B09AA0"/><stop offset=".25" stop-color="#8E7C89"/><stop offset=".5" stop-color="#C2A79F"/><stop offset=".75" stop-color="#857484"/><stop offset="1" stop-color="#B69C98"/>
+</linearGradient>
+<filter id="f1" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="14 20"/></filter>
+<filter id="f2" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="8 12"/></filter>
+<filter id="f3" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="5 7"/></filter>
+</defs>
+<path fill="url(#n)" fill-opacity=".75" filter="url(#f1)" d="M-160 -140L-160 205C-60 200 60 138 210 141C370 140 470 177 620 187C800 196 1010 199 1190 176C1330 163 1440 139 1600 130L1600 -140Z"/>
+<path fill="url(#m)" filter="url(#f2)" d="M-160 -140L-160 164C-60 158 60 94 210 96C370 95 470 133 620 144C800 155 1010 160 1190 137C1330 123 1440 98 1600 87L1600 -140Z"/>
+<path fill="#FBFCF8" filter="url(#f3)" d="M-160 -140L-160 130C-60 120 60 52 210 50C370 48 470 88 620 104C800 123 1010 134 1190 112C1330 95 1440 66 1600 48L1600 -140Z"/>
+</svg>

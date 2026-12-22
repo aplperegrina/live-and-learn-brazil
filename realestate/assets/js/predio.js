@@ -16,6 +16,7 @@
    ========================================================================== */
 
 import { PT, tx, MESES, num } from './idioma.js?v=20261220a';
+import { URL_LEITURA, pintarVagas, contextoLeitura } from './leitura.js?v=20261222s';
 
 const URL_PREDIOS = new URL('../../dados/predios.json', import.meta.url);
 const URL_RADAR = new URL('../../radar/empreendimentos.json', import.meta.url);
@@ -200,6 +201,7 @@ async function buscar(q, gravar) {
   await pedirDados.catch(() => null);
   if (!D) { saida.innerHTML = `<p class="predio-aviso">${tx('The sales data could not be loaded right now. Try again in a few minutes.', 'Os dados de vendas não carregaram agora. Tente de novo em alguns minutos.')}</p>`; return; }
   alerta.hidden = true;
+  if (ondeFica(q) === 'fora') return nadaAchado(q);   /* rua de mesmo nome em outra cidade */
   const { rua, numero } = lerBusca(q);
   const ruas = ruasParecidas(rua, 6);
   if (!ruas.length) return nadaAchado(q);
@@ -220,22 +222,72 @@ async function buscar(q, gravar) {
   escolher(todos.slice(0, 40), tx('Type the number too, or pick the building:', 'Digite também o número ou escolha o condomínio:'));
 }
 
-/* linha embaixo do botão da leitura gratuita (bloco do estudo e endereço não encontrado) */
-const LINHA_LEITURA = tx('For property owners · 5 slots a week', 'Para proprietários de imóveis · 5 vagas por semana');
+/* botão e linha da leitura gratuita: levam ao formulário #leitura (leitura.js, que escreve as vagas que restam) */
+const BOTAO_LEITURA = tx('Free reading · 5 slots a week', 'Leitura gratuita · 5 vagas por semana');
+const LINHA_LEITURA = tx('For property owners', 'Para proprietários de imóveis') + '<span data-vagas></span>';
+
+/* ---------------------------------------------------------------- endereço sem vendas na base (22/12/2026)
+   Na cidade de São Paulo, ainda não coberto: a pessoa deixa o e-mail e recebe a leitura das vendas de lá.
+   Fora da cidade: WhatsApp. A página lê o que dá na própria busca (CEP, UF ou o nome da cidade no fim do
+   endereço) e, na dúvida, pergunta; o endereço não é mandado a nenhum serviço de mapas. */
+const UFS = new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SE TO'.split(' '));
+const CIDADES_FORA = new Set(['GUARULHOS', 'OSASCO', 'BARUERI', 'ALPHAVILLE', 'SANTANA DE PARNAIBA', 'COTIA', 'GRANJA VIANA', 'TABOAO DA SERRA', 'EMBU DAS ARTES', 'EMBU', 'ITAPECERICA DA SERRA', 'CARAPICUIBA', 'JANDIRA', 'ITAPEVI', 'SANTO ANDRE', 'SAO BERNARDO DO CAMPO', 'SAO BERNARDO', 'SAO CAETANO DO SUL', 'SAO CAETANO', 'DIADEMA', 'MAUA', 'RIBEIRAO PIRES', 'MOGI DAS CRUZES', 'SUZANO', 'ARUJA', 'MAIRIPORA', 'CAIEIRAS', 'CAJAMAR', 'JUNDIAI', 'CAMPINAS', 'VALINHOS', 'VINHEDO', 'INDAIATUBA', 'ITU', 'SOROCABA', 'ATIBAIA', 'BRAGANCA PAULISTA', 'SAO JOSE DOS CAMPOS', 'CAMPOS DO JORDAO', 'RIBEIRAO PRETO', 'SANTOS', 'SAO VICENTE', 'GUARUJA', 'PRAIA GRANDE', 'BERTIOGA', 'SAO SEBASTIAO', 'ILHABELA', 'UBATUBA', 'RIO DE JANEIRO', 'NITEROI', 'BELO HORIZONTE', 'CURITIBA', 'FLORIANOPOLIS', 'PORTO ALEGRE', 'BRASILIA', 'GOIANIA', 'SALVADOR', 'RECIFE', 'FORTALEZA', 'VITORIA']);
+/** 'sp' (na cidade), 'fora' ou '' (não dá para saber pelo texto). Rua com nome de cidade não conta: só o que vem depois da vírgula, do traço ou da barra. */
+function ondeFica(q) {
+  const cep = String(q).match(/\b(\d{5})-?\d{3}\b/);
+  if (cep) { const n = +cep[1]; return (n >= 1000 && n <= 5999) || (n >= 8000 && n <= 8499) ? 'sp' : 'fora'; }
+  const fim = String(q).split(/[,/]|\s[-–]\s?/).slice(1).map(limpar).filter(Boolean);
+  if (fim.some(t => UFS.has(t) || CIDADES_FORA.has(t.replace(/ SP$/, '')))) return 'fora';
+  return fim.some(t => /^SAO PAULO( SP)?$/.test(t)) ? 'sp' : '';
+}
 
 function nadaAchado(q) {
-  const txt = encodeURIComponent(tx(`Hi Andrea, I searched for my building (${q}) on your site and found no sales. Could you look it up?`, `Olá, Andrea. Procurei o meu condomínio (${q}) no site e não achei vendas. Você pode pesquisar?`));
-  const leitura = encodeURIComponent(tx(`Hi Andrea, I searched for my property (${q}) on your site and would like the free initial reading. I can send photos.`,
-    `Olá, Andrea. Procurei o meu imóvel (${q}) no site e quero a leitura inicial gratuita. Posso enviar fotos.`));
-  saida.innerHTML = `<div class="predio-aviso"><p>${tx(
-    `We found no recorded sales for <b>${esc(q)}</b>. The search covers the bulletin neighborhoods (Brooklin, Campo Belo, Alto da Boa Vista, Morumbi, Cidade Jardim, Vila Andrade, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Jardins, Pinheiros, Vila Madalena, Alto de Pinheiros, Vila Leopoldina and Alto da Lapa). Check the spelling, or <a href="https://wa.me/${WHATS}?text=${txt}">ask me to look it up</a>.`,
-    `Não achamos vendas registradas para <b>${esc(q)}</b>. A busca cobre os bairros dos boletins (Brooklin, Campo Belo, Alto da Boa Vista, Morumbi, Cidade Jardim, Vila Andrade, Itaim Bibi, Vila Olímpia, Vila Nova Conceição, Moema, Jardins, Pinheiros, Vila Madalena, Alto de Pinheiros, Vila Leopoldina e Alto da Lapa). Confira o nome da rua ou <a href="https://wa.me/${WHATS}?text=${txt}">peça a pesquisa para mim</a>.`)}</p>
-    <p class="nada-leitura">${tx('If you own a house, an office unit or a property outside these neighborhoods, you can also ask for the free initial reading.',
-      'Se você é proprietário de uma casa, de uma sala comercial ou de um imóvel fora destes bairros, também pode solicitar a leitura inicial gratuita.')}</p>
-    <div class="estudo-par estudo-par--claro">
-      <a class="estudo-btn" data-medir="leitura" href="https://wa.me/${WHATS}?text=${leitura}">${tx('Free reading of my property', 'Leitura gratuita do meu imóvel')}</a>
-      <p class="estudo-linha">${LINHA_LEITURA}</p>
-    </div></div>`;
+  saida.innerHTML = `<div class="predio-aviso" id="nada"><p>${tx(`We found no recorded sales for <b>${esc(q)}</b>. Check the spelling of the street.`, `Não achamos vendas registradas para <b>${esc(q)}</b>. Confira o nome da rua.`)}</p><div id="nada-onde"></div></div>`;
+  const caixa = document.getElementById('nada-onde'), onde = ondeFica(q);
+  if (onde) return onde === 'sp' ? naoCoberto(caixa, q) : foraDaCidade(caixa, q);
+  caixa.innerHTML = `<fieldset class="nada-pergunta"><legend>${tx('Is the property in the city of São Paulo?', 'O imóvel fica na cidade de São Paulo?')}</legend>
+    <button type="button" class="leitura-bt" data-onde="sp">${tx('Yes, in the city', 'Sim, na cidade')}</button>
+    <button type="button" class="leitura-bt leitura-bt--2" data-onde="fora">${tx('No, elsewhere', 'Não, em outra cidade')}</button></fieldset>`;
+  caixa.querySelectorAll('[data-onde]').forEach(b => b.addEventListener('click', () => (b.dataset.onde === 'sp' ? naoCoberto(caixa, q) : foraDaCidade(caixa, q))));
+}
+const botaoWhats = (q, medida) => `<a class="leitura-bt leitura-bt--2" data-medir="${medida}" href="https://wa.me/${WHATS}?text=${encodeURIComponent(tx(`Hi Andrea, I searched for my property (${q}) on your site and would like a valuation.`, `Olá, Andrea. Procurei o meu imóvel (${q}) no site e quero uma avaliação.`))}">${tx('Ask on WhatsApp', 'Pedir por WhatsApp')}</a>`;
+function foraDaCidade(caixa, q) {
+  caixa.innerHTML = `<p class="nada-leitura" tabindex="-1">${tx('Your address is outside the area this site covers. If you would like a valuation of your property, ask on WhatsApp. I will do the detailed study in person or refer you to a specialist partner in your region.',
+    'Seu endereço não faz parte da área de cobertura do site. Se desejar uma avaliação do seu imóvel, solicite por WhatsApp. Faremos o estudo detalhado pessoalmente ou indicaremos um parceiro especialista em sua região.')}</p><p class="nada-acao">${botaoWhats(q, 'fora-da-area')}</p>`;
+  caixa.firstElementChild.focus({ preventScroll: true });
+}
+function naoCoberto(caixa, q) {
+  caixa.innerHTML = `<p class="nada-leitura" tabindex="-1">${tx('Your address is not covered on the site yet. In this case, we will send you an e-mail with a reading of the sales in your building and in your neighborhood, with information on real estate deals there. For a full valuation of the property, get in touch on WhatsApp.',
+    'Seu endereço ainda não está coberto no site. Neste caso, enviaremos um e‑mail para você com uma leitura das vendas no seu condomínio e no seu bairro, contendo também informações sobre negócios imobiliários no seu bairro. Para uma avaliação completa do imóvel, entre em contato por WhatsApp.')}</p>
+    <form class="nada-form" novalidate>
+      <label class="alerta-campo"><span>${tx('Your e-mail', 'Seu e-mail')}</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
+      <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="leitura-bt" type="submit">${tx('Send me the reading', 'Quero receber')}</button>${botaoWhats(q, 'nao-coberto')}
+      <p class="nada-nota">${tx('I use the address and the e-mail only to send this reading.', 'Uso o endereço e o e-mail só para enviar esta leitura.')}</p>
+      <p class="alerta-retorno" role="status"></p>
+    </form>`;
+  caixa.firstElementChild.focus({ preventScroll: true });
+  const fb = caixa.querySelector('form'), ret = fb.querySelector('.alerta-retorno'), bt = fb.querySelector('button');
+  fb.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const email = fb.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { ret.className = 'alerta-retorno erro'; ret.textContent = tx('Type your e-mail address.', 'Escreva o seu e-mail.'); fb.email.focus(); return; }
+    bt.disabled = true;
+    try {
+      const d = new FormData();
+      for (const [k, v] of Object.entries({ tipo: 'bairro', email, endereco: q, idioma: PT ? 'pt' : 'en', site: fb.site.value })) d.append(k, v);
+      const r = await fetch(URL_LEITURA, { method: 'POST', body: d }), j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.erro || r.status);
+      const p = document.createElement('p'); p.className = 'alerta-retorno ok'; p.setAttribute('role', 'status'); p.tabIndex = -1;
+      p.textContent = tx('Received. The reading of the sales goes to your e-mail.', 'Recebido. A leitura das vendas vai para o seu e-mail.');
+      fb.replaceWith(p); p.focus({ preventScroll: true });
+      medir('Lead', { content_name: 'endereco-nao-coberto' });   /* sem endereço nem e-mail */
+      matomo('Estudo', 'Endereço não coberto', PT ? 'pt' : 'en');
+    } catch (e) {
+      ret.className = 'alerta-retorno erro';
+      ret.innerHTML = tx(`It did not go through. Try again, or <a href="https://wa.me/${WHATS}">send me a WhatsApp</a>.`, `Não foi possível enviar. Tente de novo ou <a href="https://wa.me/${WHATS}">me chame no WhatsApp</a>.`);
+    } finally { bt.disabled = false; }
+  });
 }
 
 function rotuloPredio(k) {
@@ -265,36 +317,29 @@ const PAPEIS = [
   { v: 'corretor', rotulo: tx('real estate broker', 'corretor de imóveis'), frase: '' },
 ];
 let papelAtual = '';
-function linkEstudo(endereco) {
-  const p = PAPEIS.find(x => x.v === papelAtual);
-  const venda = p && p.v === 'vender', compra = p && p.v === 'comprar';
-  const pedido = venda ? tx('I would like to know how to position it for sale.', 'Quero saber como posicionar o imóvel para a venda.')
-    : compra ? tx('I would like help with the search.', 'Quero ajuda na busca.')
-    : tx('I would like the free reading of my property. I can send photos.', 'Quero a leitura gratuita do meu imóvel. Posso enviar fotos.');
-  const msg = tx(`Hi Andrea, I saw the sales of ${endereco} on your site. ${p && p.frase ? p.frase + ' ' : ''}${pedido}`,
-    `Olá, Andrea. Vi as vendas do condomínio da ${endereco} no site. ${p && p.frase ? p.frase + ' ' : ''}${pedido}`);
-  return `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
-}
 function linkCompraVenda(endereco) {
-  const msg = tx(`Hi Andrea, I saw the sales of ${endereco} on your site and I would like to sell or buy with you.`,
-    `Olá, Andrea. Vi as vendas do condomínio da ${endereco} no site e quero vender ou comprar com você.`);
+  const p = PAPEIS.find(x => x.v === papelAtual), frase = p && p.frase ? p.frase + ' ' : '';
+  const msg = tx(`Hi Andrea, I saw the sales of ${endereco} on your site. ${frase}I would like to sell or buy with you.`,
+    `Olá, Andrea. Vi as vendas do condomínio da ${endereco} no site. ${frase}Quero vender ou comprar com você.`);
   return `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
 }
 function marcarPapel(v) {
   papelAtual = v || '';
   document.querySelectorAll('input[name="papel-estudo"]').forEach(i => { i.checked = i.value === papelAtual; });
   const sel = document.getElementById('alerta-papel'); if (sel && sel.value !== papelAtual) sel.value = papelAtual;
+  contextoLeitura({ papel: papelAtual });
 }
 function ligarEstudo(endereco) {
-  const botao = document.getElementById('estudo-btn');
-  if (!botao) return;
-  const cv = document.getElementById('estudo-cv'); if (cv) { cv.href = linkCompraVenda(endereco); cv.addEventListener('click', () => matomo('Estudo', 'Compra e venda', papelAtual || 'sem resposta')); }
-  const acertar = () => { botao.href = linkEstudo(endereco); };
+  const cv = document.getElementById('estudo-cv');
+  const acertar = () => { if (cv) cv.href = linkCompraVenda(endereco); };
+  if (cv) cv.addEventListener('click', () => matomo('Estudo', 'Compra e venda', papelAtual || 'sem resposta'));
   document.querySelectorAll('input[name="papel-estudo"]').forEach(i => i.addEventListener('change', () => { marcarPapel(i.value); acertar(); }));
   const sel = document.getElementById('alerta-papel');
   if (sel) sel.onchange = () => { marcarPapel(sel.value); acertar(); };
   marcarPapel(papelAtual); acertar();
-  botao.addEventListener('click', () => matomo('Estudo', 'Pedido', papelAtual || 'sem resposta'));
+  contextoLeitura({ endereco });
+  pintarVagas();
+  document.getElementById('estudo-btn').addEventListener('click', () => matomo('Estudo', 'Abriu o formulário', papelAtual || 'sem resposta'));
 }
 
 /* ---------------------------------------------------------------- o prédio */
@@ -330,9 +375,9 @@ function mostrarPredio(k) {
     <p class="estudo-olho">${tx('From data to study', 'Do dado ao estudo')}</p>
     <h3 id="t-estudo">${tx('Where does your property sit in this range?', 'Onde o seu imóvel fica nessa faixa?')}</h3>
     <div class="estudo-leitura">
-      <h4>${tx('In the free reading', 'Na leitura gratuita')} <small>${tx('30 minutes, online', '30 minutos, on-line')}</small></h4>
+      <h4>${tx('In the free reading', 'Na leitura gratuita')} <small>${tx('by e-mail', 'por e-mail')}</small></h4>
       <ul>
-        <li>${tx('Online interview about the property, with the photos you send', 'Entrevista on-line sobre o imóvel, com as fotos que você enviar')}</li>
+        <li>${tx('A form with photos of the IPTU and the matrícula, and audio or text if you like', 'Formulário com as fotos do IPTU e da matrícula, e áudio ou texto, se quiser')}</li>
         <li>${tx('Technical reading: floor, view, renovation, parking and condition', 'Leitura técnica: andar, vista, reforma, vaga e conservação')}</li>
         <li>${tx('Within 24 hours, one written page on where the property sits in the neighbourhood and in the building', 'Em até 24 horas, uma página escrita com a posição do imóvel no bairro e no condomínio')}</li>
       </ul>
@@ -343,7 +388,7 @@ function mostrarPredio(k) {
     </fieldset>
     <div class="estudo-botoes">
       <div class="estudo-par">
-        <a class="estudo-btn" id="estudo-btn" data-medir="leitura" href="#">${tx('Free reading of my property', 'Leitura gratuita do meu imóvel')}</a>
+        <a class="estudo-btn" id="estudo-btn" href="#leitura">${BOTAO_LEITURA}</a>
         <p class="estudo-linha">${LINHA_LEITURA}</p>
       </div>
       <div class="estudo-par">

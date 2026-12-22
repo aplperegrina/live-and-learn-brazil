@@ -14,8 +14,9 @@
      espera a próxima página.
    - Sem coleta automática de botões e campos (autoConfig desligado) e sem
      correspondência avançada: nome e contato dos formulários não são enviados.
-   - Eventos: PageView; Search (achou um prédio, só com o bairro); Lead (pediu
-     o aviso de venda nova); Contact (clicou no WhatsApp ou pediu o estudo).
+   - Eventos: PageView; Search (achou um prédio, só com o bairro); Lead (enviou
+     o pedido da leitura gratuita, pediu o aviso de venda nova ou a leitura de um endereço
+     ainda não coberto); Contact (clicou no WhatsApp).
 
    A escolha fica no navegador (localStorage) e pode ser mudada em
    /privacidade/ ("Mudar minha escolha"). Outras páginas chamam
@@ -30,10 +31,12 @@
   var PRIV = EN ? '/en/privacidade/' : '/privacidade/';
   var T = EN ? {
     titulo: 'Advertising cookies.',
+    curto: 'If you accept, Meta cookies measure the ads. The address you search is not sent.',
     texto: 'With your consent, the site uses Meta cookies to measure and show Andrea Longobardi\u2019s ads. The address you search is not sent to Meta.',
     sim: 'Accept', nao: 'Decline', mais: 'Privacy', rotulo: 'Cookie choice'
   } : {
     titulo: 'Cookies de publicidade.',
+    curto: 'Se você aceitar, cookies da Meta medem os anúncios. O endereço pesquisado não é enviado.',
     texto: 'Com o seu aceite, o site usa cookies da Meta para medir e mostrar os anúncios de Andrea Longobardi. O endereço pesquisado não vai para a Meta.',
     sim: 'Aceitar', nao: 'Recusar', mais: 'Privacidade', rotulo: 'Escolha de cookies'
   };
@@ -118,10 +121,20 @@
       '.ll-cookies button[data-v="nao"]{background:transparent;color:#FBFCF8}' +
       '.ll-cookies button:focus-visible{outline:2px solid #FBFCF8;outline-offset:2px}' +
       '.ll-priv{display:inline-block;margin-top:10px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:inherit}' +
-      '@media (max-width:720px){.ll-cookies-in{flex-wrap:wrap;padding:8px var(--margem,14px) 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:13px;line-height:1.4}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:44px}}';
+      '.ll-curto{display:none}.ll-cookies--espera{visibility:hidden}' +
+      '@media (max-width:720px){.ll-longo{display:none}.ll-curto{display:inline}.ll-cookies-in{flex-wrap:wrap;padding:8px var(--margem,14px) 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:13px;line-height:1.4}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:44px}}';
     document.head.appendChild(s);
   }
   function folga(px) { try { document.body.style.paddingBottom = px ? px + 'px' : ''; } catch (e) {} }
+  /* no celular, o aviso espera enquanto estiver em cima do campo e do botão da busca (22/12/2026): some a sobreposição
+     na primeira rolagem, ou quando o resultado aparece, e ele entra */
+  function desviar() {
+    if (!caixa) return;
+    var b = window.innerWidth <= 720 && document.querySelector('.busca-linha'), r = b && b.getBoundingClientRect();
+    caixa.classList.toggle('ll-cookies--espera', !!r && r.height > 0 && r.bottom + 12 > window.innerHeight - caixa.offsetHeight && r.top < window.innerHeight);
+  }
+  window.addEventListener('scroll', desviar, { passive: true });
+  window.addEventListener('resize', desviar);
   function fechar() { if (caixa) { caixa.remove(); caixa = null; folga(0); } }
   function escolher(v) {
     var antes = ler();
@@ -139,11 +152,13 @@
     estilo();
     caixa = document.createElement('div');
     caixa.className = 'll-cookies'; caixa.setAttribute('role', 'region'); caixa.setAttribute('aria-label', T.rotulo);
-    caixa.innerHTML = '<div class="ll-cookies-in"><p><b>' + T.titulo + '</b> ' + T.texto + ' <a href="' + PRIV + '">' + T.mais + '</a></p>' +
+    caixa.innerHTML = '<div class="ll-cookies-in"><p><b>' + T.titulo + '</b> <span class="ll-longo">' + T.texto + '</span><span class="ll-curto">' + T.curto + '</span> <a href="' + PRIV + '">' + T.mais + '</a></p>' +
       '<div class="ll-cookies-btns"><button type="button" data-v="nao">' + T.nao + '</button><button type="button" data-v="sim">' + T.sim + '</button></div></div>';
     caixa.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-v]'); if (b) escolher(b.getAttribute('data-v')); });
     document.body.appendChild(caixa);
     folga(caixa.offsetHeight);
+    desviar();
+    window.addEventListener('load', desviar);
   }
   window.llCookies = { abrir: abrir, estado: ler };
 

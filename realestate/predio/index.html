@@ -29,10 +29,11 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="../assets/css/mercado.css?v=20261221u">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261221t">
-  <link rel="modulepreload" href="../assets/js/predio.js?v=20261222r">
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261222s">
+  <link rel="modulepreload" href="../assets/js/predio.js?v=20261222s">
+  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261222s">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261027a" defer></script>
-  <script src="/assets/js/medicao.js?v=20261221t" defer></script>
+  <script src="/assets/js/medicao.js?v=20261222s" defer></script>
 </head>
 <body>
 <div class="page page--padrao">
@@ -79,7 +80,7 @@
         <ol class="predio-passos">
           <li><b>Planta.</b> As vendas são agrupadas pela área registrada na guia. Mesma área, mesma planta.</li>
           <li><b>Faixa.</b> Cada ponto é uma venda. A distância entre o menor e o maior valor mostra quanto o mercado paga a mais pelo que a guia não registra: andar, vista, reforma, vaga e conservação.</li>
-          <li><b>Seu imóvel.</b> Onde o seu apartamento fica dentro da faixa depende de uma leitura técnica do imóvel, que eu faço sem custo, on-line, a partir das fotos que você enviar.</li>
+          <li><b>Seu imóvel.</b> Onde o seu apartamento fica dentro da faixa depende de uma leitura técnica do imóvel, que eu faço sem custo, a partir das fotos do IPTU e da matrícula. <a href="#leitura">Pedir a leitura</a></li>
         </ol>
       </aside>
     </div>
@@ -112,20 +113,58 @@
 
   <div class="predio-fim" id="predio-fim"><div class="predio-in"></div></div>
 
+  <!-- ===== LEITURA GRATUITA: formulário (assets/js/leitura.js, api/leitura.php) ===== -->
+  <section class="leitura" id="leitura" aria-labelledby="t-leitura">
+    <div class="predio-in leitura-in">
+      <div class="leitura-texto">
+        <h2 id="t-leitura">Leitura gratuita do seu imóvel</h2>
+        <p class="leitura-vagas"><b>5 vagas por semana</b><span data-vagas></span></p>
+        <p>Envie as fotos do IPTU e da matrícula. Em até 24 horas, você recebe por e-mail uma página escrita com a posição do seu imóvel no bairro e no condomínio.</p>
+        <p>Para proprietários de imóveis, sem custo.</p>
+      </div>
+      <div class="leitura-lado">
+        <p class="leitura-cheia" id="leitura-cheia" role="status" hidden></p>
+        <p class="leitura-ok" id="leitura-ok" tabindex="-1" hidden>Recebido. Em até 24 horas você recebe a leitura do seu imóvel por e-mail.</p>
+        <form class="alerta-form leitura-form" id="leitura-form" novalidate>
+          <input type="hidden" name="endereco"><input type="hidden" name="papel">
+          <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Foto do IPTU</b><small>Folha de rosto, com o número do contribuinte e as áreas</small><span class="leitura-arq-nome" data-vazio="Escolher foto ou PDF">Escolher foto ou PDF</span><input name="iptu" type="file" accept="image/*,application/pdf" required></label>
+          <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Foto da matrícula</b><small>Folha de rosto, com a descrição do imóvel</small><span class="leitura-arq-nome" data-vazio="Escolher foto ou PDF">Escolher foto ou PDF</span><input name="matricula" type="file" accept="image/*,application/pdf" required></label>
+          <fieldset class="leitura-obs">
+            <legend>Áudio ou texto, se quiser <small>opcional</small></legend>
+            <div id="leitura-dica"><p class="leitura-enunciado">Fale um pouco sobre a sua história com este imóvel e sobre o estado de conservação dele e do entorno.</p><p>Conte também como ele tem sido avaliado, o que mudou e se há algo construído que não aparece na matrícula ou no IPTU.</p></div>
+            <div class="leitura-som">
+              <button type="button" class="leitura-bt" id="leitura-gravar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0v-5A2.5 2.5 0 0 0 12 4zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><span>Gravar áudio</span></button>
+              <label class="leitura-bt leitura-bt--2"><span>Enviar arquivo de áudio</span><input name="audioArquivo" type="file" accept="audio/*,.m4a,.mp3,.ogg,.opus"></label>
+            </div>
+            <div class="leitura-ouvir" id="leitura-ouvir" hidden></div>
+            <label class="alerta-campo"><span>Ou escreva aqui</span><textarea name="obs" rows="4" maxlength="4000" aria-describedby="leitura-dica"></textarea></label>
+          </fieldset>
+          <label class="alerta-campo"><span>Nome</span><input name="nome" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="alerta-campo"><span>E-mail que recebe a leitura</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
+          <label class="alerta-campo alerta-campo--larga"><span>WhatsApp (opcional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>Autorizo Andrea Longobardi a usar estes documentos e o meu contato só para fazer e enviar a leitura do imóvel. A cópia guardada no servidor é privada e é apagada em até 90 dias. <a href="../privacidade/">Privacidade</a></span></label>
+          <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="alerta-botao" type="submit">Enviar</button>
+          <p class="alerta-retorno" id="leitura-retorno" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="como" id="estudo-como" aria-labelledby="t-como">
     <div class="predio-in">
       <p class="estudo-olho">Como eu trabalho</p>
       <h2 id="t-como">Do dado do site ao estudo do seu patrimônio</h2>
       <ol class="como-passos">
       <li><p class="como-cab"><b>1 · Neste site</b><span class="como-preco como-preco--gratis">grátis</span></p><p>Vendas do seu condomínio planta por planta, a região e o aviso de venda nova.</p></li>
-      <li><p class="como-cab"><b>2 · Leitura do seu imóvel</b><span class="como-preco como-preco--gratis">grátis</span></p><p>Entrevista on-line de 30 minutos, com as fotos que você enviar do imóvel. Em até 24 horas, uma página escrita com a posição do imóvel no bairro e no condomínio.</p></li>
-      <li><p class="como-cab"><b>3 · Estudo do patrimônio</b><span class="como-preco como-preco--pago">pago</span></p><p>Para um ou vários imóveis: visita técnica, documentação, valor de mercado, aluguel possível, custo de manter, estudo do contexto urbano e a recomendação para cada imóvel (manter, alugar, vender ou comprar). Relatório escrito em até 48 horas depois da visita. Valor combinado na leitura.</p></li>
+      <li><p class="como-cab"><b>2 · Leitura do seu imóvel</b><span class="como-preco como-preco--gratis">grátis</span></p><p>Formulário com as fotos do IPTU e da matrícula, e áudio ou texto, se quiser. Em até 24 horas, você recebe por e-mail uma página escrita com a posição do imóvel no bairro e no condomínio. 5 vagas por semana.</p></li>
+      <li><p class="como-cab"><b>3 · Estudo do patrimônio</b><span class="como-preco como-preco--pago">pago</span></p><p>Para um ou vários imóveis: visita técnica, documentação, valor de mercado, aluguel possível, custo de manter, estudo do contexto urbano e a recomendação para cada imóvel (manter, alugar, vender ou comprar). Relatório escrito em até 48 horas depois da visita. Valor combinado antes de começar.</p></li>
       <li><p class="como-cab"><b>4 · Compra, venda e locação</b><span class="como-preco como-preco--comissao">comissão</span></p><p>Para quem vende, compra ou aluga comigo, a avaliação e o estudo de mercado não têm custo. Se o estudo do patrimônio já tiver sido pago, o valor é abatido da comissão.</p></li>
       </ol>
       <div class="estudo-botoes">
         <div class="estudo-par">
-          <a class="estudo-btn" data-medir="leitura" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Quero%20a%20leitura%20gratuita%20do%20meu%20im%C3%B3vel.%20Posso%20enviar%20fotos.">Leitura gratuita do meu imóvel</a>
-          <p class="estudo-linha">Para proprietários de imóveis · 5 vagas por semana</p>
+          <a class="estudo-btn" href="#leitura">Leitura gratuita · 5 vagas por semana</a>
+          <p class="estudo-linha">Para proprietários de imóveis<span data-vagas></span></p>
         </div>
         <div class="estudo-par">
           <a class="estudo-btn estudo-btn--2" data-medir="compra-venda" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Quero%20vender%20ou%20comprar%20com%20voc%C3%AA.">Vender ou comprar com Andrea</a>
@@ -157,6 +196,6 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 </div>
-<script type="module" src="../assets/js/predio.js?v=20261222r"></script>
+<script type="module" src="../assets/js/predio.js?v=20261222s"></script>
 </body>
 </html>
