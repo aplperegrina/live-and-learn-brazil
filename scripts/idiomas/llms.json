@@ -16,8 +16,7 @@
         { "id": "vilanovaconceicao", "lang": "en", "titulo": "Vila Nova Conceição, Moema, Indianópolis and Vila Uberabinha real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
         { "id": "pinheiros", "lang": "en", "titulo": "Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho and Jardim Paulistano real estate bulletin", "descricao": "median apartment price R$ {m2_en} per m² in the 12 months to {mes_en} ({var_en} year on year), about {vendas} sales a month, median apartment price R$ {ticket_en}; block-by-block price map, news and FAQ." },
         { "id": "oportunidades", "lang": "en", "titulo": "Opportunities: well-priced homes in São Paulo", "descricao": "{n} apartments and houses for sale in Brooklin, Itaim Bibi, Vila Olímpia and nearby, each asking price compared with the market price from ITBI-recorded sales." },
-        { "id": "vnc-330m2", "lang": "en", "titulo": "330 m² apartment in Vila Nova Conceição", "descricao": "listing near Ibirapuera Park: 4 suites, 5 parking spaces, living room with fireplace and glazed balcony; asking price in BRL." },
-        { "id": "radar", "lang": "en", "titulo": "New developments radar", "descricao": "map of new residential projects in the bulletin neighborhoods, by phase (building permit, launch, delivery), from public sources, updated weekly." }
+        { "id": "vnc-330m2", "lang": "en", "titulo": "330 m² apartment in Vila Nova Conceição", "descricao": "listing near Ibirapuera Park: 4 suites, 5 parking spaces, living room with fireplace and glazed balcony; asking price in BRL." }
       ]
     },
     {
@@ -33,8 +32,7 @@
         { "id": "vilanovaconceicao", "lang": "pt", "titulo": "Boletim imobiliário da Vila Nova Conceição, Moema, Indianópolis e Vila Uberabinha", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
         { "id": "pinheiros", "lang": "pt", "titulo": "Boletim imobiliário de Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano", "descricao": "m² mediano dos apartamentos R$ {m2_pt} nos 12 meses até {mes_pt} ({var_pt} em 12 meses), cerca de {vendas} vendas por mês, apartamento mediano R$ {ticket_pt}; mapa de preço por quadra, notícias e perguntas frequentes." },
         { "id": "oportunidades", "lang": "pt", "titulo": "Oportunidades: imóveis bem precificados em São Paulo", "descricao": "{n} apartamentos e casas à venda no Brooklin, no Itaim Bibi, na Vila Olímpia e arredores, cada preço pedido comparado ao preço de mercado das vendas registradas no ITBI." },
-        { "id": "vnc-330m2", "lang": "pt", "titulo": "Apartamento de 330 m² na Vila Nova Conceição", "descricao": "anúncio a 300 m do Parque Ibirapuera: 4 suítes, 5 vagas, living com lareira e varanda envidraçada." },
-        { "id": "radar", "lang": "pt", "titulo": "Radar de empreendimentos novos", "descricao": "mapa dos novos empreendimentos residenciais nos bairros dos boletins, por fase (alvará, lançamento, entrega), com fontes públicas e atualização semanal." }
+        { "id": "vnc-330m2", "lang": "pt", "titulo": "Apartamento de 330 m² na Vila Nova Conceição", "descricao": "anúncio a 300 m do Parque Ibirapuera: 4 suítes, 5 vagas, living com lareira e varanda envidraçada." }
       ]
     }
   ],

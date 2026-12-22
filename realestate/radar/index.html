@@ -745,8 +745,6 @@ dd{margin:0;font-weight:400}
 /* ---------- PAINEL ---------- */
 .panel{background:var(--gelo);padding:30px 28px;display:flex;flex-direction:column;overflow:auto}
 .panel h1{font-size:24px;margin:0 0 4px;line-height:1.15}
-.panel .eixo{font-family:"Playfair Display SC",serif;font-weight:400;letter-spacing:.02em;font-size:20px;line-height:1.2;color:var(--amora);margin:0 0 10px}
-body.embed .panel .eixo{display:none}
 .panel .lead{font-size:14px;line-height:1.45;opacity:.8;margin:0 0 26px}
 .counts{display:flex;flex-direction:column;gap:10px}
 .count{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;background:var(--branco);padding:16px 18px;border-radius:3px;cursor:pointer;border:1px solid transparent;transition:border-color .15s}
@@ -805,7 +803,6 @@ body.embed .panel .eixo{display:none}
 
   <aside class="panel">
     <h1>Radar de empreendimentos novos</h1>
-    <p class="eixo">Eixo Sudoeste de São Paulo</p>
     <p class="lead">Novos empreendimentos nos perímetros dos boletins do Morumbi (com Cidade Jardim, Jardim Guedala, Caxingui e Jardim Previdência) do Brooklin (com Chácara Santo Antônio), do Itaim Bibi e Vila Olímpia, da Vila Nova Conceição e Moema e de Pinheiros e Vila Madalena. Clique num ponto ou numa fase.</p>
 
     <div class="counts" id="counts">
@@ -844,6 +841,9 @@ const VISOES=['morumbi','brooklin','cidadejardim','itaimbibi','vilanovaconceicao
 const GERAL=['morumbi','brooklin','itaimbibi','vilanovaconceicao','pinheiros'];   // visão geral: todos, menos Cidade Jardim (que é parte do Morumbi)
 const BAIRRO=VISOES.includes(QS.get('bairro'))?QS.get('bairro'):(VISOES.includes(H0)?H0:null);
 const EMBED=QS.get('embed')==='1';
+// sem bairro, a vista unificada saiu (21/12/2026): cada bairro tem o seu radar no boletim
+if(!BAIRRO&&!EMBED){location.replace('../bairros/');}
+if(BAIRRO){const il=document.querySelector('.idioma-link');if(il)il.href+='?bairro='+BAIRRO;}   // a outra língua abre o mesmo bairro
 const GRUPO_DO_BAIRRO={'Morumbi':'morumbi','Itaim Bibi':'itaimbibi','Vila Nova Conceição':'vilanovaconceicao','Pinheiros':'pinheiros'};
 const grupo=e=>GRUPO_DO_BAIRRO[e.bairro]||'brooklin';
 const NOME={morumbi:'Vila Progredior, Jardim Guedala, Cidade Jardim, Jardim Panorama, Real Parque, Caxingui e Jardim Previdência',brooklin:'Brooklin Paulista, Brooklin Novo, Vila Cordeiro, lado da Berrini e Chácara Santo Antônio',cidadejardim:'Cidade Jardim, Jardim Leonor, Jardim Panorama e Real Parque',itaimbibi:'Itaim Bibi, Vila Olímpia e Chácara Itaim',vilanovaconceicao:'Vila Nova Conceição, Moema, Indianópolis e Vila Uberabinha',pinheiros:'Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano'};

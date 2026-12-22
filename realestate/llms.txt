@@ -15,7 +15,6 @@
 - [Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho and Jardim Paulistano real estate bulletin](https://realestate.liveandlearnbrazil.com/en/pinheiros/): median apartment price R$ 13,628 per m² in the 12 months to September 2026 (up 2.9% year on year), about 198 sales a month, median apartment price R$ 830k; block-by-block price map, news and FAQ.
 - [Opportunities: well-priced homes in São Paulo](https://realestate.liveandlearnbrazil.com/en/oportunidades/): 70 apartments and houses for sale in Brooklin, Itaim Bibi, Vila Olímpia and nearby, each asking price compared with the market price from ITBI-recorded sales.
 - [330 m² apartment in Vila Nova Conceição](https://realestate.liveandlearnbrazil.com/en/oportunidades/vila-nova-conceicao-330m2/): listing near Ibirapuera Park: 4 suites, 5 parking spaces, living room with fireplace and glazed balcony; asking price in BRL.
-- [New developments radar](https://realestate.liveandlearnbrazil.com/en/radar/): map of new residential projects in the bulletin neighborhoods, by phase (building permit, launch, delivery), from public sources, updated weekly.
 
 ## Português
 
@@ -30,7 +29,6 @@
 - [Boletim imobiliário de Pinheiros, Vila Madalena, Jardim das Bandeiras, Sumarezinho e Jardim Paulistano](https://realestate.liveandlearnbrazil.com/pinheiros/): m² mediano dos apartamentos R$ 13.628 nos 12 meses até setembro de 2026 (alta de 2,9% em 12 meses), cerca de 198 vendas por mês, apartamento mediano R$ 830 mil; mapa de preço por quadra, notícias e perguntas frequentes.
 - [Oportunidades: imóveis bem precificados em São Paulo](https://realestate.liveandlearnbrazil.com/oportunidades/): 70 apartamentos e casas à venda no Brooklin, no Itaim Bibi, na Vila Olímpia e arredores, cada preço pedido comparado ao preço de mercado das vendas registradas no ITBI.
 - [Apartamento de 330 m² na Vila Nova Conceição](https://realestate.liveandlearnbrazil.com/oportunidades/vila-nova-conceicao-330m2/): anúncio a 300 m do Parque Ibirapuera: 4 suítes, 5 vagas, living com lareira e varanda envidraçada.
-- [Radar de empreendimentos novos](https://realestate.liveandlearnbrazil.com/radar/): mapa dos novos empreendimentos residenciais nos bairros dos boletins, por fase (alvará, lançamento, entrega), com fontes públicas e atualização semanal.
 
 ## Author and contact
 

@@ -134,7 +134,8 @@
       "prioridade": 0.6,
       "frequencia": "weekly",
       "seletor_antes": "</div>\n    <div class=\"card\" id=\"card\"",
-      "seletor_prefixo": "<span class=\"sep\"> &nbsp;·&nbsp; </span>"
+      "seletor_prefixo": "<span class=\"sep\"> &nbsp;·&nbsp; </span>",
+      "sitemap": false
     },
     {
       "id": "painel",

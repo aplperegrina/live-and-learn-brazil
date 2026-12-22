@@ -464,6 +464,7 @@ function resumoBoletim(pag, dados, T) {
 function sitemap() {
   const linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Gerado por scripts/idiomas/gerar.mjs a partir de scripts/idiomas/paginas.json; não editar à mão. -->', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
   for (const p of REG.paginas) {
+    if (p.sitemap === false) continue;   // radar: só a vista por bairro, dentro dos boletins (21/12/2026)
     for (const l of p.idiomas) {
       // páginas fixas (a home e a busca do prédio, desde 20/12/2026) também têm as duas línguas, cada uma no seu arquivo
       const f = arquivo(l, p);
