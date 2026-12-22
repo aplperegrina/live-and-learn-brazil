@@ -32,7 +32,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="assets/css/mercado.css?v=20261221u">
-  <link rel="stylesheet" href="assets/css/entardecer.css?v=20261222a">
+  <link rel="stylesheet" href="assets/css/entardecer.css?v=20261222e">
   <!-- Os módulos do painel são pedidos junto com a página, todos de uma vez, para os gráficos começarem cedo
        (todo gráfico completo 5 segundos depois de a página abrir). O ?v= é o mesmo dos imports e das tags
        <script> do fim da página: ao mudar um módulo, troque o valor em todos de uma vez. -->
@@ -84,7 +84,7 @@
   <section class="abertura" aria-labelledby="titulo-painel">
     <!-- Cidade 3D (Entardecer, 22/12/2026): montada por assets/js/cidade3d.js só a partir de 1101px -->
     <div class="palco" id="palco">
-      <div class="cena" data-cena="hero"><canvas role="img" aria-label="Pinheiros e Vila Madalena em 3D ao entardecer, com os prédios que tiveram vendas registradas nas guias de ITBI. Os mesmos dados estão na lista Prédios com mais vendas e na tabela."></canvas></div>
+      <div class="cena" data-cena="hero"><canvas role="img" aria-label="Pinheiros e Vila Madalena em 3D ao entardecer, com os prédios que tiveram vendas registradas nas guias de ITBI. Os mesmos dados estão na tabela de todos os prédios."></canvas></div>
       <div class="cartao" id="cartao" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     </div>
     <div class="abertura-in">
@@ -101,7 +101,7 @@
           a.hidden = false;
         })();
         </script>
-        <h1 id="titulo-painel">O mercado imobiliário de São Paulo, lido prédio a prédio e pelos números que movem o preço.</h1>
+        <h1 id="titulo-painel">Preços e taxas do mercado imobiliário de São Paulo</h1>
         <div class="abertura-apoio">
           <p class="abertura-lead"><a href="predio/">As vendas reais do seu condomínio</a>, <a href="bairros/">os boletins de cada bairro</a> e as taxas da economia que pesam no custo do imóvel, no investimento e no câmbio.</p>
           <form class="busca" action="predio/" method="get" role="search" aria-labelledby="busca-rotulo">
@@ -110,22 +110,10 @@
               <input class="busca-campo" id="busca-campo" name="q" type="search" autocomplete="street-address" placeholder="Rua e número do seu condomínio" required>
               <button class="busca-botao" type="submit">Ver as vendas</button>
             </div>
-            <p class="busca-nota">Todas as vendas registradas nas guias de ITBI da Prefeitura desde 2024, prédio a prédio, no <a href="brooklin/">Brooklin</a>, <a href="morumbi/">Morumbi</a>, <a href="cidadejardim/">Cidade Jardim</a>, <a href="itaimbibi/">Itaim Bibi</a>, <a href="itaimbibi/">Vila Olímpia</a>, <a href="vilanovaconceicao/">Vila Nova Conceição</a>, <a href="vilanovaconceicao/">Moema</a>, <a href="pinheiros/">Pinheiros</a> e <a href="pinheiros/">Vila Madalena</a>.</p>
           </form>
-          <p class="carimbo"><i aria-hidden="true"></i><span>Dados do mercado buscados todo dia útil.</span></p>
         </div>
       </div>
-      <details class="painel3d" id="painel3d" open>
-        <summary>Prédios com mais vendas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <ol class="mais-vendas" id="mais-vendas"></ol>
-        <div class="passo3d">
-          <button type="button" class="ic" id="ant" aria-label="Prédio anterior, na ordem de vendas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <span id="pos3d"></span>
-          <button type="button" class="ic" id="prox" aria-label="Próximo prédio, na ordem de vendas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-          <button type="button" class="tab" id="abre-tabela">Ver tabela</button>
-        </div>
-      </details>
-      <p class="rotulo3d" id="rotulo3d"><b>Prédios reais de Pinheiros e Vila Madalena, vendas registradas nas guias de ITBI</b><span id="legenda3d"></span></p>
+      <p class="rotulo3d" id="rotulo3d"><b>Prédios reais de Pinheiros e Vila Madalena, vendas registradas nas guias de ITBI</b><span id="legenda3d"></span><button type="button" class="rotulo-tab" id="abre-tabela" aria-haspopup="dialog">Ver a tabela de todos os prédios</button></p>
 
       <!-- Boletins por bairro (10/12/2026): um link só, para o mapa da cidade em bairros (bairros/).
            O minimapa é gerado por scripts/gerar-mapa-bairros.py, junto com o mapa. -->
@@ -441,6 +429,6 @@
 </div>
 <script type="module" src="assets/js/painel.js?v=20261221s"></script>
 <script type="module" src="assets/js/menu.js?v=20261221t"></script>
-<script src="assets/js/cidade3d.js?v=20261222a" defer></script>
+<script src="assets/js/cidade3d.js?v=20261222c" defer></script>
 </body>
 </html>

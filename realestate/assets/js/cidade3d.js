@@ -229,24 +229,41 @@ function fecha(L) {
   g.computeBoundingSphere();
   return g;
 }
-/* acrescenta ao lote um volume do prédio b: quatro fachadas com janelas e a cobertura */
+/* acrescenta ao lote um volume do prédio b: quatro fachadas com janelas, quatro cantos chanfrados e a cobertura.
+   O canto leva a normal das duas fachadas vizinhas, uma em cada aresta: com a luz, ele parece arredondado. */
 function caixa(L, b, pt, cor, corTopo, infla) {
   const f = infla || 1, hw = pt.w / 2 * f, hd = pt.d / 2 * f, y0 = pt.y, y1 = pt.y + pt.h + (infla ? .5 : 0);
-  const ponto = (lx, y, lz) => { const X = pt.dx + lx, Z = pt.dz + lz; L.pos.push(b.x + X * b.co - Z * b.si, y, b.z + X * b.si + Z * b.co); };
-  const quad = (nx, ny, nz) => { const k = L.pos.length / 3 - 4; for (let i = 0; i < 4; i++) L.nor.push(nx, ny, nz); L.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
-  const rows = Math.max(1, Math.round(pt.h / PE));
-  for (const [nx, nz, a, m, larg] of [[1, 0, hw, hd, pt.d], [-1, 0, hw, hd, pt.d], [0, 1, hd, hw, pt.w], [0, -1, hd, hw, pt.w]]) {
-    const rx = nz, rz = -nx;   // a "direita" da fachada vista de fora
-    ponto(nx * a - rx * m, y0, nz * a - rz * m); ponto(nx * a + rx * m, y0, nz * a + rz * m);
-    ponto(nx * a + rx * m, y1, nz * a + rz * m); ponto(nx * a - rx * m, y1, nz * a - rz * m);
-    quad(nx * b.co - nz * b.si, 0, nx * b.si + nz * b.co);
-    if (pt.liso) for (let i = 0; i < 4; i++) L.uv.push(LISO_U, LISO_V);
-    else { const cols = Math.max(1, Math.round(larg / MOD_L)), u0 = b.u0 / 16, u1 = (b.u0 + cols) / 16, v0 = b.v0 / 32, v1 = (b.v0 + rows) / 32; L.uv.push(u0, v0, u1, v0, u1, v1, u0, v1); }
-    for (let i = 0; i < 4; i++) L.cor.push(cor[0], cor[1], cor[2]);
+  const c = Math.min(2.6, Math.min(hw, hd) * .28);   // tamanho do chanfro
+  const gira = (lx, lz) => [b.x + (pt.dx + lx) * b.co - (pt.dz + lz) * b.si, b.z + (pt.dx + lx) * b.si + (pt.dz + lz) * b.co];
+  const nor = (nx, nz) => [nx * b.co - nz * b.si, nx * b.si + nz * b.co];
+  const cr = () => { for (let i = 0; i < 4; i++) L.cor.push(cor[0], cor[1], cor[2]); };
+  /* uma face vertical de e (esquerda, vista de fora) até d, com a normal ne em e e nd em d */
+  const face = (e, d, ne, nd, uv) => {
+    const k = L.pos.length / 3, E = gira(e[0], e[1]), D = gira(d[0], d[1]), NE = nor(ne[0], ne[1]), ND = nor(nd[0], nd[1]);
+    L.pos.push(E[0], y0, E[1], D[0], y0, D[1], D[0], y1, D[1], E[0], y1, E[1]);
+    L.nor.push(NE[0], 0, NE[1], ND[0], 0, ND[1], ND[0], 0, ND[1], NE[0], 0, NE[1]);
+    L.idx.push(k, k + 1, k + 2, k, k + 2, k + 3);
+    L.uv.push(...uv); cr();
+  };
+  const rows = Math.max(1, Math.round(pt.h / PE)), liso = [LISO_U, LISO_V, LISO_U, LISO_V, LISO_U, LISO_V, LISO_U, LISO_V];
+  const meia = (nx, nz) => nx ? [hw, hd] : [hd, hw];   // [metade na direção da normal, metade ao longo da fachada]
+  for (const [nx, nz] of [[1, 0], [0, -1], [-1, 0], [0, 1]]) {
+    const rx = nz, rz = -nx, [a, m] = meia(nx, nz), larg = 2 * (m - c);
+    const e = [nx * a - rx * (m - c), nz * a - rz * (m - c)], d = [nx * a + rx * (m - c), nz * a + rz * (m - c)];
+    let uv = liso;
+    if (!pt.liso) { const cols = Math.max(1, Math.round(larg / MOD_L)), u0 = b.u0 / 16, u1 = (b.u0 + cols) / 16, v0 = b.v0 / 32, v1 = (b.v0 + rows) / 32; uv = [u0, v0, u1, v0, u1, v1, u0, v1]; }
+    face(e, d, [nx, nz], [nx, nz], uv);
+    /* o canto à direita desta fachada vai até o começo da fachada vizinha, cuja normal é (rx, rz) */
+    const [a2, m2] = meia(rx, rz), r2x = rz, r2z = -rx;
+    face(d, [rx * a2 - r2x * (m2 - c), rz * a2 - r2z * (m2 - c)], [nx, nz], [rx, rz], liso);
   }
-  ponto(-hw, y1, -hd); ponto(-hw, y1, hd); ponto(hw, y1, hd); ponto(hw, y1, -hd);
-  quad(0, 1, 0);
-  for (let i = 0; i < 4; i++) { L.uv.push(LISO_U, LISO_V); L.cor.push(corTopo[0], corTopo[1], corTopo[2]); }
+  /* cobertura: um octógono em leque */
+  const oct = [[-hw, -(hd - c)], [-hw, hd - c], [-(hw - c), hd], [hw - c, hd], [hw, hd - c], [hw, -(hd - c)], [hw - c, -hd], [-(hw - c), -hd]];
+  const k0 = L.pos.length / 3, C = gira(0, 0);
+  L.pos.push(C[0], y1, C[1]);
+  for (const [x, z] of oct) { const P2 = gira(x, z); L.pos.push(P2[0], y1, P2[1]); }
+  for (let i = 0; i < 9; i++) { L.nor.push(0, 1, 0); L.uv.push(LISO_U, LISO_V); L.cor.push(corTopo[0], corTopo[1], corTopo[2]); }
+  for (let i = 0; i < 8; i++) L.idx.push(k0, k0 + 1 + i, k0 + 1 + (i + 1) % 8);
 }
 /* cores de fachada ao entardecer, por tipo de prédio */
 const TONS = [
@@ -261,19 +278,41 @@ function geometrias() {
   const linear = hex => { const c = new THREE.Color(hex).convertSRGBToLinear(); return [c.r, c.g, c.b]; };
   const tons = TONS.map(l => l.map(linear));
   for (const b of M.predios) { const c = tons[b.estilo][b.tom], topo = c.map(v => v * .5); for (const pt of b.partes) caixa(lotes[b.estilo], b, pt, c, topo); }
-  /* quadras: um leque de triângulos por quadra, logo acima do asfalto */
-  const Q = { pos: [], nor: [], idx: [] };
+  /* quadras: um leque de triângulos por quadra; a calçada é a quadra inteira, um pouco acima do asfalto,
+     e o miolo (a quadra recuada 3,5 m) fica por cima dela, mais escuro */
+  const leque = (Q, pol, s, y) => {
+    const k0 = Q.pos.length / 3, n = pol.length;
+    let cx = 0, cz = 0; for (const v of pol) { cx += v[0]; cz += v[1]; }
+    Q.pos.push(cx / n, y, cz / n); Q.nor.push(0, 1, 0);
+    for (const v of pol) { Q.pos.push(v[0], y, v[1]); Q.nor.push(0, 1, 0); }
+    for (let i = 0; i < n; i++) { const a = k0 + 1 + i, b = k0 + 1 + (i + 1) % n; if (s > 0) Q.idx.push(k0, b, a); else Q.idx.push(k0, a, b); }
+  };
+  const Q = { pos: [], nor: [], idx: [] }, Mi = { pos: [], nor: [], idx: [] }, faixa = [];
   for (const q of M.quadras) {
-    const k0 = Q.pos.length / 3, n = q.pol.length;
-    let cx = 0, cz = 0; for (const v of q.pol) { cx += v[0]; cz += v[1]; }
-    Q.pos.push(cx / n, .4, cz / n); Q.nor.push(0, 1, 0);
-    for (const v of q.pol) { Q.pos.push(v[0], .4, v[1]); Q.nor.push(0, 1, 0); }
-    for (let i = 0; i < n; i++) { const a = k0 + 1 + i, b = k0 + 1 + (i + 1) % n; if (q.s > 0) Q.idx.push(k0, b, a); else Q.idx.push(k0, a, b); }
+    leque(Q, q.pol, q.s, .35);
+    const dentro = encolhe(q.pol, 3.5);
+    if (dentro.length >= 3) leque(Mi, dentro, q.s, .5);
+    /* o meio da rua: a borda da quadra empurrada para fora meia rua (cada aresta anda MEIA_RUA e os cantos se reencontram) */
+    const n = q.pol.length, lin = [];
+    for (let i = 0; i < n; i++) {
+      const a = q.pol[i], b = q.pol[(i + 1) % n], ex = b[0] - a[0], ez = b[1] - a[1], Lg = Math.hypot(ex, ez) || 1;
+      lin.push({ a, nx: q.s * ez / Lg, nz: -q.s * ex / Lg, ex: ex / Lg, ez: ez / Lg });
+    }
+    const pts = lin.map((l, i) => {
+      const o = lin[(i + n - 1) % n], px = l.a[0] + l.nx * MEIA_RUA, pz = l.a[1] + l.nz * MEIA_RUA, qx = l.a[0] + o.nx * MEIA_RUA, qz = l.a[1] + o.nz * MEIA_RUA;
+      const den = l.ex * o.ez - l.ez * o.ex;
+      if (Math.abs(den) < 1e-3) return [px, pz];
+      const t = ((qx - px) * o.ez - (qz - pz) * o.ex) / den;
+      return Math.abs(t) > 40 ? [px, pz] : [px + l.ex * t, pz + l.ez * t];
+    });
+    for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 10) faixa.push(a[0], .45, a[1], b[0], .45, b[1]); }
   }
+  const linhas = new THREE.BufferGeometry();
+  linhas.setAttribute('position', new THREE.Float32BufferAttribute(faixa, 3));
   const postes = new THREE.BufferGeometry();
   postes.setAttribute('position', new THREE.Float32BufferAttribute(M.postes.flatMap(p => [p[0], 7.5, p[1]]), 3));
   return geometrias.pronto = {
-    estilos: lotes.map(fecha), quadras: fecha(Q), postes,
+    estilos: lotes.map(fecha), quadras: fecha(Q), miolos: fecha(Mi), linhas, postes,
     arvore: new THREE.IcosahedronGeometry(1, 0),
     poca: new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
     anel: new THREE.RingGeometry(.86, 1, 72).rotateX(-Math.PI / 2)
@@ -339,7 +378,7 @@ function apanha(M, o, d) {
    ===================================================================== */
 const VISTAS = {
   /* home: vista alta sobre o trecho mais denso, vai e volta devagar */
-  hero: { fov: 30, raio: 600, alt: 250, ang: -65, vai: .22, mira: 30, nevoa: .00085, sombra: 1100, poste: 4.5, desl: [-.135, -.04], toque: true },
+  hero: { fov: 30, raio: 560, alt: 330, ang: -65, vai: .22, mira: 30, nevoa: .00085, sombra: 1100, poste: 4.5, desl: [-.135, -.04], toque: true },
   /* boletim: um giro lento e mais próximo, só ilustração */
   quadra: { fov: 34, raio: 250, alt: 175, ang: 40, gira: .035, mira: 18, nevoa: .0016, sombra: 520, poste: 3.5, fundo: true },
   /* seu condomínio: o bairro visto de longe, como horizonte */
@@ -378,10 +417,14 @@ function cidade(el, tipo) {
   const dirSol = new THREE.Vector3(...SOL).normalize();
 
   /* asfalto, quadras, prédios, árvores e postes */
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: COR(0x67616F), roughness: 1 }));
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: COR(0x5F5968), roughness: .95 }));
   chao.receiveShadow = true; cena.add(chao);
-  const quadras = new THREE.Mesh(G.quadras, new THREE.MeshStandardMaterial({ color: COR(0xA49B9F), roughness: 1 }));
+  const quadras = new THREE.Mesh(G.quadras, new THREE.MeshStandardMaterial({ color: COR(0xC7B9B4), roughness: 1 }));   // calçada
   quadras.receiveShadow = true; cena.add(quadras);
+  const miolos = new THREE.Mesh(G.miolos, new THREE.MeshStandardMaterial({ color: COR(0x9C9198), roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 }));
+  miolos.receiveShadow = true; cena.add(miolos);
+  const faixas = new THREE.LineSegments(G.linhas, new THREE.LineDashedMaterial({ color: COR(0xEBD3B0), dashSize: 5, gapSize: 6, transparent: true, opacity: .55 }));
+  faixas.computeLineDistances(); cena.add(faixas);
   G.estilos.forEach((g, e) => {
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T.jan[e].map, emissiveMap: T.jan[e].luz, emissive: 0xffffff, emissiveIntensity: 1.3, vertexColors: true, roughness: e === 3 ? .38 : .86, metalness: e === 3 ? .25 : 0 }));
     m.castShadow = m.receiveShadow = true; cena.add(m);
@@ -543,38 +586,27 @@ function cidade(el, tipo) {
    6. Lista, setas, cartão e tabela: os mesmos dados do 3D, sem depender do mouse
    ===================================================================== */
 function painel(api) {
-  const lista = $('#mais-vendas'), cartao = $('#cartao'), posTxt = $('#pos3d'), palco = $('#palco'), caixaLista = $('#painel3d');
+  /* desde 22/12/2026 a home não tem mais o quadro "Prédios com mais vendas": o teclado chega aos prédios pela tabela */
+  const cartao = $('#cartao'), palco = $('#palco');
   const largo = () => innerWidth > 1000;
-  if (innerWidth < 1340 && largo()) caixaLista.open = false;   // em tela mais estreita a lista começa fechada, para não cobrir a cidade
-
-  lista.innerHTML = P.slice(0, 5).map((p, i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><span class="n">${i + 1}</span><span class="e">${esc(endereco(p))}</span><span class="q">${vendasTxt(p[5])}</span></button></li>`).join('');
   $('#legenda3d').textContent = EN ? `Height grows with the number of sales (${api.M.andMin} to ${api.M.andMax} floors of 3 m) and is not the real height. The block is the one on the record; the position inside it is schematic.` : `A altura cresce com o número de vendas (de ${api.M.andMin} a ${api.M.andMax} andares de 3 m) e não é a altura real. A quadra é a da guia; a posição dentro dela é esquemática.`;
-  const botoes = $$('button', lista);
   const indice = e => { const b = e.target.closest('button[data-i]'); return b ? +b.dataset.i : -1; };
-  lista.addEventListener('focusin', e => { const i = indice(e); if (i >= 0 && api.estado().sel !== i) api.seleciona(i); });
-  lista.addEventListener('click', e => { const i = indice(e); if (i >= 0) api.seleciona(i); });
-  lista.addEventListener('pointerover', e => { const i = indice(e); if (i >= 0) api.passa(i); });
-  lista.addEventListener('pointerleave', () => api.passa(-1));
-  const anda = d => { const s = api.estado().sel; api.seleciona(s < 0 ? 0 : (s + d + P.length) % P.length); };
-  $('#ant').addEventListener('click', () => anda(-1));
-  $('#prox').addEventListener('click', () => anda(1));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#tabela').open && (caixaLista.contains(document.activeElement) || document.activeElement === document.body)) api.seleciona(-1); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#tabela').open && document.activeElement === document.body) api.seleciona(-1); });
 
   /* cartão: rua e número, vendas, R$/m² mediano e período, tudo lido do arquivo */
   let noCartao = -2, cw = 0, ch = 0, limite = null;
   function escreve(i) {
     if (i === noCartao) return;
     noCartao = i;
-    const s = api.estado().sel;
-    botoes.forEach((b, k) => b.setAttribute('aria-pressed', String(k === s)));
-    posTxt.textContent = s >= 0 ? `${nf.format(s + 1)} ${EN ? 'of' : 'de'} ${nf.format(P.length)}` : `${nf.format(P.length)} ${EN ? 'buildings' : 'prédios'}`;
     if (i < 0) { cartao.hidden = true; return; }
     const p = P[i];
     cartao.innerHTML = `<strong class="end">${esc(endereco(p))}</strong><dl><dt>${EN ? 'Sales' : 'Vendas'}</dt><dd>${nf.format(p[5])}</dd><dt>${EN ? 'Median R$/m²' : 'R$/m² mediano'}</dt><dd>R$ ${nf.format(p[6])}</dd></dl><p class="per">${PERIODO}<br>${esc(tiposDe(p))} · ${baseM2(p)}</p>`;
     cartao.hidden = false; cw = cartao.offsetWidth; ch = cartao.offsetHeight;
   }
-  const mede = () => { const b = palco.getBoundingClientRect(), r = caixaLista.getBoundingClientRect(); limite = { W: b.width, H: b.height, pEsq: r.left - b.left, pBase: r.bottom - b.top }; };
-  addEventListener('resize', mede); caixaLista.addEventListener('toggle', mede); mede();
+  /* o cartão não passa por baixo da legenda da cena */
+  const rotulo = $('#rotulo3d');
+  const mede = () => { const b = palco.getBoundingClientRect(), r = rotulo.getBoundingClientRect(); limite = { W: b.width, H: Math.min(b.height, r.top - b.top - 8) }; };
+  addEventListener('resize', mede); mede();
   function segue(mudou) {
     const i = api.atual();
     if (mudou || i !== noCartao) { noCartao = mudou ? -2 : noCartao; escreve(i); }
@@ -586,7 +618,7 @@ function painel(api) {
     if (fora) return;
     if (!cw) { cw = cartao.offsetWidth; ch = cartao.offsetHeight; }
     let min = 8, max = limite.W - cw - 8, y = pt.y - ch - 18, embaixo = false;
-    if (largo()) { min = margemTexto(); if (y < limite.pBase + 8) max = Math.min(max, limite.pEsq - cw - 12); }
+    if (largo()) min = margemTexto();
     const x = Math.min(Math.max(pt.x - cw / 2, min), Math.max(min, max));
     if (y < 8) { y = pt.y + 30; embaixo = true; }
     cartao.classList.toggle('embaixo', embaixo);
