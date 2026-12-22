@@ -222,6 +222,8 @@ const LIMPAR = {
 // radar e as fontes Open Sans do anúncio.
 const IGNORAR_404 = [/\/radar\/marker-(icon|shadow)\.png$/, /\/assets\/open-sans-\d+\.woff2$/];
 
+const DESVIO_RADAR = "if(!BAIRRO&&!EMBED){location.replace('../bairros/');}";
+
 async function montar(browser, lang, pag) {
   const pg = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: lang === 'en' ? 'en-US' : 'pt-BR' });
   const falhas = [];
@@ -231,6 +233,13 @@ async function montar(browser, lang, pag) {
     const u = rt.request().url();
     if (/analytics\.js|analises\.liveandlearnbrazil|googletagmanager|google-analytics/.test(u)) return rt.abort();
     return rt.continue();
+  });
+  // O radar sem ?bairro= vai para Bairros (21/12/2026): aqui a página é montada sem esse desvio, que volta no HTML gravado.
+  const endereco = `http://127.0.0.1:${PORTA}/${REG.idiomas[lang].prefixo}${pag.caminho}`;
+  if (pag.tipo === 'radar') await pg.route(endereco, async rt => {
+    const rp = await rt.fetch(), s = await rp.text();
+    if (!s.includes(DESVIO_RADAR)) throw new Error('radar: a linha do desvio para Bairros mudou; atualizar DESVIO_RADAR em gerar.mjs');
+    return rt.fulfill({ response: rp, body: s.replace(DESVIO_RADAR, '/*desvio*/') });
   });
   await pg.goto(`http://127.0.0.1:${PORTA}/${REG.idiomas[lang].prefixo}${pag.caminho}`, { waitUntil: 'networkidle', timeout: 90000 });
   await pg.waitForTimeout(1200);
@@ -261,7 +270,9 @@ async function montar(browser, lang, pag) {
       html: '<!doctype html>\n' + document.documentElement.outerHTML,
     };
   }, { lang, limpar: LIMPAR[pag.tipo] || [], prefixo: REG.idiomas[lang].prefixo, comVersao });
+  if (pg.url() !== endereco) falhas.push(`a página foi para ${pg.url()} antes de ser gravada`);
   await pg.close();
+  if (pag.tipo === 'radar') info.html = info.html.replace('/*desvio*/', DESVIO_RADAR);
   info.falhas = falhas;
   return info;
 }
@@ -452,7 +463,7 @@ function trocarCabeca(s, bloco) {
 function resumoBoletim(pag, dados, T) {
   const { D, C, nome } = dados, k = D.kpi, fim = D.periodo.fim, mes = MESES_EN[fim % 100 - 1] + ' ' + Math.floor(fim / 100);
   const dir = k.m2_var >= 0 ? 'up' : 'down';
-  const area = C.area_desc && C.area_desc.en ? C.area_desc.en.replace(/\.$/, '') : '';
+  const area = C.area_desc && C.area_desc.en ? C.area_desc.en.replace(/\.$/, '').replace(/^It covers /, '').replace(/^[^.]{0,80}? cover the /, 'the ') : '';
   const forte = C.forte && C.forte.frase && C.forte.frase.en ? ' ' + C.forte.frase.en.replace(/\.?$/, '.') : '';
   const extra = (T.extra.resumo || '').trim();
   const lib = ((C.dados_ate && C.dados_ate.en) || '').match(/released (.+)$/);
@@ -569,6 +580,7 @@ async function principal() {
     }
         const cab = cabecaEn(pag, T, info, srcPt, dados);
         let s = trocarCabeca(info.html, cab.html);
+        s = s.replace(/<section class="geo-resumo" id="resumo" lang="pt-BR"[\s\S]*?<\/section>\n?/, '');   // resumo em português (seo-boletins.py)
         if (pag.tipo === 'boletim' && !/id="resumo"/.test(s)) {
           const resumo = resumoBoletim(pag, dados, T);
           // logo depois da faixa da capa (nome do bairro e edição)

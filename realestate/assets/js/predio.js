@@ -570,11 +570,13 @@ async function lancamentosPerto(lat, lng, endereco, areaGuia) {
     .map(e => ({ e, d: distancia(lat, lng, e.lat, e.lng), a: areaMaxLanc(e) })).filter(x => x.d <= 1000 && x.a != null && x.a >= minimo).sort((a, b) => a.d - b.d).slice(0, 6);
   if (!perto.length) return;
   const radar = '../radar/';   /* em /en/predio/ vira /en/radar/ */
+  /* o radar abre por bairro: sem ?bairro= ele leva ao mapa de boletins */
+  const VISTA = { 'Morumbi': 'morumbi', 'Itaim Bibi': 'itaimbibi', 'Vila Nova Conceição': 'vilanovaconceicao', 'Pinheiros': 'pinheiros', 'Jardins': 'jardins', 'Alto de Pinheiros': 'altodepinheiros', 'Vila Leopoldina': 'vilaleopoldina', 'Campo Belo': 'campobelo', 'Alto da Boa Vista': 'altodaboavista', 'Vila Andrade': 'vilaandrade' };
   caixa.innerHTML = `<h3>${tx('New developments within 1 km, of a similar size', 'Lançamentos a até 1 km, de porte parecido')}</h3><p>${tx('From the new developments radar: units of a size close to the ones in this building, competing for the same buyer.', 'Do radar de lançamentos: unidades de tamanho próximo às deste condomínio, que disputam o mesmo comprador.')}</p>
     <ul>${perto.map(({ e, d }) => {
       const f = FASES[e.fase] || FASES[1], nome = e.titulo || e.endereco?.logradouro || '';
       const msg = tx(`Hi Andrea, I saw the new development ${nome} near ${endereco} on your site and would like to know more.`, `Olá, Andrea. Vi o lançamento ${nome}, perto da ${endereco}, no site e quero conhecer.`);
-      return `<li style="--fase:${f.cor}"><a href="${radar}#${encodeURIComponent(e.id)}"><b>${esc(nome)}</b><small>${f[PT ? 'pt' : 'en']} · ${num(Math.round(d / 10) * 10)} m${e.projeto && e.projeto.tipologias ? ' · ' + esc(e.projeto.tipologias) : ''}</small></a><a class="perto-whats" data-medir="lancamento" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}">${tx('I want to know it', 'Quero conhecer')}</a></li>`;
+      return `<li style="--fase:${f.cor}"><a href="${radar}?bairro=${VISTA[e.bairro] || 'brooklin'}#${encodeURIComponent(e.id)}"><b>${esc(nome)}</b><small>${f[PT ? 'pt' : 'en']} · ${num(Math.round(d / 10) * 10)} m${e.projeto && e.projeto.tipologias ? ' · ' + esc(e.projeto.tipologias) : ''}</small></a><a class="perto-whats" data-medir="lancamento" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}">${tx('I want to know it', 'Quero conhecer')}</a></li>`;
     }).join('')}</ul>`;
   caixa.hidden = false;
 }
