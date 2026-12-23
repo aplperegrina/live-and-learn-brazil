@@ -57,6 +57,9 @@ BOLETINS = [
     {'k': 'vilaandrade', 'n': 'Vila Andrade e Panamby', 'cor': '#6A4A63', 'rot': 'Vila Andrade', 'txt': 'Vila Andrade'},
 ]
 
+# Bairros dos Correios que passam do limite do boletim: só o trecho de dentro do perímetro fica colorido
+RECORTAR = [('brooklin', 'Santo Amaro')]
+
 # Lista ao lado do mapa: os bairros de cada boletim. O m² sai do próprio boletim (D.kpi.m2 em <boletim>/index.html).
 CHAMADA = {
     'brooklin': 'Brooklin Paulista, Cidade Monções, Vila Cordeiro, Chácara Santo Antônio e Granja Julieta',
@@ -195,6 +198,21 @@ def main():
             grupos.setdefault(boletim_de(parte), []).append(parte)
         divididas += [{**p, 'g': unary_union(gs), 'b': k} for k, gs in grupos.items()]
     pecas = divididas
+    # bairro grande que só entra em parte no boletim (22/12/2026): nos Correios, o miolo entre a Vila Cordeiro, a Chácara
+    # Santo Antônio e a Av. Ver. José Diniz é "Santo Amaro"; fica quase todo fora do Brooklin e o trecho de dentro saía em branco
+    for slug, nome in RECORTAR:
+        area = next(b['g'] for b in BOLETINS if b['k'] == slug)
+        for p in [p for p in pecas if p['n'] == nome and p['b'] is None]:
+            dentro = p['g'].intersection(area)
+            if km2(dentro) < 0.05:
+                continue
+            p['g'] = p['g'].difference(area)
+            pecas.append({**p, 'g': dentro, 'b': slug})
+
+    for b in BOLETINS if os.environ.get('CONFERIR') else []:
+        for p in pecas:
+            if p['b'] is None and km2(p['g'].intersection(b['g'])) >= 0.03:
+                print('em branco dentro de', b['k'], '|', p['n'], round(km2(p['g'].intersection(b['g'])), 3), 'km²')
 
     # 4. caixa da cidade
     minx, miny, maxx, maxy = cidade.bounds
