@@ -54,3 +54,14 @@ a partir do mapa de cada boletim. Os números de liquidez e valorização vêm d
     python3 scripts/predios/gerar-regioes.py
 
 Rode os dois scripts sempre que os boletins forem atualizados.
+
+## Primeira tela e medição (24/12/2026)
+
+O exemplo da abertura (Rua São Paulo Antigo, 500, planta de 358 m², as 12 vendas de 2026, o caso do anúncio em
+Reels) fica escrito no HTML das duas páginas (`#exemplo`). Ao atualizar `predios.json`, confira se entrou venda
+nova nessa planta e acerte os pontos, a contagem e a porcentagem.
+
+A área privativa de cada planta é estimada pelo fator dos boletins (1,35 a 1,95, conforme o tamanho).
+
+No Matomo, Eventos: "Busca" (Achou, com o bairro; Pediu escolha; Não achou; Abriu o exemplo) e "Estudo" (Abriu o
+formulário, Leitura gratuita enviada, Aviso de venda nova, Compra e venda). O endereço não é enviado.

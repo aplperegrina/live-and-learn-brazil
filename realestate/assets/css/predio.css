@@ -408,3 +408,18 @@ main:has(#estudo) .como .estudo-botoes { display: none; }
   .exemplo-num b { font-size: 38px; }
 }
 @media (max-width: 980px) { .exemplo { grid-column: 1 / -1; margin-top: 20px; } }
+.planta-dist { margin-top: 4px; font-size: var(--t-apoio); line-height: var(--lh-nota); color: var(--grafite); }
+.planta-dist b { color: var(--amora); }
+.alerta { scroll-margin-top: 16px; }
+@media (min-width: 1041px) { .alerta { scroll-margin-top: calc(var(--altura-barra) + 16px); } }
+/* o que é opcional no pedido da leitura fica recolhido */
+.leitura-mais { grid-column: 1 / -1; min-width: 0; border-block: 1px solid var(--linha); }
+.leitura-mais summary { display: flex; align-items: center; gap: 8px; min-height: 52px; cursor: pointer; list-style: none; font-family: var(--fonte-titulo); font-size: var(--t-quadro); color: var(--ardosia); }
+.leitura-mais summary::-webkit-details-marker { display: none; }
+.leitura-mais summary small { font-family: var(--fonte-texto); font-size: var(--t-nota); color: var(--texto-secundario); }
+.leitura-mais summary::after { content: "+"; margin-left: auto; font: 400 28px/1 var(--fonte-titulo); color: var(--amora); }
+.leitura-mais[open] summary::after { content: "−"; }
+.leitura-mais-in { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 18px; }
+.leitura-falta { min-height: 0; margin: -8px 0 0; }
+.leitura-form [aria-invalid] { border-color: #A8505A; }
+@media (max-width: 560px) { .leitura-mais-in { grid-template-columns: minmax(0, 1fr); } }

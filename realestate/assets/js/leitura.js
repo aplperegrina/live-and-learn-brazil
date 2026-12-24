@@ -132,13 +132,18 @@ const ERROS = {
   formato: tx('One of the files is in a format I cannot open. Send a photo (JPG, PNG) or a PDF; for audio, MP3, M4A or OGG.', 'Um dos arquivos veio em um formato que não abre. Envie foto (JPG, PNG) ou PDF; para o áudio, MP3, M4A ou OGG.'),
   limite: tx('You have already sent requests this week.', 'Já recebi pedidos seus nesta semana.'),
 };
+const aviso = Object.assign(document.createElement('p'), { id: 'leitura-falta', className: 'alerta-retorno erro leitura-falta' }); aviso.setAttribute('role', 'alert');
 function faltou(campo) {
-  dizer(ERROS[campo], 'erro');
+  /* a mensagem fica logo abaixo do campo que falta, à vista */
   const e = f[campo], cx = e.closest('.leitura-arq'); if (cx) cx.classList.add('leitura-arq--erro');
+  aviso.textContent = ERROS[campo]; e.closest('label').after(aviso);
+  e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', aviso.id);
   e.focus({ preventScroll: true }); (cx || e).scrollIntoView({ block: 'center' });
 }
 f.addEventListener('submit', async ev => {
   ev.preventDefault();
+  aviso.remove(); dizer('');
+  f.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
   if (!f.nome.value.trim()) return faltou('nome');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) return faltou('email');
   for (const n of ['iptu', 'matricula']) if (!f[n].files[0]) return faltou(n);

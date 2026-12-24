@@ -81,8 +81,8 @@
         <p class="exemplo-olho" id="t-exemplo">A real example</p>
         <p class="exemplo-onde">Rua São Paulo Antigo, 500</p>
         <p class="exemplo-num"><b>60%</b> between the lowest and the highest sale</p>
-        <svg class="fx" data-seu="yours?" data-anima data-vendas='[["202601",1950],["202601",2800],["202602",1750],["202604",1850],["202605",2050],["202606",2100],["202607",1800],["202607",2175],["202607",2231],["202608",2200],["202608",2200],["202609",1800]]' role="img" aria-label="12 sales in 2026 · same floor plan, R$ 1.75 M to R$ 2.80 M"></svg>
-        <p class="exemplo-leg">12 sales in 2026 · same floor plan</p>
+        <svg class="fx" data-seu="yours?" data-anima data-vendas='[["202601",1950],["202601",2800],["202602",1750],["202604",1850],["202605",2050],["202606",2100],["202607",1800],["202607",2175],["202607",2231],["202608",2200],["202608",2200],["202609",1800]]' role="img" aria-label="Only the 12 sales of 2026 · same floor plan, R$ 1.75 M to R$ 2.80 M"></svg>
+        <p class="exemplo-leg">Only the 12 sales of 2026 · same floor plan</p>
         <button class="exemplo-bt" id="exemplo-bt" type="button">See this building</button>
       </aside>
     </div>
@@ -109,8 +109,11 @@
           <label class="alerta-campo"><span>E-mail that receives the reading</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
           <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the IPTU</b><small>Cover page, with the taxpayer number and the areas</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="iptu" type="file" accept="image/*,application/pdf" required></label>
           <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the matrícula</b><small>First page, with the description of the property</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="matricula" type="file" accept="image/*,application/pdf" required></label>
+          <details class="leitura-mais">
+            <summary>Would you like to tell me more about the property? <small>optional</small></summary>
+            <div class="leitura-mais-in">
           <fieldset class="leitura-obs">
-            <legend>Audio or text, if you like <small>optional</small></legend>
+            <legend>Audio or text</legend>
             <div id="leitura-dica"><p class="leitura-enunciado">Tell me a little about your history with this property, and about its condition and the surroundings.</p><p>Tell me also how it has been valued, what has changed, and whether anything was built that does not appear in the matrícula or the IPTU.</p></div>
             <div class="leitura-som">
               <button type="button" class="leitura-bt" id="leitura-gravar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0v-5A2.5 2.5 0 0 0 12 4zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><span>Record audio</span></button>
@@ -119,8 +122,10 @@
             <div class="leitura-ouvir" id="leitura-ouvir" hidden></div>
             <label class="alerta-campo"><span>Or write here</span><textarea name="obs" rows="4" maxlength="4000" aria-describedby="leitura-dica"></textarea></label>
           </fieldset>
-          <label class="alerta-campo"><span>WhatsApp (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
-          <label class="alerta-campo"><span>In this building, I am (optional)</span><select name="papel"><option value="">—</option><option value="mora">owner, living here</option><option value="aluga">owner, renting it out</option><option value="carteira">I own this and other properties</option><option value="vender">I want to sell</option></select></label>
+          <label class="alerta-campo"><span>WhatsApp</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="alerta-campo"><span>In this building, I am</span><select name="papel"><option value="">—</option><option value="mora">owner, living here</option><option value="aluga">owner, renting it out</option><option value="carteira">I own this and other properties</option><option value="vender">I want to sell</option></select></label>
+            </div>
+          </details>
           <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to use these documents and my contact only to prepare and send the reading of the property. The copy kept on the server is private and is deleted within 90 days. <a href="../privacidade/">Privacy</a></span></label>
           <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="alerta-botao" type="submit">Send</button>
