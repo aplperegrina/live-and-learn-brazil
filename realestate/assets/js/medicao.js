@@ -123,6 +123,10 @@
       '.ll-priv{display:inline-block;margin-top:10px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:inherit}' +
       '.ll-curto{display:none}.ll-cookies--espera{visibility:hidden}' +
       '@media (max-width:720px){.ll-longo{display:none}.ll-curto{display:inline}.ll-cookies-in{flex-wrap:wrap;padding:8px var(--margem,14px) 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:12.5px;line-height:1.35}.ll-cookies b{display:none}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:44px}}';
+    /* nas páginas do desenho "Entardecer": botões arredondados, na letra do texto */
+    if (document.querySelector('.page--entardecer')) s.textContent +=
+      '.ll-cookies{background:#2E3648;border-top:0;border-radius:22px 22px 0 0}.ll-cookies button{border-radius:999px;border-color:#E6CBB0;font:600 15px "Open Sans","Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none}' +
+      '.ll-cookies button[data-v="sim"]{background:#E6CBB0;color:#26304A}.ll-cookies a,.ll-cookies b{color:#F2E4C7}';
     document.head.appendChild(s);
   }
   function folga(px) { try { document.body.style.paddingBottom = px ? px + 'px' : ''; } catch (e) {} }

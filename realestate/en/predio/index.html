@@ -30,11 +30,11 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="../assets/css/mercado.css?v=20261221u">
   <link rel="stylesheet" href="../assets/css/entardecer.css?v=20261222g">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261224d">
-  <link rel="modulepreload" href="../assets/js/predio.js?v=20261224d">
-  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261224b">
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261224g">
+  <link rel="modulepreload" href="../assets/js/predio.js?v=20261224g">
+  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261224g">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224b" defer></script>
-  <script src="/assets/js/medicao.js?v=20261224b" defer></script>
+  <script src="/assets/js/medicao.js?v=20261224g" defer></script>
 </head>
 <body>
 <div class="page page--padrao page--entardecer page--condominio">
@@ -83,7 +83,7 @@
         <p class="exemplo-onde">Rua São Paulo Antigo, 500</p>
         <p class="exemplo-num"><b>60%</b> between the lowest and the highest sale</p>
         <svg class="fx" data-simples data-anima data-vendas='[["202601",1950],["202601",2800],["202602",1750],["202604",1850],["202605",2050],["202606",2100],["202607",1800],["202607",2175],["202607",2231],["202608",2200],["202608",2200],["202609",1800]]' role="img" aria-label="Only the 12 sales of 2026 · same floor plan, R$ 1.75 M to R$ 2.80 M"></svg>
-        <p class="exemplo-leg">Only the 12 sales of 2026 · same floor plan</p>
+        <p class="exemplo-leg">12 sales in 2026 · same floor plan, 358 m² on the ITBI record</p>
         <p class="exemplo-acoes"><button class="exemplo-bt" id="exemplo-bt" type="button">See this building</button><a class="exemplo-seu" id="exemplo-seu" href="#busca-campo">What about yours?</a></p>
       </aside>
     </div>
@@ -99,37 +99,35 @@
       <div class="leitura-texto">
         <h2 id="t-leitura">Free reading of your property</h2>
         <p class="leitura-vagas"><b>5 slots a week</b><span data-vagas></span></p>
-        <p>For owners only, at no cost. The page arrives by e-mail within 24 hours. IPTU is the property tax bill; matrícula is the registry record.</p>
+        <p>For owners only, at no cost. The page arrives by e-mail within 24 hours.</p>
       </div>
       <div class="leitura-lado">
         <p class="leitura-cheia" id="leitura-cheia" role="status" hidden></p>
         <p class="leitura-ok" id="leitura-ok" tabindex="-1" hidden>Received. Within 24 hours you get the reading of your property by e-mail.</p>
         <form class="alerta-form leitura-form" id="leitura-form" novalidate>
-          <input type="hidden" name="endereco">
           <label class="alerta-campo"><span>Name</span><input name="nome" type="text" autocomplete="name" maxlength="80" required></label>
           <label class="alerta-campo"><span>E-mail that receives the reading</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
-          <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the IPTU</b><small>Cover page, with the taxpayer number and the areas</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="iptu" type="file" accept="image/*,application/pdf" required></label>
-          <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the matrícula</b><small>First page, with the description of the property</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="matricula" type="file" accept="image/*,application/pdf" required></label>
+          <label class="alerta-campo alerta-campo--larga"><span>Address of the property: street and number</span><input name="endereco" type="text" autocomplete="street-address" maxlength="160" required></label>
+          <label class="alerta-campo"><span>Unit and tower <small>if there is one</small></span><input name="unidade" type="text" autocomplete="off" maxlength="60"></label>
+          <label class="alerta-campo"><span>Private area in m² <small>if you know it</small></span><input name="area" type="text" inputmode="decimal" autocomplete="off" maxlength="40"></label>
+          <label class="alerta-campo alerta-campo--larga"><span>Condition and renovations <small>optional</small></span><small class="campo-dica" id="leitura-dica">How is the property today? Was there a recent renovation? Which rooms, and in what year?</small><textarea name="obs" rows="4" maxlength="4000" aria-describedby="leitura-dica"></textarea></label>
           <details class="leitura-mais">
-            <summary>Would you like to tell me more about the property? <small>optional</small></summary>
+            <summary>Prefer to record an audio, or leave your WhatsApp? <small>optional</small></summary>
             <div class="leitura-mais-in">
-          <fieldset class="leitura-obs">
-            <legend>Audio or text</legend>
-            <div id="leitura-dica"><p class="leitura-enunciado">Tell me a little about your history with this property, and about its condition and the surroundings.</p><p>Tell me also how it has been valued, what has changed, and whether anything was built that does not appear in the matrícula or the IPTU.</p></div>
+          <div class="leitura-obs">
             <div class="leitura-som">
               <button type="button" class="leitura-bt" id="leitura-gravar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0v-5A2.5 2.5 0 0 0 12 4zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><span>Record audio</span></button>
               <label class="leitura-bt leitura-bt--2"><span>Send an audio file</span><input name="audioArquivo" type="file" accept="audio/*,.m4a,.mp3,.ogg,.opus"></label>
             </div>
             <div class="leitura-ouvir" id="leitura-ouvir" hidden></div>
-            <label class="alerta-campo"><span>Or write here</span><textarea name="obs" rows="4" maxlength="4000" aria-describedby="leitura-dica"></textarea></label>
-          </fieldset>
+          </div>
           <label class="alerta-campo"><span>WhatsApp</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
           <label class="alerta-campo"><span>In this building, I am</span><select name="papel"><option value="">—</option><option value="mora">owner, living here</option><option value="aluga">owner, renting it out</option><option value="carteira">I own this and other properties</option><option value="vender">I want to sell</option></select></label>
             </div>
           </details>
-          <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to use these documents and my contact only to prepare and send the reading of the property. The copy kept on the server is private and is deleted within 90 days. <a href="../privacidade/">Privacy</a></span></label>
+          <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to use this information and my contact only to prepare and send the reading of the property. The copy kept on the server is private and is deleted within 90 days. <a href="../privacidade/">Privacy</a></span></label>
           <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="alerta-botao" type="submit">Send</button>
+          <button class="alerta-botao" type="submit">Ask for the reading</button>
           <p class="alerta-retorno" id="leitura-retorno" role="status"></p>
         </form>
       </div>
@@ -162,7 +160,7 @@
       <summary><h2 id="t-como">How I work</h2></summary>
       <ol class="como-passos">
         <li><p class="como-cab"><b>1 · On this site</b><span class="como-preco como-preco--gratis">free</span></p><p>Sales of the building, the area around it and the new-sale alert.</p></li>
-        <li><p class="como-cab"><b>2 · Reading of your property</b><span class="como-preco como-preco--gratis">free</span></p><p>One page by e-mail, within 24 hours, from the IPTU and the matrícula.</p></li>
+        <li><p class="como-cab"><b>2 · Reading of your property</b><span class="como-preco como-preco--gratis">free</span></p><p>One page by e-mail, within 24 hours, from the address, the area and the condition of the property.</p></li>
         <li><p class="como-cab"><b>3 · Property study</b><span class="como-preco como-preco--pago">paid</span></p><p>For one or several properties: site visit, documents, market value, possible rent, holding cost, urban context and a recommendation for each one. Report within 48 hours of the visit. Fee agreed before the work starts.</p></li>
         <li><p class="como-cab"><b>4 · Sale, purchase and lease</b><span class="como-preco como-preco--comissao">commission</span></p><p>If you sell, buy or rent with me, the valuation has no cost. If the property study has already been paid, its fee is deducted from the commission.</p></li>
       </ol>
@@ -196,6 +194,7 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 </div>
-<script type="module" src="../assets/js/predio.js?v=20261224d"></script>
+<div class="barra" id="barra" hidden><a class="barra-btn" href="#leitura">Ask for the free reading</a><a class="barra-whats" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20saw%20your%20site%20and%20would%20like%20to%20talk%20about%20my%20property." data-medir="barra">WhatsApp</a></div>
+<script type="module" src="../assets/js/predio.js?v=20261224g"></script>
 </body>
 </html>

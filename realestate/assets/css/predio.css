@@ -96,7 +96,13 @@
 .planta-priv { margin-top: 2px; font-size: var(--t-apoio); color: var(--tinta2); }
 .planta-faixa-txt { font-size: var(--t-texto); }
 .planta-faixa-txt b, .planta-dist b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.planta-dist--ano { font-size: var(--t-texto); }
+.planta-dist .planta-pct { font: 500 30px/1 var(--serifa); font-variant-numeric: lining-nums; }
 .planta-dist { margin-top: 8px; font-size: var(--t-apoio); line-height: 1.5; }
+
+/* busca ativa: o contorno abraça a caixa inteira */
+.page--condominio .busca-campo:focus-visible { outline: none; }
+.page--condominio .busca-linha:has(.busca-campo:focus-visible) { box-shadow: 0 0 0 3px #E3B48F, 0 18px 40px -20px rgba(10, 14, 30, .7); }
 
 /* gráfico das vendas: um ponto por venda */
 .fx { display: block; width: 100%; margin-top: 14px; overflow: visible; }
@@ -163,7 +169,7 @@
 .estudo-venda:hover { text-decoration-thickness: 2px; }
 .estudo > #estudo-aviso { margin-top: 8px; }
 .estudo-quem { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .28); }
-.estudo-quem img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.estudo-quem img { flex: none; width: 88px; height: 88px; border-radius: 20px; object-fit: cover; object-position: 30% 0; }   /* cantos arredondados: o retrato é fechado, e o círculo cortava a testa */
 .estudo-quem p { font-size: var(--t-nota); line-height: 1.5; }
 .estudo-quem + .estudo-venda { margin-top: 6px; }
 .page--entardecer .estudo :focus-visible { outline-color: #fff; }
@@ -211,21 +217,13 @@
 .alerta-retorno { min-height: 1.5em; font-size: var(--t-apoio); line-height: 1.5; }
 .alerta-retorno.ok { color: #2F5D46; font-weight: 600; }
 .alerta-retorno.erro { color: #A03F4B; font-weight: 600; }
-.leitura-form [aria-invalid] { border-color: #A03F4B; }
-.leitura-falta { min-height: 0; margin: -8px 0 0; }
+.alerta-form [aria-invalid] { border-color: #A03F4B; }
+.campo-falta { grid-column: 1 / -1; margin: -8px 0 0; font-size: var(--t-apoio); line-height: 1.4; font-weight: 600; color: #A03F4B; }
+.alerta-campo small { font-size: var(--t-nota); font-weight: 400; color: var(--tinta2); }
+.campo-dica { line-height: 1.5; }
 
-.leitura-arq { position: relative; display: grid; align-content: start; justify-items: start; gap: 4px; min-height: 168px; padding: 18px; border: 1.5px dashed #8A93A8; border-radius: 18px; background: #F7F8FB; color: var(--tinta); cursor: pointer; transition: border-color .15s; }
-.leitura-arq b { margin-top: 4px; font: 500 19px/1.25 var(--serifa); }
-.leitura-arq small { font-size: var(--t-nota); line-height: 1.5; color: var(--tinta2); }
-.leitura-arq-nome { margin-top: auto; padding-top: 8px; max-width: 100%; overflow-wrap: anywhere; font-size: var(--t-apoio); font-weight: 600; color: var(--amora); text-decoration: underline; text-underline-offset: 4px; }
-.leitura-arq input, .leitura-bt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
-.leitura-arq:hover { border-color: var(--amora); }
-.leitura-arq:focus-within, .leitura-bt:focus-within { outline: 3px solid var(--amora); outline-offset: 2px; }
-.leitura-arq--ok { border-style: solid; border-color: #2F5D46; background: #fff; }
-.leitura-arq--ok .leitura-arq-nome { color: #2F5D46; text-decoration: none; }
-.leitura-arq--ok img { width: 100%; height: 84px; object-fit: cover; object-position: top; border-radius: 10px; }
-.leitura-arq--ok img + svg { display: none; }
-.leitura-arq--erro { border-style: solid; border-color: #A03F4B; }
+.leitura-bt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.leitura-bt:focus-within { outline: 3px solid var(--amora); outline-offset: 2px; }
 .leitura-mais { min-width: 0; border-block: 1px solid var(--fio); }
 .leitura-mais summary { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; min-height: 56px; padding-right: 34px; position: relative; cursor: pointer; list-style: none; font: 500 19px/1.3 var(--serifa); color: var(--tinta); }
 .leitura-mais summary small { font: 400 var(--t-nota)/1.4 var(--fonte-texto); color: var(--tinta2); }
@@ -241,7 +239,26 @@
 .leitura-cheia, .leitura-ok { padding: 22px 24px; border-radius: 18px; background: #F7F8FB; font-size: 18px; line-height: 1.6; color: var(--tinta); }
 .leitura-ok { color: #2F5D46; font-weight: 600; outline: none; }
 
+/* modelo da página que a pessoa recebe */
+.modelo { margin: 18px 0 0; max-width: 340px; }
+.modelo-folha { padding: 14px 16px 10px; border-radius: 14px; background: #fff; color: var(--tinta); }
+.modelo-folha p { font-size: var(--t-nota); line-height: 1.3; }
+.modelo-folha svg { display: block; width: 100%; height: auto; margin: 4px 0 8px; overflow: visible; }
+.modelo-folha text { font: 600 12px var(--fonte-texto); fill: #4A1D35; }
+.modelo figcaption { margin-top: 6px; font-size: var(--t-nota); line-height: 1.45; }
+
+/* barra de baixo, só no celular e nunca junto do aviso de cookies */
+.barra { display: none; }
+@media (max-width: 760px) {
+  .barra:not([hidden]) { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px 16px; padding: 10px var(--margem) calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -10px 30px -14px rgba(38, 48, 74, .5); }
+  body:has(.ll-cookies) .barra { display: none; }
+  .barra-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--amora); color: #fff; font: 600 16px/1.2 var(--fonte-texto); }
+  .barra-whats { display: inline-flex; align-items: center; min-height: 48px; color: var(--amora); font: 600 var(--t-apoio)/1.2 var(--fonte-texto); text-decoration: underline; text-underline-offset: 4px; }
+}
+
 /* endereço sem vendas na base */
+.predio-aviso .nada-quase-rot { margin-top: 14px; font-weight: 600; }
+.nada-quase { margin-top: 10px; }
 .nada-pergunta { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; border: 0; }
 .nada-pergunta legend { padding: 0; margin-bottom: 12px; font-weight: 600; }
 .predio-aviso .nada-leitura { margin-top: 14px; outline: none; }
@@ -329,7 +346,6 @@ main:not(:has(#resultado-in > *)) .como { padding-top: 88px; }   /* logo depois 
   .predio-aviso { padding: 20px 18px; }
   .leitura-in, .alerta-in { padding: 24px 18px; }
   .alerta-form, .leitura-mais-in, .como-passos { grid-template-columns: minmax(0, 1fr); }
-  .leitura-arq { min-height: 0; }
   .leitura-som .leitura-bt, .nada-form .leitura-bt, .nada-pergunta .leitura-bt { flex: 1 1 auto; }
   .como > .abre { padding: 6px 18px; }
   .como h2 { font-size: 23px; }

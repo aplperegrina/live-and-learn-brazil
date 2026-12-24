@@ -2,16 +2,16 @@
 /* Leitura gratuita do imóvel (página predio/, 22/12/2026)
 
    GET  → {"ok":true,"total":5,"restam":3,"volta":"28/12"}: vagas da semana (segunda a domingo, hora de São Paulo).
-   POST multipart tipo=leitura → pedido da leitura: iptu e matricula (imagem ou PDF, obrigatórios), audio e obs
-        (opcionais), nome, email, whatsapp (opcional), consentimento, idioma, endereco e papel (se a pessoa buscou
-        um condomínio antes), site (campo-isca). Ocupa uma das 5 vagas da semana.
+   POST multipart tipo=leitura → pedido da leitura: nome, email, endereco (rua e número), consentimento e idioma;
+        opcionais: unidade, area, obs (conservação e reformas), audio, whatsapp e papel; site (campo-isca).
+        Desde 24/12/2026 não pede IPTU nem matrícula. Ocupa uma das 5 vagas da semana.
    POST multipart tipo=bairro → endereço da cidade ainda não coberto: endereco e email. Não ocupa vaga.
 
-   O pedido chega à Andrea por e-mail, com os arquivos anexados. Uma cópia fica em <pasta privada>/leituras/<id>/,
-   fora da pasta pública, e é apagada sozinha depois de 90 dias. Sem e-mail enviado, a vaga volta e a pessoa vê o erro:
+   O pedido chega à Andrea por e-mail, com o áudio anexado, se houver. O áudio fica em <pasta privada>/leituras/<id>/
+   e o pedido em leituras.csv, fora da pasta pública; os dois são apagados sozinhos depois de 90 dias. Sem e-mail enviado, a vaga volta e a pessoa vê o erro:
    ninguém recebe a promessa de 24 horas sem que a Andrea tenha sido avisada.
 
-   LGPD: só entra com a autorização marcada; os documentos servem só para a leitura; o endereço IP não é guardado
+   LGPD: só entra com a autorização marcada; os dados servem só para a leitura; o endereço IP não é guardado
    (só um hash da semana, para limitar abusos). */
 date_default_timezone_set('America/Sao_Paulo');
 header('Content-Type: application/json; charset=utf-8');
@@ -53,6 +53,18 @@ function apaga(string $pasta): void { foreach (glob("$pasta/*") ?: [] as $a) @un
 /* a cada visita à página, apaga os documentos com mais de 90 dias (a data está no nome da pasta) */
 foreach (glob("$DIR/leituras/*", GLOB_ONLYDIR) ?: [] as $p) {
   if (preg_match('/^(\d{8})-\d{6}-[0-9a-f]{8}$/', basename($p), $m) && $m[1] < date('Ymd', time() - DIAS_GUARDA * 86400)) apaga($p);
+}
+
+/* os pedidos anotados seguem o mesmo prazo: a primeira coluna é a data */
+foreach (['leituras.csv', 'leituras-bairro.csv'] as $arq) {
+  $f = is_file("$DIR/$arq") ? fopen("$DIR/$arq", 'r+') : false; if (!$f) continue;
+  if (flock($f, LOCK_EX)) {
+    $corte = date('Y-m-d H:i', time() - DIAS_GUARDA * 86400); $fica = []; $sai = 0;
+    while (($l = fgetcsv($f)) !== false) { if (preg_match('/^\d{4}-\d\d-\d\d /', (string)$l[0]) && $l[0] < $corte) $sai++; else $fica[] = $l; }
+    if ($sai) { rewind($f); ftruncate($f, 0); foreach ($fica as $l) fputcsv($f, $l); }
+    flock($f, LOCK_UN);
+  }
+  fclose($f);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') sai(200, ['ok' => true] + $estado());
@@ -107,26 +119,28 @@ if ($post('tipo') !== 'leitura') sai(400, ['ok' => false, 'erro' => 'tipo']);
 $nome = $linha($post('nome'), 80);
 $whats = $linha($post('whatsapp'), 40);
 $obs = $texto($post('obs'), 4000);
+$unidade = $linha($post('unidade'), 60);
+$area = $linha($post('area'), 40);
 $PAPEIS = ['mora' => 'proprietário e mora', 'aluga' => 'proprietário e aluga', 'carteira' => 'tem este e outros imóveis', 'vender' => 'quer vender', 'inquilino' => 'inquilino', 'comprar' => 'pesquisa para comprar', 'corretor' => 'corretor de imóveis'];
 $papel = $PAPEIS[$post('papel')] ?? '';
 if ($nome === '') sai(400, ['ok' => false, 'erro' => 'nome']);
+if ($endereco === '') sai(400, ['ok' => false, 'erro' => 'endereco']);
 if ($post('consentimento') !== '1') sai(400, ['ok' => false, 'erro' => 'consentimento']);
 
-$DOC = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/heic' => 'heic', 'image/heif' => 'heif', 'application/pdf' => 'pdf'];
 $SOM = ['audio/webm' => 'webm', 'video/webm' => 'webm', 'audio/ogg' => 'ogg', 'application/ogg' => 'ogg', 'video/ogg' => 'ogg', 'audio/mpeg' => 'mp3', 'audio/mp4' => 'm4a', 'audio/x-m4a' => 'm4a', 'video/mp4' => 'm4a', 'audio/aac' => 'aac', 'audio/x-hx-aac-adts' => 'aac', 'audio/wav' => 'wav', 'audio/x-wav' => 'wav', 'audio/amr' => 'amr', 'audio/3gpp' => '3gp', 'video/3gpp' => '3gp'];
 $fi = new finfo(FILEINFO_MIME_TYPE);
 $recebidos = [];
-foreach (['iptu' => $DOC, 'matricula' => $DOC, 'audio' => $SOM] as $campo => $tipos) {
+foreach (['audio' => $SOM] as $campo => $tipos) {
   $a = $_FILES[$campo] ?? null;
   $falta = !$a || is_array($a['error']) || $a['error'] === UPLOAD_ERR_NO_FILE;
-  if ($falta) { if ($campo === 'audio') continue; sai(400, ['ok' => false, 'erro' => $campo]); }
+  if ($falta) continue;
   if (in_array($a['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || $a['size'] > 16 * 1048576) sai(413, ['ok' => false, 'erro' => 'tamanho', 'campo' => $campo]);
   if ($a['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($a['tmp_name'])) sai(500, ['ok' => false, 'erro' => 'servidor']);
   /* o tipo vem do conteúdo do arquivo, não do nome que a pessoa mandou */
   $tipo = $fi->file($a['tmp_name']) ?: '';
   if (!isset($tipos[$tipo]) || !$a['size']) sai(415, ['ok' => false, 'erro' => 'formato', 'campo' => $campo]);
-  if ($campo === 'audio') $tipo = str_replace(['video/', 'application/'], 'audio/', $tipo);
-  $recebidos[] = ["$campo." . ($tipos[$tipo] ?? $SOM[$fi->file($a['tmp_name'])]), $tipo, $a['tmp_name'], $a['size']];
+  $tipo = str_replace(['video/', 'application/'], 'audio/', $tipo);
+  $recebidos[] = ["$campo." . $tipos[$fi->file($a['tmp_name'])], $tipo, $a['tmp_name'], $a['size']];
 }
 
 /* reserva a vaga antes de gravar e devolve se algo falhar */
@@ -143,7 +157,7 @@ $devolve = function () use ($ip) { vagas(function (&$v) use ($ip) { $v['n'] = ma
 $id = date('Ymd-His') . '-' . bin2hex(random_bytes(4));
 $pasta = "$DIR/leituras/$id";
 $anexos = []; $total = 0;
-$ok = @mkdir($pasta, 0750, true);
+$ok = !$recebidos || @mkdir($pasta, 0750, true);
 foreach ($ok ? $recebidos : [] as [$n, $t, $tmp, $tam]) {
   if (!move_uploaded_file($tmp, "$pasta/$n")) { $ok = false; break; }
   @chmod("$pasta/$n", 0640);
@@ -153,14 +167,14 @@ if (!$ok) { apaga($pasta); $devolve(); sai(500, ['ok' => false, 'erro' => 'servi
 
 $prazo = (new DateTime('+24 hours'))->format('d/m \à\s H:i');
 $corpo = "Pedido de leitura gratuita ($res de " . VAGAS . " nesta semana).\nPrazo prometido: até $prazo.\n\nNome: $nome\nE-mail: $email\nWhatsApp: " . ($whats ?: 'não informou') . "\n"
-  . ($endereco !== '' ? "Condomínio que a pessoa pesquisou no site: $endereco\n" : '') . ($papel !== '' ? "Neste condomínio: $papel\n" : '') . "Idioma: $idioma\n\nObservações:\n" . ($obs !== '' ? $obs : '(não escreveu)') . "\n";
-$lista = implode(', ', array_column($anexos, 0));
+  . "\nEndereço do imóvel: $endereco\nApartamento e torre: " . ($unidade ?: 'não informou') . "\nÁrea privativa: " . ($area ?: 'não informou') . "\n" . ($papel !== '' ? "Neste condomínio: $papel\n" : '') . "Idioma: $idioma\n\nConservação e reformas:\n" . ($obs !== '' ? $obs : '(não escreveu)') . "\n";
+$lista = implode(', ', array_column($anexos, 0)) ?: 'nenhum';
 /* acima de 15 MB muitos servidores de e-mail recusam: vai o aviso, e os arquivos ficam na pasta privada */
 $foi = $total <= 15 * 1048576 && manda("Leitura gratuita: $nome", $corpo . "\nAnexos: $lista\nCódigo: $id\n", $email, $anexos);
-if (!$foi) $foi = manda("Leitura gratuita: $nome (arquivos no servidor)", $corpo . "\nOs arquivos não couberam no e-mail ($lista). Eles estão no servidor, na pasta privada _dados_boletins/leituras/$id.\n", $email);
+if (!$foi && $anexos) $foi = manda("Leitura gratuita: $nome (arquivos no servidor)", $corpo . "\nOs arquivos não couberam no e-mail ($lista). Eles estão no servidor, na pasta privada _dados_boletins/leituras/$id.\n", $email);
 if (!$foi) { apaga($pasta); $devolve(); sai(502, ['ok' => false, 'erro' => 'envio']); }
 
 anota("$DIR/leituras.csv", ['data', 'codigo', 'nome', 'email', 'whatsapp', 'endereco', 'papel', 'idioma', 'arquivos', 'consentimento'],
-  [date('Y-m-d H:i'), $id, $celula($nome), $celula($email), $celula($whats), $celula($endereco), $papel, $idioma, $lista, 'sim ' . date('Y-m-d H:i')]);
+  [date('Y-m-d H:i'), $id, $celula($nome), $celula($email), $celula($whats), $celula($endereco . ($unidade !== '' ? " · $unidade" : '')), $papel, $idioma, $lista, 'sim ' . date('Y-m-d H:i')]);
 
 sai(200, ['ok' => true] + $estado());
