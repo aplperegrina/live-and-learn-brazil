@@ -137,7 +137,7 @@ f.addEventListener('submit', async ev => {
     d.append('tipo', 'leitura');
     if (som && som.size > LIMITE) { dizer(ERROS.tamanho, 'erro'); return; }
     if (som) d.append('audio', som, som.name || 'audio');
-    for (const n of ['obs', 'nome', 'email', 'whatsapp', 'endereco', 'unidade', 'area', 'papel', 'site']) d.append(n, f[n].value.trim());
+    for (const n of ['obs', 'nome', 'email', 'whatsapp', 'endereco', 'unidade', 'area', 'ano', 'papel', 'site']) d.append(n, f[n].value.trim());
     d.append('consentimento', '1'); d.append('idioma', PT ? 'pt' : 'en');
     const r = await fetch(URL_LEITURA, { method: 'POST', body: d });
     const j = await r.json().catch(() => ({}));
