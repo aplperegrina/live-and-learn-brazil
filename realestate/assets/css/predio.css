@@ -46,17 +46,19 @@
 .sugestoes li small { display: block; font-size: var(--t-nota); color: var(--tinta2); }
 .sugestoes li[aria-selected="true"], .sugestoes li:hover { background: #F6EEF2; color: var(--amora); }
 
-/* exemplo real: cartão branco sobre o horizonte */
+/* box da primeira tela: o que a leitura gratuita traz; cartão branco sobre o horizonte */
 .exemplo { grid-column: 8 / -1; align-self: end; margin-bottom: calc(var(--horizonte) * -.55); position: relative; z-index: 3; min-width: 0; padding: 24px 26px 14px; border-radius: 26px; background: #fff; color: var(--tinta); box-shadow: 0 26px 50px -24px rgba(38, 48, 74, .5); }
 .exemplo[hidden] { display: none; }
 .exemplo-olho { font: 500 24px/1.2 var(--serifa); color: var(--tinta); }
-.exemplo-onde, .exemplo-leg { font-size: var(--t-apoio); line-height: 1.45; color: var(--tinta2); }
-.exemplo-num { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: var(--t-texto); line-height: 1.3; color: var(--tinta); }
-.exemplo-num b { font: 500 46px/1 var(--serifa); flex: none; font-variant-numeric: lining-nums; }
-.exemplo-leg { margin-top: 2px; }
+.exemplo-leg { font-size: var(--t-apoio); line-height: 1.45; color: var(--tinta2); }
+.exemplo-lista { margin: 14px 0 12px; padding: 0; list-style: none; display: grid; gap: 9px; font-size: var(--t-texto); line-height: 1.35; color: var(--tinta); }
+.exemplo-lista li { position: relative; padding-left: 24px; }
+.exemplo-lista li::before { content: ""; position: absolute; left: 0; top: .42em; width: 12px; height: 6px; border: solid #A87544; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.exemplo-pedir { width: 100%; margin-top: 14px; }
+.exemplo-quem { margin-top: 8px; }
 .exemplo-acoes { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
-.exemplo-bt, .exemplo-seu { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--amora); cursor: pointer; font: 600 var(--t-apoio)/1.3 var(--fonte-texto); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.exemplo-bt:hover, .exemplo-seu:hover { text-decoration-thickness: 2px; }
+.exemplo-bt { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--amora); cursor: pointer; font: 600 var(--t-apoio)/1.3 var(--fonte-texto); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.exemplo-bt:hover { text-decoration-thickness: 2px; }
 .page--entardecer .exemplo :focus-visible { outline-color: var(--amora); }
 
 /* com resultado na tela, a abertura encolhe: título de um lado, busca do outro */
@@ -305,8 +307,8 @@
 .como-passos li > p:last-child { font-size: var(--t-apoio); line-height: 1.6; color: var(--tinta2); }
 main:has(#estudo) .como-passos { padding-bottom: 24px; }
 .estudo-botoes { display: flex; flex-wrap: wrap; align-items: start; gap: 4px 28px; padding: 6px 0 24px; }
-.como .estudo-btn { background: var(--amora); color: #fff; }
-.como .estudo-btn:hover { background: #6B2C4C; }
+.como .estudo-btn, .exemplo-pedir { background: var(--amora); color: #fff; }
+.como .estudo-btn:hover, .exemplo-pedir:hover { background: #6B2C4C; }
 .como .estudo-btn--2, .como .estudo-btn--2:hover { min-height: 52px; padding: 0; background: none; color: var(--amora); font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .como .estudo-linha { color: var(--tinta2); }
 main:has(#estudo) .como .estudo-botoes { display: none; }   /* com resultado, o convite já está na tela */
