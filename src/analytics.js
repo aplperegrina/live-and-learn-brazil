@@ -3,10 +3,15 @@
      liveandlearnbrazil.com            → 1
      realestate.liveandlearnbrazil.com → 2
      portfolio.liveandlearnbrazil.com  → 3
+   Só conta nos endereços publicados e em navegador de gente (24/12/2026): prévias (localhost,
+   *.hostingersite.com) e navegadores automáticos ficam fora. O tempo de visita é medido também
+   em quem abre uma página só (enableHeartBeatTimer).
    Sem cookies (disableCookies), sem nenhuma chamada a domínio de terceiros.
    Eventos: WhatsApp, e-mail, envio de formulário, links de pagamento Stripe, troca de idioma. */
 (function () {
   var host = location.hostname;
+  if (!/^((www|realestate|portfolio)\.)?liveandlearnbrazil\.com$/.test(host)) return;      // prévias e testes
+  if (navigator.webdriver || /Headless/i.test(navigator.userAgent)) return;   // robôs
   var siteId = host.indexOf('realestate.') === 0 ? '2' : host.indexOf('portfolio.') === 0 ? '3' : '1';
 
   var _paq = window._paq = window._paq || [];
@@ -14,6 +19,7 @@
   _paq.push(['alwaysUseSendBeacon', true]);   // eventos sobrevivem à navegação (envio de formulário, clique em link)
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
+  _paq.push(['enableHeartBeatTimer', 15]);    // tempo com a página aberta e ativa, a cada 15 s
   (function () {
     var u = "//analises.liveandlearnbrazil.com/";
     _paq.push(['setTrackerUrl', u + 'matomo.php']);

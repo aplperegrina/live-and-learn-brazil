@@ -45,7 +45,7 @@ JSONLD = '''<script type="application/ld+json">
  "knowsAbout":["圣保罗房地产","商业地产选址","巴西落地服务","企业葡萄牙语培训","跨文化沟通"]}
 </script>
 <style>'''
-R('<script src="/src/analytics.js?v=20261127a" defer></script>\n<style>', '<script src="/src/analytics.js?v=20261127a" defer></script>\n' + JSONLD)
+R('<script src="/src/analytics.js?v=20261224a" defer></script>\n<style>', '<script src="/src/analytics.js?v=20261224a" defer></script>\n' + JSONLD)
 
 # tipografia chinesa (brief: nada < 14 px, entrelinha 1.8, sem caixa alta nem espaçamento largo)
 ZHCSS = '''
