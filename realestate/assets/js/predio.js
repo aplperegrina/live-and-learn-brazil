@@ -16,7 +16,7 @@
    ========================================================================== */
 
 import { PT, tx, MESES, num } from './idioma.js?v=20261220a';
-import { URL_LEITURA, pintarVagas, contextoLeitura, abrirLeitura, marcarFalta, limparFaltas } from './leitura.js?v=20261224g';
+import { URL_LEITURA, pintarVagas, contextoLeitura, abrirLeitura, marcarFalta, limparFaltas } from './leitura.js?v=20261224h';
 
 const URL_PREDIOS = new URL('../../dados/predios.json', import.meta.url);
 const URL_RADAR = new URL('../../radar/empreendimentos.json', import.meta.url);

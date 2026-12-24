@@ -3,7 +3,7 @@
 
    GET  → {"ok":true,"total":5,"restam":3,"volta":"28/12"}: vagas da semana (segunda a domingo, hora de São Paulo).
    POST multipart tipo=leitura → pedido da leitura: nome, email, endereco (rua e número), consentimento e idioma;
-        opcionais: unidade, area, obs (conservação e reformas), audio, whatsapp e papel; site (campo-isca).
+        opcionais: unidade, area, ano (aproximado), obs (conservação e reformas), audio, whatsapp e papel; site (campo-isca).
         Desde 24/12/2026 não pede IPTU nem matrícula. Ocupa uma das 5 vagas da semana.
    POST multipart tipo=bairro → endereço da cidade ainda não coberto: endereco e email. Não ocupa vaga.
 
@@ -121,6 +121,7 @@ $whats = $linha($post('whatsapp'), 40);
 $obs = $texto($post('obs'), 4000);
 $unidade = $linha($post('unidade'), 60);
 $area = $linha($post('area'), 40);
+$ano = $linha($post('ano'), 40);
 $PAPEIS = ['mora' => 'proprietário e mora', 'aluga' => 'proprietário e aluga', 'carteira' => 'tem este e outros imóveis', 'vender' => 'quer vender', 'inquilino' => 'inquilino', 'comprar' => 'pesquisa para comprar', 'corretor' => 'corretor de imóveis'];
 $papel = $PAPEIS[$post('papel')] ?? '';
 if ($nome === '') sai(400, ['ok' => false, 'erro' => 'nome']);
@@ -167,7 +168,7 @@ if (!$ok) { apaga($pasta); $devolve(); sai(500, ['ok' => false, 'erro' => 'servi
 
 $prazo = (new DateTime('+24 hours'))->format('d/m \à\s H:i');
 $corpo = "Pedido de leitura gratuita ($res de " . VAGAS . " nesta semana).\nPrazo prometido: até $prazo.\n\nNome: $nome\nE-mail: $email\nWhatsApp: " . ($whats ?: 'não informou') . "\n"
-  . "\nEndereço do imóvel: $endereco\nApartamento e torre: " . ($unidade ?: 'não informou') . "\nÁrea privativa: " . ($area ?: 'não informou') . "\n" . ($papel !== '' ? "Neste condomínio: $papel\n" : '') . "Idioma: $idioma\n\nConservação e reformas:\n" . ($obs !== '' ? $obs : '(não escreveu)') . "\n";
+  . "\nEndereço do imóvel: $endereco\nApartamento e torre: " . ($unidade ?: 'não informou') . "\nÁrea privativa: " . ($area ?: 'não informou') . "\nAno aproximado do prédio ou da casa: " . ($ano ?: 'não informou') . "\n" . ($papel !== '' ? "Neste condomínio: $papel\n" : '') . "Idioma: $idioma\n\nConservação e reformas:\n" . ($obs !== '' ? $obs : '(não escreveu)') . "\n";
 $lista = implode(', ', array_column($anexos, 0)) ?: 'nenhum';
 /* acima de 15 MB muitos servidores de e-mail recusam: vai o aviso, e os arquivos ficam na pasta privada */
 $foi = $total <= 15 * 1048576 && manda("Leitura gratuita: $nome", $corpo . "\nAnexos: $lista\nCódigo: $id\n", $email, $anexos);
