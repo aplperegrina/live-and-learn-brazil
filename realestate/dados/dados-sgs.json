@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-23T16:58:40.094Z",
+ "atualizadoEm": "2026-12-24T16:55:18.252Z",
  "fonte": "Banco Central do Brasil, Sistema Gerenciador de Séries Temporais (api.bcb.gov.br)",
  "seriesObtidas": 12,
  "seriesTotal": 12,
@@ -9,9 +9,9 @@
    "nome": "Selic, meta definida pelo Copom",
    "unidade": "% a.a.",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-23T16:56:25.791Z",
+   "obtidoEm": "2026-12-24T16:55:05.307Z",
    "ultimo": {
-    "data": "2026-12-23",
+    "data": "2026-12-24",
     "valor": 13.75
    },
    "historico": [
@@ -2342,12 +2342,16 @@
     [
      "2026-12-23",
      13.75
+    ],
+    [
+     "2026-12-24",
+     13.75
     ]
    ],
    "dezAnos": {
     "desde": "2016-12",
     "ate": "2026-12",
-    "obtidoEm": "2026-12-23T16:58:40.094Z",
+    "obtidoEm": "2026-12-24T16:55:18.252Z",
     "meses": [
      [
       "2016-12",
@@ -2841,9 +2845,9 @@
    "nome": "CDI, taxa diária",
    "unidade": "% a.d.",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-23T16:56:26.655Z",
+   "obtidoEm": "2026-12-24T16:55:06.409Z",
    "ultimo": {
-    "data": "2026-12-22",
+    "data": "2026-12-23",
     "valor": 0.050788
    },
    "historico": [
@@ -5078,6 +5082,10 @@
     [
      "2026-12-22",
      0.050788
+    ],
+    [
+     "2026-12-23",
+     0.050788
     ]
    ]
   },
@@ -5086,10 +5094,10 @@
    "nome": "TR, taxa referencial diária",
    "unidade": "% a.m.",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-23T16:57:21.287Z",
+   "obtidoEm": "2026-12-24T16:55:07.924Z",
    "ultimo": {
-    "data": "2026-12-22",
-    "valor": 0.1688
+    "data": "2026-12-23",
+    "valor": 0.1686
    },
    "historico": [
     [
@@ -7415,6 +7423,10 @@
     [
      "2026-12-22",
      0.1688
+    ],
+    [
+     "2026-12-23",
+     0.1686
     ]
    ]
   },
@@ -7423,10 +7435,10 @@
    "nome": "Dólar PTAX, venda",
    "unidade": "BRL por USD",
    "periodicidade": "diaria",
-   "obtidoEm": "2026-12-23T16:57:22.036Z",
+   "obtidoEm": "2026-12-24T16:55:08.983Z",
    "ultimo": {
-    "data": "2026-12-23",
-    "valor": 5.6568
+    "data": "2026-12-24",
+    "valor": 5.6779
    },
    "historico": [
     [
@@ -9664,6 +9676,10 @@
     [
      "2026-12-23",
      5.6568
+    ],
+    [
+     "2026-12-24",
+     5.6779
     ]
    ]
   },
@@ -9672,7 +9688,7 @@
    "nome": "IPCA, variação mensal",
    "unidade": "% a.m.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:22.645Z",
+   "obtidoEm": "2026-12-24T16:55:09.130Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 0.36
@@ -9789,7 +9805,7 @@
    "nome": "IPCA, acumulado em 12 meses",
    "unidade": "% 12m",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:23.427Z",
+   "obtidoEm": "2026-12-24T16:55:09.634Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 4.82
@@ -9906,7 +9922,7 @@
    "nome": "IGP-M, variação mensal",
    "unidade": "% a.m.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:24.285Z",
+   "obtidoEm": "2026-12-24T16:55:09.934Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 1.24
@@ -10071,7 +10087,7 @@
    "nome": "INCC, variação mensal",
    "unidade": "% a.m.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:24.568Z",
+   "obtidoEm": "2026-12-24T16:55:10.213Z",
    "ultimo": {
     "data": "2026-11-01",
     "valor": 0.19
@@ -10236,7 +10252,7 @@
    "nome": "IVG-R, índice de valores de garantia de imóveis residenciais",
    "unidade": "índice",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:24.927Z",
+   "obtidoEm": "2026-12-24T16:55:10.553Z",
    "ultimo": {
     "data": "2026-10-01",
     "valor": 811.29
@@ -10349,7 +10365,7 @@
    "nome": "Juros médios, financiamento imobiliário PF",
    "unidade": "% a.a.",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:25.207Z",
+   "obtidoEm": "2026-12-24T16:55:10.899Z",
    "ultimo": {
     "data": "2026-10-01",
     "valor": 9.04
@@ -10462,7 +10478,7 @@
    "nome": "Crédito imobiliário PF (ver CONFERIR no script)",
    "unidade": "R$ bilhões",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:27.151Z",
+   "obtidoEm": "2026-12-24T16:55:11.165Z",
    "ultimo": {
     "data": "2026-10-01",
     "valor": 20.3
@@ -10575,7 +10591,7 @@
    "nome": "IBC-Br, índice de atividade econômica",
    "unidade": "índice",
    "periodicidade": "mensal",
-   "obtidoEm": "2026-12-23T16:57:27.604Z",
+   "obtidoEm": "2026-12-24T16:55:11.420Z",
    "ultimo": {
     "data": "2026-10-01",
     "valor": 109.21477
