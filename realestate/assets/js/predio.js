@@ -323,7 +323,7 @@ const convite = endereco => `<section class="estudo" id="estudo" aria-labelledby
     <p class="estudo-linha">${tx('For owners only · 5 a week', 'Só para proprietários · 5 por semana')}<span data-vagas></span></p>
     <a class="estudo-venda" id="estudo-aviso" href="#alerta">${tx('Get an alert of new sales in this building', 'Receber aviso de venda nova neste condomínio')}</a>
     <div class="estudo-quem"><img src="${FOTO}" alt="" width="56" height="56" loading="lazy">
-      <p><b>Andrea Longobardi</b> · Coelho da Fonseca<br>${tx('Specialist in Art History, trained in building construction', 'Especialista em História da Arte, com formação em construção civil')}</p></div>
+      <p><b>Andrea Longobardi</b> · Coelho da Fonseca<br>${tx('PhD in Education and History and specialist in Art History, trained in building construction', 'Doutora em Educação e História e especialista em História da Arte, com formação em construção civil')}</p></div>
     <a class="estudo-venda" id="estudo-cv" data-medir="compra-venda" href="${esc(linkVenda(endereco))}">${tx('Talk to Andrea about selling my property', 'Falar com Andrea sobre a venda do meu imóvel')}</a>
   </section>`;
 function ligarConvite(endereco) {

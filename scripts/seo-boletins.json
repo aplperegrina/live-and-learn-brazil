@@ -5,8 +5,12 @@
     "nome": "Andrea Longobardi",
     "cargo": "Corretora de imóveis",
     "creci": "CRECI-SP 338018-F",
-    "bio": "Corretora de imóveis especializada em estratégia de venda no Brooklin, no Morumbi e em Cidade Jardim. Doutora em Educação e História. Atende em português, inglês, chinês e italiano.",
+    "bio": "Corretora de imóveis especializada em estratégia de venda no Brooklin, no Morumbi e em Cidade Jardim. Doutora em Educação e História e especialista em História da Arte. Atende em português, inglês, chinês e italiano.",
     "formacao": "Doutorado em Educação e História",
+    "especializacao": {
+      "nome": "Especialização em História e Arte Barroca",
+      "instituicao": "Universidade Federal de Ouro Preto (UFOP)"
+    },
     "imobiliaria": "Coelho da Fonseca",
     "telefone": "+55 11 95439-5027",
     "email": "reception@liveandlearnbrazil.com",
@@ -34,7 +38,8 @@
     },
     "alumni": [
       "Universidade de São Paulo",
-      "Università di Bologna"
+      "Università di Bologna",
+      "Universidade Federal de Ouro Preto (UFOP)"
     ],
     "sameAs": [
       "https://www.instagram.com/andrealongobardicorretora/",
