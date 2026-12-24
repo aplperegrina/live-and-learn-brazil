@@ -526,11 +526,9 @@ function desenharFaixas(raiz = document) {
   });
   raiz.querySelectorAll('.fx-legenda i[data-ano]').forEach(i => { i.style.background = corAno(i.dataset.ano); });
 }
-/* exemplo da primeira tela: some quando há busca; um botão abre o condomínio inteiro, o outro leva ao campo */
+/* box da primeira tela, com o que a leitura gratuita traz: some quando há busca; o botão abre o condomínio de exemplo */
 const exemplo = document.getElementById('exemplo');
 function esconderExemplo() { exemplo.hidden = true; document.querySelector('.page--condominio').classList.add('tem-resultado'); }
-desenharFaixas(exemplo);
-document.getElementById('exemplo-seu').addEventListener('click', ev => { ev.preventDefault(); campo.focus(); });
 document.getElementById('exemplo-bt').addEventListener('click', () => {
   matomo('Busca', 'Abriu o exemplo', PT ? 'pt' : 'en');
   campo.value = exemplo.dataset.q; buscar(campo.value, true);
