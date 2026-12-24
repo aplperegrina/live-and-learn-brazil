@@ -331,10 +331,11 @@ function ligarConvite(endereco) {
   pintarVagas();
   document.getElementById('estudo-cv').addEventListener('click', () => matomo('Estudo', 'Compra e venda', PT ? 'pt' : 'en'));
 }
-/* qualquer botão que leve a #leitura abre o formulário, que fica fechado até a pessoa ver um resultado ou pedir */
+/* os dois formulários (leitura e aviso) ficam fechados até a pessoa pedir: qualquer link que leve a eles os abre */
 document.addEventListener('click', ev => {
   const a = ev.target.closest && ev.target.closest('a[href="#leitura"]');
   if (a) { abrirLeitura(); matomo('Estudo', 'Abriu o formulário', PT ? 'pt' : 'en'); }
+  if (ev.target.closest && ev.target.closest('a[href="#alerta"]')) alerta.hidden = false;
   const c = ev.target.closest && ev.target.closest('a[href="#estudo-como"]');
   if (c) document.getElementById('estudo-como').open = true;
 });
@@ -355,7 +356,7 @@ function mostrarPredio(k) {
   const html = [];
   html.push(`<header class="predio-cab"><h2>${esc(endereco)}</h2><p class="predio-meta">${tx('Area', 'Região')}: <span id="predio-regiao"></span><a href="../${bairro}/">${esc(nomeBoletim(bairro))}</a>${ano ? ' · ' + tx('built in', 'construído em') + ' ' + ano : ''} · ${esc(tipos)}</p></header>`);
   html.push(`<ul class="predio-kpis">
-    <li><b>${validas.length}</b><span>${tx('sales since', 'vendas desde')} ${mes(D.periodo[0].replace('-', ''))}</span></li>
+    <li><b>${validas.length}</b><span>${validas.length === 1 ? tx('sale since', 'venda desde') : tx('sales since', 'vendas desde')} ${mes(D.periodo[0].replace('-', ''))}</span></li>
     <li><b>${mes(ultima)}</b><span>${tx('latest recorded sale', 'última venda registrada')}</span></li>
   </ul>`);
 
@@ -374,13 +375,11 @@ function mostrarPredio(k) {
   desenharFaixas();
   mostrarRegiao(bairro, sub);
   lancamentosPerto(lat, lng, endereco, plantas[0][0]);
-  abrirLeitura();
   ligarConvite(endereco);
   matomo('Busca', 'Achou', nomeBoletim(bairro));
   medir('Search', { content_category: bairro });   /* só o bairro do boletim; o endereço não sai do site */
 
-  /* aviso de venda nova */
-  alerta.hidden = false;
+  /* aviso de venda nova: o formulário só abre pelo link do convite */
   alerta.querySelector('[data-alerta-predio]').textContent = endereco;
   const f = document.getElementById('alerta-form');
   f.predio.value = `${D.ruas[iRua]}|${numero}`;
@@ -409,9 +408,9 @@ function blocoPlanta(area, vs, i) {
   }
   const anos = [...new Set(validas.map(v => v[0].slice(0, 4)))].sort();
   return `<article class="planta">
-    <div class="planta-cab"><div><h3>${tx(`${area} m² on the ITBI record`, `Planta de ${area} m² na guia de ITBI`)}</h3><p class="planta-priv">${vs[0][2] !== 'c' ? tx(`about ${privativa(area)} m² of private area · `, `cerca de ${privativa(area)} m² privativos · `) : ''}${vs.length} ${vs.length === 1 ? tx('sale', 'venda') : tx('sales', 'vendas')}${vs[0][2] !== 'a' ? ' · ' + tipo : ''}</p></div>${faixa}</div>${frase}
-    ${vals.length >= 2 ? `<svg class="fx" data-seu="${tx('yours?', 'o seu?')}" data-vendas='${JSON.stringify(validas.map(v => [v[0], v[1]]))}' role="img" aria-label="${esc(tx(`Sales of the ${area} m² plan, ${vals.length} points`, `Vendas da planta de ${area} m², ${vals.length} pontos`))}"></svg>
-    <ul class="fx-legenda">${anos.map(a => `<li><i class="fx-ano" data-ano="${a}"></i>${a}</li>`).join('')}<li><i style="background:transparent;border:1px dashed var(--amora);border-radius:0;width:0;height:12px;margin-right:8px"></i>${tx('median', 'mediana')}</li></ul>${i === 0 ? `<p class="fx-ler">${tx('Each dot is a sale of the same floor plan. Floor, view, renovation, parking and condition explain the distance between them.', 'Cada ponto é uma venda da mesma planta. Andar, vista, reforma, vaga e conservação explicam a distância entre eles.')}</p>` : ''}` : ''}
+    <div class="planta-cab"><div><h3>${vs[0][2] !== 'c' ? tx(`About ${privativa(area)} m² of private area`, `Planta de cerca de ${privativa(area)} m² privativos`) : tx(`${area} m² on the ITBI record`, `Planta de ${area} m² na guia de ITBI`)}</h3><p class="planta-priv">${vs[0][2] !== 'c' ? tx(`${area} m² on the ITBI record · `, `${area} m² na guia de ITBI · `) : ''}${vs.length} ${vs.length === 1 ? tx('sale', 'venda') : tx('sales', 'vendas')}${vs[0][2] !== 'a' ? ' · ' + tipo : ''}</p></div>${faixa}</div>${frase}
+    ${vals.length >= 2 ? `<svg class="fx" data-vendas='${JSON.stringify(validas.map(v => [v[0], v[1]]))}' role="img" aria-label="${esc(tx(`Sales of the ${area} m² plan, ${vals.length} points`, `Vendas da planta de ${area} m², ${vals.length} pontos`))}"></svg>
+    <ul class="fx-legenda">${anos.map(a => `<li><i class="fx-ano" data-ano="${a}"></i>${a}</li>`).join('')}${vals.length >= BANDA_DE ? `<li><i class="fx-ano fx-ano--banda"></i>${tx('middle half of the sales', 'metade central das vendas')}</li>` : ''}</ul>${i === 0 ? `<p class="fx-ler">${tx('Each dot is a sale of the same floor plan. Floor, view, renovation, parking and condition explain the distance between them.', 'Cada ponto é uma venda da mesma planta. Andar, vista, reforma, vaga e conservação explicam a distância entre eles.')}</p><a class="fx-seu" href="#estudo">${tx('Where does yours sit?', 'Onde fica o seu?')}</a>` : ''}` : ''}
     <details><summary>${tx('See each sale', 'Ver cada venda')}</summary>
       <ul class="planta-vendas">${vs.slice().sort((a, b) => b[0].localeCompare(a[0])).map(v => `<li${v[3] ? ' class="lote"' : ''}>${mes(v[0])} · ${reais(v[1])}${v[3] ? ' · ' + tx('bulk sale', 'venda em lote') : ''}</li>`).join('')}</ul>
     </details>
@@ -420,14 +419,15 @@ function blocoPlanta(area, vs, i) {
 }
 
 /* faixa em pontos: cada venda é um ponto na régua do menor ao maior valor; pontos próximos sobem em camadas e a
-   altura acompanha as camadas. O anel vazio ("o seu?") leva ao convite, no resultado, e ao campo, no exemplo.
+   altura acompanha as camadas. A régua só tem vendas: "onde fica o seu?" é um botão embaixo do gráfico.
    Azuis do mais claro (2024) ao mais escuro (2026): o ano é uma ordem, sem cor de alta ou de queda. */
-const COR_ANO = { 2024: '#A9BCD9', 2025: '#6B84AE', 2026: '#2B3855' };
+const COR_ANO = { 2024: '#7890BA', 2025: '#4D6291', 2026: '#1B2540' };   /* 2024: 3,2:1 sobre branco */
+const BANDA_DE = 8;   /* com menos vendas, a "metade central" são dois ou três pontos e não diz nada */
 function desenharFaixas(raiz = document) {
   raiz.querySelectorAll('svg.fx').forEach(svg => {
     const vendas = JSON.parse(svg.dataset.vendas).sort((a, b) => a[1] - b[1]);
     if (!svg.getClientRects().length) return;
-    const W = Math.max(240, svg.clientWidth || svg.parentNode.clientWidth - 40), r = 6.5, pad = 18, anel = 9;
+    const W = Math.max(240, svg.clientWidth || svg.parentNode.clientWidth - 40), r = 6.5, pad = 12;
     const vals = vendas.map(v => v[1]);
     let min = vals[0], max = vals[vals.length - 1];
     if (min === max) { min *= 0.95; max *= 1.05; }
@@ -438,19 +438,19 @@ function desenharFaixas(raiz = document) {
       (camadas[c] = camadas[c] || []).push(cx);
       return { m, v, cx, c };
     });
-    const base = 26 + r + (camadas.length - 1) * (2 * r - 2) + 6, H = base + 52;
+    const base = 26 + r + (camadas.length - 1) * (2 * r - 2) + 6, H = base + 36;
     const ns = 'http://www.w3.org/2000/svg';
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
     svg.innerHTML = '';
     const el = (t, a, txt, em = svg) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; em.appendChild(e); return e; };
     el('line', { x1: pad, x2: W - pad, y1: base, y2: base, class: 'fx-trilho' });
-    if (vals.length >= 4) {   /* metade do meio das vendas, em bronze */
+    if (vals.length >= BANDA_DE && !('simples' in svg.dataset)) {   /* metade central das vendas, em bronze, explicada na legenda */
       const q1 = vals[Math.floor((vals.length - 1) * 0.25)], q3 = vals[Math.ceil((vals.length - 1) * 0.75)];
       el('line', { x1: x(q1), x2: x(q3), y1: base, y2: base, class: 'fx-banda' });
     }
     const med = mediana(vals);
     el('line', { x1: x(med), x2: x(med), y1: 18, y2: base + 10, class: 'fx-mediana' });
-    el('text', { x: x(med), y: 12, 'text-anchor': x(med) < 60 ? 'start' : x(med) > W - 60 ? 'end' : 'middle', class: 'fx-rot fx-rot--forte' }, reais(med));
+    el('text', { x: x(med), y: 12, 'text-anchor': x(med) < 90 ? 'start' : x(med) > W - 90 ? 'end' : 'middle', class: 'fx-rot fx-rot--forte' }, `${tx('median', 'mediana')} ${reais(med)}`);
     const anima = 'anima' in svg.dataset && !svg.dataset.feito && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     pontos.forEach((q, i) => {
       const p = el('circle', { cx: q.cx, cy: base - q.c * (2 * r - 2), r, class: 'fx-ponto' + (anima ? ' fx-ponto--entra' : ''), fill: COR_ANO[q.m.slice(0, 4)] || '#3E495F' });
@@ -458,24 +458,16 @@ function desenharFaixas(raiz = document) {
       el('title', {}, `${mes(q.m)} · ${reais(q.v)}`, p);
     });
     if (anima) svg.dataset.feito = '1';
-    el('text', { x: pad - 8, y: base + 40, 'text-anchor': 'start', class: 'fx-rot' }, reais(vals[0]));
-    el('text', { x: W - pad + 8, y: base + 40, 'text-anchor': 'end', class: 'fx-rot' }, reais(vals[vals.length - 1]));
-    if (svg.dataset.seu) {   /* o anel fica abaixo da régua, no meio, para não parecer uma venda */
-      const cx = W / 2 - 22, cy = base + 36, noExemplo = !!svg.closest('.exemplo');
-      const a = el('a', { href: noExemplo ? '#busca-campo' : '#estudo', class: 'fx-seu' });
-      el('rect', { x: cx - 24, y: cy - 20, width: 108, height: 40, fill: 'transparent' }, null, a);
-      el('path', { d: `M${cx},${cy - anel - 2}V${base + 9}`, class: 'fx-seu-haste' }, null, a);
-      el('circle', { cx, cy, r: anel, class: 'fx-seu-anel' }, null, a);
-      el('text', { x: cx + anel + 6, y: cy + 5, class: 'fx-seu-txt' }, svg.dataset.seu, a);
-    }
+    el('text', { x: 0, y: base + 28, 'text-anchor': 'start', class: 'fx-rot' }, reais(vals[0]));
+    el('text', { x: W, y: base + 28, 'text-anchor': 'end', class: 'fx-rot' }, reais(vals[vals.length - 1]));
   });
   raiz.querySelectorAll('.fx-legenda i[data-ano]').forEach(i => { i.style.background = COR_ANO[i.dataset.ano] || '#3E495F'; });
 }
-/* exemplo da primeira tela: some quando há busca; o anel leva ao campo e o botão abre o condomínio inteiro */
+/* exemplo da primeira tela: some quando há busca; um botão abre o condomínio inteiro, o outro leva ao campo */
 const exemplo = document.getElementById('exemplo');
-function esconderExemplo() { exemplo.hidden = true; }
+function esconderExemplo() { exemplo.hidden = true; document.querySelector('.page--condominio').classList.add('tem-resultado'); }
 desenharFaixas(exemplo);
-exemplo.addEventListener('click', ev => { if (ev.target.closest('.fx-seu')) { ev.preventDefault(); campo.focus(); } });
+document.getElementById('exemplo-seu').addEventListener('click', ev => { ev.preventDefault(); campo.focus(); });
 document.getElementById('exemplo-bt').addEventListener('click', () => {
   matomo('Busca', 'Abriu o exemplo', PT ? 'pt' : 'en');
   campo.value = exemplo.dataset.q; buscar(campo.value, true);
@@ -494,12 +486,13 @@ const pedirRegioes = () => REGIOES || (REGIOES = Promise.all([URL_REGIOES, URL_A
   .map(u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null))));
 const BAIRRO_FIPE = { 'vilanovaconceicao/moema': 'Moema', 'itaimbibi/itaim': 'Itaim Bibi', 'pinheiros/pinheiros': 'Pinheiros' };
 const sinal = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(v), Math.abs(v) < 10 ? 1 : 0)}%`;
-const m2 = v => `R$ ${num(v)}/m²`;
+const m2 = v => `R$\u00a0${num(v)}/m²`;
 const mesIso = d => mes(d.slice(0, 4) + d.slice(5, 7));
 
+let LG = 320;   /* largura dos gráficos da região: a da caixa, para a letra sair no tamanho certo */
 /* barras por ano (liquidez): o último ano, incompleto, vai hachurado */
 function svgBarras(serie, parcial) {
-  const W = 320, H = 128, base = 104, topo = 22, n = serie.length, gap = 10, bw = (W - gap * (n - 1)) / n;
+  const W = LG, H = 128, base = 104, topo = 22, n = serie.length, gap = 10, bw = (W - gap * (n - 1)) / n;
   const mx = Math.max(...serie.map(r => r[1])) || 1;
   const out = [`<svg class="rg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tx('Apartment sales per year', 'Vendas de apartamentos por ano'))}: ${serie.map(r => `${r[0]} ${r[1]}`).join(', ')}">`,
     `<defs><pattern id="rg-hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#B9C2D3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#3E495F" stroke-width="2.4"/></pattern></defs>`];
@@ -515,21 +508,24 @@ function svgBarras(serie, parcial) {
 
 /* linha (valorização por ano ou aluguel por mês), com o primeiro e o último valor escritos */
 function svgLinha(pontos, rotX, rotY, aria, marcasX) {
-  const W = 320, H = 128, esq = 6, dir = 6, topo = 24, base = 100;
+  const W = LG, H = 128, esq = marcasX ? 6 : 20, dir = esq, topo = 24, base = 100;
   const ys = pontos.map(p => p[1]);
   let lo = Math.min(...ys), hi = Math.max(...ys); const folga = (hi - lo) * 0.12 || hi * 0.05; lo -= folga; hi += folga;
   const x = i => esq + (W - esq - dir) * i / (pontos.length - 1), y = v => base - (base - topo) * (v - lo) / (hi - lo);
   const d = pontos.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
   const area = `${d}L${x(pontos.length - 1).toFixed(1)},${base}L${x(0).toFixed(1)},${base}Z`;
   const ult = pontos.length - 1;
+  /* o primeiro rótulo ocupa uns 80 px: fica acima do ponto mais alto da linha nesse trecho */
+  const passo = (W - esq - dir) / ult, k80 = Math.min(ult, 80 / passo), j = Math.min(ult - 1, Math.floor(k80));
+  const altoRotulo = Math.min(...pontos.slice(0, j + 1).map(p => y(p[1])), y(pontos[j][1] + (pontos[j + 1][1] - pontos[j][1]) * (k80 - j)));
   const out = [`<svg class="rg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`,
     `<path class="rg-area" d="${area}"/><path class="rg-linha" d="${d}"/>`,
     `<line class="rg-base" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`,
     `<circle class="rg-ponto" cx="${x(0)}" cy="${y(pontos[0][1])}" r="4"/><circle class="rg-ponto rg-ponto--fim" cx="${x(ult)}" cy="${y(pontos[ult][1])}" r="5"/>`,
-    `<text class="rg-val" x="${x(0)}" y="${Math.min(...pontos.map((p, i) => (x(i) <= 72 ? y(p[1]) : base))) - 12}" text-anchor="start">${rotY(pontos[0][1])}</text>`,
+    `<text class="rg-val" x="${x(0)}" y="${altoRotulo - 10}" text-anchor="start">${rotY(pontos[0][1])}</text>`,
     `<text class="rg-val rg-val--forte" x="${x(ult)}" y="${y(pontos[ult][1]) - 10}" text-anchor="end">${rotY(pontos[ult][1])}</text>`];
   (marcasX || pontos.map((p, i) => [i, rotX(p[0], i)])).forEach(([i, t], k, arr) => {
-    const anc = k === 0 ? 'start' : k === arr.length - 1 ? 'end' : 'middle';
+    const anc = !marcasX ? 'middle' : k === 0 ? 'start' : k === arr.length - 1 ? 'end' : 'middle';
     out.push(`<text class="rg-eixo" x="${x(i)}" y="${base + 16}" text-anchor="${anc}">${t}</text>`);
   });
   out.push('</svg>');
@@ -540,6 +536,8 @@ async function mostrarRegiao(bol, sub) {
   const caixa = document.getElementById('regiao');
   const [R, A, AB] = await pedirRegioes();
   if (!caixa || !R || !R.boletins || !R.boletins[bol]) return;
+  caixa.hidden = false;
+  LG = Math.max(260, Math.min(620, caixa.clientWidth - (innerWidth <= 560 ? 36 : 48)));
   const B = R.boletins[bol], S = (sub && B.subs[sub]) || B.todos, L = PT ? 'pt' : 'en';
   const fimAno = Math.floor(B.periodo[1] / 100), mUlt = B.meses_ultimo_ano;
   const parcial = mUlt < 12 ? `${MESES[0]}–${MESES[mUlt - 1]}` : '';
@@ -560,7 +558,7 @@ async function mostrarRegiao(bol, sub) {
   const v0 = sv[0], v1 = sv[sv.length - 1], varV = (v1[2] / v0[2] - 1) * 100;
   const ns = S.serie.filter(r => r[0] < fimAno).map(r => r[1]);
   const notaV = S.valorizacao_da_regiao
-    ? tx(`Few sales a year in this micro-area (${Math.min(...ns)} to ${Math.max(...ns)}): the trend shown is the whole bulletin area's, ${B.todos.nome.en}.`,
+    ? tx(`Few sales a year in this micro-area (${Math.min(...ns)} to ${Math.max(...ns)}): the trend shown is for the whole area covered by the ${B.nome} bulletin.`,
       `Poucas vendas por ano nesta microrregião (de ${Math.min(...ns)} a ${Math.max(...ns)}): a valorização mostrada é a da região toda do boletim ${B.nome}.`)
     : (S.obs ? S.obs[L] : '');
   const val = `<article class="rg">
@@ -596,6 +594,10 @@ async function mostrarRegiao(bol, sub) {
     ${liq}${val}${alu}
     <p class="rg-fonte">${tx('Sales and m²: São Paulo City ITBI records, the same figures as the bulletin; m² over the estimated private area.', 'Vendas e m²: guias de ITBI da Prefeitura de São Paulo, os mesmos números do boletim; m² pela área privativa estimada.')}${parcial ? ` *${fimAno}: ${parcial}.` : ''}${String(B.periodo[1]) !== D.periodo[1].replace('-', '') ? ' ' + tx(`The area's figures run to ${mes(String(B.periodo[1]))}; the building's sales, to ${mes(D.periodo[1].replace('-', ''))}.`, `Os números da região vão até ${mes(String(B.periodo[1]))}; as vendas do condomínio, até ${mes(D.periodo[1].replace('-', ''))}.`) : ''} ${tx('Rent: FipeZap Residential Rent Index (Fipe).', 'Aluguel: Índice FipeZap de Locação Residencial (Fipe).')}</p>`;
   caixa.hidden = false;
+  /* o convite ocupa o lugar que sobra: embaixo das plantas, embaixo da região ou, com as duas do mesmo tamanho, na largura toda */
+  const grade = caixa.parentNode, folga = grade.querySelector('.predio-plantas').offsetHeight - caixa.offsetHeight;
+  grade.classList.toggle('convite-lado', folga > 380);
+  grade.classList.toggle('convite-largo', folga > -260 && folga <= 380);
   const reg = document.getElementById('predio-regiao');   /* "Região: Chácara Santo Antônio (boletim Brooklin)" */
   if (reg && sub && B.subs[sub] && S.nome[L] !== B.nome) {
     const link = reg.nextElementSibling;
@@ -608,6 +610,22 @@ async function mostrarRegiao(bol, sub) {
 /* ---------------------------------------------------------------- lançamentos perto (radar) */
 const FASES = { 1: { pt: 'Fase 1 · alvará', en: 'Phase 1 · permit', cor: '#7086B8' }, 2: { pt: 'Lançamento', en: 'Launch', cor: '#C9843F' }, 3: { pt: 'Entrega', en: 'Handover', cor: '#A2516F' } };
 /* área privativa de um lançamento ("144 a 284 m²", "30 a 40 m²"): o maior número; null se não houver */
+/* tipologias do radar: anotação interna depois do travessão fica de fora; em inglês, traduz termo a termo e, se sobrar
+   palavra que não conhece, mostra só a área */
+const TIPO_EN = [[/\s*\(site oficial[^)]*\)/g, ''], [/dormit[óo]rio\(s\)|dormit[óo]rios?|quartos?|dorms?\b\.?/gi, 'bedrooms'], [/su[íi]tes?/gi, 'suites'], [/sem vagas?/gi, 'no parking'],
+  [/vagas?/gi, 'parking spaces'], [/torres/gi, 'towers'], [/torre/gi, 'tower'], [/coberturas/gi, 'penthouses'], [/cobertura/gi, 'penthouse'], [/plantas/gi, 'floor plans'],
+  [/casas/gi, 'houses'], [/banheiros/gi, 'bathrooms'], [/banheiro/gi, 'bathroom'], [/unidades/gi, 'units'], [/apartamentos|aptos/gi, 'apartments'], [/\binclui\b/gi, 'includes'],
+  [/\bat[ée](?=\s)/gi, 'up to'], [/(\d+º?)\s+pav\b/gi, '$1 floors'], [/(\d) a (?=\d)/g, '$1 to '], [/ ou /g, ' or '], [/ e /g, ' and '], [/ com /g, ' with '], [/(\w) de (?=\d)/g, '$1 of '],
+  [/(^|[^\d.,-])1 (bedroom|suite|parking space|tower|unit|bathroom)s/g, '$11 $2'], [/(\d) (?=bedrooms? \d)/g, '$1 ']];
+const EN_OK = new Set('m bedroom bedrooms suite suites no parking space spaces tower towers penthouse penthouses floor floors plans houses bathroom bathrooms units apartments includes up to or and with of studio studios duplex garden gardens'.split(' '));
+function tipologia(e) {
+  const pt = String((e.projeto && e.projeto.tipologias) || '').split(' — ')[0].trim();
+  if (PT || !pt) return pt;
+  const en = TIPO_EN.reduce((t, [de, para]) => t.replace(de, para), pt).trim();
+  if ((en.match(/[A-Za-zÀ-ÿ]+/g) || []).every(w => EN_OK.has(w.toLowerCase()))) return en;
+  const a = String(e.projeto.area_privativa || '').replace(/(\d) a (?=\d)/g, '$1 to ');
+  return /^[\d\s.,to–-]+m²$/.test(a) ? a : '';
+}
 const areaMaxLanc = e => { const t = (e.projeto && (e.projeto.area_privativa || e.projeto.tipologias)) || ''; const ns = [...String(t).matchAll(/(\d{2,4})(?=[^\d]*m²)|(\d{2,4})\s*(?:a|-|–)\s*(\d{2,4})\s*m²/g)].flatMap(m => m.slice(1).filter(Boolean).map(Number)); return ns.length ? Math.max(...ns) : null; };
 async function lancamentosPerto(lat, lng, endereco, areaGuia) {
   const j = await pedirRadar();
@@ -625,7 +643,7 @@ async function lancamentosPerto(lat, lng, endereco, areaGuia) {
     <ul>${perto.map(({ e, d }) => {
       const f = FASES[e.fase] || FASES[1], nome = e.titulo || e.endereco?.logradouro || '';
       const msg = tx(`Hi Andrea, I saw the new development ${nome} near ${endereco} on your site and would like to know more.`, `Olá, Andrea. Vi o lançamento ${nome}, perto da ${endereco}, no site e quero conhecer.`);
-      return `<li style="--fase:${f.cor}"><a href="${radar}?bairro=${VISTA[e.bairro] || 'brooklin'}#${encodeURIComponent(e.id)}"><b>${esc(nome)}</b><small>${f[PT ? 'pt' : 'en']} · ${num(Math.round(d / 10) * 10)} m${e.projeto && e.projeto.tipologias ? ' · ' + esc(e.projeto.tipologias) : ''}</small></a><a class="perto-whats" data-medir="lancamento" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}">${tx('I want to know it', 'Quero conhecer')}</a></li>`;
+      return `<li style="--fase:${f.cor}"><a href="${radar}?bairro=${VISTA[e.bairro] || 'brooklin'}#${encodeURIComponent(e.id)}"><b>${esc(nome)}</b><small>${f[PT ? 'pt' : 'en']} · ${num(Math.round(d / 10) * 10)} m${tipologia(e) ? ' · ' + esc(tipologia(e)) : ''}</small></a><a class="perto-whats" data-medir="lancamento" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}">${tx('Ask about this project', 'Quero conhecer')}</a></li>`;
     }).join('')}</ul>`;
   caixa.hidden = false;
 }
