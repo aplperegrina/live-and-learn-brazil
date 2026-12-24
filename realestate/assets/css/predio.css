@@ -153,11 +153,11 @@
 .rg-fonte { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--fio); }
 
 /* o convite: o único botão cheio do resultado. Sobre amora, só branco */
-.estudo { min-width: 0; padding: 30px 30px 20px; border-radius: 24px; background: linear-gradient(165deg, #4E1F39, #6B2C4C 70%, #7A3653); color: #fff; box-shadow: 0 26px 50px -24px rgba(78, 31, 57, .6); scroll-margin-top: calc(var(--altura-barra) + 20px); }
-.page--condominio .estudo h3 { font-size: 28px; color: #fff; max-width: 24ch; }
+.estudo { min-width: 0; padding: 30px 30px 20px; border-radius: 24px; background: radial-gradient(46% 90% at 104% 112%, rgba(222, 178, 146, .62), rgba(211, 168, 142, .2) 48%, transparent 76%), linear-gradient(165deg, #2E3648, #3F495E); color: #fff; box-shadow: 0 26px 50px -24px rgba(38, 48, 74, .6); scroll-margin-top: calc(var(--altura-barra) + 20px); }
+.page--condominio .estudo h3 { font-size: 28px; color: #F2E4C7; max-width: 24ch; }
 .estudo-txt { margin-top: 10px; max-width: 58ch; font-size: var(--t-texto); line-height: 1.6; }
-.estudo-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 20px; padding: 0 30px; border-radius: 999px; background: #fff; color: var(--amora); font: 600 17px/1.2 var(--fonte-texto); text-align: center; transition: background-color .2s ease; }
-.estudo-btn:hover { background: #F4EADB; }
+.estudo-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 20px; padding: 0 30px; border-radius: 999px; background: var(--ouro); color: var(--tinta); font: 600 17px/1.2 var(--fonte-texto); text-align: center; }
+.estudo-btn:hover { background: linear-gradient(135deg, #F2DCC8, #D9AD90); }
 .estudo-linha { margin-top: 10px; font-size: var(--t-nota); line-height: 1.45; }
 .estudo-venda { display: flex; width: fit-content; align-items: center; min-height: 44px; font-size: var(--t-apoio); line-height: 1.35; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .estudo-venda:hover { text-decoration-thickness: 2px; }
@@ -324,7 +324,7 @@ main:not(:has(#resultado-in > *)) .como { padding-top: 88px; }   /* logo depois 
   .exemplo { padding: 20px 18px 10px; }
   .predio-kpis { gap: 12px 28px; }
   .planta, .regiao { padding: 20px 18px 14px; }
-  .estudo { padding: 26px 20px 14px; }
+  .estudo { padding: 26px 20px 14px; background: radial-gradient(90% 26% at 104% 104%, rgba(222, 178, 146, .55), rgba(211, 168, 142, .16) 50%, transparent 78%), linear-gradient(165deg, #2E3648, #3F495E); }
   .estudo > .estudo-btn, .estudo-par, .estudo-par .estudo-btn:not(.estudo-btn--2), .leitura-form .alerta-botao { width: 100%; }
   .predio-aviso { padding: 20px 18px; }
   .leitura-in, .alerta-in { padding: 24px 18px; }
