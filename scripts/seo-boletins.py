@@ -119,6 +119,10 @@ def pessoa(lg='pt'):
             {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'degree', 'name': P['formacao']},
         ],
     }
+    if P.get('especializacao'):
+        n['hasCredential'].append({'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'Especialização',
+                                   'name': P['especializacao']['nome'],
+                                   'recognizedBy': {'@type': 'CollegeOrUniversity', 'name': P['especializacao']['instituicao']}})
     if P.get('alumni'):
         n['alumniOf'] = [{'@type': 'CollegeOrUniversity', 'name': u} for u in P['alumni']]
     if P.get('sameAs'):
