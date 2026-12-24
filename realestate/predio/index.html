@@ -29,22 +29,22 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="../assets/css/mercado.css?v=20261221u">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261222s">
-  <link rel="modulepreload" href="../assets/js/predio.js?v=20261222s">
-  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261222s">
-  <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224a" defer></script>
-  <script src="/assets/js/medicao.js?v=20261222s" defer></script>
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261224b">
+  <link rel="modulepreload" href="../assets/js/predio.js?v=20261224b">
+  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261224b">
+  <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224b" defer></script>
+  <script src="/assets/js/medicao.js?v=20261224b" defer></script>
 </head>
 <body>
-<div class="page page--padrao">
+<div class="page page--padrao page--condominio">
   <a class="pular" href="#resultado">Pular para o resultado</a>
 
   <header class="topo">
     <div class="topo-in">
-      <a class="topo-logo" href="https://liveandlearnbrazil.com/"><img src="../assets/img/live-and-learn-brazil-horizontal-light.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a>
-      <p class="topo-quem"><b>Andrea Longobardi</b><span>corretora de imóveis · <span class="sem-quebra">CRECI-SP 338018-F</span></span></p>
+      <a class="topo-logo" href="../"><img src="../assets/img/live-and-learn-brazil-horizontal-light.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a>
+      <p class="topo-quem"><b>Andrea Longobardi</b><span>corretora · Coelho da Fonseca · <span class="sem-quebra">CRECI-SP 338018-F</span></span></p>
       <span class="idioma-links topo-idioma"><a class="idioma-link" href="/en/predio/" hreflang="en" lang="en" data-troca-lingua>English</a></span>
-      <a class="topo-whats" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Vi%20o%20site%20e%20quero%20falar%20sobre%20o%20meu%20im%C3%B3vel." aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
+      <a class="topo-whats" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Vi%20o%20site%20e%20quero%20falar%20sobre%20o%20meu%20im%C3%B3vel." aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg><span>WhatsApp</span></a>
     </div>
   </header>
 
@@ -62,26 +62,28 @@
   <section class="abertura predio-abertura" aria-labelledby="t-predio">
     <div class="abertura-in">
       <div class="predio-topo">
-        <h1 id="t-predio">Por quanto venderam os apartamentos do seu condomínio?</h1>
-        <p class="abertura-lead">Digite a rua e o número. Você vê cada venda de apartamento registrada na Prefeitura desde 2024, planta por planta, a faixa de preço do seu condomínio, a valorização e a liquidez da região e o aluguel da cidade.</p>
+        <h1 id="t-predio">Veja cada venda do seu condomínio</h1>
+        <p class="abertura-lead">Valores registrados na Prefeitura de São Paulo desde jan/2024, planta por planta.</p>
         <form class="busca" id="busca" action="./" method="get" role="search" autocomplete="off">
-          <label class="busca-rotulo" for="busca-campo">Endereço do condomínio</label>
+          <label class="busca-rotulo" for="busca-campo">Rua e número</label>
           <div class="busca-linha busca-linha--sugere">
-            <input class="busca-campo" id="busca-campo" name="q" type="search" placeholder="Rua e número do seu condomínio" required
+            <input class="busca-campo" id="busca-campo" name="q" type="search" placeholder="Ex.: Rua São Paulo Antigo, 500" required
                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes">
             <button class="busca-botao" type="submit">Ver as vendas</button>
             <ul class="sugestoes" id="sugestoes" role="listbox" hidden></ul>
           </div>
-          <p class="busca-nota" id="cobertura"><!-- base:inicio · scripts/seo-boletins.py -->Vendas de jan/2024 a out/2026 no <a href="../brooklin/">Brooklin</a>, <a href="../campobelo/">Campo Belo</a>, <a href="../altodaboavista/">Alto da Boa Vista</a>, <a href="../morumbi/">Morumbi</a>, <a href="../cidadejardim/">Cidade Jardim</a>, <a href="../vilaandrade/">Vila Andrade</a>, <a href="../itaimbibi/">Itaim Bibi</a>, <a href="../itaimbibi/">Vila Olímpia</a>, <a href="../vilanovaconceicao/">Vila Nova Conceição</a>, <a href="../vilanovaconceicao/">Moema</a>, <a href="../jardins/">Jardins</a>, <a href="../pinheiros/">Pinheiros</a>, <a href="../pinheiros/">Vila Madalena</a>, <a href="../altodepinheiros/">Alto de Pinheiros</a>, <a href="../vilaleopoldina/">Vila Leopoldina</a> e <a href="../vilaleopoldina/">Alto da Lapa</a>.<!-- base:fim --></p>
+          <div class="busca-nota busca-cobertura" id="cobertura"><!-- base:inicio · scripts/seo-boletins.py --><p>36.714 vendas em 5.251 condomínios de 16 bairros, até out/2026.</p><details><summary>Ver os bairros</summary><p><a href="../brooklin/">Brooklin</a>, <a href="../campobelo/">Campo Belo</a>, <a href="../altodaboavista/">Alto da Boa Vista</a>, <a href="../morumbi/">Morumbi</a>, <a href="../cidadejardim/">Cidade Jardim</a>, <a href="../vilaandrade/">Vila Andrade</a>, <a href="../itaimbibi/">Itaim Bibi</a>, <a href="../itaimbibi/">Vila Olímpia</a>, <a href="../vilanovaconceicao/">Vila Nova Conceição</a>, <a href="../vilanovaconceicao/">Moema</a>, <a href="../jardins/">Jardins</a>, <a href="../pinheiros/">Pinheiros</a>, <a href="../pinheiros/">Vila Madalena</a>, <a href="../altodepinheiros/">Alto de Pinheiros</a>, <a href="../vilaleopoldina/">Vila Leopoldina</a> e <a href="../vilaleopoldina/">Alto da Lapa</a>.</p></details><!-- base:fim --></div>
         </form>
       </div>
-      <aside class="predio-ler" aria-labelledby="t-ler">
-        <h2 id="t-ler">Como ler o resultado</h2>
-        <ol class="predio-passos">
-          <li><b>Planta.</b> As vendas são agrupadas pela área registrada na guia. Mesma área, mesma planta.</li>
-          <li><b>Faixa.</b> Cada ponto é uma venda. A distância entre o menor e o maior valor mostra quanto o mercado paga a mais pelo que a guia não registra: andar, vista, reforma, vaga e conservação.</li>
-          <li><b>Seu imóvel.</b> Onde o seu apartamento fica dentro da faixa depende de uma leitura técnica do imóvel, que eu faço sem custo, a partir das fotos do IPTU e da matrícula. <a href="#leitura">Pedir a leitura</a></li>
-        </ol>
+      <!-- exemplo real (as 12 vendas de 2026 da planta de 358 m² da Rua São Paulo Antigo, 500, o caso do anúncio em
+           Reels); some quando há resultado na tela. Vendas: AAAAMM, valor em R$ mil -->
+      <aside class="exemplo" id="exemplo" aria-labelledby="t-exemplo" data-q="Rua São Paulo Antigo, 500">
+        <p class="exemplo-olho" id="t-exemplo">Um exemplo real</p>
+        <p class="exemplo-onde">Rua São Paulo Antigo, 500</p>
+        <p class="exemplo-num"><b>60%</b> entre a menor e a maior venda</p>
+        <svg class="fx" data-seu="o seu?" data-anima data-vendas='[["202601",1950],["202601",2800],["202602",1750],["202604",1850],["202605",2050],["202606",2100],["202607",1800],["202607",2175],["202607",2231],["202608",2200],["202608",2200],["202609",1800]]' role="img" aria-label="12 vendas em 2026 · mesma planta, de R$ 1,75 mi a R$ 2,80 mi"></svg>
+        <p class="exemplo-leg">12 vendas em 2026 · mesma planta</p>
+        <button class="exemplo-bt" id="exemplo-bt" type="button">Ver este condomínio</button>
       </aside>
     </div>
   </section>
@@ -90,43 +92,21 @@
     <div class="predio-in" id="resultado-in"></div>
   </section>
 
-  <!-- ===== ALERTA DO CONDOMÍNIO: aparece depois de achar o condomínio ===== -->
-  <section class="alerta" id="alerta" aria-labelledby="t-alerta" hidden>
-    <div class="predio-in alerta-in">
-      <div class="alerta-texto">
-        <h2 id="t-alerta">Aviso de venda nova no seu condomínio</h2>
-        <p>A cada atualização das guias de ITBI, você recebe um aviso quando houver venda registrada em <b data-alerta-predio></b>, com o valor e a planta.</p>
-      </div>
-      <form class="alerta-form" id="alerta-form" novalidate>
-        <input type="hidden" name="predio">
-        <input type="hidden" name="bairro">
-        <label class="alerta-campo"><span>Nome</span><input name="nome" type="text" autocomplete="name" maxlength="80"></label>
-        <label class="alerta-campo"><span>WhatsApp ou e-mail</span><input name="contato" type="text" autocomplete="email" maxlength="120" required></label>
-        <label class="alerta-campo alerta-campo--larga"><span>Neste condomínio, eu sou</span><select name="papel" id="alerta-papel"><option value="">Prefiro não dizer</option><option value="mora">proprietário e moro</option><option value="aluga">proprietário e alugo</option><option value="carteira">tenho este e outros imóveis</option><option value="vender">quero vender</option><option value="inquilino">inquilino</option><option value="comprar">pesquiso para comprar</option><option value="corretor">corretor de imóveis</option></select></label>
-        <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>Autorizo Andrea Longobardi a guardar este contato só para enviar os avisos deste condomínio. Posso cancelar quando quiser, respondendo a qualquer aviso.</span></label>
-        <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="alerta-botao" type="submit">Quero o aviso</button>
-        <p class="alerta-retorno" id="alerta-retorno" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <div class="predio-fim" id="predio-fim"><div class="predio-in"></div></div>
-
   <!-- ===== LEITURA GRATUITA: formulário (assets/js/leitura.js, api/leitura.php) ===== -->
-  <section class="leitura" id="leitura" aria-labelledby="t-leitura">
+  <section class="leitura" id="leitura" aria-labelledby="t-leitura" hidden>
     <div class="predio-in leitura-in">
       <div class="leitura-texto">
         <h2 id="t-leitura">Leitura gratuita do seu imóvel</h2>
         <p class="leitura-vagas"><b>5 vagas por semana</b><span data-vagas></span></p>
-        <p>Envie as fotos do IPTU e da matrícula. Em até 24 horas, você recebe por e-mail uma página escrita com a posição do seu imóvel no bairro e no condomínio.</p>
-        <p>Para proprietários de imóveis, sem custo.</p>
+        <p>Só para proprietários, sem custo. A página chega por e-mail em até 24 horas.</p>
       </div>
       <div class="leitura-lado">
         <p class="leitura-cheia" id="leitura-cheia" role="status" hidden></p>
         <p class="leitura-ok" id="leitura-ok" tabindex="-1" hidden>Recebido. Em até 24 horas você recebe a leitura do seu imóvel por e-mail.</p>
         <form class="alerta-form leitura-form" id="leitura-form" novalidate>
-          <input type="hidden" name="endereco"><input type="hidden" name="papel">
+          <input type="hidden" name="endereco">
+          <label class="alerta-campo"><span>Nome</span><input name="nome" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="alerta-campo"><span>E-mail que recebe a leitura</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
           <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Foto do IPTU</b><small>Folha de rosto, com o número do contribuinte e as áreas</small><span class="leitura-arq-nome" data-vazio="Escolher foto ou PDF">Escolher foto ou PDF</span><input name="iptu" type="file" accept="image/*,application/pdf" required></label>
           <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Foto da matrícula</b><small>Folha de rosto, com a descrição do imóvel</small><span class="leitura-arq-nome" data-vazio="Escolher foto ou PDF">Escolher foto ou PDF</span><input name="matricula" type="file" accept="image/*,application/pdf" required></label>
           <fieldset class="leitura-obs">
@@ -139,9 +119,8 @@
             <div class="leitura-ouvir" id="leitura-ouvir" hidden></div>
             <label class="alerta-campo"><span>Ou escreva aqui</span><textarea name="obs" rows="4" maxlength="4000" aria-describedby="leitura-dica"></textarea></label>
           </fieldset>
-          <label class="alerta-campo"><span>Nome</span><input name="nome" type="text" autocomplete="name" maxlength="80" required></label>
-          <label class="alerta-campo"><span>E-mail que recebe a leitura</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
-          <label class="alerta-campo alerta-campo--larga"><span>WhatsApp (opcional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="alerta-campo"><span>WhatsApp (opcional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="alerta-campo"><span>Neste condomínio, eu sou (opcional)</span><select name="papel"><option value="">—</option><option value="mora">proprietário e moro</option><option value="aluga">proprietário e alugo</option><option value="carteira">tenho este e outros imóveis</option><option value="vender">quero vender</option></select></label>
           <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>Autorizo Andrea Longobardi a usar estes documentos e o meu contato só para fazer e enviar a leitura do imóvel. A cópia guardada no servidor é privada e é apagada em até 90 dias. <a href="../privacidade/">Privacidade</a></span></label>
           <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="alerta-botao" type="submit">Enviar</button>
@@ -151,43 +130,58 @@
     </div>
   </section>
 
-  <section class="como" id="estudo-como" aria-labelledby="t-como">
-    <div class="predio-in">
-      <p class="estudo-olho">Como eu trabalho</p>
-      <h2 id="t-como">Do dado do site ao estudo do seu patrimônio</h2>
-      <ol class="como-passos">
-      <li><p class="como-cab"><b>1 · Neste site</b><span class="como-preco como-preco--gratis">grátis</span></p><p>Vendas do seu condomínio planta por planta, a região e o aviso de venda nova.</p></li>
-      <li><p class="como-cab"><b>2 · Leitura do seu imóvel</b><span class="como-preco como-preco--gratis">grátis</span></p><p>Formulário com as fotos do IPTU e da matrícula, e áudio ou texto, se quiser. Em até 24 horas, você recebe por e-mail uma página escrita com a posição do imóvel no bairro e no condomínio. 5 vagas por semana.</p></li>
-      <li><p class="como-cab"><b>3 · Estudo do patrimônio</b><span class="como-preco como-preco--pago">pago</span></p><p>Para um ou vários imóveis: visita técnica, documentação, valor de mercado, aluguel possível, custo de manter, estudo do contexto urbano e a recomendação para cada imóvel (manter, alugar, vender ou comprar). Relatório escrito em até 48 horas depois da visita. Valor combinado antes de começar.</p></li>
-      <li><p class="como-cab"><b>4 · Compra, venda e locação</b><span class="como-preco como-preco--comissao">comissão</span></p><p>Para quem vende, compra ou aluga comigo, a avaliação e o estudo de mercado não têm custo. Se o estudo do patrimônio já tiver sido pago, o valor é abatido da comissão.</p></li>
-      </ol>
-      <div class="estudo-botoes">
-        <div class="estudo-par">
-          <a class="estudo-btn" href="#leitura">Leitura gratuita · 5 vagas por semana</a>
-          <p class="estudo-linha">Para proprietários de imóveis<span data-vagas></span></p>
-        </div>
-        <div class="estudo-par">
-          <a class="estudo-btn estudo-btn--2" data-medir="compra-venda" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Quero%20vender%20ou%20comprar%20com%20voc%C3%AA.">Vender ou comprar com Andrea</a>
-          <p class="estudo-linha">Vender, comprar ou alugar · avaliação sem custo</p>
-        </div>
+  <!-- ===== ALERTA DO CONDOMÍNIO: aparece depois de achar o condomínio ===== -->
+  <section class="alerta" id="alerta" aria-labelledby="t-alerta" hidden>
+    <div class="predio-in alerta-in">
+      <div class="alerta-texto">
+        <h2 id="t-alerta">Aviso de venda nova neste condomínio</h2>
+        <p>Você recebe o valor e a planta sempre que uma venda for registrada em <b data-alerta-predio></b>.</p>
       </div>
+      <form class="alerta-form" id="alerta-form" novalidate>
+        <input type="hidden" name="predio">
+        <input type="hidden" name="bairro">
+        <label class="alerta-campo alerta-campo--larga"><span>WhatsApp ou e-mail</span><input name="contato" type="text" autocomplete="email" maxlength="120" required></label>
+        <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>Autorizo Andrea Longobardi a guardar este contato só para enviar os avisos deste condomínio. Posso cancelar quando quiser, respondendo a qualquer aviso.</span></label>
+        <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="alerta-botao" type="submit">Quero o aviso</button>
+        <p class="alerta-retorno" id="alerta-retorno" role="status"></p>
+      </form>
     </div>
   </section>
 
-  <section class="expat" aria-labelledby="t-expat">
-    <h2 id="t-expat">Para estrangeiros que moram no Brasil</h2>
-    <p>Outros serviços da Live &amp; Learn Brazil para expatriados e empresas estrangeiras.</p>
-    <div class="expat-links"><a href="https://liveandlearnbrazil.com/#portugues">Business Portuguese</a><a href="https://liveandlearnbrazil.com/">Destination Services</a></div>
+  <div class="predio-fim" id="predio-fim"><div class="predio-in"></div></div>
+
+  <section class="como" aria-labelledby="t-como">
+    <details class="predio-in abre" id="estudo-como">
+      <summary><h2 id="t-como">Como eu trabalho</h2></summary>
+      <ol class="como-passos">
+        <li><p class="como-cab"><b>1 · Neste site</b><span class="como-preco como-preco--gratis">grátis</span></p><p>Vendas do condomínio, a região e o aviso de venda nova.</p></li>
+        <li><p class="como-cab"><b>2 · Leitura do seu imóvel</b><span class="como-preco como-preco--gratis">grátis</span></p><p>Uma página por e-mail, em até 24 horas, a partir do IPTU e da matrícula.</p></li>
+        <li><p class="como-cab"><b>3 · Estudo do patrimônio</b><span class="como-preco como-preco--pago">pago</span></p><p>Para um ou vários imóveis: visita técnica, documentação, valor de mercado, aluguel possível, custo de manter, contexto urbano e a recomendação para cada um. Relatório em até 48 horas depois da visita. Valor combinado antes de começar.</p></li>
+        <li><p class="como-cab"><b>4 · Compra, venda e locação</b><span class="como-preco como-preco--comissao">comissão</span></p><p>Para quem vende, compra ou aluga comigo, a avaliação não tem custo. Se o estudo do patrimônio já tiver sido pago, o valor é abatido da comissão.</p></li>
+      </ol>
+      <div class="estudo-botoes">
+        <div class="estudo-par">
+          <a class="estudo-btn" href="#leitura">Pedir a leitura gratuita</a>
+          <p class="estudo-linha">Só para proprietários · 5 por semana<span data-vagas></span></p>
+        </div>
+        <div class="estudo-par">
+          <a class="estudo-btn estudo-btn--2" data-medir="compra-venda" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Quero%20vender%20ou%20comprar%20com%20voc%C3%AA.">Vender ou comprar com Andrea</a>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="fecho" id="fontes" aria-labelledby="t-fontes">
-    <h2 id="t-fontes">Fontes e método</h2>
+    <details class="abre" id="fontes-abre">
+      <summary><h2 id="t-fontes">Fontes e método</h2></summary>
     <div class="fecho-texto">
       <p>As vendas vêm das guias de ITBI pagas na Prefeitura de São Paulo, as mesmas dos boletins de bairro: só compra e venda do imóvel inteiro, a partir de R$ 150 mil e não abaixo do valor venal de referência. Entram apartamentos, flats e salas comerciais; casas ficam de fora, porque o endereço de uma casa identifica a unidade. Vendas em lote (três ou mais unidades do mesmo condomínio no mesmo dia, como a venda de um prédio inteiro) aparecem marcadas e ficam fora da faixa.</p>
       <p>A região do condomínio usa as microrregiões dos boletins de bairro e os mesmos números deles: vendas de apartamentos por ano (liquidez) e mediana do m² pela área privativa estimada (valorização), de 2021 até o último mês da base. Quando a microrregião tem menos de 40 vendas em algum ano, a valorização mostrada é a da região toda do boletim. O aluguel é o do Índice FipeZap de Locação Residencial, média da cidade de São Paulo, porque a Fipe não publica série por bairro.</p>
       <p>A área é a da guia, que é a área construída do IPTU e inclui parte das áreas comuns; a área privativa do apartamento costuma ser menor. Nenhuma venda mostra unidade, andar ou dia: só o mês e o valor. O último mês da base pode estar incompleto, porque há guias pagas depois.</p>
       <p>Conteúdo informativo. Esta página não é avaliação oficial de nenhum imóvel.</p>
     </div>
+    </details>
   </section>
   </main>
 
@@ -196,6 +190,6 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 </div>
-<script type="module" src="../assets/js/predio.js?v=20261222s"></script>
+<script type="module" src="../assets/js/predio.js?v=20261224b"></script>
 </body>
 </html>

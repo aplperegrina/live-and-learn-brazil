@@ -20,12 +20,6 @@
 .predio-topo h1 { font-size: var(--t-abertura); line-height: var(--lh-abertura); letter-spacing: -.01em; }
 .predio-topo .volta-boletim { margin: 0 0 -4px; }
 
-/* "Como ler o resultado" na abertura, colunas 8 a 12: a legenda continua à vista depois da busca */
-.predio-ler { grid-column: 8 / -1; min-width: 0; padding-left: 24px; border-left: 1px solid var(--linha-champagne); }
-.predio-ler h2 { font-size: var(--t-caixa); line-height: var(--lh-titulo); color: var(--branco); }
-.predio-ler .predio-passos { margin-top: 12px; max-width: none; font-size: var(--t-apoio); line-height: var(--lh-texto); color: var(--texto-sobre-ardosia); }
-.predio-ler .predio-passos b { color: var(--branco); }
-
 /* sugestões de rua, abaixo do campo */
 .busca-linha--sugere { position: relative; }
 .sugestoes {
@@ -63,7 +57,7 @@
 .predio-meta { font-size: var(--t-apoio); line-height: var(--lh-nota); color: var(--texto-secundario); }
 .predio-meta a { color: var(--amora); text-decoration: underline; text-underline-offset: 3px; }
 /* os quatro números do condomínio de borda a borda, nas colunas da grade */
-.predio-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px var(--vao); margin: 18px 0 6px; padding: 0; list-style: none; }
+.predio-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 16px 56px; margin: 18px 0 6px; padding: 0; list-style: none; }
 .predio-kpis li { display: grid; align-content: start; gap: 2px; padding-top: 10px; border-top: 1px solid var(--linha); }
 .predio-kpis b { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--t-secao); line-height: 1.1; color: var(--ardosia); font-variant-numeric: tabular-nums lining-nums; }
 .predio-kpis span { font-size: var(--t-nota); color: var(--texto-secundario); }
@@ -74,7 +68,7 @@
 .planta-cab h3 { font-size: var(--t-caixa); line-height: 1.25; color: var(--ardosia); }
 .planta-faixa-txt { font-size: var(--t-texto); color: var(--grafite); }
 .planta-faixa-txt b { font-weight: 700; font-variant-numeric: tabular-nums; }
-.fx { display: block; width: 100%; height: 100px; margin-top: 8px; overflow: visible; }
+.fx { display: block; width: 100%; margin-top: 8px; overflow: visible; }
 .fx-trilho { stroke: var(--linha); stroke-width: 10; stroke-linecap: round; }
 .fx-banda { stroke: rgba(191, 148, 84, .38); stroke-width: 10; stroke-linecap: round; }
 .fx-ponto { stroke: var(--gelo); stroke-width: 1.5; }
@@ -122,7 +116,8 @@ b.rg-sobe, b.rg-desce { color: inherit; }
 .rg-svg { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
 .rg-barra { transition: opacity .2s ease; }
 /* tinta dos gráficos da região: tamanhos de hoje */
-.rg-val { font-family: var(--fonte-menu); font-size: 12.5px; fill: var(--grafite); font-variant-numeric: tabular-nums; }
+/* contorno branco: a linha do gráfico não corta o número */
+.rg-val { paint-order: stroke; stroke: var(--branco); stroke-width: 4px; stroke-linejoin: round; font-family: var(--fonte-menu); font-size: 12.5px; fill: var(--grafite); font-variant-numeric: tabular-nums; }
 .rg-val--forte { font-weight: 700; fill: var(--ardosia); }
 .rg-eixo { font-family: var(--fonte-menu); font-size: 12px; letter-spacing: .04em; fill: var(--texto-secundario); }
 .rg-base { stroke: var(--linha); stroke-width: 1.5; }
@@ -145,29 +140,10 @@ b.rg-sobe, b.rg-desce { color: inherit; }
 .estudo-olho { font-family: var(--fonte-menu); font-weight: 700; font-size: var(--t-nota); letter-spacing: var(--tr-rotulo); text-transform: uppercase; color: var(--champagne); }
 .estudo h3 { margin-top: 4px; font-size: var(--t-caixa); line-height: var(--lh-titulo); color: var(--branco); max-width: 30ch; }
 
-/* "Neste condomínio, eu sou": lista de rádio, com o anel champagne como limite visível do controle.
-   As opções deixam de parecer botões; os dois botões passam a ser os únicos retângulos com fio na caixa. */
-.papel { margin: 20px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
-.papel legend { padding: 0; margin-bottom: 6px; font-size: var(--t-apoio); color: var(--texto-sobre-ardosia); }
-.papel label { position: relative; display: block; cursor: pointer; }
-.papel input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.papel span { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; color: var(--branco); font-size: var(--t-apoio); line-height: 1.3; }
-.papel span::before { content: ""; flex: none; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--champagne); }
-.papel input:checked + span { font-weight: 600; }
-.papel input:checked + span::before { background: radial-gradient(circle, var(--champagne) 0 4px, transparent 4.5px); }
-.papel input:focus-visible + span { outline: 2px solid var(--foco, var(--branco)); outline-offset: 2px; }
-
 /* botões: principal sobre ardósia em champagne cheio, secundário em contorno; 48px, letra única dos botões */
 .estudo-btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0 24px; background: var(--champagne); color: var(--ardosia); font-family: var(--fonte-menu); font-weight: 700; font-size: var(--t-texto); letter-spacing: var(--tr-rotulo); text-transform: uppercase; white-space: nowrap; transition: background-color .25s ease, color .25s ease; }
 .estudo-btn:hover { background: var(--gelo); }
 .estudo-nota { margin-top: 10px; font-size: var(--t-nota); line-height: var(--lh-nota); color: var(--texto-sobre-ardosia); max-width: 62ch; }
-
-/* a lista da leitura gratuita direto sobre a ardósia, com um fio no lugar da caixa clara */
-.estudo-leitura { margin-top: 16px; padding: 14px 0 0; background: none; color: var(--gelo); border-top: 1px solid var(--linha-champagne); }
-.estudo-leitura h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--t-quadro); color: var(--branco); }
-.estudo-leitura h4 small { font-family: var(--fonte-menu); font-weight: 700; font-size: var(--t-nota); letter-spacing: var(--tr-rotulo); text-transform: uppercase; color: var(--champagne-claro); }
-.estudo-leitura ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--t-apoio); line-height: var(--lh-nota); }
-.estudo-leitura li::marker { color: var(--champagne); }
 
 /* lançamentos do radar perto do prédio */
 .perto { margin-top: 30px; }
@@ -205,8 +181,8 @@ b.rg-sobe, b.rg-desce { color: inherit; }
 .alerta-retorno.erro { color: #A8505A; font-weight: 600; }
 
 @media (max-width: 980px) {
-  .predio-topo, .predio-ler { grid-column: 1 / -1; }
-  .predio-ler { margin-top: 28px; }
+  .predio-topo, .exemplo { grid-column: 1 / -1; }
+  .exemplo { margin-top: 24px; }
   .regiao { position: static; }
 }
 @media (max-width: 860px) {
@@ -214,7 +190,6 @@ b.rg-sobe, b.rg-desce { color: inherit; }
 }
 @media (max-width: 640px) {
   .predio-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .papel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .alerta-form { grid-template-columns: 1fr; }
@@ -269,17 +244,6 @@ main:has(#estudo) .como .estudo-botoes { display: none; }
 .como-preco--gratis { background: var(--champagne-claro); color: var(--ardosia); }
 .como-preco--pago { background: var(--champagne); color: var(--ardosia); }
 .como-preco--comissao { box-shadow: inset 0 0 0 1px var(--champagne); color: var(--champagne-claro); }
-
-/* serviços para estrangeiros: entre "Como eu trabalho" e "Fontes e método", separando as duas faixas
-   ardósia; "Fontes e método" e o rodapé fecham a página como um bloco só, como na home */
-.expat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: var(--respiro-s) var(--margem); background: var(--azul-gelo); border-top: 1px solid var(--linha); }
-.expat h2 { font-size: var(--t-quadro); color: var(--ardosia); }
-.expat p { flex: 1 1 280px; font-size: var(--t-apoio); color: var(--texto-secundario); }
-.expat-links { display: flex; flex-wrap: wrap; gap: 8px; }
-/* secundário sobre fundo claro: contorno amora, sem preenchimento; 44px, como os botões pequenos */
-.expat-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--amora); color: var(--amora); font-family: var(--fonte-menu); font-weight: 700; font-size: var(--t-texto); letter-spacing: var(--tr-rotulo); text-transform: uppercase; transition: background-color .25s ease, color .25s ease; }
-.expat-links a:hover { background: var(--amora); color: var(--branco); }
-.expat + .fecho { margin-top: 0; }
 
 @media (max-width: 980px) {
   .como-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -361,3 +325,86 @@ main:has(#estudo) .como .estudo-botoes { display: none; }
   .leitura-som .leitura-bt, .nada-form .leitura-bt, .nada-pergunta .leitura-bt { flex: 1 1 auto; }
   .leitura-form .alerta-botao { width: 100%; }
 }
+
+/* ==========================================================================
+   Revisão de 24/12/2026: menos texto, um exemplo real na primeira tela, o convite
+   logo depois das plantas e o método em "abrir para ler".
+   ========================================================================== */
+
+/* exemplo real: cartão claro sobre a ardósia, colunas 8 a 12; no celular, abaixo da busca */
+.exemplo { grid-column: 8 / -1; min-width: 0; padding: 20px 22px 18px; background: var(--gelo); color: var(--grafite); }
+.exemplo[hidden] { display: none; }
+.exemplo-olho { font-family: var(--fonte-menu); font-weight: 700; font-size: var(--t-nota); letter-spacing: var(--tr-rotulo); text-transform: uppercase; color: var(--amora); }
+.exemplo-onde { margin-top: 2px; font-size: var(--t-apoio); color: var(--texto-secundario); }
+.exemplo-num { margin-top: 8px; font-family: var(--fonte-titulo); font-size: var(--t-quadro); line-height: 1.2; color: var(--ardosia); }
+.exemplo-num b { font-weight: 400; font-size: 44px; line-height: 1; margin-right: 4px; font-variant-numeric: lining-nums; }
+.exemplo-leg { margin-top: 2px; font-size: var(--t-nota); color: var(--texto-secundario); }
+.exemplo-bt { min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--amora); cursor: pointer; font: 600 var(--t-apoio) var(--fonte-texto); text-decoration: underline; text-underline-offset: 4px; }
+.exemplo-bt:hover { color: var(--ardosia); }
+.exemplo :focus-visible { outline: 2px solid var(--amora); outline-offset: 2px; }
+.busca-cobertura { margin-top: 2px; }
+.busca-cobertura details { margin-top: 2px; }
+.busca-cobertura summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* o anel vazio, abaixo da régua */
+.fx-seu { cursor: pointer; }
+.fx-seu-anel { fill: var(--branco); stroke: var(--amora); stroke-width: 2; stroke-dasharray: 3.5 2.5; }
+.fx-seu-haste { stroke: var(--amora); stroke-width: 1.5; }
+.fx-seu-txt { font-family: var(--fonte-texto); font-size: 14px; font-weight: 600; fill: var(--amora); text-decoration: underline; text-underline-offset: 3px; }
+.fx-seu:focus-visible { outline: 2px solid var(--amora); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-ponto--entra { animation: fx-cai .45s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes fx-cai { from { opacity: 0; transform: translateY(-22px); } }
+  .exemplo .fx-seu-anel { transform-box: fill-box; transform-origin: center; animation: fx-pulsa 1.1s ease-in-out 1.6s 3; }
+  @keyframes fx-pulsa { 50% { transform: scale(1.28); } }
+}
+.planta-priv { margin-top: 2px; font-size: var(--t-apoio); color: var(--texto-secundario); }
+.fx-ler { margin-top: 8px; font-size: var(--t-nota); line-height: var(--lh-nota); color: var(--texto-secundario); max-width: 70ch; }
+.nota-area { margin-top: 12px; font-size: var(--t-nota); line-height: var(--lh-nota); color: var(--texto-secundario); }
+.nota-area summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--ardosia); }
+
+/* o convite */
+.estudo { margin-top: 18px; }
+.estudo-txt { margin-top: 10px; max-width: 58ch; font-size: var(--t-texto); line-height: var(--lh-texto); color: var(--branco); }
+.estudo > .estudo-linha { margin-top: 8px; }
+.estudo-quem { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linha-champagne); }
+.estudo-quem img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.estudo-quem p { font-size: var(--t-nota); line-height: var(--lh-nota); color: var(--texto-sobre-ardosia); }
+.estudo-quem b { color: var(--branco); }
+.estudo-venda { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: var(--t-apoio); color: var(--champagne-claro); text-decoration: underline; text-underline-offset: 4px; }
+.estudo-venda:hover { color: var(--branco); }
+.leitura[hidden] { display: none; }
+
+/* "abrir para ler": título com sinal de mais, no lugar das seções inteiras */
+.abre > summary, .rg--abre > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; cursor: pointer; list-style: none; }
+.abre > summary::-webkit-details-marker, .rg--abre > summary::-webkit-details-marker { display: none; }
+.abre > summary::after, .rg--abre > summary::after { content: "+"; flex: none; font: 400 28px/1 var(--fonte-titulo); color: var(--champagne); }
+.abre[open] > summary::after, .rg--abre[open] > summary::after { content: "−"; }
+.rg--abre { padding-top: 0; }
+.rg--abre > summary { min-height: 48px; font-family: var(--fonte-menu); font-weight: 700; font-size: var(--t-apoio); letter-spacing: var(--tr-rotulo); text-transform: uppercase; color: var(--ardosia); }
+.rg--abre > summary::after { color: var(--amora); }
+.como { padding-block: 10px; }
+.como h2 { margin: 0; font-size: var(--t-caixa); }
+.como-passos { margin: 12px 0 0; }
+.como .estudo-botoes { padding-bottom: 24px; }
+.page--condominio .fecho { display: block; margin-top: 0; padding-block: 10px; }
+.page--condominio .fecho::before { height: 1px; background: var(--linha-champagne); }
+.page--condominio .fecho h2 { margin: 0; }
+.page--condominio .fecho-texto { padding: 8px 0 24px; }
+@media (min-width: 1041px) { #estudo-como, #fontes { scroll-margin-top: calc(var(--altura-barra) + 16px); } }
+
+/* cabeçalho desta página no celular: menu em uma linha que rola, idioma em texto, WhatsApp com nome */
+.topo-whats span { display: none; }
+@media (max-width: 1040px) {
+  .page--condominio .topo-idioma .idioma-link { background: none; color: var(--ardosia); padding: 0 6px; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .page--condominio .topo-whats { width: auto; padding: 0 12px; gap: 8px; }
+  .page--condominio .topo-whats span { display: inline; font-family: var(--fonte-menu); font-weight: 700; font-size: 15px; letter-spacing: var(--tr-estreita); }
+  .page--condominio .atalhos-in { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 18px; }
+  .page--condominio .atalhos-in::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 760px) {
+  .predio-abertura .abertura-in { padding-block: 20px 24px; }
+  .exemplo { padding: 16px 16px 10px; }
+  .exemplo-num b { font-size: 38px; }
+}
+@media (max-width: 980px) { .exemplo { grid-column: 1 / -1; margin-top: 20px; } }

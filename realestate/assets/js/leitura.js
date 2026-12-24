@@ -41,17 +41,16 @@ function receberVagas(j) {
   const dia = PT ? vagas.volta : (([d, m]) => `${+d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`)(vagas.volta.split('/'));
   const acabou = vagas.restam <= 0;
   if (!sec.classList.contains('leitura--enviada')) { f.hidden = acabou; cheia.hidden = !acabou; }
-  cheia.textContent = tx(`This week's 5 slots have been filled. Next week we open 5 more. Come back from Monday, ${dia}, and send your request: within 24 hours you get the reading by e-mail.`,
-    `As 5 vagas desta semana já foram preenchidas. Na semana que vem abrimos mais 5. Volte a partir de segunda-feira, ${dia}, e faça a sua solicitação: em 24 horas você recebe a leitura por e-mail.`);
+  cheia.textContent = tx(`This week's 5 slots have been filled. Next week I open 5 more. Come back from Monday, ${dia}, and send your request: within 24 hours you get the reading by e-mail.`,
+    `As 5 vagas desta semana já foram preenchidas. Na semana que vem abro mais 5. Volte a partir de segunda-feira, ${dia}, e faça a sua solicitação: em 24 horas você recebe a leitura por e-mail.`);
   pintarVagas();
 }
 fetch(URL_LEITURA, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.ok) receberVagas(j); }).catch(() => {});
 
-/** O condomínio que a pessoa pesquisou e o papel dela seguem com o pedido. */
-export function contextoLeitura({ endereco, papel }) {
-  if (endereco != null) f.endereco.value = endereco;
-  if (papel != null) f.papel.value = papel;
-}
+/** O condomínio que a pessoa pesquisou segue com o pedido. */
+export function contextoLeitura({ endereco }) { if (endereco != null) f.endereco.value = endereco; }
+/** O formulário começa fechado: aparece depois de um resultado ou quando a pessoa pede (24/12/2026). */
+export function abrirLeitura() { sec.hidden = false; }
 
 /* ---------------------------------------------------------------- arquivos */
 const tamanho = b => (b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', PT ? ',' : '.') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
@@ -140,9 +139,9 @@ function faltou(campo) {
 }
 f.addEventListener('submit', async ev => {
   ev.preventDefault();
-  for (const n of ['iptu', 'matricula']) if (!f[n].files[0]) return faltou(n);
   if (!f.nome.value.trim()) return faltou('nome');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) return faltou('email');
+  for (const n of ['iptu', 'matricula']) if (!f[n].files[0]) return faltou(n);
   if (!f.consentimento.checked) return faltou('consentimento');
   if (gravador) { const g = gravador; await new Promise(r => { g.addEventListener('stop', () => setTimeout(r)); g.stop(); }); }
   const botao = f.querySelector('.alerta-botao'); botao.disabled = true;
@@ -169,6 +168,6 @@ f.addEventListener('submit', async ev => {
     matomo('Estudo', 'Leitura gratuita enviada', PT ? 'pt' : 'en');
   } catch (e) {
     ret.className = 'alerta-retorno erro';
-    ret.innerHTML = tx(`It did not go through. Try again, or <a href="https://wa.me/${WHATS}">send me a WhatsApp</a>.`, `Não foi possível enviar. Tente de novo ou <a href="https://wa.me/${WHATS}">me chame no WhatsApp</a>.`);
+    ret.innerHTML = tx(`It did not go through. Try again, or <a href="https://wa.me/${WHATS}">send me a WhatsApp</a>.`, `Não foi possível enviar. Tente de novo ou <a href="https://wa.me/${WHATS}">fale comigo pelo WhatsApp</a>.`);
   } finally { botao.disabled = false; }
 });

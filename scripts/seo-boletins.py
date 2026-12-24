@@ -363,7 +363,7 @@ def home(atu_dados):
 #   - a linha do <script type="application/ld+json">: página e conjunto de dados (textos em
 #     scripts/seo-boletins.json, "predio"), mais pessoa, corretora e site, das mesmas funções da home;
 #   - a frase da cobertura (#cobertura), entre <!-- base:inicio --> e <!-- base:fim -->, com o período da
-#     base e um link para o boletim de cada bairro. É a frase que o predio.js escrevia depois de carregar.
+#     base, os totais de vendas e de condomínios e, em "Ver os bairros", um link para cada boletim. É a frase que o predio.js escrevia depois de carregar.
 # O período e a data saem de realestate/dados/predios.json: quando a base muda, a página acompanha.
 def predio():
     cfg = CFG.get('predio')
@@ -406,7 +406,10 @@ def predio():
         sep = ' e ' if lg == 'pt' else ' and '
         links = [f'<a href="../{slug}/">{esc(nome)}</a>' for nome, slug in nomes]
         lista = ', '.join(links[:-1]) + sep + links[-1]
-        frase = t['cobertura'].format(de=mes[lg](ini), ate=mes[lg](fim), bairros=lista)
+        milhar = lambda n: f'{n:,}'.replace(',', '.') if lg == 'pt' else f'{n:,}'
+        vendas = sum(len(pl[1]) for p in base['predios'] for pl in p[6])
+        frase = t['cobertura'].format(de=mes[lg](ini), ate=mes[lg](fim), bairros=lista, vendas=milhar(vendas),
+                                      predios=milhar(len(base['predios'])), n=len(nomes))
         h, n = re.subn(r'(<!-- base:inicio[^>]*-->).*?(<!-- base:fim -->)', lambda m: m.group(1) + frase + m.group(2), h, flags=re.S)
         if n != 1:
             print(f'predio ({lg}): sem as marcas <!-- base:inicio --> e <!-- base:fim --> na cobertura')

@@ -17,6 +17,9 @@
   var _paq = window._paq = window._paq || [];
   _paq.push(['disableCookies']);
   _paq.push(['alwaysUseSendBeacon', true]);   // eventos sobrevivem à navegação (envio de formulário, clique em link)
+  if (/[?&]q=/.test(location.search)) {        // o endereço pesquisado em "Seu condomínio" não é registrado
+    var limpa = new URL(location.href); limpa.searchParams.delete('q'); _paq.push(['setCustomUrl', limpa.href]);
+  }
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   _paq.push(['enableHeartBeatTimer', 15]);    // tempo com a página aberta e ativa, a cada 15 s

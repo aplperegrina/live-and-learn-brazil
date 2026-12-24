@@ -29,22 +29,22 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261220a">
   <link rel="stylesheet" href="../assets/css/mercado.css?v=20261221u">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261222s">
-  <link rel="modulepreload" href="../assets/js/predio.js?v=20261222s">
-  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261222s">
-  <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224a" defer></script>
-  <script src="/assets/js/medicao.js?v=20261222s" defer></script>
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261224b">
+  <link rel="modulepreload" href="../assets/js/predio.js?v=20261224b">
+  <link rel="modulepreload" href="../assets/js/leitura.js?v=20261224b">
+  <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224b" defer></script>
+  <script src="/assets/js/medicao.js?v=20261224b" defer></script>
 </head>
 <body>
-<div class="page page--padrao">
+<div class="page page--padrao page--condominio">
   <a class="pular" href="#resultado">Skip to the result</a>
 
   <header class="topo">
     <div class="topo-in">
-      <a class="topo-logo" href="https://liveandlearnbrazil.com/"><img src="../assets/img/live-and-learn-brazil-horizontal-light.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a>
-      <p class="topo-quem"><b>Andrea Longobardi</b><span>real estate broker · <span class="sem-quebra">CRECI-SP 338018-F</span></span></p>
+      <a class="topo-logo" href="../"><img src="../assets/img/live-and-learn-brazil-horizontal-light.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a>
+      <p class="topo-quem"><b>Andrea Longobardi</b><span>broker · Coelho da Fonseca · <span class="sem-quebra">CRECI-SP 338018-F</span></span></p>
       <span class="idioma-links topo-idioma"><a class="idioma-link" href="/predio/" hreflang="pt-BR" lang="pt-BR" data-troca-lingua>Português</a></span>
-      <a class="topo-whats" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20saw%20your%20site%20and%20would%20like%20to%20talk%20about%20my%20property." aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
+      <a class="topo-whats" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20saw%20your%20site%20and%20would%20like%20to%20talk%20about%20my%20property." aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg><span>WhatsApp</span></a>
     </div>
   </header>
 
@@ -62,26 +62,28 @@
   <section class="abertura predio-abertura" aria-labelledby="t-predio">
     <div class="abertura-in">
       <div class="predio-topo">
-        <h1 id="t-predio">What has your building sold for?</h1>
-        <p class="abertura-lead">Type the street and number. You see every apartment sale recorded by the City since 2024, floor plan by floor plan, your building's price range, the area's price trend and liquidity, and the city rent.</p>
+        <h1 id="t-predio">See every sale in your building</h1>
+        <p class="abertura-lead">Prices recorded by the City of São Paulo since Jan 2024, floor plan by floor plan.</p>
         <form class="busca" id="busca" action="./" method="get" role="search" autocomplete="off">
-          <label class="busca-rotulo" for="busca-campo">Building address</label>
+          <label class="busca-rotulo" for="busca-campo">Street and number</label>
           <div class="busca-linha busca-linha--sugere">
-            <input class="busca-campo" id="busca-campo" name="q" type="search" placeholder="Street and number of your building" required
+            <input class="busca-campo" id="busca-campo" name="q" type="search" placeholder="E.g. Rua São Paulo Antigo, 500" required
                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes">
             <button class="busca-botao" type="submit">See sales</button>
             <ul class="sugestoes" id="sugestoes" role="listbox" hidden></ul>
           </div>
-          <p class="busca-nota" id="cobertura"><!-- base:inicio · scripts/seo-boletins.py -->Sales from Jan 2024 to Oct 2026 in <a href="../brooklin/">Brooklin</a>, <a href="../campobelo/">Campo Belo</a>, <a href="../altodaboavista/">Alto da Boa Vista</a>, <a href="../morumbi/">Morumbi</a>, <a href="../cidadejardim/">Cidade Jardim</a>, <a href="../vilaandrade/">Vila Andrade</a>, <a href="../itaimbibi/">Itaim Bibi</a>, <a href="../itaimbibi/">Vila Olímpia</a>, <a href="../vilanovaconceicao/">Vila Nova Conceição</a>, <a href="../vilanovaconceicao/">Moema</a>, <a href="../jardins/">Jardins</a>, <a href="../pinheiros/">Pinheiros</a>, <a href="../pinheiros/">Vila Madalena</a>, <a href="../altodepinheiros/">Alto de Pinheiros</a>, <a href="../vilaleopoldina/">Vila Leopoldina</a> and <a href="../vilaleopoldina/">Alto da Lapa</a>.<!-- base:fim --></p>
+          <div class="busca-nota busca-cobertura" id="cobertura"><!-- base:inicio · scripts/seo-boletins.py --><p>36,714 sales in 5,251 buildings across 16 neighborhoods, up to Oct 2026.</p><details><summary>See the neighborhoods</summary><p><a href="../brooklin/">Brooklin</a>, <a href="../campobelo/">Campo Belo</a>, <a href="../altodaboavista/">Alto da Boa Vista</a>, <a href="../morumbi/">Morumbi</a>, <a href="../cidadejardim/">Cidade Jardim</a>, <a href="../vilaandrade/">Vila Andrade</a>, <a href="../itaimbibi/">Itaim Bibi</a>, <a href="../itaimbibi/">Vila Olímpia</a>, <a href="../vilanovaconceicao/">Vila Nova Conceição</a>, <a href="../vilanovaconceicao/">Moema</a>, <a href="../jardins/">Jardins</a>, <a href="../pinheiros/">Pinheiros</a>, <a href="../pinheiros/">Vila Madalena</a>, <a href="../altodepinheiros/">Alto de Pinheiros</a>, <a href="../vilaleopoldina/">Vila Leopoldina</a> and <a href="../vilaleopoldina/">Alto da Lapa</a>.</p></details><!-- base:fim --></div>
         </form>
       </div>
-      <aside class="predio-ler" aria-labelledby="t-ler">
-        <h2 id="t-ler">How to read the result</h2>
-        <ol class="predio-passos">
-          <li><b>Floor plan.</b> Sales are grouped by the area on the tax record. Same area, same floor plan.</li>
-          <li><b>Range.</b> Each dot is a sale. The gap between the lowest and highest price shows how much more buyers pay for what the record leaves out: floor, view, renovation, parking and condition.</li>
-          <li><b>Your home.</b> Where your apartment sits in the range takes a technical reading of the property, which I do at no cost, from photos of the IPTU and the matrícula. <a href="#leitura">Ask for the reading</a></li>
-        </ol>
+      <!-- exemplo real (as 12 vendas de 2026 da planta de 358 m² da Rua São Paulo Antigo, 500, o caso do anúncio em
+           Reels); some quando há resultado na tela. Vendas: AAAAMM, valor em R$ mil -->
+      <aside class="exemplo" id="exemplo" aria-labelledby="t-exemplo" data-q="Rua São Paulo Antigo, 500">
+        <p class="exemplo-olho" id="t-exemplo">A real example</p>
+        <p class="exemplo-onde">Rua São Paulo Antigo, 500</p>
+        <p class="exemplo-num"><b>60%</b> between the lowest and the highest sale</p>
+        <svg class="fx" data-seu="yours?" data-anima data-vendas='[["202601",1950],["202601",2800],["202602",1750],["202604",1850],["202605",2050],["202606",2100],["202607",1800],["202607",2175],["202607",2231],["202608",2200],["202608",2200],["202609",1800]]' role="img" aria-label="12 sales in 2026 · same floor plan, R$ 1.75 M to R$ 2.80 M"></svg>
+        <p class="exemplo-leg">12 sales in 2026 · same floor plan</p>
+        <button class="exemplo-bt" id="exemplo-bt" type="button">See this building</button>
       </aside>
     </div>
   </section>
@@ -90,43 +92,21 @@
     <div class="predio-in" id="resultado-in"></div>
   </section>
 
-  <!-- ===== ALERTA DO PRÉDIO: aparece depois de achar o prédio ===== -->
-  <section class="alerta" id="alerta" aria-labelledby="t-alerta" hidden>
-    <div class="predio-in alerta-in">
-      <div class="alerta-texto">
-        <h2 id="t-alerta">New-sale alert for your building</h2>
-        <p>Each time the ITBI records are updated, you get a message when a sale is recorded at <b data-alerta-predio></b>, with the price and the floor plan.</p>
-      </div>
-      <form class="alerta-form" id="alerta-form" novalidate>
-        <input type="hidden" name="predio">
-        <input type="hidden" name="bairro">
-        <label class="alerta-campo"><span>Name</span><input name="nome" type="text" autocomplete="name" maxlength="80"></label>
-        <label class="alerta-campo"><span>WhatsApp or e-mail</span><input name="contato" type="text" autocomplete="email" maxlength="120" required></label>
-        <label class="alerta-campo alerta-campo--larga"><span>In this building, I am</span><select name="papel" id="alerta-papel"><option value="">I would rather not say</option><option value="mora">owner, living here</option><option value="aluga">owner, renting it out</option><option value="carteira">I own this and other properties</option><option value="vender">I want to sell</option><option value="inquilino">tenant</option><option value="comprar">looking to buy</option><option value="corretor">real estate broker</option></select></label>
-        <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to keep this contact only to send alerts for this building. I can cancel at any time by replying to any alert.</span></label>
-        <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="alerta-botao" type="submit">Send me alerts</button>
-        <p class="alerta-retorno" id="alerta-retorno" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <div class="predio-fim" id="predio-fim"><div class="predio-in"></div></div>
-
   <!-- ===== LEITURA GRATUITA: formulário (assets/js/leitura.js, api/leitura.php) ===== -->
-  <section class="leitura" id="leitura" aria-labelledby="t-leitura">
+  <section class="leitura" id="leitura" aria-labelledby="t-leitura" hidden>
     <div class="predio-in leitura-in">
       <div class="leitura-texto">
         <h2 id="t-leitura">Free reading of your property</h2>
         <p class="leitura-vagas"><b>5 slots a week</b><span data-vagas></span></p>
-        <p>Send photos of the IPTU (property tax bill) and of the matrícula (property registry record). Within 24 hours, you get one written page by e-mail on where your property sits in the neighbourhood and in the building.</p>
-        <p>For property owners, at no cost.</p>
+        <p>For owners only, at no cost. The page arrives by e-mail within 24 hours. IPTU is the property tax bill; matrícula is the registry record.</p>
       </div>
       <div class="leitura-lado">
         <p class="leitura-cheia" id="leitura-cheia" role="status" hidden></p>
         <p class="leitura-ok" id="leitura-ok" tabindex="-1" hidden>Received. Within 24 hours you get the reading of your property by e-mail.</p>
         <form class="alerta-form leitura-form" id="leitura-form" novalidate>
-          <input type="hidden" name="endereco"><input type="hidden" name="papel">
+          <input type="hidden" name="endereco">
+          <label class="alerta-campo"><span>Name</span><input name="nome" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="alerta-campo"><span>E-mail that receives the reading</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
           <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the IPTU</b><small>Cover page, with the taxpayer number and the areas</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="iptu" type="file" accept="image/*,application/pdf" required></label>
           <label class="leitura-arq"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg><b>Photo of the matrícula</b><small>First page, with the description of the property</small><span class="leitura-arq-nome" data-vazio="Choose a photo or PDF">Choose a photo or PDF</span><input name="matricula" type="file" accept="image/*,application/pdf" required></label>
           <fieldset class="leitura-obs">
@@ -139,9 +119,8 @@
             <div class="leitura-ouvir" id="leitura-ouvir" hidden></div>
             <label class="alerta-campo"><span>Or write here</span><textarea name="obs" rows="4" maxlength="4000" aria-describedby="leitura-dica"></textarea></label>
           </fieldset>
-          <label class="alerta-campo"><span>Name</span><input name="nome" type="text" autocomplete="name" maxlength="80" required></label>
-          <label class="alerta-campo"><span>E-mail that receives the reading</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
-          <label class="alerta-campo alerta-campo--larga"><span>WhatsApp (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="alerta-campo"><span>WhatsApp (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="alerta-campo"><span>In this building, I am (optional)</span><select name="papel"><option value="">—</option><option value="mora">owner, living here</option><option value="aluga">owner, renting it out</option><option value="carteira">I own this and other properties</option><option value="vender">I want to sell</option></select></label>
           <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to use these documents and my contact only to prepare and send the reading of the property. The copy kept on the server is private and is deleted within 90 days. <a href="../privacidade/">Privacy</a></span></label>
           <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="alerta-botao" type="submit">Send</button>
@@ -151,43 +130,58 @@
     </div>
   </section>
 
-  <section class="como" id="estudo-como" aria-labelledby="t-como">
-    <div class="predio-in">
-      <p class="estudo-olho">How I work</p>
-      <h2 id="t-como">From the data on this site to the study of your property holdings</h2>
-      <ol class="como-passos">
-      <li><p class="como-cab"><b>1 · On this site</b><span class="como-preco como-preco--gratis">free</span></p><p>Sales of your building plan by plan, the area around it and the new-sale alert.</p></li>
-      <li><p class="como-cab"><b>2 · Reading of your property</b><span class="como-preco como-preco--gratis">free</span></p><p>A form with photos of the IPTU and the matrícula, and audio or text if you like. Within 24 hours, you get one written page by e-mail on where the property sits in the neighbourhood and in the building. 5 slots a week.</p></li>
-      <li><p class="como-cab"><b>3 · Property study</b><span class="como-preco como-preco--pago">paid</span></p><p>For one or several properties: site visit, documents, market value, possible rent, holding cost, a study of the urban context and a recommendation for each property (keep, rent out, sell or buy). Written report within 48 hours of the visit. Fee agreed before the work starts.</p></li>
-      <li><p class="como-cab"><b>4 · Sale, purchase and lease</b><span class="como-preco como-preco--comissao">commission</span></p><p>If you sell, buy or rent with me, the valuation and the market study have no cost. If the property study has already been paid, its fee is deducted from the commission.</p></li>
-      </ol>
-      <div class="estudo-botoes">
-        <div class="estudo-par">
-          <a class="estudo-btn" href="#leitura">Free reading · 5 slots a week</a>
-          <p class="estudo-linha">For property owners<span data-vagas></span></p>
-        </div>
-        <div class="estudo-par">
-          <a class="estudo-btn estudo-btn--2" data-medir="compra-venda" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20would%20like%20to%20sell%20or%20buy%20with%20you.">Sell or buy with Andrea</a>
-          <p class="estudo-linha">Sell, buy or rent · valuation at no cost</p>
-        </div>
+  <!-- ===== ALERTA DO PRÉDIO: aparece depois de achar o prédio ===== -->
+  <section class="alerta" id="alerta" aria-labelledby="t-alerta" hidden>
+    <div class="predio-in alerta-in">
+      <div class="alerta-texto">
+        <h2 id="t-alerta">New-sale alert for this building</h2>
+        <p>You get the price and the floor plan whenever a sale is recorded at <b data-alerta-predio></b>.</p>
       </div>
+      <form class="alerta-form" id="alerta-form" novalidate>
+        <input type="hidden" name="predio">
+        <input type="hidden" name="bairro">
+        <label class="alerta-campo alerta-campo--larga"><span>WhatsApp or e-mail</span><input name="contato" type="text" autocomplete="email" maxlength="120" required></label>
+        <label class="alerta-marca"><input name="consentimento" type="checkbox" value="1" required> <span>I authorize Andrea Longobardi to keep this contact only to send alerts for this building. I can cancel at any time by replying to any alert.</span></label>
+        <input class="alerta-isca" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="alerta-botao" type="submit">Send me alerts</button>
+        <p class="alerta-retorno" id="alerta-retorno" role="status"></p>
+      </form>
     </div>
   </section>
 
-  <section class="expat" aria-labelledby="t-expat">
-    <h2 id="t-expat">For foreigners living in Brazil</h2>
-    <p>Other Live &amp; Learn Brazil services for expatriates and foreign companies.</p>
-    <div class="expat-links"><a href="https://liveandlearnbrazil.com/#portugues">Business Portuguese</a><a href="https://liveandlearnbrazil.com/">Destination Services</a></div>
+  <div class="predio-fim" id="predio-fim"><div class="predio-in"></div></div>
+
+  <section class="como" aria-labelledby="t-como">
+    <details class="predio-in abre" id="estudo-como">
+      <summary><h2 id="t-como">How I work</h2></summary>
+      <ol class="como-passos">
+        <li><p class="como-cab"><b>1 · On this site</b><span class="como-preco como-preco--gratis">free</span></p><p>Sales of the building, the area around it and the new-sale alert.</p></li>
+        <li><p class="como-cab"><b>2 · Reading of your property</b><span class="como-preco como-preco--gratis">free</span></p><p>One page by e-mail, within 24 hours, from the IPTU and the matrícula.</p></li>
+        <li><p class="como-cab"><b>3 · Property study</b><span class="como-preco como-preco--pago">paid</span></p><p>For one or several properties: site visit, documents, market value, possible rent, holding cost, urban context and a recommendation for each one. Report within 48 hours of the visit. Fee agreed before the work starts.</p></li>
+        <li><p class="como-cab"><b>4 · Sale, purchase and lease</b><span class="como-preco como-preco--comissao">commission</span></p><p>If you sell, buy or rent with me, the valuation has no cost. If the property study has already been paid, its fee is deducted from the commission.</p></li>
+      </ol>
+      <div class="estudo-botoes">
+        <div class="estudo-par">
+          <a class="estudo-btn" href="#leitura">Ask for the free reading</a>
+          <p class="estudo-linha">For owners only · 5 a week<span data-vagas></span></p>
+        </div>
+        <div class="estudo-par">
+          <a class="estudo-btn estudo-btn--2" data-medir="compra-venda" href="https://wa.me/5511954395027?text=Hi%20Andrea%2C%20I%20would%20like%20to%20sell%20or%20buy%20with%20you.">Sell or buy with Andrea</a>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="fecho" id="fontes" aria-labelledby="t-fontes">
-    <h2 id="t-fontes">Sources and method</h2>
+    <details class="abre" id="fontes-abre">
+      <summary><h2 id="t-fontes">Sources and method</h2></summary>
     <div class="fecho-texto">
       <p>Sales come from ITBI property-transfer tax records paid to the City of São Paulo, the same as the neighborhood bulletins: outright sales of whole units only, from R$ 150,000 and not below the City's reference value. Apartments, flats and office units are included; houses are left out, because a house address identifies the unit. Bulk sales (three or more units of the same building on the same day, such as the sale of a whole building) are flagged and left out of the range.</p>
       <p>The area around the building uses the micro-areas of the neighborhood bulletins and the same figures: apartment sales per year (liquidity) and the median price per m² over the estimated private area (price trend), from 2021 to the latest month on record. When the micro-area has fewer than 40 sales in any year, the price trend shown is the whole bulletin area's. Rent comes from the FipeZap Residential Rent Index, average for the city of São Paulo, since Fipe does not publish a series by neighborhood.</p>
       <p>The area is the one on the record, which is the built area on the property tax roll and includes a share of the common areas; the private area of the apartment is usually smaller. No sale shows the unit, floor or day: only the month and the price. The latest month may be incomplete, because some records are paid later.</p>
       <p>Indicative only. This page is not an official valuation of any property.</p>
     </div>
+    </details>
   </section>
   </main>
 
@@ -196,6 +190,6 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 </div>
-<script type="module" src="../assets/js/predio.js?v=20261222s"></script>
+<script type="module" src="../assets/js/predio.js?v=20261224b"></script>
 </body>
 </html>

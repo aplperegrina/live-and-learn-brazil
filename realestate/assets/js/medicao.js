@@ -31,12 +31,12 @@
   var PRIV = EN ? '/en/privacidade/' : '/privacidade/';
   var T = EN ? {
     titulo: 'Advertising cookies.',
-    curto: 'If you accept, Meta cookies measure the ads. The address you search is not sent.',
+    curto: 'Meta cookies measure and show ads.',
     texto: 'With your consent, the site uses Meta cookies to measure and show Andrea Longobardi\u2019s ads. The address you search is not sent to Meta.',
     sim: 'Accept', nao: 'Decline', mais: 'Privacy', rotulo: 'Cookie choice'
   } : {
     titulo: 'Cookies de publicidade.',
-    curto: 'Se você aceitar, cookies da Meta medem os anúncios. O endereço pesquisado não é enviado.',
+    curto: 'Cookies da Meta medem e mostram anúncios.',
     texto: 'Com o seu aceite, o site usa cookies da Meta para medir e mostrar os anúncios de Andrea Longobardi. O endereço pesquisado não vai para a Meta.',
     sim: 'Aceitar', nao: 'Recusar', mais: 'Privacidade', rotulo: 'Escolha de cookies'
   };
@@ -122,7 +122,7 @@
       '.ll-cookies button:focus-visible{outline:2px solid #FBFCF8;outline-offset:2px}' +
       '.ll-priv{display:inline-block;margin-top:10px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:inherit}' +
       '.ll-curto{display:none}.ll-cookies--espera{visibility:hidden}' +
-      '@media (max-width:720px){.ll-longo{display:none}.ll-curto{display:inline}.ll-cookies-in{flex-wrap:wrap;padding:8px var(--margem,14px) 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:13px;line-height:1.4}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:44px}}';
+      '@media (max-width:720px){.ll-longo{display:none}.ll-curto{display:inline}.ll-cookies-in{flex-wrap:wrap;padding:8px var(--margem,14px) 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:12.5px;line-height:1.35}.ll-cookies b{display:none}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:44px}}';
     document.head.appendChild(s);
   }
   function folga(px) { try { document.body.style.paddingBottom = px ? px + 'px' : ''; } catch (e) {} }
