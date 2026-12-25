@@ -344,19 +344,12 @@ function escolher(ks, frase) {
 const linkVenda = endereco => `https://wa.me/${WHATS}?text=${encodeURIComponent(tx(`Hi Andrea, I saw the sales of ${endereco} on your site and would like to talk about selling my property.`,
   `Olá, Andrea. Vi as vendas do condomínio da ${endereco} no site e quero falar sobre a venda do meu imóvel.`))}`;
 const FOTO = new URL('../img/andrea-longobardi.jpg', import.meta.url);
-/* modelo da leitura: desenho ilustrativo, sem valores, só com o que a página enviada traz */
-const MODELO = `<figure class="modelo"><div class="modelo-folha" aria-hidden="true">
-      <p><b>${tx('In the building', 'No condomínio')}</b></p>
-      <svg viewBox="0 0 240 30"><path d="M8 20H232" stroke="#E4E7EE" stroke-width="8" stroke-linecap="round"/><g fill="#7890BA"><circle cx="14" cy="20" r="5"/><circle cx="48" cy="20" r="5"/><circle cx="82" cy="20" r="5"/><circle cx="104" cy="20" r="5"/><circle cx="136" cy="20" r="5"/><circle cx="196" cy="20" r="5"/><circle cx="226" cy="20" r="5"/></g><circle cx="166" cy="20" r="7.5" fill="#fff" stroke="#4A1D35" stroke-width="3"/><text x="166" y="8" text-anchor="middle">${tx('yours', 'o seu')}</text></svg>
-      <p><b>${tx('In the neighborhood', 'No bairro')}</b></p>
-      <svg viewBox="0 0 240 30"><path d="M8 20H232" stroke="#E4E7EE" stroke-width="8" stroke-linecap="round"/><path d="M70 20H176" stroke="#E3C6A6" stroke-width="8" stroke-linecap="round"/><circle cx="142" cy="20" r="7.5" fill="#fff" stroke="#4A1D35" stroke-width="3"/><text x="142" y="8" text-anchor="middle">${tx('yours', 'o seu')}</text></svg>
-    </div><figcaption>${tx('Illustrative model of the page you receive', 'Modelo ilustrativo da página que você recebe')}</figcaption></figure>`;
 const convite = endereco => `<section class="estudo" id="estudo" aria-labelledby="t-estudo">
     <h3 id="t-estudo">${tx('Where does your property sit in this range?', 'Onde o seu imóvel fica nessa faixa?')}</h3>
     <p class="estudo-txt">${tx('Tell me the address, the area and the condition of the property. Within 24 hours, you get one page by e-mail on where it sits in the building and in the neighborhood.', 'Informe o endereço, a área e a conservação do imóvel. Em até 24 horas, você recebe por e-mail uma página com a posição dele no condomínio e no bairro.')}</p>
     <a class="estudo-btn" id="estudo-btn" href="#leitura">${tx('Ask for the free reading', 'Pedir a leitura gratuita')}</a>
     <p class="estudo-linha">${tx('For owners only · 5 a week', 'Só para proprietários · 5 por semana')}<span data-vagas></span></p>
-    ${MODELO}
+    <a class="estudo-venda" href="#exemplo-leitura">${tx('See a real example of the reading', 'Ver um exemplo real de leitura')}</a>
     <a class="estudo-venda" id="estudo-aviso" href="#alerta">${tx('Get an alert of new sales in this building', 'Receber aviso de venda nova neste condomínio')}</a>
     <div class="estudo-quem"><img src="${FOTO}" alt="" width="88" height="88" loading="lazy">
       <p><b>Andrea Longobardi</b> · Coelho da Fonseca<br>${tx('PhD in Education and History and specialist in Art History, trained in building construction', 'Doutora em Educação e História e especialista em História da Arte, com formação em construção civil')}</p></div>
@@ -526,6 +519,12 @@ function desenharFaixas(raiz = document) {
   });
   raiz.querySelectorAll('.fx-legenda i[data-ano]').forEach(i => { i.style.background = corAno(i.dataset.ano); });
 }
+/* exemplo real de leitura: no celular começa recolhido; o botão mostra a página inteira */
+document.getElementById('exleitura-abrir').addEventListener('click', ev => {
+  document.getElementById('exleitura-folha').classList.add('aberta');
+  ev.currentTarget.setAttribute('aria-expanded', 'true'); ev.currentTarget.hidden = true;
+  matomo('Estudo', 'Abriu o exemplo de leitura', PT ? 'pt' : 'en');
+});
 /* box da primeira tela, com o que a leitura gratuita traz: some quando há busca; o botão abre o condomínio de exemplo */
 const exemplo = document.getElementById('exemplo');
 function esconderExemplo() { exemplo.hidden = true; document.querySelector('.page--condominio').classList.add('tem-resultado'); }

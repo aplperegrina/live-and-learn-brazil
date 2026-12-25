@@ -60,6 +60,9 @@ Rode os dois scripts sempre que os boletins forem atualizados.
 O box da abertura (`#exemplo`) lista o que a leitura gratuita traz, escrito no HTML das duas páginas. Ao mudar a
 página enviada, confira se a lista continua verdadeira. "Ver um condomínio de exemplo" abre a Rua São Paulo Antigo, 500.
 
+Abaixo do box, `#exemplo-leitura` mostra uma leitura inteira com a aparência do PDF. O trecho entre `exemplo:inicio` e
+`exemplo:fim` é gerado fora deste repositório (`leitura-gratuita/fonte/exemplo-site.mjs`): não editar à mão.
+
 A área privativa de cada planta é estimada pelo fator dos boletins (1,35 a 1,95, conforme o tamanho).
 
 No Matomo, Eventos: "Busca" (Achou, com o bairro; Pediu escolha; Não achou; Abriu o exemplo) e "Estudo" (Abriu o
