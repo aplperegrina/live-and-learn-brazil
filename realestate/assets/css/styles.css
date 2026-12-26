@@ -31,11 +31,17 @@
      branco pérola (--gelo) 55% · ardósia 20% · champagne clara 10% · azul-gelo 8% · champagne 5% · amora 2% */
   --gelo: #FBFCF8;              /* 55%: branco pérola (o token mantém o nome antigo): fundo da página e do cabeçalho; texto sobre fundos escuros */
   --ardosia: #3E495F;           /* 20%: hero, filtro das fotos, card Destination, diagnóstico, faixa, rodapé */
-  --champagne-claro: #F2E4C7;   /* 10%: superfície de apoio: card Innovation, caixa "What is new", texto da faixa */
+  --champagne-claro: #E6F0FF;   /* 10%: superfície de apoio: card Innovation, caixa "What is new", texto da faixa */
   --azul-gelo: #F6F9FF;         /*  8%: cards claros (Portuguese, Intercultural) e fundo do botão */
-  --champagne: #DCC792;         /*  5%: fios, sublinhados, numerais, pontos, curva do rodapé */
-  --amora: #4E1F39;             /*  2%: acento: hover do menu, contorno e hover do botão, traços */
+  --champagne: #C3D9F8;         /*  5%: fios, sublinhados, numerais, pontos, curva do rodapé */
+  --amora: #44608C;             /*  2%: acento: hover do menu, contorno e hover do botão, traços */
   --grafite: #333333;           /* texto corrido e títulos sobre fundo claro */
+
+  /* 26/12/2026: ardósia, azul prateado e coral. Os tokens mantêm o nome antigo: champagne = azul prateado,
+     amora = azul-ardósia de texto e botão. O coral é detalhe (ícones, fios, régua): cerca de 2% da página. */
+  --coral: #EE7658;             /* sobre ardósia, ou em fio e forma sobre branco */
+  --coral-texto: #C34B35;       /* o mesmo coral para letra pequena sobre fundo claro, 4,9:1 */
+  --prata: linear-gradient(135deg, #EAF3FF, #B4D1F7);
 
   /* Utilitárias fora da paleta */
   --branco: #FFFFFF;            /* cartelas dos QR codes (o branco puro garante a leitura) */
@@ -43,8 +49,8 @@
 
   /* Transparências derivadas */
   --ardosia-rgb: 62, 73, 95;
-  --creme-hero: rgba(242, 228, 199, 0.92);   /* parágrafo do hero: champagne clara a 92% */
-  --painel-idiomas: rgba(220, 199, 146, 0.8); /* champagne a 80% ao lado do hero */
+  --creme-hero: rgba(230, 240, 255, 0.92);   /* parágrafo do hero: champagne clara a 92% */
+  --painel-idiomas: rgba(195, 217, 248, 0.8); /* champagne a 80% ao lado do hero */
 
   /* Filtro das fotos recortadas entre os cards */
   --filtro-foto: saturate(0.8) brightness(1.15) contrast(0.8);
@@ -68,7 +74,7 @@
      Contraste conferido: 5,9:1 sobre azul-gelo, 6,1:1 sobre branco pérola, 5,0:1 sobre champagne clara. */
   --texto-secundario: #56607A;
   --texto-sobre-ardosia: #C3CAD6;              /* texto secundário sobre ardósia, 7,6:1 */
-  --linha-champagne: rgba(220, 199, 146, 0.28); /* fio champagne sobre ardósia */
+  --linha-champagne: rgba(195, 217, 248, 0.28); /* fio champagne sobre ardósia */
 
   /* Tinta de dado (dashboard imobiliário). Só dentro de SVG, como linha,
      barra, fatia ou ponto. Nunca em botão, borda, fundo, título ou ícone.
@@ -77,7 +83,7 @@
   --dado-verde: #8AAD34;
   --dado-amarelo: #F8E45E;
   --dado-coral: #E8674F;
-  --dado-champagne: #DCC792;
+  --dado-champagne: #C3D9F8;
   --dado-verde-esc: #3E5F4E;
 
   /* Movimento dos gráficos: lento e contínuo, uma vez, só em tinta de dado */

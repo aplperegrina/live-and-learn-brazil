@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Cidade 3D do topo da home (desenho Entardecer, 22/12/2026)
+   Cidade 3D do topo da home (desenho Entardecer, 22/12/2026; em 26/12/2026 virou maquete de papel
+   em ardósia e azul prateado, com pontos de coral, como nas imagens de compartilhamento)
    Pinheiros e Vila Madalena com os prédios reais do arquivo de vendas (dados/predios-pinheiros.js,
    gerado por scripts/predios/gerar-predios-3d.mjs). Passar o mouse acende o prédio e mostra rua,
    vendas e R$/m²; a lista "Prédios com mais vendas", as setas e a tabela dão os mesmos dados pelo teclado.
@@ -233,7 +234,7 @@ function fecha(L) {
    O canto leva a normal das duas fachadas vizinhas, uma em cada aresta: com a luz, ele parece arredondado. */
 function caixa(L, b, pt, cor, corTopo, infla) {
   const f = infla || 1, hw = pt.w / 2 * f, hd = pt.d / 2 * f, y0 = pt.y, y1 = pt.y + pt.h + (infla ? .5 : 0);
-  const c = Math.min(2.6, Math.min(hw, hd) * .28);   // tamanho do chanfro
+  const c = .12;   // dobra de papel: canto vivo, sem arredondar
   const gira = (lx, lz) => [b.x + (pt.dx + lx) * b.co - (pt.dz + lz) * b.si, b.z + (pt.dx + lx) * b.si + (pt.dz + lz) * b.co];
   const nor = (nx, nz) => [nx * b.co - nz * b.si, nx * b.si + nz * b.co];
   const cr = () => { for (let i = 0; i < 4; i++) L.cor.push(cor[0], cor[1], cor[2]); };
@@ -265,19 +266,48 @@ function caixa(L, b, pt, cor, corTopo, infla) {
   for (let i = 0; i < 9; i++) { L.nor.push(0, 1, 0); L.uv.push(LISO_U, LISO_V); L.cor.push(corTopo[0], corTopo[1], corTopo[2]); }
   for (let i = 0; i < 8; i++) L.idx.push(k0, k0 + 1 + i, k0 + 1 + (i + 1) % 8);
 }
-/* cores de fachada ao entardecer, por tipo de prédio */
+/* cartões da maquete, por tipo de prédio */
 const TONS = [
-  ['#BDB5B8', '#B1A8B3', '#C8BBB1', '#A7A1B4'],
-  ['#B6AAB8', '#C4B3AC', '#A19DB6', '#BDB1AF'],
-  ['#CABFBC', '#B9B0BF', '#D4C6B8', '#C3BAC6'],
-  ['#9FA6C6', '#8E97BC', '#B0AFCB', '#A3A0C4']
+  ['#E4EBF5', '#AAB6C9', '#F3F7FC', '#8D9AB0'],
+  ['#CCD5E3', '#9AA8C0', '#EDF2F9', '#66738A'],
+  ['#EDF2F9', '#B9CDEC', '#CCD5E3', '#AAB6C9'],
+  ['#A9C6F0', '#7F93B3', '#CCD5E3', '#56627A']
 ];
+const CORAL = '#E9552C';   // um telhado a cada TELHADO prédios
+const TELHADO = 12;
+/* o corte claro do papel nas arestas de cada volume: quatro dobras e o contorno da cobertura */
+function dobras(predios) {
+  const v = [];
+  for (const b of predios) for (const pt of b.partes) {
+    const hw = pt.w / 2 + .1, hd = pt.d / 2 + .1, y1 = pt.y + pt.h + .1;
+    const q = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([lx, lz]) => [b.x + (pt.dx + lx) * b.co - (pt.dz + lz) * b.si, b.z + (pt.dx + lx) * b.si + (pt.dz + lz) * b.co]);
+    for (let i = 0; i < 4; i++) { const a = q[i], c = q[(i + 1) % 4]; v.push(a[0], y1, a[1], c[0], y1, c[1], a[0], pt.y, a[1], a[0], y1, a[1]); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  return g;
+}
+/* árvore de encaixe: duas silhuetas de papel em cruz, com 2 unidades de altura e a base em y = -1 */
+function recorteArvore() {
+  const pos = [], nor = [], idx = [], pts = [[-.1, -1], [.1, -1], [.1, -.45]];
+  for (let k = 0; k <= 16; k++) { const a = -Math.PI * .42 + k / 16 * Math.PI * 1.84, o = 1 + .09 * Math.cos(k * 2.1); pts.push([Math.cos(a) * .78 * o, .22 + Math.sin(a) * .8 * o]); }
+  pts.push([-.1, -.45]);
+  for (const [cx, cz] of [[1, 0], [0, 1]]) for (const lado of [1, -1]) {
+    const k0 = pos.length / 3; pos.push(0, .1, 0); nor.push(-cz * lado * .5, .85, cx * lado * .5);
+    for (const [x, y] of pts) { pos.push(x * cx, y, x * cz); nor.push(-cz * lado * .5, .85, cx * lado * .5); }
+    for (let i = 0; i < pts.length; i++) { const a = k0 + 1 + i, b = k0 + 1 + (i + 1) % pts.length; if (lado > 0) idx.push(k0, a, b); else idx.push(k0, b, a); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+  return g;
+}
 function geometrias() {
   if (geometrias.pronto) return geometrias.pronto;
   const M = modelo(), lotes = [lote(), lote(), lote(), lote()];
   const linear = hex => { const c = new THREE.Color(hex).convertSRGBToLinear(); return [c.r, c.g, c.b]; };
   const tons = TONS.map(l => l.map(linear));
-  for (const b of M.predios) { const c = tons[b.estilo][b.tom], topo = c.map(v => v * .5); for (const pt of b.partes) caixa(lotes[b.estilo], b, pt, c, topo); }
+  for (const b of M.predios) { const c = tons[b.estilo][b.tom], topo = b.i % TELHADO === 7 ? linear(CORAL) : c.map(v => Math.min(1, v * 1.12 + .02)); for (const pt of b.partes) caixa(lotes[b.estilo], b, pt, c, topo); }
+  const cortes = dobras(M.predios);
   /* quadras: um leque de triângulos por quadra; a calçada é a quadra inteira, um pouco acima do asfalto,
      e o miolo (a quadra recuada 3,5 m) fica por cima dela, mais escuro */
   const leque = (Q, pol, s, y) => {
@@ -312,8 +342,8 @@ function geometrias() {
   const postes = new THREE.BufferGeometry();
   postes.setAttribute('position', new THREE.Float32BufferAttribute(M.postes.flatMap(p => [p[0], 7.5, p[1]]), 3));
   return geometrias.pronto = {
-    estilos: lotes.map(fecha), quadras: fecha(Q), miolos: fecha(Mi), linhas, postes,
-    arvore: new THREE.IcosahedronGeometry(1, 0),
+    cortes, estilos: lotes.map(fecha), quadras: fecha(Q), miolos: fecha(Mi), linhas, postes,
+    arvore: recorteArvore(),
     poca: new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
     anel: new THREE.RingGeometry(.86, 1, 72).rotateX(-Math.PI / 2)
   };
@@ -324,13 +354,13 @@ function texturas() {
   if (texturas.pronto) return texturas.pronto;
   const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const tex = c => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; };
-  const quentes = ['#ffdca6', '#ffc98c', '#f5b073', '#ffe9c4', '#e7a06f'];
+  const frias = ['#EAF3FF', '#D6E6FC', '#C3D9F8', '#F6FAFF', '#B4D1F7'], quente = '#FF9272';   // uma janela coral a cada 30 acesas, mais ou menos
   /* cada textura tem 16 módulos de largura por 32 andares; as 3 primeiras linhas de cada módulo ficam sem janela */
   const JANELA = [
-    { x: 4, y: 5, w: 8, h: 8, vidro: '#6b6f8a', parede: '#ffffff', acesas: .5 },    // 0 grade de janelas soltas
-    { x: 0, y: 6, w: 16, h: 7, vidro: '#62678a', parede: '#ffffff', acesas: .46 },  // 1 faixa contínua
-    { x: 2, y: 4, w: 12, h: 9, vidro: '#6b6f8a', parede: '#ffffff', acesas: .5 },   // 2 varanda com laje clara
-    { x: 1, y: 3, w: 14, h: 13, vidro: '#55607e', parede: '#b9bccb', acesas: .3 }   // 3 pele de vidro
+    { x: 4, y: 5, w: 8, h: 8, vidro: '#5C6A85', parede: '#ffffff', acesas: .36 },    // 0 grade de janelas soltas
+    { x: 0, y: 6, w: 16, h: 7, vidro: '#56647F', parede: '#ffffff', acesas: .34 },  // 1 faixa contínua
+    { x: 2, y: 4, w: 12, h: 9, vidro: '#5C6A85', parede: '#ffffff', acesas: .36 },   // 2 varanda com laje clara
+    { x: 1, y: 3, w: 14, h: 13, vidro: '#6E86AE', parede: '#E3EBF7', acesas: .34 }   // 3 pele de vidro
   ];
   const jan = JANELA.map((j, e) => {
     const base = tela(256, 512), luz = tela(256, 512), b = base.getContext('2d'), l = luz.getContext('2d'), r = sorteio(11 + e * 7);
@@ -339,9 +369,12 @@ function texturas() {
     for (let lin = 0; lin < 32; lin++) for (let col = 0; col < 16; col++) {
       const x = col * 16, y = lin * 16;
       b.fillStyle = j.vidro; b.fillRect(x + j.x, y + j.y, j.w, j.h);
-      if (e === 2) { b.fillStyle = '#e9e4ea'; b.fillRect(x + 1, y + 13, 14, 2); }
-      if (r() < j.acesas) { l.globalAlpha = .5 + r() * .5; l.fillStyle = quentes[(r() * quentes.length) | 0]; l.fillRect(x + j.x, y + j.y, j.w, j.h); }
+      if (e === 2) { b.fillStyle = '#F6F9FE'; b.fillRect(x + 1, y + 13, 14, 2); }
+      if (r() < j.acesas) { l.globalAlpha = .5 + r() * .5; l.fillStyle = r() < .045 ? quente : frias[(r() * frias.length) | 0]; l.fillRect(x + j.x, y + j.y, j.w, j.h); }
     }
+    /* fibra do cartão: manchas bem fracas, claras e escuras */
+    for (let k = 0; k < 2600; k++) { b.globalAlpha = .05 + r() * .05; b.fillStyle = r() < .5 ? '#ffffff' : '#3E495F'; b.fillRect(r() * 256, r() * 512, 1 + r() * 5, 1); }
+    b.globalAlpha = 1;
     return { map: tex(base), luz: tex(luz) };
   });
   const halo = tela(64, 64), h = halo.getContext('2d'), g = h.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -384,8 +417,8 @@ const VISTAS = {
   /* seu condomínio: o bairro visto de longe, como horizonte */
   skyline: { fov: 6.5, raio: 1500, alt: 110, ang: -90, vai: .03, mira: 40, nevoa: .00042, sombra: 1500, poste: 7, fixo: [1100, -300] }
 };
-const NEVOA = 0x6D5E6B;                                          // a mesma cor do céu na altura do horizonte
-const SOL = [-.86, .25, -.44];                                   // sol baixo a oeste-noroeste, cerca de 14° acima do horizonte: sombra quatro vezes mais longa que o prédio
+const NEVOA = 0x4B576C;                                          // a mesma cor do céu na altura do horizonte
+const SOL = [-.74, .52, -.36];                                   // luz fria de lado, cerca de 32° acima do horizonte: sombra curta, como a de uma maquete sobre a mesa
 const CENAS = {};
 /* no three r128 a cor de luz e de material entra na conta como está; aqui ela é escrita como se vê na tela e convertida para linear */
 const COR = hex => new THREE.Color(hex).convertSRGBToLinear();
@@ -405,11 +438,11 @@ function cidade(el, tipo) {
   if (V.fundo) cena.background = new THREE.Color(NEVOA);
   const cam = new THREE.PerspectiveCamera(V.fov, 1, 10, 14000);
 
-  /* luz: o sol baixo e quente manda; o céu violeta enche as sombras de azul, e um contraluz frio fraco vem do lado oposto */
-  cena.add(new THREE.HemisphereLight(COR(0x7E7CAA), COR(0x4E4250), .6));
-  cena.add(new THREE.AmbientLight(COR(0x5E5872), .3));
-  const frio = new THREE.DirectionalLight(COR(0x6E7ACF), .25); frio.position.set(.7, .6, .4); cena.add(frio);
-  const sol = new THREE.DirectionalLight(COR(0xFFA366), 2.6);
+  /* luz: um refletor branco frio manda; o céu ardósia enche as sombras de azul */
+  cena.add(new THREE.HemisphereLight(COR(0xAEBBD0), COR(0x3E4858), .72));
+  cena.add(new THREE.AmbientLight(COR(0x6E7A8E), .4));
+  const frio = new THREE.DirectionalLight(COR(0xA9C2E8), .3); frio.position.set(.7, .6, .4); cena.add(frio);
+  const sol = new THREE.DirectionalLight(COR(0xFFFFFF), 2.5);
   sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
   const sc = sol.shadow.camera; sc.left = sc.bottom = -V.sombra; sc.right = sc.top = V.sombra; sc.near = 200; sc.far = 5600; sc.updateProjectionMatrix();
   sol.shadow.bias = -.0006; sol.shadow.normalBias = 1.2;
@@ -417,36 +450,38 @@ function cidade(el, tipo) {
   const dirSol = new THREE.Vector3(...SOL).normalize();
 
   /* asfalto, quadras, prédios, árvores e postes */
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: COR(0x5F5968), roughness: .95 }));
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: COR(0x4A525F), roughness: 1 }));
   chao.receiveShadow = true; cena.add(chao);
-  const quadras = new THREE.Mesh(G.quadras, new THREE.MeshStandardMaterial({ color: COR(0xC7B9B4), roughness: 1 }));   // calçada
+  const quadras = new THREE.Mesh(G.quadras, new THREE.MeshStandardMaterial({ color: COR(0xE3EBF6), roughness: 1 }));   // calçada
   quadras.receiveShadow = true; cena.add(quadras);
-  const miolos = new THREE.Mesh(G.miolos, new THREE.MeshStandardMaterial({ color: COR(0x9C9198), roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 }));
+  const miolos = new THREE.Mesh(G.miolos, new THREE.MeshStandardMaterial({ color: COR(0x8E99AB), roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 }));
   miolos.receiveShadow = true; cena.add(miolos);
-  const faixas = new THREE.LineSegments(G.linhas, new THREE.LineDashedMaterial({ color: COR(0xEBD3B0), dashSize: 5, gapSize: 6, transparent: true, opacity: .55 }));
+  const faixas = new THREE.LineSegments(G.linhas, new THREE.LineDashedMaterial({ color: COR(0xD6E4F7), dashSize: 5, gapSize: 6, transparent: true, opacity: .55 }));
   faixas.computeLineDistances(); cena.add(faixas);
   G.estilos.forEach((g, e) => {
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T.jan[e].map, emissiveMap: T.jan[e].luz, emissive: 0xffffff, emissiveIntensity: 1.3, vertexColors: true, roughness: e === 3 ? .38 : .86, metalness: e === 3 ? .25 : 0 }));
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T.jan[e].map, emissiveMap: T.jan[e].luz, emissive: 0xffffff, emissiveIntensity: .95, vertexColors: true, roughness: 1, metalness: 0 }));
     m.castShadow = m.receiveShadow = true; cena.add(m);
   });
-  const mtx = new THREE.Matrix4(), pos = new THREE.Vector3(), esc3 = new THREE.Vector3(), giro = new THREE.Quaternion();
-  [0x4E7058, 0x5E8466].forEach((cor, k) => {
+  cena.add(new THREE.LineSegments(G.cortes, new THREE.LineBasicMaterial({ color: COR(0xF6FAFF), transparent: true, opacity: .5 })));   // o corte do papel
+  const mtx = new THREE.Matrix4(), pos = new THREE.Vector3(), esc3 = new THREE.Vector3(), giro = new THREE.Quaternion(), EIXO = new THREE.Vector3(0, 1, 0);
+  [0x9DB0CB, 0xC4D3E8].forEach((cor, k) => {
     const lista = M.arvores.filter((a, i) => i % 2 === k);
-    const im = new THREE.InstancedMesh(G.arvore, new THREE.MeshStandardMaterial({ color: COR(cor), roughness: 1, flatShading: true }), lista.length);
-    lista.forEach((a, i) => { mtx.compose(pos.set(a[0], a[2] * 1.25, a[1]), giro, esc3.set(a[2], a[2] * .85, a[2])); im.setMatrixAt(i, mtx); });
+    const im = new THREE.InstancedMesh(G.arvore, new THREE.MeshStandardMaterial({ color: COR(cor), roughness: 1 }), lista.length);
+    lista.forEach((a, i) => { mtx.compose(pos.set(a[0], a[2] * 1.35 + .4, a[1]), giro.setFromAxisAngle(EIXO, i * 1.7), esc3.set(a[2] * 1.25, a[2] * 1.35, a[2] * 1.25)); im.setMatrixAt(i, mtx); });
     im.castShadow = true; im.frustumCulled = false; cena.add(im);
   });
-  const pocas = new THREE.InstancedMesh(G.poca, new THREE.MeshBasicMaterial({ map: T.halo, color: COR(0xFFB070), transparent: true, opacity: .2, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), M.postes.length);
+  giro.identity();
+  const pocas = new THREE.InstancedMesh(G.poca, new THREE.MeshBasicMaterial({ map: T.halo, color: COR(0xBBD5FF), transparent: true, opacity: .16, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), M.postes.length);
   M.postes.forEach((p, i) => { mtx.compose(pos.set(p[0], 1, p[1]), giro, esc3.set(26, 1, 26)); pocas.setMatrixAt(i, mtx); });
   pocas.frustumCulled = false; cena.add(pocas);
-  const lampadas = new THREE.Points(G.postes, new THREE.PointsMaterial({ map: T.halo, color: COR(0xFFC890), opacity: .9, fog: false, size: V.poste / Math.tan(V.fov * Math.PI / 360), sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const lampadas = new THREE.Points(G.postes, new THREE.PointsMaterial({ map: T.halo, color: COR(0xE6F1FF), opacity: .85, fog: false, size: V.poste / Math.tan(V.fov * Math.PI / 360), sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   lampadas.frustumCulled = false; cena.add(lampadas);
 
-  /* prédio aceso: brilha em bronze rosé por conta própria (aparece nas faces em sombra e através da névoa), com anel no chão e uma luz que clareia os vizinhos */
-  const matsAceso = T.jan.map(j => new THREE.MeshStandardMaterial({ map: j.map, color: COR(0x8A6A58), emissive: COR(0xD49A76), emissiveIntensity: 1, roughness: .6, fog: false }));
-  const anel = new THREE.Mesh(G.anel, new THREE.MeshBasicMaterial({ color: COR(0xF2CBAA), transparent: true, opacity: .9, depthWrite: false }));
+  /* prédio aceso: brilha em azul prateado por conta própria (aparece nas faces em sombra e através da névoa), com anel coral no chão e uma luz que clareia os vizinhos */
+  const matsAceso = T.jan.map(j => new THREE.MeshStandardMaterial({ map: j.map, color: COR(0x8FB8F5), emissive: COR(0xC3DDFF), emissiveMap: j.map, emissiveIntensity: 1, roughness: 1, fog: false }));
+  const anel = new THREE.Mesh(G.anel, new THREE.MeshBasicMaterial({ color: COR(0xFF8E6E), transparent: true, opacity: .9, depthWrite: false }));
   anel.visible = false; cena.add(anel);
-  const luz = new THREE.PointLight(COR(0xFFB98A), 0, 220, 1.4); cena.add(luz);
+  const luz = new THREE.PointLight(COR(0xA9CCFF), 0, 220, 1.4); cena.add(luz);
   let meshAceso = null, aceso = -1, brilho = 0;
   function acende(i) {
     if (i === aceso) return;

@@ -507,7 +507,7 @@ def predio():
     gravar_lastmod(datas)
 
 
-MEDICAO = '<script src="/assets/js/medicao.js?v=20261222s" defer></script>'
+MEDICAO = '<script src="/assets/js/medicao.js?v=20261226c" defer></script>'
 PAGINAS_MEDICAO = ['', 'bairros/', 'oportunidades/', 'oportunidades/vila-nova-conceicao-330m2/', 'radar/', 'predio/', 'privacidade/',
                    'brooklin/', 'morumbi/', 'cidadejardim/', 'itaimbibi/', 'vilanovaconceicao/', 'pinheiros/',
                    'jardins/', 'altodepinheiros/', 'vilaleopoldina/', 'campobelo/', 'altodaboavista/', 'vilaandrade/', 'osasco/']

@@ -28,7 +28,7 @@ import { desenharBarras } from './barras-divergentes.js?v=20261221s';
 import { desenharGauges } from './gauges.js?v=20261221s';
 import { desenharColunas } from './colunas.js?v=20261221s';
 import { desenharBarrasH } from './barras-horizontais.js?v=20261221s';
-import { desenharBlocos } from './blocos.js?v=20261221s';
+import { desenharBlocos } from './blocos.js?v=20261226c';
 import { desenharMapaRenda, desenharMapaEmpresas } from './mapas.js?v=20261221s';
 
 /* origem: de que arquivo o gráfico lê. Sem origem, é o do Banco Central (sgs).

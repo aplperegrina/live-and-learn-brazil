@@ -40,7 +40,7 @@ MIN_KM2 = 0.22
 
 # Boletins: slug (pasta e chave em perimetros.json), nome, cor da paleta, bairro onde vai o rótulo
 BOLETINS = [
-    {'k': 'brooklin', 'n': 'Brooklin', 'cor': '#93132D', 'rot': 'Brooklin Paulista'},
+    {'k': 'brooklin', 'n': 'Brooklin', 'cor': '#DE6A50', 'rot': 'Brooklin Paulista'},
     {'k': 'cidadejardim', 'n': 'Cidade Jardim', 'cor': '#8AB4B5', 'rot': 'Cidade Jardim'},
     {'k': 'morumbi', 'n': 'Morumbi', 'cor': '#DAAC92', 'rot': 'Jardim Guedala'},
     # boletins de 12/12/2026: no mapa, rótulo curto ('txt') e, se preciso, deslocado ('dy', em unidades do SVG),
@@ -49,12 +49,12 @@ BOLETINS = [
     {'k': 'vilanovaconceicao', 'n': 'Vila Nova Conceição e Moema', 'cor': '#B97E5E', 'rot': 'Moema', 'txt': 'Moema'},
     {'k': 'pinheiros', 'n': 'Pinheiros e Vila Madalena', 'cor': '#4F8586', 'rot': 'Pinheiros', 'txt': 'Pinheiros'},
     # boletins de 22/12/2026 (eixo sudoeste e entorno do Parque Villa-Lobos)
-    {'k': 'jardins', 'n': 'Jardins', 'cor': '#C7A0AE', 'rot': 'Jardim Paulista'},
+    {'k': 'jardins', 'n': 'Jardins', 'cor': '#A9C6F0', 'rot': 'Jardim Paulista'},
     {'k': 'altodepinheiros', 'n': 'Alto de Pinheiros', 'cor': '#B9C7A0', 'rot': 'Alto de Pinheiros'},
     {'k': 'vilaleopoldina', 'n': 'Vila Leopoldina e Alto da Lapa', 'cor': '#3E495F', 'rot': 'Vila Leopoldina', 'txt': 'Leopoldina'},
     {'k': 'campobelo', 'n': 'Campo Belo', 'cor': '#9FB3CC', 'rot': 'Campo Belo'},
     {'k': 'altodaboavista', 'n': 'Alto da Boa Vista e Chácara Flora', 'cor': '#3E5F4E', 'rot': 'Alto da Boa Vista', 'txt': 'Alto da Boa Vista'},
-    {'k': 'vilaandrade', 'n': 'Vila Andrade e Panamby', 'cor': '#6A4A63', 'rot': 'Vila Andrade', 'txt': 'Vila Andrade'},
+    {'k': 'vilaandrade', 'n': 'Vila Andrade e Panamby', 'cor': '#6F86B5', 'rot': 'Vila Andrade', 'txt': 'Vila Andrade'},
 ]
 
 # Bairros dos Correios que passam do limite do boletim: só o trecho de dentro do perímetro fica colorido

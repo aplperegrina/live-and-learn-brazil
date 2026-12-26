@@ -40,7 +40,7 @@
 :root{
   --bg:#FBFCF8; --ink:#232B3A; --ink2:#3A4458; --muted:#56607A; --rule:#D5DAE3; --soft:#F6F9FF; --soft2:#E6EBF3;
   --blue:#34425E; --blue2:#4F6488; --blue3:#8E9DBB; --red:#E0604E; --red2:#F9DDD6;
-  --yel:#C99A1F; --yeltx:#8C6A00; --champ:#DCC792; --slate:#3E495F; --onslate:#C3CAD6;
+  --yel:#C99A1F; --yeltx:#8C6A00; --champ:#C3D9F8; --slate:#3E495F; --onslate:#C3CAD6;
   --q1:#E2E7F0; --q2:#BAC4D7; --q3:#8796B3; --q4:#566A8E; --q5:#2E3B55; --q0:#EEF0F4; --h1:#F3E7D3; --h2:#E2C89C; --h3:#BF9454;
   --display:'Libertinus Sans', 'Segoe UI', Arial, sans-serif;
   --ui:'Open Sans', 'Segoe UI', Arial, sans-serif;
@@ -252,7 +252,7 @@ sup .ast{font-size:.55em}
 .st-l .l{font-size:10.5px;font-weight:500;fill:var(--ink2)}
 .st-l g.off{display:none}
 /* lugares especiais */
-:root{--c-cafe:#4F6488;--c-padaria:#E0604E;--c-arte:#8A5A3C;--c-cultura:#C99A1F;--c-marco:#5B3A8E;--c-mesa:#6E2C4E;--c-evento:#A88B4A}
+:root{--c-cafe:#4F6488;--c-padaria:#E0604E;--c-arte:#8A5A3C;--c-cultura:#C99A1F;--c-marco:#7FB2E5;--c-mesa:#26304A;--c-evento:#A88B4A}
 .guia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-bottom:22px}
 .gcat{border:1.5px solid var(--ink);background:#fff;padding:16px 18px;display:grid;gap:6px;align-content:start;border-top:7px solid var(--cc)}
 .gcat b{font-family:var(--display);font-size:21px;line-height:1.15}
@@ -499,7 +499,7 @@ html{scroll-padding-top:calc(var(--gbar) + 8px)}
 .rise.on{transform:none}
 
 /* ===== ajustes de 03/11/2026 ===== */
-:root{--bronze:#BF9454;--papel:#FFFFFF}
+:root{--bronze:#8FAFDD;--papel:#FFFFFF}
 /* capa: título maior, link para o painel de São Paulo, faixa ardósia */
 .capa-tit .k{font-size:21px;letter-spacing:.18em}
 .capa-sp{display:inline-flex;align-items:center;gap:8px;min-height:32px;margin-bottom:4px;color:var(--blue);text-decoration:none;font-family:var(--narrow);font-weight:700;font-size:15px;letter-spacing:.03em;line-height:1.25}
@@ -611,7 +611,7 @@ html{scroll-padding-top:calc(var(--gbar) + 8px)}
 .hist-corpo{padding:8px 0 22px}
 
 /* ===== v3 (17/11/2026): jornal moderno, traço fino; vinho e cobre das capas do Instagram ===== */
-:root{--serif:'Libertinus Serif',Georgia,'Times New Roman',serif;--vinho:#8E1B2E;--cobre:#C8814F;--grafite:#2E2E2E;--fio:rgba(35,43,58,.16);--papel:#FFFFFF}
+:root{--serif:'Libertinus Serif',Georgia,'Times New Roman',serif;--vinho:#3B5580;--cobre:#C34B35;--grafite:#2E2E2E;--fio:rgba(35,43,58,.16);--papel:#FFFFFF}
 :focus-visible{outline:2px solid var(--vinho);outline-offset:3px}
 .pular{position:absolute;left:8px;top:-80px;z-index:80;padding:10px 14px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
 .pular:focus{top:8px}
@@ -659,7 +659,7 @@ body.so-oport .capa .sbar,body.so-oport .capa .rec-faixa{display:none!important}
 /* primeira dobra: os recursos do boletim em blocos de papel, com traço vinho de 5 px no topo */
 .rec-h{margin:18px 0 12px;font-family:var(--narrow);font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.35}
 .recursos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rec{position:relative;display:grid;grid-template-rows:auto auto 1fr;gap:4px;height:100%;min-height:112px;padding:14px 16px 14px;background:var(--papel);border:1px solid var(--fio);border-top:5px solid var(--vinho);color:var(--ink);text-decoration:none;transition:border-color .25s,transform .25s}
+.rec{position:relative;display:grid;grid-template-rows:auto auto 1fr;gap:4px;height:100%;min-height:112px;padding:14px 16px 14px;background:var(--papel);border:1px solid var(--fio);border-top:5px solid #EE7658;color:var(--ink);text-decoration:none;transition:border-color .25s,transform .25s}
 .rec .n{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--cobre);line-height:1}
 .rec b{font-family:var(--serif);font-weight:600;font-size:clamp(18px,1.7vw,22px);line-height:1.2;padding-right:18px}
 .rec > span:not(.n){font-size:14px;line-height:1.4;color:var(--ink2)}
@@ -675,7 +675,7 @@ a.rec:hover .ic{transform:rotate(-3deg);transition:transform .3s}
 .vt-aviso b{color:var(--vinho)}
 .vt-aviso a{color:var(--blue);font-weight:600;text-underline-offset:3px}
 .vt-aviso + .vt-nota{margin-top:10px}
-.vt-selo{justify-self:start;font-family:var(--narrow);font-size:13.5px;font-weight:700;letter-spacing:.06em;color:var(--vinho);border:1px solid var(--vinho);padding:2px 8px;background:#FBF3F2}
+.vt-selo{justify-self:start;font-family:var(--narrow);font-size:13.5px;font-weight:700;letter-spacing:.06em;color:var(--vinho);border:1px solid var(--vinho);padding:2px 8px;background:#EEF4FD}
 .rec-breve{border-top-color:var(--champ);background:linear-gradient(180deg,#fff,#FBFAF6)}
 .rec-breve em{justify-self:start;font-style:normal;font-family:var(--narrow);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--fio);padding:2px 7px;margin-top:2px}
 /* no celular, blocos de aplicativo: só número e nome do recurso, para os seis caberem na primeira tela */
@@ -699,7 +699,7 @@ a.rec:hover .ic{transform:rotate(-3deg);transition:transform .3s}
 .h-acoes{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:12px}
 /* as duas chamadas da capa em retângulos de papel com fio dourado de 2 px, letra leve */
 .h-acoes{gap:10px 12px}
-.h-acoes .cc-link{margin-top:0;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--papel);border:2px solid #DCC48E;color:var(--blue);font-weight:400;font-size:16px;text-decoration:none;transition:border-color .25s,color .25s}
+.h-acoes .cc-link{margin-top:0;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--papel);border:2px solid #C3D9F8;color:var(--blue);font-weight:400;font-size:16px;text-decoration:none;transition:border-color .25s,color .25s}
 .h-acoes .cc-link:hover,.h-acoes .cc-link:focus-visible{border-color:var(--vinho);color:var(--vinho)}
 .ind{padding-left:28px;border-left:1px solid var(--fio)}
 .ind ol{list-style:none;margin:0;padding:0;counter-reset:i}
@@ -735,7 +735,7 @@ a.rec:hover .ic{transform:rotate(-3deg);transition:transform .3s}
 #topo{display:none!important}
 .mapa-cta{display:none!important}
 #mapa{margin-top:10px}
-.planejar{background:#E6C7A6;color:var(--grafite);margin-block:6px 18px}
+.planejar{background:#D3E4FB;color:var(--grafite);margin-block:6px 18px}
 .planejar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:center;padding-block:28px 30px}
 .planejar h2{grid-column:1;font-family:var(--narrow);font-weight:700;font-size:clamp(17px,1.7vw,21px);letter-spacing:.08em;text-transform:uppercase;color:var(--grafite);margin:0}
 .planejar p{grid-column:1;max-width:68ch;margin:0;font-size:16px;line-height:1.6;color:#3A3530}
@@ -769,7 +769,7 @@ body.so-oport .capa .rec-nav,body.so-oport .capa .hero3,body.so-oport .capa .des
 /* barra fixa e aberturas dos grupos com traço fino */
 .gbar{border-bottom:1px solid var(--fio)}
 .gbar .nome{font-family:var(--serif);font-style:italic;font-weight:400}
-.gbar a.g[aria-current="true"]{border-bottom:2px solid var(--vinho);color:var(--vinho)}
+.gbar a.g[aria-current="true"]{border-bottom:2px solid #EE7658;color:var(--vinho)}
 .grupo .wrap{border-top:1px solid var(--ink);position:relative}
 /* traço vinho em cada seção: o mesmo dos blocos da capa, para o leitor reconhecer os recursos */
 .grupo .wrap::before{content:"";position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:-3px;width:64px;height:5px;background:var(--vinho)}
@@ -792,11 +792,11 @@ body.so-oport .capa .rec-nav,body.so-oport .capa .hero3,body.so-oport .capa .des
 .radar-num div{display:grid;gap:2px}
 .radar-num b{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--vinho)}
 .radar-num span{font-size:14.5px;color:var(--ink2);max-width:22ch}
-.radar-frame{position:relative;height:min(76vh,640px);min-height:440px;border:1px solid var(--fio);background:#34414B}
+.radar-frame{position:relative;height:min(76vh,640px);min-height:440px;border:1px solid var(--fio);background:#323D52}
 .radar-frame iframe{display:block;width:100%;height:100%;border:0}
 .radar-pe{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-top:12px}
 /* oportunidades: matchmaking e reel */
-.match{display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;margin-bottom:32px;padding:18px 22px 20px;background:var(--papel);border:1px solid var(--fio);border-top:5px solid var(--vinho)}
+.match{display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;margin-bottom:32px;padding:18px 22px 20px;background:var(--papel);border:1px solid var(--fio);border-top:5px solid #EE7658}
 .match:has(.reel){grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:24px 34px;align-items:center;max-width:none}
 .match .k{font-family:var(--narrow);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--muted)}
 .match h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.1;color:var(--vinho);margin:4px 0 8px}
@@ -804,7 +804,7 @@ body.so-oport .capa .rec-nav,body.so-oport .capa .hero3,body.so-oport .capa .des
 .match .frase{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--grafite);margin-top:6px}
 .match .btn{margin-top:12px;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 /* agendar visita: janela com o imóvel, dia e período livres da agenda e a opção de ver semelhantes */
-.visita{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--fio);border-top:5px solid var(--vinho);background:var(--papel);color:var(--ink)}
+.visita{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--fio);border-top:5px solid #EE7658;background:var(--papel);color:var(--ink)}
 .visita::backdrop{background:rgba(35,43,58,.55)}
 .visita form{display:grid;gap:14px;padding:20px 22px 22px}
 .visita h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;color:var(--vinho);margin:0}
@@ -860,7 +860,7 @@ body.so-oport .capa .rec-nav,body.so-oport .capa .hero3,body.so-oport .capa .des
 
 /* ===== v4 (20/11/2026): primeira dobra em blocos e o sistema visual da revisão (taste-skill) ===== */
 :root{--display:'Libertinus Serif',Georgia,serif;--ui:'Libertinus Sans','Gill Sans','Segoe UI',sans-serif;--narrow:'Libertinus Sans','Gill Sans','Segoe UI',sans-serif;
-  --frio:#F6F9FF;--ouro2:#C9A55C;--rose:#E6C7A6;--gap:14px;--pad:14px 16px;--secpad:40px}
+  --frio:#F6F9FF;--ouro2:#6F8DBD;--rose:#D3E4FB;--gap:14px;--pad:14px 16px;--secpad:40px}
 body{font-family:var(--ui)}
 /* C3: rótulos em frase normal, sem caixa-alta */
 body *{text-transform:none!important}
@@ -872,7 +872,7 @@ h1,h2,h3,h4,.sec-h h2,.grupo h2,.tip h3,.news h3,.faq summary h3,.contact h2,.vt
 /* C4: um par de botões */
 .btn,.btn.red,.btn.alt,.planejar .btn,.match .btn,.vt-btn,.panel .finder .btn,.guess .btn,.lcard .acts .btn{font:400 16px/1.2 var(--ui);min-height:44px;padding:10px 18px;border-radius:2px;letter-spacing:0;transition:background-color .2s,border-color .2s,transform .15s}
 .btn,.btn.red{background:var(--vinho);color:#fff;border:2px solid var(--vinho);box-shadow:none}
-.btn:hover,.btn.red:hover,.btn:focus-visible{background:#6F1424;border-color:#6F1424;color:#fff}
+.btn:hover,.btn.red:hover,.btn:focus-visible{background:#26304A;border-color:#26304A;color:#fff}
 .btn:active{transform:translateY(1px)}
 .btn.alt,.vt-btn,.h-acoes .cc-link,.radar-pe .cc-link,.cm-chips button{background:transparent;color:var(--ink);border:2px solid var(--ouro2);box-shadow:none}
 .btn.alt:hover,.vt-btn:hover,.radar-pe .cc-link:hover,.cm-chips button:hover{background:transparent;border-color:var(--cobre);color:var(--ink)}
@@ -910,7 +910,7 @@ h1,h2,h3,h4,.sec-h h2,.grupo h2,.tip h3,.news h3,.faq summary h3,.contact h2,.vt
 /* primeira dobra: preço por quadra | taxas, como avaliar, lugares | radar */
 .dobra{padding-block:4px 26px;border-bottom:1px solid var(--fio)}
 .b4{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:stretch}
-.c4{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;padding:var(--pad);background:#fff;border:1px solid var(--fio);border-top:4px solid var(--vinho);transition:transform .2s ease,box-shadow .2s ease}
+.c4{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;padding:var(--pad);background:#fff;border:1px solid var(--fio);border-top:4px solid #EE7658;transition:transform .2s ease,box-shadow .2s ease}
 .c4:has(.est4):hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(35,43,58,.09)}
 .c4-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .c4 h2{margin:0;font-size:21px!important;line-height:1.2;font-style:normal}
@@ -922,7 +922,7 @@ h1,h2,h3,h4,.sec-h h2,.grupo h2,.tip h3,.news h3,.faq summary h3,.contact h2,.vt
 .c4:hover .seta4{transform:translateX(4px)}
 .c4-img{position:relative;flex:1 1 auto;min-height:340px;margin:0;overflow:hidden;border:1px solid var(--fio);background:#F4F6FA}
 .c4-img > svg,.c4-img > iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
-.c4-img.escuro{background:#34414B;border-color:#34414B}
+.c4-img.escuro{background:#323D52;border-color:#323D52}
 .c4-img .carregando{position:absolute;inset:auto 10px 10px;font-size:14px;color:var(--ink2)}
 .c4-pe{font-size:14.5px;line-height:1.4;color:var(--ink2);margin:0}
 .c-mapa{grid-column:1 / span 4}
@@ -938,7 +938,7 @@ h1,h2,h3,h4,.sec-h h2,.grupo h2,.tip h3,.news h3,.faq summary h3,.contact h2,.vt
 .fx4{width:120px;height:40px;flex:none}
 .tx4-f{margin:0;font-size:15px;line-height:1.45}
 .tx4-f b{color:var(--vinho);font-weight:700}
-.c-avaliar{border-top-color:var(--rose);background:#FBF3EA;justify-content:center}
+.c-avaliar{border-top-color:var(--rose);background:#F1F6FE;justify-content:center}
 .c-avaliar p{margin:0;font-size:15.5px;line-height:1.45}
 .c-avaliar .btn{align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center}
 .c-lugares{background:var(--frio)}
@@ -960,7 +960,7 @@ body.so-oport .capa4,body.so-oport .dobra{display:none!important}
 /* D2: oportunidades numa linha só, com a faixa de preço no cartão */
 #vitrine{margin-top:22px}
 .vt-linha{display:grid;grid-template-columns:repeat(var(--vtc,4),minmax(0,1fr));gap:var(--gap)}
-.vt-linha .vt-card{border:1px solid var(--fio);border-top:4px solid var(--vinho);transition:transform .2s ease,box-shadow .2s ease}
+.vt-linha .vt-card{border:1px solid var(--fio);border-top:4px solid #EE7658;transition:transform .2s ease,box-shadow .2s ease}
 .vt-linha .vt-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(35,43,58,.09)}
 .vt-card figure img{transition:transform .5s ease}
 .vt-card:hover figure img{transform:scale(1.025)}
@@ -1076,8 +1076,8 @@ html[lang="en"] #vt .vt-cod::after{content:' · Coelho da Fonseca listing'}
 #vitrine.com-foto p:not(.g-olho){font-size:1.5em;line-height:1.35}
 @media (max-width:600px){#vitrine.com-foto p:not(.g-olho){font-size:1.3em}}   /* no celular, 30%: com 50% o texto ficava do tamanho do título */
 /* bloco "Lugares do bairro" da primeira dobra: véu bronze rosé a 70%, com a letra escura (pedido de 29/11/2026) */
-.c4.com-foto{isolation:isolate;overflow:hidden;border-color:transparent;border-top-color:var(--vinho);color:#14181F}
-.c4.com-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(205,155,128,.7)}
+.c4.com-foto{isolation:isolate;overflow:hidden;border-color:transparent;border-top-color:#EE7658;color:#14181F}
+.c4.com-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(186,208,240,.8)}
 .c4.com-foto h2 a,.c4.com-foto .seta4{color:#14181F}
 .c4.com-foto .cat4{color:#14181F}
 </style>
@@ -1088,8 +1088,8 @@ html[lang="en"] #vt .vt-cod::after{content:' · Coelho da Fonseca listing'}
 <meta name="boletim-v6" content="2026-11-29">
 <meta name="boletim-v7" content="2026-12-12">
 <meta name="boletim-v8" content="2026-12-22">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23DCC48E' stroke='%238E1B2E' stroke-width='4'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%238E1B2E'%3ESP%3C/text%3E%3C/svg%3E">
-  <script src="/assets/js/medicao.js?v=20261222s" defer></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23C3D9F8' stroke='%23EE7658' stroke-width='4'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%232E384C'%3ESP%3C/text%3E%3C/svg%3E">
+  <script src="/assets/js/medicao.js?v=20261226c" defer></script>
 <style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
@@ -1121,7 +1121,7 @@ html[lang="en"] #vt .vt-cod::after{content:' · Coelho da Fonseca listing'}
 <section class="dobra" aria-label="Destaques do boletim"><div class="wrap"><div class="b4">
   <article class="c4 c-mapa"><div class="c4-cab"><h2><a class="est4" href="#mapa"><span class="so-pt">Preço por quadra</span><span class="so-en" lang="en">Price by block</span></a></h2><span class="seta4" aria-hidden="true">→</span></div><div class="c4-img" id="v4-mapa"><span class="carregando"><span class="so-pt">Carregando o mapa…</span><span class="so-en" lang="en">Loading the map…</span></span></div><p class="c4-pe"><span class="so-pt">m² mediano de cada quadra, 2024 a 2026. Busque o seu endereço no mapa completo.</span><span class="so-en" lang="en">Median m² of each block, 2024 to 2026. Look up your address on the full map.</span></p></article>
   <div class="m4">
-    <article class="c4 c-taxas"><div class="c4-cab"><h2><a class="est4" href="#taxas"><span class="so-pt">Taxas do bairro</span><span class="so-en" lang="en">Neighborhood rates</span></a></h2><span class="seta4" aria-hidden="true">→</span></div><div class="tx4-linha"><p class="tx4-v"><strong class="num"><span class="so-pt">R$ 12.184</span><span class="so-en" lang="en">R$ 12,184</span></strong><span>/m²<sup>¹</sup></span></p><svg class="fx4" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><polyline points="4.0,36.0 26.4,24.5 48.8,30.4 71.2,22.9 93.6,19.6 116.0,4.0" fill="none" stroke="#B5703F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116.0" cy="4.0" r="3" fill="#8E1B2E"/></svg></div><p class="tx4-f"><span class="so-pt"><b>Alta de 11,1%</b> em 12 meses · 600 vendas · apartamento típico R$ 860 mil</span><span class="so-en" lang="en"><b>Up 11.1%</b> in 12 months · 600 sales · typical apartment R$ 860k</span></p></article>
+    <article class="c4 c-taxas"><div class="c4-cab"><h2><a class="est4" href="#taxas"><span class="so-pt">Taxas do bairro</span><span class="so-en" lang="en">Neighborhood rates</span></a></h2><span class="seta4" aria-hidden="true">→</span></div><div class="tx4-linha"><p class="tx4-v"><strong class="num"><span class="so-pt">R$ 12.184</span><span class="so-en" lang="en">R$ 12,184</span></strong><span>/m²<sup>¹</sup></span></p><svg class="fx4" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><polyline points="4.0,36.0 26.4,24.5 48.8,30.4 71.2,22.9 93.6,19.6 116.0,4.0" fill="none" stroke="#B5703F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116.0" cy="4.0" r="3" fill="#3B5580"/></svg></div><p class="tx4-f"><span class="so-pt"><b>Alta de 11,1%</b> em 12 meses · 600 vendas · apartamento típico R$ 860 mil</span><span class="so-en" lang="en"><b>Up 11.1%</b> in 12 months · 600 sales · typical apartment R$ 860k</span></p></article>
     <article class="c4 c-avaliar"><div class="c4-cab"><h2><span class="so-pt">Como avaliar o seu imóvel</span><span class="so-en" lang="en">How to value your property</span></h2></div><p><span class="so-pt">O m² é o começo: a avaliação considera preço, possibilidades futuras, prêmios e o seu planejamento.</span><span class="so-en" lang="en">The price per m² is the start: a valuation weighs price, future possibilities, premiums and your plans.</span></p><a class="btn" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Quero%20avaliar%20o%20meu%20im%C3%B3vel%20no%20Campo%20Belo." target="_blank" rel="noopener"><span class="so-pt">Pedir uma avaliação</span><span class="so-en" lang="en">Request a valuation</span></a></article>
     <article class="c4 c-lugares com-foto"><img class="g-foto" src="../assets/img/bairros/campobelo-4.jpg" alt="" loading="lazy" decoding="async"><div class="c4-cab"><h2><a class="est4" href="#guia"><span class="so-pt">Lugares do bairro</span><span class="so-en" lang="en">Places in the neighborhood</span></a></h2><span class="seta4" aria-hidden="true">→</span></div><ul><li>Mediterrain<small class="cat4"><span class="so-pt">Café e pães</span><span class="so-en" lang="en">Coffee and bread</span></small></li><li>Miles Wine &amp; Jazz Bar<small class="cat4"><span class="so-pt">Jazz e vinho</span><span class="so-en" lang="en">Jazz and wine</span></small></li><li>Florina<small class="cat4"><span class="so-pt">À mesa</span><span class="so-en" lang="en">Dining</span></small></li><li>Saguão central de Congonhas<small class="cat4"><span class="so-pt">Arquitetura</span><span class="so-en" lang="en">Architecture</span></small></li></ul></article>
   </div>
@@ -1659,7 +1659,7 @@ function drawPois(){
   });
 }
 const LG = (C.lugares && C.lugares.itens) || [];
-const LGC = {cafe:'#4F6488', padaria:'#E0604E', arte:'#8A5A3C', cultura:'#C99A1F', marco:'#5B3A8E', mesa:'#6E2C4E', evento:'#A88B4A'};
+const LGC = {cafe:'#4F6488', padaria:'#E0604E', arte:'#8A5A3C', cultura:'#C99A1F', marco:'#7FB2E5', mesa:'#26304A', evento:'#A88B4A'};
 const lugEls = [];
 function drawLug(){
   const g = $('lug'); g.innerHTML = ''; lugEls.length = 0;
@@ -2075,7 +2075,7 @@ function renderV3(){
   // a moeda substitui o texto que a capa v2 escreve no link do mercado em São Paulo
   const sp = $('capa-sp');
   if (sp){ const rot = en ? 'How is the São Paulo property market doing' : 'Como vai o mercado imobiliário em São Paulo';
-    sp.innerHTML = `<svg class="moeda" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="47" fill="#DCC48E" stroke="#8E1B2E" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#8E1B2E" stroke-width="1" stroke-dasharray="1.3 2.4" vector-effect="non-scaling-stroke"/><circle cx="50" cy="50" r="39" fill="none" stroke="#8E1B2E" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M22 34 A32 32 0 0 1 44 19" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><g class="moeda-t" fill="#8E1B2E" text-anchor="middle"><text x="50" y="38" font-size="11.5">mercado</text><text x="50" y="51.5" font-size="11.5">imobiliário</text><text x="50" y="66" font-size="13.5" font-weight="600">em SP</text></g><path d="M40 74H60" stroke="#8E1B2E" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span class="vh">${rot}</span>`; sp.setAttribute('title', rot); }
+    sp.innerHTML = `<svg class="moeda" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="47" fill="#C3D9F8" stroke="#3B5580" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#3B5580" stroke-width="1" stroke-dasharray="1.3 2.4" vector-effect="non-scaling-stroke"/><circle cx="50" cy="50" r="39" fill="none" stroke="#3B5580" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M22 34 A32 32 0 0 1 44 19" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><g class="moeda-t" fill="#3B5580" text-anchor="middle"><text x="50" y="38" font-size="11.5">mercado</text><text x="50" y="51.5" font-size="11.5">imobiliário</text><text x="50" y="66" font-size="13.5" font-weight="600">em SP</text></g><path d="M40 74H60" stroke="#3B5580" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span class="vh">${rot}</span>`; sp.setAttribute('title', rot); }
   ['radar','faq'].forEach(g => { set('gh-' + g, tx(GT[g])); set('gp-' + g, tx(GT['gp_' + g])); });
   const curto = {precos: {pt:'Preços', en:'Prices'}, taxas: {pt:'Taxas', en:'Rates'}, dicas: {pt:'Dicas', en:'Tips'}, radar: {pt:'Radar', en:'Radar'}, vitrine: GT.vitrine, faq: {pt:'FAQ', en:'FAQ'}};
   document.querySelectorAll('#gbar a.g').forEach(a => a.textContent = tx(curto[a.dataset.g]));

@@ -14,7 +14,7 @@
 import { tempo, curva, compasso, reduzMovimento } from './animacao.js?v=20261221s';
 import { ligarDica, nf } from './dica.js?v=20261221s';
 
-const RAMPA = ['#B4CBE0', '#8FA9CE', '#7086B8', '#7A4F86', '#A8505A'];   /* nos três primeiros a letra é escura */
+const RAMPA = ['#B4CBE0', '#8FA9CE', '#7086B8', '#4F6FA6', '#34425E'];   /* nos três primeiros a letra é escura */
 import { tx } from './idioma.js?v=20261221s';
 import { htmlBairros } from './painel-html.js?v=20261221s';
 

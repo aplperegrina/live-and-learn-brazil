@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://realestate.liveandlearnbrazil.com/radar/">
 <meta property="og:title" content="Radar de lançamentos imobiliários em São Paulo">
 <meta property="og:description" content="Novos empreendimentos residenciais em 12 regiões de São Paulo, dos Jardins ao Morumbi: alvarás publicados, lançamentos e entregas, com dados de fonte pública.">
-<meta property="og:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/radar-pt.jpg">
+<meta property="og:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/radar-pt-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Radar de empreendimentos novos: alvarás, lançamentos e entregas em São Paulo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Radar de lançamentos imobiliários em São Paulo">
 <meta name="twitter:description" content="Novos empreendimentos residenciais em 12 regiões de São Paulo, dos Jardins ao Morumbi: alvarás publicados, lançamentos e entregas, com dados de fonte pública.">
-<meta name="twitter:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/radar-pt.jpg">
+<meta name="twitter:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/radar-pt-2.jpg">
 <!-- seo:pagina:fim -->
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/radar/">
 <!-- idiomas:inicio (scripts/idiomas/gerar.mjs) -->
@@ -693,9 +693,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ardosia:#2E3A44; --ardosia-mapa:#34414B; --gelo:#DCE6EC; --branco:#FFFFFF;
-  --cobre:#B87333; --amora:#8A3B5C; --champagne:#D9BE95;
-  --f1:#DCE6EC; --f2:#C9843F; --f3:#A2516F;
+  --ardosia:#2E384C; --ardosia-mapa:#323D52; --gelo:#DCE6EC; --branco:#FFFFFF;
+  --cobre:#C34B35; --amora:#44608C; --champagne:#C3D9F8;
+  --f1:#DCE6EC; --f2:#EE7658; --f3:#7FA6DE;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--branco);color:var(--ardosia);font-family:"Josefin Sans",sans-serif;font-weight:300}
@@ -712,22 +712,22 @@ body.mini .app{grid-template-columns:1fr!important;grid-template-rows:1fr!import
 body.mini .radar{height:100vh!important;min-height:0!important}
 body.mini .panel,body.mini .leaflet-control-zoom,body.mini .leaflet-control-attribution,body.mini .badge{display:none!important}
 .leaflet-container{font-family:inherit}
-.leaflet-control-attribution{background:rgba(46,58,68,.7)!important;color:rgba(220,230,236,.6)!important;font-size:10px}
+.leaflet-control-attribution{background:rgba(46,56,76,.7)!important;color:rgba(220,230,236,.6)!important;font-size:10px}
 .leaflet-control-attribution a{color:rgba(220,230,236,.8)!important}
-.badge{position:absolute;z-index:500;top:14px;left:18px;color:var(--gelo);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(220,230,236,.45);padding:6px 10px;border-radius:2px;background:rgba(46,58,68,.55)}
+.badge{position:absolute;z-index:500;top:14px;left:18px;color:var(--gelo);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(220,230,236,.45);padding:6px 10px;border-radius:2px;background:rgba(46,56,76,.55)}
 .badge a{text-decoration:none}
 /* sonar */
 .sweepwrap{background:none;border:0}
-.sweep{width:100%;height:100%;border-radius:50%;background:conic-gradient(from 0deg,rgba(217,190,149,0) 0deg,rgba(217,190,149,.22) 62deg,rgba(217,190,149,0) 62deg);animation:spin 14s linear infinite}
+.sweep{width:100%;height:100%;border-radius:50%;background:conic-gradient(from 0deg,rgba(195,217,248,0) 0deg,rgba(195,217,248,.22) 62deg,rgba(195,217,248,0) 62deg);animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .pulsewrap{background:none;border:0}
-.pulse{width:100%;height:100%;border-radius:50%;border:1px solid rgba(217,190,149,.55);animation:pulse 5s ease-out infinite}
+.pulse{width:100%;height:100%;border-radius:50%;border:1px solid rgba(195,217,248,.55);animation:pulse 5s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.03);opacity:.8}100%{transform:scale(1);opacity:0}}
 .halowrap{background:none;border:0}
 .halo{width:100%;height:100%;border-radius:50%;border:1.5px solid var(--gelo);animation:halo 2.2s ease-out infinite}
 @keyframes halo{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1);opacity:0}}
 .sublabel{background:none;border:0;color:rgba(220,230,236,.6);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-align:center}
-.tt{background:rgba(46,58,68,.9);color:var(--gelo);border:0;border-radius:2px;font-size:12px;letter-spacing:.04em;padding:5px 8px;box-shadow:none}
+.tt{background:rgba(46,56,76,.9);color:var(--gelo);border:0;border-radius:2px;font-size:12px;letter-spacing:.04em;padding:5px 8px;box-shadow:none}
 .tt::before{display:none}
 .pt-path{cursor:pointer}
 /* ---------- JANELA ---------- */
@@ -747,14 +747,14 @@ dd{margin:0;font-weight:400}
 .btn{border:1px solid var(--ardosia);background:none;color:var(--ardosia);padding:10px 14px;font:inherit;font-weight:400;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;text-decoration:none}
 .btn.cobre{background:var(--cobre);border-color:var(--cobre);color:var(--branco)}
 .btn:hover{opacity:.85}
-.risco{display:none;margin-top:18px;border-top:1px solid rgba(46,58,68,.15);padding-top:14px}
+.risco{display:none;margin-top:18px;border-top:1px solid rgba(46,56,76,.15);padding-top:14px}
 .risco.open{display:block}
 .risco h3{font-size:16px;margin:0 0 12px}
 .ind{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:12px;font-size:13px}
 .ind .lab{font-weight:400}
 .ind .val{font-family:"Playfair Display SC",serif;font-size:17px;text-align:right}
 .ind .what{grid-column:1/3;font-size:12px;opacity:.6;line-height:1.3}
-.bar{grid-column:1/3;height:4px;background:rgba(46,58,68,.1);border-radius:2px;position:relative;margin-top:4px}
+.bar{grid-column:1/3;height:4px;background:rgba(46,56,76,.1);border-radius:2px;position:relative;margin-top:4px}
 .bar b{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--ardosia)}
 .bar b.cobre{background:var(--cobre)} .bar b.amora{background:var(--amora)}
 .cta{margin-top:16px;background:var(--gelo);padding:14px;border-radius:2px;font-size:14px;line-height:1.4}
@@ -783,7 +783,7 @@ dd{margin:0;font-weight:400}
 .item .s{font-size:12px;opacity:.65;margin-top:3px}
 .legend{margin-top:auto;padding-top:22px;font-size:12px;opacity:.75;line-height:1.5}
 .legend .id{display:block;margin-top:10px;font-weight:400;opacity:1}
-.f1{background:var(--f1);border:1px solid rgba(46,58,68,.35)} .f2{background:var(--f2)} .f3{background:var(--f3)}
+.f1{background:var(--f1);border:1px solid rgba(46,56,76,.35)} .f2{background:var(--f2)} .f3{background:var(--f3)}
 @media (max-width:880px), (orientation:portrait){
   .app{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}
   .radar{height:62vh}
@@ -792,7 +792,7 @@ dd{margin:0;font-weight:400}
   .card h2{font-size:19px}
 }
 </style>
-  <script src="/assets/js/medicao.js?v=20261222s" defer></script>
+  <script src="/assets/js/medicao.js?v=20261226c" defer></script>
 <style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
@@ -845,8 +845,8 @@ dd{margin:0;font-weight:400}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const WHATS='5511954395027';
-const FASES={1:{nome:'Fase 1 · alvará',cor:'#DCE6EC',fill:'rgba(220,230,236,.25)'},2:{nome:'Lançamento',cor:'#C9843F',fill:'#C9843F'},3:{nome:'Entrega',cor:'#A2516F',fill:'#A2516F'}};
-const CHAMP='#D9BE95';
+const FASES={1:{nome:'Fase 1 · alvará',cor:'#DCE6EC',fill:'rgba(220,230,236,.25)'},2:{nome:'Lançamento',cor:'#EE7658',fill:'#EE7658'},3:{nome:'Entrega',cor:'#7FA6DE',fill:'#7FA6DE'}};
+const CHAMP='#C3D9F8';
 
 /* ---------- mapa ---------- */
 const QS=new URLSearchParams(location.search);

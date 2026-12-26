@@ -1,22 +1,22 @@
 /* ==========================================================================
    Desenho "Entardecer" da home (22/12/2026), nas duas línguas (/ e /en/)
    Por cima de styles.css e mercado.css, só nas páginas com .page--entardecer.
-   O céu de fim de tarde no topo (ardósia, lilás suave e bronze-ouro embaixo), a cidade 3D de
+   O céu de fim de tarde no topo (ardósia em cima, azul prateado embaixo), a cidade 3D de
    Pinheiros à direita (cidade3d.js), horizonte em duas meias-curvas assimétricas com um véu
-   champanhe-bronze, cartões brancos arredondados e o mesmo céu no fecho.
+   azul prateado, cartões brancos arredondados e o mesmo céu no fecho.
    Títulos em Newsreader (serifa pequena, desenho um pouco estreito); texto em Open Sans.
-   Os gráficos não mudam: só a moldura dos quadros. Sobre amora, só branco.
+   Os gráficos não mudam: só a moldura dos quadros. Cores de 26/12/2026: ardósia, azul prateado e coral em poucos detalhes.
    ========================================================================== */
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/newsreader-var-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/newsreader-var-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 .page--entardecer {
   --serifa: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --noite: #333C4E;
-  --ceu: linear-gradient(180deg, #333C4E 0%, #3C465A 30%, #4A5064 55%, #615A69 76%, #866C72 90%, #D3A88E 100%);
+  --noite: #2E384C;
+  --ceu: linear-gradient(180deg, #2E384C 0%, #364157 30%, #434F66 55%, #5E6D88 76%, #93A7C6 90%, #D0E0F6 100%);
   --branco-quente: #FBFCF8;
-  --bronze-rose: #D9B99C;
-  --ouro: linear-gradient(135deg, #EBCFB6, #CFA081);
+  --bronze-rose: #C3D9F8;
+  --ouro: linear-gradient(135deg, #EAF3FF, #B4D1F7);
   --tinta: #26304A;
   --tinta2: #4A536B;
   --vao: 16px;
@@ -26,22 +26,22 @@
 
 /* ---------- cabeçalho: a noite no alto do céu ---------- */
 .page--entardecer .topo { background: var(--noite); border-bottom: 0; }
-.page--entardecer .topo-quem { border-left-color: rgba(242, 228, 199, .4); }
+.page--entardecer .topo-quem { border-left-color: rgba(195, 217, 248, .4); }
 .page--entardecer .topo-quem b { font-family: var(--serifa); font-weight: 500; font-size: 19px; color: #fff; }
 .page--entardecer .topo-quem > span { color: #C9CEDA; }
 .page--entardecer .topo-idioma .idioma-link { background: transparent; color: #fff; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); font-family: var(--fonte-texto); font-weight: 600; font-size: 15px; letter-spacing: 0; text-transform: none; }
 .page--entardecer .topo-idioma .idioma-link:hover { background: rgba(255, 255, 255, .12); }
 .page--entardecer .topo :focus-visible, .page--entardecer .atalhos :focus-visible, .page--entardecer .abertura :focus-visible, .page--entardecer .fecho :focus-visible, .page--entardecer .footer :focus-visible, .page--entardecer .servicos-fim :focus-visible, .page--entardecer .corretagem :focus-visible { outline-color: #fff; }
-.page--entardecer .topo-whats { background: #F4EADB; color: var(--tinta); border-radius: 50%; }
+.page--entardecer .topo-whats { background: #EAF3FF; color: var(--tinta); border-radius: 50%; }
 .page--entardecer .topo-whats svg { color: var(--amora); }
 
 .page--entardecer .atalhos { background: var(--noite); border-bottom: 0; }
 .page--entardecer .atalho { color: #E6E8F0; border-radius: 999px; padding: 0 16px; min-height: 44px; }
-.page--entardecer .atalho svg { color: var(--bronze-rose); }
+.page--entardecer .atalho svg { color: #F48B6A; }
 .page--entardecer .atalho > span { font-family: var(--fonte-texto); font-weight: 600; font-size: 15px; letter-spacing: 0; text-transform: none; }
 .page--entardecer .atalho:hover { color: #fff; background: rgba(255, 255, 255, .1); }
 .page--entardecer .atalho[aria-current] { box-shadow: none; background: rgba(255, 255, 255, .14); color: #fff; }
-.page--entardecer .atalho--whats { background: #F4EADB; color: var(--tinta); }
+.page--entardecer .atalho--whats { background: #EAF3FF; color: var(--tinta); }
 .page--entardecer .atalho--whats svg { color: var(--amora); }
 .page--entardecer .atalho--whats:hover { background: #fff; color: var(--tinta); box-shadow: none; }
 
@@ -49,7 +49,7 @@
 .page--entardecer .abertura { overflow: hidden; isolation: isolate; background: var(--ceu); color: #fff; }
 .page--entardecer .abertura::before { display: none; }
 .page--entardecer .abertura::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--horizonte); z-index: 2; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23F2E4C7' stop-opacity='.92'/%3E%3Cstop offset='.55' stop-color='%23E3C3A6' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23FFFFFF' stop-opacity='.95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpath fill='url%28%23g%29' d='M0 56C300 0 620 4 860 42S1250 104 1440 26V110H0Z'/%3E%3Cpath fill='%23FBFCF8' d='M0 76C300 22 620 26 860 62S1250 112 1440 48V110H0Z'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23E3EEFD' stop-opacity='.92'/%3E%3Cstop offset='.55' stop-color='%23A9C6F0' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23FFFFFF' stop-opacity='.95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpath fill='url%28%23g%29' d='M0 56C300 0 620 4 860 42S1250 104 1440 26V110H0Z'/%3E%3Cpath fill='%23FBFCF8' d='M0 76C300 22 620 26 860 62S1250 112 1440 48V110H0Z'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
 .palco { position: absolute; inset: 0; z-index: 1; display: none; --corte: 46%; }
 .palco .cena { position: absolute; inset: 0;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent calc(var(--corte) - 60px), #000 calc(var(--corte) + 140px)), linear-gradient(180deg, transparent 4%, #000 40%);
@@ -58,20 +58,20 @@
   mask-composite: intersect; }
 .palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* clarão do sol baixo, por cima da cena */
-.palco .cena::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 64% at 104% 74%, rgba(255, 196, 140, .34), rgba(250, 184, 134, .12) 46%, transparent 74%); }
+.palco .cena::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 64% at 104% 74%, rgba(195, 219, 255, .26), rgba(170, 200, 246, .1) 46%, transparent 74%); }
 
 .page--entardecer .abertura-in { position: relative; z-index: 3; max-width: var(--largura-max); margin: 0 auto; padding-block: 56px 0; pointer-events: none; }
 .page--entardecer .abertura-in > * { pointer-events: auto; }
 .page--entardecer .abertura-titulo { gap: 20px; }
-.page--entardecer .abertura h1 { font-family: var(--serifa); font-weight: 500; font-size: clamp(36px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -.006em; color: #F2E4C7; }
+.page--entardecer .abertura h1 { font-family: var(--serifa); font-weight: 500; font-size: clamp(36px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -.006em; color: #FFFFFF; }
 .page--entardecer .abertura-lead { max-width: 540px; font-size: 17px; line-height: 1.6; color: #E6E8F0; }
 .page--entardecer .abertura-titulo .busca-rotulo { font-family: var(--serifa); font-weight: 500; font-size: 22px; color: #fff; }
 .page--entardecer .busca { gap: 12px; margin-top: 12px; }
 .page--entardecer .busca-linha { max-width: 560px; padding: 5px; background: #fff; border-radius: 999px; box-shadow: 0 18px 40px -20px rgba(10, 14, 30, .7); }
 .page--entardecer .busca-campo { height: 50px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; }
 .page--entardecer .busca-campo:focus-visible { outline: 3px solid var(--amora); outline-offset: 2px; }
-.page--entardecer .busca-botao { height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ouro); color: #2A2230; font-family: var(--fonte-texto); font-weight: 600; font-size: 16px; letter-spacing: 0; text-transform: none; }
-.page--entardecer .busca-botao:hover { background: linear-gradient(135deg, #F2DCC8, #D9AD90); }
+.page--entardecer .busca-botao { height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ouro); color: #26304A; font-family: var(--fonte-texto); font-weight: 600; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.page--entardecer .busca-botao:hover { background: linear-gradient(135deg, #FFFFFF, #C9DEFA); }
 .page--entardecer .busca-nota { max-width: 520px; font-size: 14px; line-height: 1.55; color: #E6E8F0; }
 .page--entardecer .carimbo { color: #E6E8F0; }
 .page--entardecer .carimbo i { background: var(--bronze-rose); }
@@ -79,7 +79,7 @@
 /* rótulo da cena e cartão do prédio aceso */
 .rotulo3d { display: none; }
 .com-cidade .page--entardecer .rotulo3d { display: block; }
-.rotulo3d { grid-column: 7 / -1; grid-row: 2; justify-self: end; align-self: end; max-width: 520px; margin: 24px 0 0; background: rgba(51, 60, 78, .88); color: #F4F1F6; font-size: 13px; line-height: 1.45; padding: 8px 14px 6px; border-radius: 14px; text-align: right; text-wrap: balance; }
+.rotulo3d { grid-column: 7 / -1; grid-row: 2; justify-self: end; align-self: end; max-width: 520px; margin: 24px 0 0; background: rgba(46, 56, 76, .88); color: #F4F1F6; font-size: 13px; line-height: 1.45; padding: 8px 14px 6px; border-radius: 14px; text-align: right; text-wrap: balance; }
 .rotulo3d b { font-weight: 600; display: block; }
 .rotulo3d span { display: block; }
 .rotulo-tab { min-height: 32px; margin-top: 2px; padding: 0; border: 0; background: none; color: #fff; font: 600 13px/1.4 var(--fonte-texto); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
@@ -112,7 +112,7 @@ dialog.tabela3d::backdrop { background: rgba(20, 24, 40, .6); }
 .tb-rola th:first-child { text-align: left; white-space: normal; }
 .tb-rola tbody th { font-weight: 400; padding: 0 6px; }
 .tb-rola tbody button { min-height: 44px; width: 100%; text-align: left; border: 0; background: transparent; padding: 4px 8px; border-radius: 8px; cursor: pointer; font: 600 14px/1.3 var(--fonte-texto); color: var(--amora); }
-.tb-rola tbody button:hover { background: #F6EEF2; }
+.tb-rola tbody button:hover { background: #EEF4FD; }
 .tb-conta { font-size: 13px; color: var(--tinta2); margin-top: 10px; }
 
 /* ---------- os dois atalhos, cartões brancos sobre o horizonte ---------- */
@@ -122,45 +122,46 @@ dialog.tabela3d::backdrop { background: rgba(20, 24, 40, .6); }
 .page--entardecer .boletins-titulo { font-family: var(--serifa); font-weight: 500; font-size: 24px; color: var(--tinta); }
 .page--entardecer .boletins-sub { font-family: var(--fonte-texto); font-style: normal; font-size: 15px; line-height: 1.45; color: var(--tinta2); }
 .page--entardecer .boletins-mapa { width: 64px; }
-.page--entardecer .bol-mini-cidade { fill: #F4EEF0; stroke: #7A6A7A; }
-.page--entardecer .bol-mini-nucleo { stroke: rgba(78, 31, 57, .45); }
-.page--entardecer .boletins-seta, .page--entardecer .especiais-seta { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ouro); color: #2A2230; font-size: 20px; line-height: 1; margin-left: 0; }
+.page--entardecer .bol-mini-cidade { fill: #EDF3FB; stroke: #6C7A94; }
+.page--entardecer .bol-mini-nucleo { stroke: rgba(68, 96, 140, .45); }
+.page--entardecer .boletins-seta, .page--entardecer .especiais-seta { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ouro); color: #26304A; font-size: 20px; line-height: 1; margin-left: 0; }
 .page--entardecer .boletins-link:hover .boletins-seta, .page--entardecer .especiais:hover .especiais-seta { transform: translateX(4px); }
 
 .page--entardecer .especiais { grid-column: 8 / -1; grid-row: 3; align-self: stretch; height: auto; min-height: 96px; margin: 24px 14px 14px 0; padding: 18px 26px; border-left: 0; border-radius: 26px; background: #fff; color: var(--tinta); z-index: 3; box-shadow: 0 26px 50px -24px rgba(38, 48, 74, .45); }
 .page--entardecer .especiais:hover { background: #fff; }
-.page--entardecer .especiais-lupa { width: 34px; height: 34px; color: #A07A5F; }
+.page--entardecer .especiais-lupa { width: 34px; height: 34px; color: #DE5F43; }
 .page--entardecer .especiais-titulo { font-family: var(--serifa); font-weight: 500; font-size: 24px; color: var(--tinta); }
 .page--entardecer .especiais-frase { display: block; margin-top: 4px; font-family: var(--fonte-texto); font-size: 15px; line-height: 1.45; color: var(--tinta2); }
 .page--entardecer .especiais-traco { display: none; }
 .page--entardecer .especiais-seta { margin-left: auto; flex: none; }
-/* a régua das Oportunidades, em L, presa ao cartão (traços amora sobre o bronze) */
-.page--entardecer .especiais::before, .page--entardecer .especiais::after { content: ""; position: absolute; background-color: #D4A47E; border-radius: 3px; z-index: -1; }
-.page--entardecer .especiais::before { right: -14px; top: 12px; bottom: -14px; width: 14px; background-image: repeating-linear-gradient(180deg, transparent 0 7px, var(--amora) 7px 8px, transparent 8px 14px, var(--amora) 14px 15px); background-size: 6px 100%; background-repeat: no-repeat; background-position: left; }
-.page--entardecer .especiais::after { left: 12px; right: -14px; bottom: -14px; height: 14px; background-image: repeating-linear-gradient(90deg, transparent 0 7px, var(--amora) 7px 8px, transparent 8px 14px, var(--amora) 14px 15px); background-size: 100% 6px; background-repeat: no-repeat; background-position: top; }
+/* a régua das Oportunidades, em L, presa ao cartão (traços ardósia sobre o coral) */
+.page--entardecer .especiais::before, .page--entardecer .especiais::after { content: ""; position: absolute; background-color: var(--coral); border-radius: 3px; z-index: -1; }
+.page--entardecer .especiais::before { right: -14px; top: 12px; bottom: -14px; width: 14px; background-image: repeating-linear-gradient(180deg, transparent 0 7px, #26304A 7px 8px, transparent 8px 14px, #26304A 14px 15px); background-size: 6px 100%; background-repeat: no-repeat; background-position: left; }
+.page--entardecer .especiais::after { left: 12px; right: -14px; bottom: -14px; height: 14px; background-image: repeating-linear-gradient(90deg, transparent 0 7px, #26304A 7px 8px, transparent 8px 14px, #26304A 14px 15px); background-size: 100% 6px; background-repeat: no-repeat; background-position: top; }
 
 /* ---------- painel: quadros brancos arredondados (os gráficos de dentro não mudam) ---------- */
 .page--entardecer .painel { padding-top: 40px; }
 .page--entardecer .tile { background: #fff; border: 0; border-radius: 18px; padding: 16px 18px 12px; box-shadow: 0 18px 40px -28px rgba(38, 48, 74, .45), 0 0 0 1px rgba(38, 48, 74, .07); }
 .page--entardecer .tile h3 { font-family: var(--serifa); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--tinta); }
 
-/* corretagem: amora, com tudo em branco */
-.page--entardecer .corretagem-quadro { border: 0; border-radius: 24px; padding: 22px 22px 20px; background: linear-gradient(165deg, #4E1F39, #6B2C4C 70%, #7A3653); color: #fff; box-shadow: 0 26px 50px -24px rgba(78, 31, 57, .6); }
+/* corretagem: ardósia que clareia para o azul prateado, com um fio coral */
+.page--entardecer .corretagem-quadro { border: 0; border-radius: 24px; padding: 22px 22px 20px; background: linear-gradient(165deg, #2E384C, #3E5072 70%, #55709F); color: #fff; box-shadow: 0 26px 50px -24px rgba(38, 48, 74, .6); }
+.page--entardecer .corretagem-quadro h3::before { content: ""; display: block; width: 44px; height: 3px; margin-bottom: 14px; border-radius: 2px; background: var(--coral); }
 .page--entardecer .corretagem-quadro h3 { font-family: var(--serifa); font-weight: 500; font-size: 26px; color: #fff; }
 .page--entardecer .corretagem-frase { font-family: var(--fonte-texto); font-size: 16px; line-height: 1.55; color: #fff; }
 .page--entardecer .corretagem-acoes { justify-items: stretch; margin-top: 20px; }
 .page--entardecer .corretagem-btn { justify-content: center; text-align: center; border-radius: 999px; background: #fff; color: var(--amora); letter-spacing: 0; font-weight: 600; }
-.page--entardecer .corretagem-btn:hover { background: #F4EADB; }
+.page--entardecer .corretagem-btn:hover { background: #EAF3FF; }
 .page--entardecer .corretagem-mail { color: #fff; text-decoration-color: rgba(255, 255, 255, .7); text-decoration-thickness: 1px; justify-self: center; }
 .page--entardecer .corretagem-mail:hover { color: #fff; text-decoration-thickness: 2px; }
 .page--entardecer .corretagem-assina { font-family: var(--fonte-texto); letter-spacing: 0; color: #fff; }
 
 /* ---------- fecho e rodapé: o mesmo céu, de cima para baixo ---------- */
-.page--entardecer .fecho { --curva: clamp(140px, 15vw, 240px); margin-top: var(--respiro-g); padding-top: calc(var(--curva) + 12px); background: linear-gradient(#FBFCF8, #FBFCF8) top / 100% 10px no-repeat, linear-gradient(180deg, #6A5C66, #444D61 40%, #333C4E); color: #E6E8F0; }
-.page--entardecer .fecho::before { inset: -1px 0 auto; height: var(--curva); background: url("../img/curva-fecho.svg?v=20261222b") center top / 100% 100% no-repeat; }   /* uma onda só, levemente irregular; o branco vira metal e o metal vira o céu, sem linha */
-.page--entardecer .fecho h2 { font-family: var(--serifa); font-weight: 500; font-size: 28px; color: #F2E4C7; }
+.page--entardecer .fecho { --curva: clamp(140px, 15vw, 240px); margin-top: var(--respiro-g); padding-top: calc(var(--curva) + 12px); background: linear-gradient(#FBFCF8, #FBFCF8) top / 100% 10px no-repeat, linear-gradient(180deg, #5E6D88, #3F4B62 40%, #2E384C); color: #E6E8F0; }
+.page--entardecer .fecho::before { inset: -1px 0 auto; height: var(--curva); background: url("../img/curva-fecho.svg?v=20261226c") center top / 100% 100% no-repeat; }   /* uma onda só, levemente irregular; o branco vira metal e o metal vira o céu, sem linha */
+.page--entardecer .fecho h2 { font-family: var(--serifa); font-weight: 500; font-size: 28px; color: #FFFFFF; }
 .page--entardecer .fecho-texto p { color: #E6E8F0; }
-.page--entardecer .servicos-fim, .page--entardecer .footer { background: #333C4E; }
+.page--entardecer .servicos-fim, .page--entardecer .footer { background: #2E384C; }
 
 /* ---------- larguras ---------- */
 @media (min-width: 1101px) {
@@ -188,7 +189,7 @@ dialog.tabela3d::backdrop { background: rgba(20, 24, 40, .6); }
 @media (max-width: 760px) {
   /* celular: logo e "Real Estate" juntos na primeira linha, com idioma e WhatsApp; o menu numa linha só */
   .page--entardecer .topo-in { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "logo quem idioma whats"; column-gap: 8px; padding-block: 6px; }
-  .page--entardecer .topo-quem { padding-left: 8px; border-left: 1px solid rgba(242, 228, 199, .4); overflow: hidden; }
+  .page--entardecer .topo-quem { padding-left: 8px; border-left: 1px solid rgba(195, 217, 248, .4); overflow: hidden; }
   .page--entardecer .topo-quem b { font-size: 15px; white-space: nowrap; }
   .page--entardecer .topo-logo img { height: 22px; width: auto; }
   .page--entardecer .topo-idioma .idioma-link { font-size: 14px; padding: 0 9px; min-height: 44px; }

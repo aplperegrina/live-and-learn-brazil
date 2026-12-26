@@ -668,7 +668,7 @@ async function mostrarRegiao(bol, sub) {
 }
 
 /* ---------------------------------------------------------------- lançamentos perto (radar) */
-const FASES = { 1: { pt: 'Fase 1 · alvará', en: 'Phase 1 · permit', cor: '#7086B8' }, 2: { pt: 'Lançamento', en: 'Launch', cor: '#C9843F' }, 3: { pt: 'Entrega', en: 'Handover', cor: '#A2516F' } };
+const FASES = { 1: { pt: 'Fase 1 · alvará', en: 'Phase 1 · permit', cor: '#44608C' }, 2: { pt: 'Lançamento', en: 'Launch', cor: '#EE7658' }, 3: { pt: 'Entrega', en: 'Handover', cor: '#7FA6DE' } };
 /* área privativa de um lançamento ("144 a 284 m²", "30 a 40 m²"): o maior número; null se não houver */
 /* tipologias do radar: anotação interna depois do travessão fica de fora; em inglês, traduz termo a termo e, se sobrar
    palavra que não conhece, mostra só a área */

@@ -22,13 +22,13 @@ const S = 1 / 8.6;                                   // metros -> unidades de pa
 const ang = (-65 + 0) * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang);
 const gira = (x, z) => [(x * sa - z * ca) * S, (x * ca + z * sa) * S];   // a câmera fica em +z, com a mesma vista da home
 const ardosia = { ...MOODS.night, key: '#f6f6f6', ki: 3.15, dir: [-0.8, 0.9, 0.6], fill: '#b4b9c2', fi: 1.0, sky: '#959aa4', skyG: '#3a3d43', si: 0.95, leak: '#3f444d', wrap: 0.34, glow: 0.42, lamp: 1.7,
-  post: { exposure: 1.12, tint: [1, 1, 1], saturation: 0.8, greenDesat: 0, contrast: 1.08, haze: '#4b525e', hazeStart: 30, hazeEnd: 92, hazeAmount: 0.5, vignette: 0.06, vignetteColor: '#1b202a', shadowTint: '#2c313a', shadowLift: 0.06 } };
+  post: { exposure: 1.12, tint: [1, 1, 1], saturation: 0.9, greenDesat: 0, contrast: 1.08, haze: '#4b525e', hazeStart: 30, hazeEnd: 92, hazeAmount: 0.5, vignette: 0.06, vignetteColor: '#1b202a', shadowTint: '#2c313a', shadowLift: 0.06 } };
 const TX = Number(Q.get('tx') ?? -7.2), TZ = Number(Q.get('tz') ?? -3);
 const H = createHarness({ bounds: { x0: -70, x1: 70, z0: -80, z1: 46 }, ground: '#4c535f', stock: '#f1f4f9', moods: { ...MOODS, ardosia }, mood: 'ardosia', roam: true,
   view: { pitch: Number(Q.get('pitch') ?? 39), dist: Number(Q.get('dist') ?? 66), fov: 26, target: [TX, 3, TZ] }, focus: [0, 4, -1], play: false,
   lens: { focusBand: 0.46, ramp: 0.36, maxBlur: 11, greenDesat: 0 }, light: { leak: '#3f444d', shadowExtent: 56 } });
 const r = P2.rng(11), pick = (a) => a[Math.floor(r() * a.length)];
-const INK = '#1d2635', LIT = '#dbe8fa', FRIO = { shadowColor: 'rgba(16,24,42,0.5)', lipColor: '#f2f7ff', shadeColor: '#141c2c', rimColor: '#e6eefa' };
+const CORAL = '#f39c88', INK = '#1d2635', LIT = '#dbe8fa', FRIO = { shadowColor: 'rgba(16,24,42,0.5)', lipColor: '#f2f7ff', shadeColor: '#141c2c', rimColor: '#e6eefa' };
 
 /* ---------- fachadas: poucas janelas, grandes, em camadas de papel ---------- */
 function fachada(cor, { cols = 3, andares = 8, tipo = 'janela', aceso = 0.35, luz = LIT, torre = false }) {
@@ -43,9 +43,12 @@ function fachada(cor, { cols = 3, andares = 8, tipo = 'janela', aceso = 0.35, lu
     if (tipo === 'janela') P.layer((g) => ret(g, [...on, ...off], Math.min(cw, fh) * 0.09), moldura, { depth: 0.55, ...FRIO });
     if (tipo === 'vidro') for (let i = 0; i <= cols; i++) P.layer((g) => g.fillRect(x0 + m + i * cw - w * 0.022, y0, w * 0.044, h), moldura, { depth: 0.5, ...FRIO });
     P.layer((g) => ret(g, off), escuro, { depth: 0.35, lip: 0.25, ...FRIO });
+    /* uma ou outra janela em coral, sem luz própria (a luz da cena é azul e viraria lilás) */
+    const coral = torre ? [] : on.filter((v, i) => i % 9 === 4), frias = on.filter((v) => !coral.includes(v)); if (coral.length > 1) coral.length = 1;
     P.layer((g) => ret(g, on), luz, { depth: 0.3, lip: 0, shade: 0.25, ...FRIO });
+    if (coral.length) P.layer((g) => ret(g, coral), CORAL, { depth: 0.25, lip: 0.2, ...FRIO });
     P.draw((g) => { for (const [x, y] of [...on, ...off]) { const px = x + cw * pane[0], py = y + fh * pane[1], pw = cw * pane[2], ph = fh * pane[3]; g.fillStyle = 'rgba(18,28,48,0.34)'; g.fillRect(px, py + ph * 0.86, pw, ph * 0.14); g.fillRect(px + pw - Math.min(pw, ph) * 0.1, py, Math.min(pw, ph) * 0.1, ph * 0.86); g.fillStyle = 'rgba(250,253,255,0.75)'; g.fillRect(px - pw * 0.03, py - ph * 0.07, pw * 1.06, ph * 0.07); } });
-    P.glow((g) => { ret(g, on); if (torre) { g.globalAlpha = 0.2; g.fillRect(x0, y0, w, h); } });
+    P.glow((g) => { ret(g, frias); if (torre) { g.globalAlpha = 0.2; g.fillRect(x0, y0, w, h); } });
     if (tipo === 'faixa') P.layer((g) => { for (let j = 0; j < andares; j++) g.fillRect(x0 + w * 0.03, y0 + h * 0.02 + j * fh + fh * 0.02, w * 0.94, fh * 0.3); }, moldura, { depth: 0.8, ...FRIO });
     if (tipo === 'brise') P.layer((g) => { for (let i = 0; i <= cols; i++) g.fillRect(x0 + m + i * cw - w * 0.03, y0, w * 0.06, h); }, moldura, { depth: 0.8, ...FRIO });
     P.layer((g) => g.fillRect(x0, y0 + h - Math.min(0.34, h * 0.06), w, Math.min(0.34, h * 0.06)), P2.shade(cor, 0.3), { depth: 0.7, ...FRIO });
@@ -140,7 +143,7 @@ for (const q of M.quadras) { const pol = q.map(([x, z]) => gira(x, z)), xs = pol
   for (let t = 0, n = 0; t < 420 && n < 24; t++) { const x = Math.min(...xs) + r() * (Math.max(...xs) - Math.min(...xs)), z = Math.min(...zs) + r() * (Math.max(...zs) - Math.min(...zs)); if (!dentro(pol, x, z)) continue; const [m, a] = borda(pol, x, z); if (m < 1.55 || m > 11) continue;
     if (fica.some((o) => Math.hypot(o.X - x, o.Z - z) < (o.foco ? 2.5 : o.raio) + 1.02) || casas.some((o) => Math.hypot(o[0] - x, o[1] - z) < 2.15)) continue;
     casas.push([x, z]); n++; let yaw = a; while (yaw > Math.PI / 2) yaw -= Math.PI; while (yaw < -Math.PI / 2) yaw += Math.PI; const c = pick(casaCor), w = 1.5 + r() * .35, d = 1.25 + r() * .25, wallH = r() < .45 ? 1.5 : 0.95;
-    const casa = boxFold({ w, d, wallH, roofH: .62 + r() * .2, overhang: .14, paper: H.paper, seed: (sem += 9), thickness: .07, edgeWidth: .05, paints: { front: frente(c, true), gable: frente(P2.shade(c, -.06), false), roof: telhado(pick(telha)) }, print: { pxPerUnit: 44, effects: 1 } });
+    const casa = boxFold({ w, d, wallH, roofH: .62 + r() * .2, overhang: .14, paper: H.paper, seed: (sem += 9), thickness: .07, edgeWidth: .05, paints: { front: frente(c, true), gable: frente(P2.shade(c, -.06), false), roof: telhado(((tc) => casas.length % 9 === 2 ? CORAL : tc)(pick(telha))) }, print: { pxPerUnit: 44, effects: 1 } });
     H.popup(null, null, { node: casa, x, z, yaw, height: wallH + .7, level: true }); H.glowing(casa); } }
 const moita = P2.shape.mound(P2.rng(8), { w: 1.5, h: .85, lobes: 5, depth: .16 });
 const moitaP = H.printed(moita, (P) => { P.gradient('#b9c8de', '#8ea0bb', 0); P.felt(0.16); const q = P2.rng(3); P.layer((g) => { for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(-.6 + q() * 1.2, .15 + q() * .5, .15, .09, q() * 3, 0, 7); g.fill(); } }, '#e0e9f6', { depth: .35, ...FRIO }); });

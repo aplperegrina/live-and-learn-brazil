@@ -25,7 +25,7 @@
   /* Tokens próprios do dashboard (paleta anterior) */
   --verde: #3E5F4E;     /* notas explicativas e itálicos das legendas */
   --neve: #FAF9F4;      /* texto sobre a abertura e o fecho ardósia */
-  --bronze: #BF9454;    /* fios e pontos de destaque; nunca como cor de texto sobre ardósia */
+  --bronze: #8FAFDD;    /* fios e pontos de destaque; nunca como cor de texto sobre ardósia */
 
   --altura-barra: 60px;                      /* linha principal do cabeçalho */
   --veu-claro: rgba(255, 255, 255, 0.06);    /* linha do quadro sob o cursor, sobre ardósia */
@@ -430,7 +430,7 @@ table.visually-hidden { display: block; }
 
 /* volta ao boletim de origem: quem chega com ?de=brooklin ganha o caminho de volta */
 .volta-boletim { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0 0 -8px; font-family: var(--fonte-menu); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px; color: var(--branco); }
-.volta-boletim::before { content: "←"; color: var(--champagne); letter-spacing: 0; font-size: 18px; }
+.volta-boletim::before { content: "←"; color: #F48B6A; letter-spacing: 0; font-size: 18px; }
 .volta-boletim:hover { color: var(--champagne); }
 .volta-boletim[hidden] { display: none; }
 
@@ -635,7 +635,7 @@ table.visually-hidden { display: block; }
 .chave--livre { align-items: center; gap: 4px 14px; }
 .chave--livre li { align-items: center; }
 .chave .empurra, .chave .chave-botoes { margin-left: auto; }
-.amostra-rampa { display: block; flex: none; width: 60px; height: 9px; background: linear-gradient(90deg, #B4CBE0 0 20%, #8FA9CE 20% 40%, #7086B8 40% 60%, #7A4F86 60% 80%, #A8505A 80%); }
+.amostra-rampa { display: block; flex: none; width: 60px; height: 9px; background: linear-gradient(90deg, #B4CBE0 0 20%, #8FA9CE 20% 40%, #7086B8 40% 60%, #4F6FA6 60% 80%, #34425E 80%); }
 .amostra-neutra { display: block; flex: none; width: 12px; height: 9px; background: #E2E6EE; border: 1px solid var(--linha); }
 .amostra-bolha { display: block; flex: none; border-radius: 50%; background: rgba(var(--ardosia-rgb), 0.68); }
 .escala { display: grid !important; gap: 1px; }
@@ -719,7 +719,7 @@ table.visually-hidden { display: block; }
 .bol-mini { display: block; width: 100%; height: auto; }
 .bol-mini path { vector-effect: non-scaling-stroke; }
 .bol-mini-cidade { fill: rgba(255, 255, 255, .06); stroke: var(--champagne); stroke-width: 1; }
-.bol-mini-nucleo { fill: none; stroke: rgba(220, 199, 146, .55); stroke-width: 1; }
+.bol-mini-nucleo { fill: none; stroke: rgba(195, 217, 248, .55); stroke-width: 1; }
 .boletins-seta { font-size: 22px; line-height: 1; color: var(--champagne); transition: transform .35s var(--curva); }
 .boletins-link:hover .boletins-seta { transform: translateX(5px); }
 
@@ -762,9 +762,9 @@ table.visually-hidden { display: block; }
 .radar-icone circle { fill: none; stroke: var(--champagne); vector-effect: non-scaling-stroke; }
 .radar-icone .r-anel { stroke-opacity: .45; }
 .radar-icone .r-ponto { fill: var(--champagne); stroke: none; }
-.radar-icone .r-ponto--lanc { fill: #C9843F; }
-.radar-icone .r-ponto--entr { fill: #A2516F; }
-.radar-icone .r-varredura { fill: rgba(220, 199, 146, .16); stroke: none; transform-origin: 50px 50px; animation: radar-gira 6s linear infinite; }
+.radar-icone .r-ponto--lanc { fill: #EE7658; }
+.radar-icone .r-ponto--entr { fill: #7FA6DE; }
+.radar-icone .r-varredura { fill: rgba(195, 217, 248, .16); stroke: none; transform-origin: 50px 50px; animation: radar-gira 6s linear infinite; }
 @keyframes radar-gira { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .radar-icone .r-varredura { animation: none; } }
 

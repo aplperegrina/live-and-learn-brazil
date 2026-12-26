@@ -110,14 +110,14 @@
        Na mesma margem da página (--margem de styles.css; nas páginas sem o token, os 20px e 14px de antes),
        texto a 13px e botões de 44px, como os botões pequenos do site */
     s.textContent =
-      '.ll-cookies{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#3E495F;color:#FBFCF8;border-top:2px solid #DCC792;box-shadow:0 -6px 18px rgba(20,24,33,.24);font:14px/1.45 "Open Sans","Segoe UI",Arial,sans-serif}' +
+      '.ll-cookies{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#3E495F;color:#FBFCF8;border-top:2px solid #C3D9F8;box-shadow:0 -6px 18px rgba(20,24,33,.24);font:14px/1.45 "Open Sans","Segoe UI",Arial,sans-serif}' +
       '.ll-cookies-in{max-width:var(--largura-max,1100px);margin:0 auto;padding:10px var(--margem,20px);display:flex;align-items:center;gap:8px 24px}' +
       '.ll-cookies p{flex:1 1 auto;margin:0;font-size:13px;line-height:1.45;color:#FBFCF8}' +
-      '.ll-cookies b{font-weight:700;color:#DCC792}' +
-      '.ll-cookies a{color:#DCC792;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}' +
+      '.ll-cookies b{font-weight:700;color:#C3D9F8}' +
+      '.ll-cookies a{color:#C3D9F8;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}' +
       '.ll-cookies-btns{flex:none;display:flex;gap:8px}' +
-      '.ll-cookies button{min-height:44px;min-width:96px;padding:0 14px;border:1px solid #DCC792;cursor:pointer;font:700 16px "PT Sans Narrow","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
-      '.ll-cookies button[data-v="sim"]{background:#DCC792;color:#3E495F}' +
+      '.ll-cookies button{min-height:44px;min-width:96px;padding:0 14px;border:1px solid #C3D9F8;cursor:pointer;font:700 16px "PT Sans Narrow","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
+      '.ll-cookies button[data-v="sim"]{background:#C3D9F8;color:#3E495F}' +
       '.ll-cookies button[data-v="nao"]{background:transparent;color:#FBFCF8}' +
       '.ll-cookies button:focus-visible{outline:2px solid #FBFCF8;outline-offset:2px}' +
       '.ll-priv{display:inline-block;margin-top:10px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:inherit}' +
@@ -125,8 +125,8 @@
       '@media (max-width:720px){.ll-longo{display:none}.ll-curto{display:inline}.ll-cookies-in{flex-wrap:wrap;padding:8px var(--margem,14px) 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:12.5px;line-height:1.35}.ll-cookies b{display:none}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:44px}}';
     /* nas páginas do desenho "Entardecer": botões arredondados, na letra do texto */
     if (document.querySelector('.page--entardecer')) s.textContent +=
-      '.ll-cookies{background:#2E3648;border-top:0;border-radius:22px 22px 0 0}.ll-cookies button{border-radius:999px;border-color:#E6CBB0;font:600 15px "Open Sans","Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none}' +
-      '.ll-cookies button[data-v="sim"]{background:#E6CBB0;color:#26304A}.ll-cookies a,.ll-cookies b{color:#F2E4C7}';
+      '.ll-cookies{background:#2E384C;border-top:0;border-radius:22px 22px 0 0}.ll-cookies button{border-radius:999px;border-color:#C3D9F8;font:600 15px "Open Sans","Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none}' +
+      '.ll-cookies button[data-v="sim"]{background:#C3D9F8;color:#26304A}.ll-cookies a,.ll-cookies b{color:#E6F0FF}';
     document.head.appendChild(s);
   }
   function folga(px) { try { document.body.style.paddingBottom = px ? px + 'px' : ''; } catch (e) {} }

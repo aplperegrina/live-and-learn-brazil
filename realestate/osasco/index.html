@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://realestate.liveandlearnbrazil.com/osasco/">
 <meta property="og:title" content="Preço do m² na Zona Sul de Osasco · Boletim imobiliário">
 <meta property="og:description" content="Quanto vale o m² na Zona Sul de Osasco: painel, mapa interativo, notícias conferidas e guia de lugares, por Andrea Longobardi, CRECI-SP 338018-F.">
-<meta property="og:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/portal-pt.jpg">
+<meta property="og:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/portal-pt-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Negócios Imobiliários com Estratégia, Andrea Longobardi, CRECI-SP 338018-F">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Preço do m² na Zona Sul de Osasco · Boletim imobiliário">
 <meta name="twitter:description" content="Quanto vale o m² na Zona Sul de Osasco: painel, mapa interativo, notícias conferidas e guia de lugares, por Andrea Longobardi, CRECI-SP 338018-F.">
-<meta name="twitter:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/portal-pt.jpg">
+<meta name="twitter:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/portal-pt-2.jpg">
 <!-- seo:pagina:fim -->
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/osasco/">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -32,7 +32,7 @@
 :root{
   --bg:#FBFCF8; --ink:#232B3A; --ink2:#3A4458; --muted:#56607A; --rule:#D5DAE3; --soft:#F6F9FF; --soft2:#E6EBF3;
   --blue:#34425E; --blue2:#4F6488; --blue3:#8E9DBB; --red:#E0604E; --red2:#F9DDD6;
-  --yel:#C99A1F; --yeltx:#8C6A00; --champ:#DCC792; --slate:#3E495F; --onslate:#C3CAD6;
+  --yel:#C99A1F; --yeltx:#8C6A00; --champ:#C3D9F8; --slate:#3E495F; --onslate:#C3CAD6;
   --q1:#E2E7F0; --q2:#BAC4D7; --q3:#8796B3; --q4:#566A8E; --q5:#2E3B55; --q0:#EEF0F4; --h1:#F3E7D3; --h2:#E2C89C; --h3:#BF9454;
   --display:'Libertinus Sans', 'Segoe UI', Arial, sans-serif;
   --ui:'Open Sans', 'Segoe UI', Arial, sans-serif;
@@ -254,7 +254,7 @@ sup .ast{font-size:.55em}
 .st-l .l{font-size:10.5px;font-weight:500;fill:var(--ink2)}
 .st-l g.off{display:none}
 /* lugares especiais */
-:root{--c-cafe:#4F6488;--c-padaria:#E0604E;--c-arte:#8A5A3C;--c-cultura:#C99A1F;--c-marco:#5B3A8E;--c-mesa:#6E2C4E;--c-evento:#A88B4A}
+:root{--c-cafe:#4F6488;--c-padaria:#E0604E;--c-arte:#8A5A3C;--c-cultura:#C99A1F;--c-marco:#7FB2E5;--c-mesa:#26304A;--c-evento:#A88B4A}
 .guia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-bottom:22px}
 .gcat{border:1.5px solid var(--ink);background:#fff;padding:16px 18px;display:grid;gap:6px;align-content:start;border-top:7px solid var(--cc)}
 .gcat b{font-family:var(--display);font-size:21px;line-height:1.15}
@@ -344,7 +344,7 @@ svg.zk .lugp text,.lugp.on text{display:block}
 @media (prefers-reduced-motion: reduce){.rise{opacity:1;transform:none;transition:none}.track .mk,.track .fill,.res .bar i{transition:none}}
 </style>
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224a" defer></script>
-  <script src="/assets/js/medicao.js?v=20261222s" defer></script>
+  <script src="/assets/js/medicao.js?v=20261226c" defer></script>
 </head>
 <body>
 
@@ -790,7 +790,7 @@ function drawPois(){
   });
 }
 const LG = (C.lugares && C.lugares.itens) || [];
-const LGC = {cafe:'#4F6488', padaria:'#E0604E', arte:'#8A5A3C', cultura:'#C99A1F', marco:'#5B3A8E', mesa:'#6E2C4E', evento:'#A88B4A'};
+const LGC = {cafe:'#4F6488', padaria:'#E0604E', arte:'#8A5A3C', cultura:'#C99A1F', marco:'#7FB2E5', mesa:'#26304A', evento:'#A88B4A'};
 const lugEls = [];
 function drawLug(){
   const g = $('lug'); g.innerHTML = ''; lugEls.length = 0;
