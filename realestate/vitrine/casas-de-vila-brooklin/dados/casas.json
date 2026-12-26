@@ -1,0 +1,1448 @@
+{
+ "atualizado": "2026-12-26",
+ "imoveis": [
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_vila",
+   "area": 180,
+   "terreno": null,
+   "dorm": 5,
+   "suites": 5,
+   "vagas": 2,
+   "preco": 1470000,
+   "condominio": null,
+   "caracs": [
+    "ar",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-01",
+   "ordem": 1,
+   "fotos": [
+    "fotos/cv-01/1.webp",
+    "fotos/cv-01/2.webp",
+    "fotos/cv-01/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Vila Cordeiro",
+   "tipo": "casa_vila",
+   "area": 125,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 1,
+   "vagas": 2,
+   "preco": 1700000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-02",
+   "ordem": 2,
+   "fotos": [
+    "fotos/cv-02/1.webp",
+    "fotos/cv-02/2.webp",
+    "fotos/cv-02/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Vila Cordeiro",
+   "tipo": "casa_vila",
+   "area": 108,
+   "terreno": 80,
+   "dorm": 3,
+   "suites": 1,
+   "vagas": 2,
+   "preco": 1750000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-03",
+   "ordem": 3,
+   "fotos": [
+    "fotos/cv-03/1.webp",
+    "fotos/cv-03/2.webp",
+    "fotos/cv-03/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_vila",
+   "area": 144,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 2,
+   "vagas": 1,
+   "preco": 1950000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-04",
+   "ordem": 4,
+   "fotos": [
+    "fotos/cv-04/1.webp",
+    "fotos/cv-04/2.webp",
+    "fotos/cv-04/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_vila",
+   "area": 150,
+   "terreno": 225,
+   "dorm": 3,
+   "suites": 1,
+   "vagas": 2,
+   "preco": 2400000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-05",
+   "ordem": 5,
+   "fotos": [
+    "fotos/cv-05/1.webp",
+    "fotos/cv-05/2.webp",
+    "fotos/cv-05/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_vila",
+   "area": 277,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 3900000,
+   "condominio": null,
+   "caracs": [
+    "piscina",
+    "escritorio",
+    "ar",
+    "reformado",
+    "rua_sem_saida"
+   ],
+   "persp": [],
+   "ref": "CV-06",
+   "ordem": 6,
+   "fotos": [
+    "fotos/cv-06/1.webp",
+    "fotos/cv-06/2.webp",
+    "fotos/cv-06/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_vila",
+   "area": 270,
+   "terreno": 332,
+   "dorm": 3,
+   "suites": 2,
+   "vagas": 3,
+   "preco": 3980000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-07",
+   "ordem": 7,
+   "fotos": [
+    "fotos/cv-07/1.webp",
+    "fotos/cv-07/2.webp",
+    "fotos/cv-07/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_rua_fechada",
+   "area": 140,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 2,
+   "preco": 2250000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-08",
+   "ordem": 8,
+   "fotos": [
+    "fotos/cv-08/1.webp",
+    "fotos/cv-08/2.webp",
+    "fotos/cv-08/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_rua_fechada",
+   "area": 240,
+   "terreno": 216,
+   "dorm": 3,
+   "suites": null,
+   "vagas": 2,
+   "preco": 2690000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-09",
+   "ordem": 9,
+   "fotos": [
+    "fotos/cv-09/1.webp",
+    "fotos/cv-09/2.webp",
+    "fotos/cv-09/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 161,
+   "terreno": null,
+   "dorm": 2,
+   "suites": 2,
+   "vagas": 2,
+   "preco": 1650000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-10",
+   "ordem": 10,
+   "fotos": [
+    "fotos/cv-10/1.webp",
+    "fotos/cv-10/2.webp",
+    "fotos/cv-10/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 103,
+   "terreno": null,
+   "dorm": 2,
+   "suites": 1,
+   "vagas": 2,
+   "preco": 2000000,
+   "condominio": null,
+   "caracs": [
+    "ar",
+    "reformado",
+    "deposito",
+    "mobiliado"
+   ],
+   "persp": [],
+   "ref": "CV-11",
+   "ordem": 11,
+   "fotos": [
+    "fotos/cv-11/1.webp",
+    "fotos/cv-11/2.webp",
+    "fotos/cv-11/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 354,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 3,
+   "preco": 2450000,
+   "condominio": null,
+   "caracs": [
+    "escritorio",
+    "reformado",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-12",
+   "ordem": 12,
+   "fotos": [
+    "fotos/cv-12/1.webp",
+    "fotos/cv-12/2.webp",
+    "fotos/cv-12/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 210,
+   "terreno": 310,
+   "dorm": 4,
+   "suites": 2,
+   "vagas": 4,
+   "preco": 2450000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-13",
+   "ordem": 13,
+   "fotos": [
+    "fotos/cv-13/1.webp",
+    "fotos/cv-13/2.webp",
+    "fotos/cv-13/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 270,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 3,
+   "preco": 2500000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-14",
+   "ordem": 14,
+   "fotos": [
+    "fotos/cv-14/1.webp",
+    "fotos/cv-14/2.webp",
+    "fotos/cv-14/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 285,
+   "terreno": null,
+   "dorm": 5,
+   "suites": 4,
+   "vagas": 3,
+   "preco": 2580000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-15",
+   "ordem": 15,
+   "fotos": [
+    "fotos/cv-15/1.webp",
+    "fotos/cv-15/2.webp",
+    "fotos/cv-15/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 548,
+   "terreno": 328,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 3,
+   "preco": 2950000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-16",
+   "ordem": 16,
+   "fotos": [
+    "fotos/cv-16/1.webp",
+    "fotos/cv-16/2.webp",
+    "fotos/cv-16/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 397,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 2950000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-17",
+   "ordem": 17,
+   "fotos": [
+    "fotos/cv-17/1.webp",
+    "fotos/cv-17/2.webp",
+    "fotos/cv-17/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 222,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 2,
+   "vagas": 2,
+   "preco": 3100000,
+   "condominio": 3500,
+   "caracs": [
+    "ar",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-18",
+   "ordem": 18,
+   "fotos": [
+    "fotos/cv-18/1.webp",
+    "fotos/cv-18/2.webp",
+    "fotos/cv-18/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 416,
+   "terreno": 400,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 5,
+   "preco": 3620000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-19",
+   "ordem": 19,
+   "fotos": [
+    "fotos/cv-19/1.webp",
+    "fotos/cv-19/2.webp",
+    "fotos/cv-19/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 528,
+   "terreno": 300,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 3700000,
+   "condominio": 3900,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-20",
+   "ordem": 20,
+   "fotos": [
+    "fotos/cv-20/1.webp",
+    "fotos/cv-20/2.webp",
+    "fotos/cv-20/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 447,
+   "terreno": 534,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 5,
+   "preco": 3700000,
+   "condominio": null,
+   "caracs": [
+    "ar",
+    "reformado",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-21",
+   "ordem": 21,
+   "fotos": [
+    "fotos/cv-21/1.webp",
+    "fotos/cv-21/2.webp",
+    "fotos/cv-21/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 321,
+   "terreno": 440,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 3,
+   "preco": 3750000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-22",
+   "ordem": 22,
+   "fotos": [
+    "fotos/cv-22/1.webp",
+    "fotos/cv-22/2.webp",
+    "fotos/cv-22/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 470,
+   "terreno": 242,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 6,
+   "preco": 3790000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-23",
+   "ordem": 23,
+   "fotos": [
+    "fotos/cv-23/1.webp",
+    "fotos/cv-23/2.webp",
+    "fotos/cv-23/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 400,
+   "terreno": 260,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 3800000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-24",
+   "ordem": 24,
+   "fotos": [
+    "fotos/cv-24/1.webp",
+    "fotos/cv-24/2.webp",
+    "fotos/cv-24/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 221,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 2,
+   "vagas": 2,
+   "preco": 3800000,
+   "condominio": null,
+   "caracs": [
+    "escritorio",
+    "ar",
+    "reformado",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-25",
+   "ordem": 25,
+   "fotos": [
+    "fotos/cv-25/1.webp",
+    "fotos/cv-25/2.webp",
+    "fotos/cv-25/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 306,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 2,
+   "vagas": 4,
+   "preco": 4280000,
+   "condominio": null,
+   "caracs": [
+    "piscina",
+    "escritorio",
+    "ar",
+    "reformado",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-26",
+   "ordem": 26,
+   "fotos": [
+    "fotos/cv-26/1.webp",
+    "fotos/cv-26/2.webp",
+    "fotos/cv-26/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 432,
+   "terreno": 262,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 4600000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-27",
+   "ordem": 27,
+   "fotos": [
+    "fotos/cv-27/1.webp",
+    "fotos/cv-27/2.webp",
+    "fotos/cv-27/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 306,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 3,
+   "vagas": 3,
+   "preco": 5000000,
+   "condominio": null,
+   "caracs": [
+    "piscina",
+    "ar",
+    "reformado",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-28",
+   "ordem": 28,
+   "fotos": [
+    "fotos/cv-28/1.webp",
+    "fotos/cv-28/2.webp",
+    "fotos/cv-28/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 324,
+   "terreno": 173,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 5,
+   "preco": 5200000,
+   "condominio": null,
+   "caracs": [
+    "escritorio",
+    "ar",
+    "reformado",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-29",
+   "ordem": 29,
+   "fotos": [
+    "fotos/cv-29/1.webp",
+    "fotos/cv-29/2.webp",
+    "fotos/cv-29/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 446,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 5490000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-30",
+   "ordem": 30,
+   "fotos": [
+    "fotos/cv-30/1.webp",
+    "fotos/cv-30/2.webp",
+    "fotos/cv-30/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 411,
+   "terreno": 590,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 5500000,
+   "condominio": null,
+   "caracs": [
+    "piscina",
+    "ar",
+    "sauna",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-31",
+   "ordem": 31,
+   "fotos": [
+    "fotos/cv-31/1.webp",
+    "fotos/cv-31/2.webp",
+    "fotos/cv-31/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 400,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": null,
+   "preco": 5500000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-32",
+   "ordem": 32,
+   "fotos": [
+    "fotos/cv-32/1.webp",
+    "fotos/cv-32/2.webp",
+    "fotos/cv-32/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 401,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 5618000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-33",
+   "ordem": 33,
+   "fotos": [
+    "fotos/cv-33/1.webp",
+    "fotos/cv-33/2.webp",
+    "fotos/cv-33/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 479,
+   "terreno": 262,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 5700000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-34",
+   "ordem": 34,
+   "fotos": [
+    "fotos/cv-34/1.webp",
+    "fotos/cv-34/2.webp",
+    "fotos/cv-34/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 438,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 6383000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-35",
+   "ordem": 35,
+   "fotos": [
+    "fotos/cv-35/1.webp",
+    "fotos/cv-35/2.webp",
+    "fotos/cv-35/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 390,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 3,
+   "preco": 6400000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-36",
+   "ordem": 36,
+   "fotos": [
+    "fotos/cv-36/1.webp",
+    "fotos/cv-36/2.webp",
+    "fotos/cv-36/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 534,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 6500000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-37",
+   "ordem": 37,
+   "fotos": [
+    "fotos/cv-37/1.webp",
+    "fotos/cv-37/2.webp",
+    "fotos/cv-37/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 430,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 6700000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-38",
+   "ordem": 38,
+   "fotos": [
+    "fotos/cv-38/1.webp",
+    "fotos/cv-38/2.webp",
+    "fotos/cv-38/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 488,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 6842000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-39",
+   "ordem": 39,
+   "fotos": [
+    "fotos/cv-39/1.webp",
+    "fotos/cv-39/2.webp",
+    "fotos/cv-39/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Vila Cordeiro",
+   "tipo": "casa_condominio",
+   "area": 425,
+   "terreno": 270,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 5,
+   "preco": 7000000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-40",
+   "ordem": 40,
+   "fotos": [
+    "fotos/cv-40/1.webp",
+    "fotos/cv-40/2.webp",
+    "fotos/cv-40/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 516,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7230000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-41",
+   "ordem": 41,
+   "fotos": [
+    "fotos/cv-41/1.webp",
+    "fotos/cv-41/2.webp",
+    "fotos/cv-41/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 520,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7282000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-42",
+   "ordem": 42,
+   "fotos": [
+    "fotos/cv-42/1.webp",
+    "fotos/cv-42/2.webp",
+    "fotos/cv-42/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 516,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7300000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-43",
+   "ordem": 43,
+   "fotos": [
+    "fotos/cv-43/1.webp",
+    "fotos/cv-43/2.webp",
+    "fotos/cv-43/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 468,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 7500000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-44",
+   "ordem": 44,
+   "fotos": [
+    "fotos/cv-44/1.webp",
+    "fotos/cv-44/2.webp",
+    "fotos/cv-44/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 386,
+   "terreno": 497,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7500000,
+   "condominio": null,
+   "caracs": [
+    "piscina",
+    "escritorio",
+    "elevador",
+    "deposito",
+    "dependencia"
+   ],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-45",
+   "ordem": 45,
+   "fotos": [
+    "fotos/cv-45/1.webp",
+    "fotos/cv-45/2.webp",
+    "fotos/cv-45/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 496,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7500000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-46",
+   "ordem": 46,
+   "fotos": [
+    "fotos/cv-46/1.webp",
+    "fotos/cv-46/2.webp",
+    "fotos/cv-46/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 482,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7500000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-47",
+   "ordem": 47,
+   "fotos": [
+    "fotos/cv-47/1.webp",
+    "fotos/cv-47/2.webp",
+    "fotos/cv-47/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 417,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7500000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-48",
+   "ordem": 48,
+   "fotos": [
+    "fotos/cv-48/1.webp",
+    "fotos/cv-48/2.webp",
+    "fotos/cv-48/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 595,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 7600000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    2,
+    3
+   ],
+   "ref": "CV-49",
+   "ordem": 49,
+   "fotos": [
+    "fotos/cv-49/1.webp",
+    "fotos/cv-49/2.webp",
+    "fotos/cv-49/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 562,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 7859573,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-50",
+   "ordem": 50,
+   "fotos": [
+    "fotos/cv-50/1.webp",
+    "fotos/cv-50/2.webp",
+    "fotos/cv-50/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 559,
+   "terreno": null,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 7864654,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-51",
+   "ordem": 51,
+   "fotos": [
+    "fotos/cv-51/1.webp",
+    "fotos/cv-51/2.webp",
+    "fotos/cv-51/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 520,
+   "terreno": 235,
+   "dorm": 3,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 7999000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-52",
+   "ordem": 52,
+   "fotos": [
+    "fotos/cv-52/1.webp",
+    "fotos/cv-52/2.webp",
+    "fotos/cv-52/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 580,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 8122000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-53",
+   "ordem": 53,
+   "fotos": [
+    "fotos/cv-53/1.webp",
+    "fotos/cv-53/2.webp",
+    "fotos/cv-53/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 523,
+   "terreno": 400,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 8558000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-54",
+   "ordem": 54,
+   "fotos": [
+    "fotos/cv-54/1.webp",
+    "fotos/cv-54/2.webp",
+    "fotos/cv-54/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 536,
+   "terreno": 400,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 8558000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-55",
+   "ordem": 55,
+   "fotos": [
+    "fotos/cv-55/1.webp",
+    "fotos/cv-55/2.webp",
+    "fotos/cv-55/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin",
+   "tipo": "casa_condominio",
+   "area": 539,
+   "terreno": 400,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 8855000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [
+    1,
+    2,
+    3
+   ],
+   "ref": "CV-56",
+   "ordem": 56,
+   "fotos": [
+    "fotos/cv-56/1.webp",
+    "fotos/cv-56/2.webp",
+    "fotos/cv-56/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 505,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 5,
+   "preco": 9000000,
+   "condominio": null,
+   "caracs": [
+    "piscina",
+    "ar",
+    "reformado",
+    "elevador",
+    "mobiliado",
+    "dependencia"
+   ],
+   "persp": [],
+   "ref": "CV-57",
+   "ordem": 57,
+   "fotos": [
+    "fotos/cv-57/1.webp",
+    "fotos/cv-57/2.webp",
+    "fotos/cv-57/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 540,
+   "terreno": 235,
+   "dorm": 4,
+   "suites": 2,
+   "vagas": 4,
+   "preco": 9500000,
+   "condominio": 4000,
+   "caracs": [
+    "escritorio",
+    "ar",
+    "reformado",
+    "deposito"
+   ],
+   "persp": [],
+   "ref": "CV-58",
+   "ordem": 58,
+   "fotos": [
+    "fotos/cv-58/1.webp",
+    "fotos/cv-58/2.webp",
+    "fotos/cv-58/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 562,
+   "terreno": 250,
+   "dorm": 4,
+   "suites": 3,
+   "vagas": 4,
+   "preco": 10800000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-59",
+   "ordem": 59,
+   "fotos": [
+    "fotos/cv-59/1.webp",
+    "fotos/cv-59/2.webp",
+    "fotos/cv-59/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 617,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 4,
+   "preco": 11200000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-60",
+   "ordem": 60,
+   "fotos": [
+    "fotos/cv-60/1.webp",
+    "fotos/cv-60/2.webp",
+    "fotos/cv-60/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 860,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 14,
+   "preco": 14000000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-61",
+   "ordem": 61,
+   "fotos": [
+    "fotos/cv-61/1.webp",
+    "fotos/cv-61/2.webp",
+    "fotos/cv-61/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 468,
+   "terreno": 671,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 6,
+   "preco": 15000000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-62",
+   "ordem": 62,
+   "fotos": [
+    "fotos/cv-62/1.webp",
+    "fotos/cv-62/2.webp",
+    "fotos/cv-62/3.webp"
+   ]
+  },
+  {
+   "origem": "coelho",
+   "bairro": "Brooklin Novo",
+   "tipo": "casa_condominio",
+   "area": 767,
+   "terreno": null,
+   "dorm": 4,
+   "suites": 4,
+   "vagas": 6,
+   "preco": 15300000,
+   "condominio": null,
+   "caracs": [],
+   "persp": [],
+   "ref": "CV-63",
+   "ordem": 63,
+   "fotos": [
+    "fotos/cv-63/1.webp",
+    "fotos/cv-63/2.webp",
+    "fotos/cv-63/3.webp"
+   ]
+  }
+ ]
+}
