@@ -2,11 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://liveandlearnbrazil.com/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://liveandlearnbrazil.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://liveandlearnbrazil.com/zh/"/>
   </url>
   <url>
     <loc>https://liveandlearnbrazil.com/zh/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://liveandlearnbrazil.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://liveandlearnbrazil.com/zh/"/>
   </url>

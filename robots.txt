@@ -1,0 +1,5 @@
+# liveandlearnbrazil.com
+User-agent: *
+Allow: /
+
+Sitemap: https://liveandlearnbrazil.com/sitemap.xml

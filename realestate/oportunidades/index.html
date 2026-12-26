@@ -3,8 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oportunidades: imóveis bem precificados no Brooklin, Itaim Bibi e Vila Olímpia · Andrea Longobardi</title>
-<meta name="description" content="Oportunidades de imóveis à venda no Brooklin, no Itaim Bibi e na Vila Olímpia, com preço competitivo: cada valor pedido é comparado ao preço de mercado das vendas registradas no ITBI. Seleção de Andrea Longobardi, corretora (CRECI-SP 338018-F).">
+<!-- seo:pagina:inicio · scripts/seo-boletins.py; os textos ficam em scripts/seo-boletins.json, "paginas" -->
+<title>Imóveis à venda no Brooklin, Itaim Bibi e Vila Olímpia</title>
+<meta name="description" content="Imóveis à venda no Brooklin, no Itaim Bibi e na Vila Olímpia, com o valor pedido comparado às vendas do ITBI. Seleção de Andrea Longobardi, CRECI-SP 338018-F.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andrea Longobardi · Mercado imobiliário de São Paulo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://realestate.liveandlearnbrazil.com/oportunidades/">
+<meta property="og:title" content="Oportunidades no Brooklin, no Itaim Bibi e na Vila Olímpia">
+<meta property="og:description" content="Imóveis com preço competitivo: cada valor pedido é comparado ao preço de mercado das vendas registradas no ITBI.">
+<meta property="og:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/oportunidades-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oportunidades: Brooklin, Itaim Bibi e Vila Olímpia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oportunidades no Brooklin, no Itaim Bibi e na Vila Olímpia">
+<meta name="twitter:description" content="Imóveis com preço competitivo: cada valor pedido é comparado ao preço de mercado das vendas registradas no ITBI.">
+<meta name="twitter:image" content="https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/oportunidades-pt.jpg">
+<!-- seo:pagina:fim -->
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Andrea Longobardi, CRECI-SP 338018-F">
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/oportunidades/">
@@ -16,12 +33,6 @@
 
 
 
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:url" content="https://realestate.liveandlearnbrazil.com/oportunidades/">
-<meta property="og:title" content="Oportunidades: imóveis bem precificados em São Paulo · Andrea Longobardi">
-<meta property="og:description" content="Oportunidades de imóveis com preço competitivo no Brooklin, no Itaim Bibi e na Vila Olímpia: cada valor pedido é comparado ao preço de mercado das vendas registradas no ITBI.">
-<meta property="og:image" content="https://realestate.liveandlearnbrazil.com/oportunidades/fotos/bk-04/1.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23DCC48E' stroke='%238E1B2E' stroke-width='4'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%238E1B2E'%3ESP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap">
@@ -374,12 +385,12 @@ function cabeca(b){
   const canon = document.querySelector('link[rel=canonical]'); if (canon) canon.href = 'https://realestate.liveandlearnbrazil.com' + location.pathname; // página com ?bairro= tem canonical na página base (scripts/idiomas)
   const onde = b ? NO(b) : 'no Brooklin, no Itaim Bibi e na Vila Olímpia', where = b ? `${nb}, São Paulo` : 'Brooklin, Itaim Bibi and Vila Olímpia, São Paulo';
   const d = en
-    ? `Opportunities: homes for sale in ${where}, competitively priced. Each asking price is compared with the market price of recorded sales (ITBI, the city's property transfer records). Selected by Andrea Longobardi, broker (CRECI-SP 338018-F).`
-    : `Oportunidades de imóveis à venda ${onde}, com preço competitivo: cada valor pedido é comparado ao preço de mercado das vendas registradas no ITBI. Seleção de Andrea Longobardi, corretora (CRECI-SP 338018-F).`;
+    ? `Homes for sale in ${where}, each asking price compared with recorded sales. By Andrea Longobardi, CRECI-SP 338018-F.`
+    : `Imóveis à venda ${onde}, com o valor pedido comparado às vendas do ITBI. Seleção de Andrea Longobardi, CRECI-SP 338018-F.`;
   const desc = document.querySelector('meta[name=description]'); if (desc) desc.content = d;
   document.title = en
-    ? (b ? `Opportunities in ${nb}: competitively priced homes · Andrea Longobardi` : 'Opportunities: well-priced homes in Brooklin, Itaim Bibi and Vila Olímpia · Andrea Longobardi')
-    : (b ? `Oportunidades ${NO(b)}: imóveis com preço competitivo · Andrea Longobardi` : 'Oportunidades: imóveis bem precificados no Brooklin, Itaim Bibi e Vila Olímpia · Andrea Longobardi');
+    ? (b ? `Homes for sale in ${nb}, São Paulo · Opportunities` : 'Homes for sale in Brooklin, Itaim Bibi and Vila Olímpia')
+    : (b ? `Imóveis à venda ${NO(b)}, São Paulo · Oportunidades` : 'Imóveis à venda no Brooklin, Itaim Bibi e Vila Olímpia');
 }
 
 function render(){

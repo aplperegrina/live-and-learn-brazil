@@ -27,11 +27,48 @@ WA = 'https://wa.me/5511954395027'
 # ------------------------------------------------------------------ head
 R('<!-- Home Live & Learn Brazil (EN).', '<!-- Home Live & Learn Brazil (中文, gerada por scripts/gerar-zh.py a partir de index.html; não editar à mão).')
 R('<html lang="en">', '<html lang="zh-Hans">')
-R('<title>Live &amp; Learn Brazil · Real estate for foreign companies in São Paulo</title>',
+R('<title>São Paulo Real Estate for Foreign Companies · Live &amp; Learn</title>',
   '<title>圣保罗房地产选址顾问_巴西落地服务_企业葡萄牙语培训-Live &amp; Learn Brazil</title>')
-R('<meta name="description" content="Andrea Longobardi, licensed broker in São Paulo: location study, property search and a safe purchase or lease for foreign companies. Real data, step by step.">',
+R('<meta name="description" content="Licensed broker for foreign companies in São Paulo: location study, property search, safe lease or purchase, and business Portuguese classes. EN, 中文, IT, PT.">',
   '<meta name="description" content="为在巴西落地的中国及外国企业提供圣保罗住宅与商业地产选址、租赁与购置顾问：结合真实成交数据，研究物流、客户、距离与价格，让您的业务在这座城市顺利运转。另设企业葡萄牙语培训。">')
 R('<link rel="canonical" href="https://liveandlearnbrazil.com/">', '<link rel="canonical" href="https://liveandlearnbrazil.com/zh/">')
+# cartão de compartilhamento (26/12/2026): as linhas og:/twitter: do inglês dão lugar às do chinês
+R('''<meta property="og:type" content="website">
+<meta property="og:site_name" content="Live &amp; Learn Brazil">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://liveandlearnbrazil.com/">
+<meta property="og:title" content="Real estate and business Portuguese for foreign companies in São Paulo">
+<meta property="og:description" content="Licensed broker for foreign companies in São Paulo: location study, property search, safe lease or purchase, and business Portuguese classes. EN, 中文, IT, PT.">
+<meta property="og:image" content="https://liveandlearnbrazil.com/img/compartilhar-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Live &amp; Learn Brazil: real estate and business Portuguese for foreign companies in São Paulo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Real estate and business Portuguese for foreign companies in São Paulo">
+<meta name="twitter:description" content="Licensed broker for foreign companies in São Paulo: location study, property search, safe lease or purchase, and business Portuguese classes. EN, 中文, IT, PT.">
+<meta name="twitter:image" content="https://liveandlearnbrazil.com/img/compartilhar-en.jpg">
+''', '''<meta property="og:type" content="website">
+<meta property="og:site_name" content="Live &amp; Learn Brazil">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://liveandlearnbrazil.com/zh/">
+<meta property="og:title" content="圣保罗房地产选址顾问_巴西落地服务_企业葡萄牙语培训-Live &amp; Learn Brazil">
+<meta property="og:description" content="为在巴西落地的中国及外国企业提供圣保罗住宅与商业地产选址、租赁与购置顾问：结合真实成交数据，研究物流、客户、距离与价格，让您的业务在这座城市顺利运转。另设企业葡萄牙语培训。">
+<meta property="og:image" content="https://liveandlearnbrazil.com/img/compartilhar-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Live &amp; Learn Brazil：圣保罗房地产选址 · 企业葡萄牙语培训">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="圣保罗房地产选址顾问_巴西落地服务_企业葡萄牙语培训-Live &amp; Learn Brazil">
+<meta name="twitter:description" content="为在巴西落地的中国及外国企业提供圣保罗住宅与商业地产选址、租赁与购置顾问：结合真实成交数据，研究物流、客户、距离与价格，让您的业务在这座城市顺利运转。另设企业葡萄牙语培训。">
+<meta name="twitter:image" content="https://liveandlearnbrazil.com/img/compartilhar-zh.jpg">
+''')
+# dados estruturados do inglês saem; os do chinês entram logo abaixo
+import re
+s, n = re.subn(r'<!-- jsonld:inicio.*?<!-- jsonld:fim -->\n', '', s, flags=re.S)
+if n != 1:
+    sys.exit('Bloco jsonld do inglês não encontrado')
 R('<link rel="icon" type="image/svg+xml" href="img/', '<link rel="icon" type="image/svg+xml" href="/img/')
 R('<script src="src/analytics.js', '<script src="/src/analytics.js')
 R('url("fonts/', 'url("/fonts/', 8)

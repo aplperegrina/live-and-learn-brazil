@@ -1,5 +1,5 @@
 {
-  "_leia": "Registro das páginas de realestate.liveandlearnbrazil.com e das línguas de cada uma. Lido por gerar.mjs e verificar.mjs. Para acrescentar o chinês: criar a entrada \"zh\" em idiomas, a pasta zh/ com os textos e pôr \"zh\" na lista de idiomas de cada página.",
+  "_leia": "Registro das páginas de realestate.liveandlearnbrazil.com e das línguas de cada uma. Lido por gerar.mjs e verificar.mjs. Para acrescentar o chinês: criar a entrada \"zh\" em idiomas, a pasta zh/ com os textos e pôr \"zh\" na lista de idiomas de cada página. foto_cartao (26/12/2026): foto do bairro que aparece quando o link do boletim é compartilhado, nas duas línguas.",
   "base": "https://realestate.liveandlearnbrazil.com",
   "x_default": "pt",
   "idiomas": {
@@ -25,6 +25,7 @@
   "paginas": [
     {
       "id": "brooklin",
+      "foto_cartao": "brooklin-2.jpg",
       "caminho": "brooklin/",
       "tipo": "boletim",
       "idiomas": [
@@ -36,6 +37,7 @@
     },
     {
       "id": "morumbi",
+      "foto_cartao": "morumbi-1.jpg",
       "caminho": "morumbi/",
       "tipo": "boletim",
       "idiomas": [
@@ -47,6 +49,7 @@
     },
     {
       "id": "cidadejardim",
+      "foto_cartao": "cidadejardim-1.jpg",
       "caminho": "cidadejardim/",
       "tipo": "boletim",
       "idiomas": [
@@ -58,6 +61,7 @@
     },
     {
       "id": "itaimbibi",
+      "foto_cartao": "itaimbibi-2.jpg",
       "caminho": "itaimbibi/",
       "tipo": "boletim",
       "idiomas": [
@@ -69,6 +73,7 @@
     },
     {
       "id": "vilanovaconceicao",
+      "foto_cartao": "vilanovaconceicao-2.jpg",
       "caminho": "vilanovaconceicao/",
       "tipo": "boletim",
       "idiomas": [
@@ -80,6 +85,7 @@
     },
     {
       "id": "pinheiros",
+      "foto_cartao": "pinheiros-3.jpg",
       "caminho": "pinheiros/",
       "tipo": "boletim",
       "idiomas": [
@@ -91,6 +97,7 @@
     },
     {
       "id": "jardins",
+      "foto_cartao": "jardins-2.jpg",
       "caminho": "jardins/",
       "tipo": "boletim",
       "idiomas": [
@@ -102,6 +109,7 @@
     },
     {
       "id": "altodepinheiros",
+      "foto_cartao": "altodepinheiros-1.jpg",
       "caminho": "altodepinheiros/",
       "tipo": "boletim",
       "idiomas": [
@@ -113,6 +121,7 @@
     },
     {
       "id": "vilaleopoldina",
+      "foto_cartao": "vilaleopoldina-2.jpg",
       "caminho": "vilaleopoldina/",
       "tipo": "boletim",
       "idiomas": [
@@ -124,6 +133,7 @@
     },
     {
       "id": "campobelo",
+      "foto_cartao": "campobelo-2.jpg",
       "caminho": "campobelo/",
       "tipo": "boletim",
       "idiomas": [
@@ -135,6 +145,7 @@
     },
     {
       "id": "altodaboavista",
+      "foto_cartao": "altodaboavista-1.jpg",
       "caminho": "altodaboavista/",
       "tipo": "boletim",
       "idiomas": [
@@ -146,6 +157,7 @@
     },
     {
       "id": "vilaandrade",
+      "foto_cartao": "vilaandrade-1.jpg",
       "caminho": "vilaandrade/",
       "tipo": "boletim",
       "idiomas": [

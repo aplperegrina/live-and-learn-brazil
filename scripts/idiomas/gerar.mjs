@@ -345,10 +345,30 @@ function entidadesEn(T, srcPt) {
 }
 const trilha = itens => ({ '@type': 'BreadcrumbList', itemListElement: itens.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) });
 
+// Título até 60 e descrição até 160 caracteres (26/12/2026): a primeira opção que cabe; senão, a última.
+const cabe = (limite, ...op) => op.find(o => o.length <= limite) ?? op[op.length - 1];
+// Largura e altura de um JPEG do próprio site, lidas do cabeçalho, para og:image:width e og:image:height.
+function tamanhoJpg(u) {
+  const f = path.join(SITE, u.replace(BASE + '/', ''));
+  if (!u.startsWith(BASE) || !/\.jpe?g$/.test(f) || !fs.existsSync(f)) return null;
+  const b = fs.readFileSync(f);
+  for (let i = 2; i < b.length - 9;) {
+    if (b[i] !== 0xFF) return null;
+    const m = b[i + 1];
+    if (m >= 0xC0 && m <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return null;
+}
+function altBairro(id, ogImg) {
+  const f = path.join(SITE, 'assets/img/bairros', `creditos-${id}.json`);
+  return fs.existsSync(f) ? (JSON.parse(ler(f))[path.basename(ogImg)] || {}).alt_en : null;
+}
+
 function cabecaEn(pag, T, info, srcPt, dados) {
   const lang = 'en', u = url(lang, pag), mod = dataModificada(pag, srcPt);
   const c = T.cabeca;
-  let titulo = c.titulo, desc = c.descricao, ogImg = c.imagem;
+  let titulo = c.titulo, desc = c.descricao, ogImg = c.imagem, ogAlt = c.imagem_alt;
   const ogPt = (srcPt.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
   const grafo = [];
   const pagina = { '@id': u, url: u, inLanguage: 'en', isPartOf: { '@type': 'WebSite', '@id': BASE + '/#site', name: 'São Paulo Real Estate · Andrea Longobardi', url: BASE + '/' }, author: { '@id': PESSOA }, publisher: { '@id': CORRETORA }, dateModified: mod };
@@ -357,9 +377,12 @@ function cabecaEn(pag, T, info, srcPt, dados) {
   if (pag.tipo === 'boletim') {
     const { D, C, nome } = dados, k = D.kpi, fim = D.periodo.fim, mes = MESES_EN[fim % 100 - 1] + ' ' + Math.floor(fim / 100);
     const dir = k.m2_var >= 0 ? 'up' : 'down';
-    titulo = titulo || `${nome}, São Paulo: price per m² and market data · Andrea Longobardi`;
-    desc = desc || `Apartments in ${nome}, São Paulo: R$ ${nfEn(k.m2)} per m² (median, 12 months to ${mes}), ${dir} ${nfEn(Math.abs(k.m2_var), 1)}% year on year, about ${nfEn(k.por_mes)} sales a month, from City of São Paulo ITBI transfer records. Block-by-block price map and FAQ. By Andrea Longobardi, CRECI-SP 338018-F.`;
-    ogImg = ogImg || (fs.existsSync(path.join(SITE, 'assets/img/bairros', pag.id + '-1.jpg')) ? `${BASE}/assets/img/bairros/${pag.id}-1.jpg` : null);
+    titulo = titulo || cabe(60, `${nome}, São Paulo: price per m² and market data`, `${nome}, São Paulo: price per m²`, `${nome}: price per m²`);
+    const curta = `Apartments in ${nome}, São Paulo: R$ ${nfEn(k.m2)} per m² (12-month median to ${mes.slice(0, 3)} ${mes.slice(-4)}), ${dir} ${nfEn(Math.abs(k.m2_var), 1)}%.`;
+    desc = desc || cabe(160, curta + ` About ${nfEn(k.por_mes)} sales a month. Price map by block, from city sale records.`, curta + ` About ${nfEn(k.por_mes)} sales a month. Price map by block.`, curta + ` About ${nfEn(k.por_mes)} sales a month.`, curta);
+    const longa = `Apartments in ${nome}, São Paulo: R$ ${nfEn(k.m2)} per m² (median, 12 months to ${mes}), ${dir} ${nfEn(Math.abs(k.m2_var), 1)}% year on year, about ${nfEn(k.por_mes)} sales a month, from City of São Paulo ITBI transfer records. Block-by-block price map and FAQ. By Andrea Longobardi, CRECI-SP 338018-F.`;
+    ogImg = ogImg || (pag.foto_cartao ? `${BASE}/assets/img/bairros/${pag.foto_cartao}` : null) || (fs.existsSync(path.join(SITE, 'assets/img/bairros', pag.id + '-1.jpg')) ? `${BASE}/assets/img/bairros/${pag.id}-1.jpg` : null);
+    ogAlt = ogAlt || altBairro(pag.id, ogImg || '') || `${nome}, São Paulo`;
     const dsPt = ldPt(srcPt).find(n => n['@type'] === 'Dataset') || {};
     const lugar = {
       '@type': 'Place', '@id': u + '#bairro', name: nome + ', São Paulo',
@@ -368,7 +391,7 @@ function cabecaEn(pag, T, info, srcPt, dados) {
       containedInPlace: { '@type': 'City', name: 'São Paulo', address: { '@type': 'PostalAddress', addressRegion: 'SP', addressCountry: 'BR' } },
       ...(dsPt.spatialCoverage && dsPt.spatialCoverage.geo ? { geo: dsPt.spatialCoverage.geo } : {}),
     };
-    grafo.push({ '@type': 'WebPage', ...pagina, name: titulo, description: desc, about: { '@id': u + '#bairro' }, mainEntity: { '@id': u + '#dados' }, breadcrumb: trilha([casa, ['Neighborhoods', url(lang, REG.paginas.find(p => p.id === 'bairros'))], [nome, u]]) });
+    grafo.push({ '@type': 'WebPage', ...pagina, name: titulo, description: longa, about: { '@id': u + '#bairro' }, mainEntity: { '@id': u + '#dados' }, breadcrumb: trilha([casa, ['Neighborhoods', url(lang, REG.paginas.find(p => p.id === 'bairros'))], [nome, u]]) });
     grafo.push(lugar);
     grafo.push({
       '@type': 'Dataset', '@id': u + '#dados', inLanguage: 'en', isAccessibleForFree: true,
@@ -421,7 +444,7 @@ function cabecaEn(pag, T, info, srcPt, dados) {
   }
   grafo.push(...entidadesEn(T, srcPt));
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c');
-  const og = c.og_titulo || titulo, ogd = c.og_descricao || desc;
+  const og = c.og_titulo || titulo, ogd = c.og_descricao || desc, dim = ogImg ? tamanhoJpg(ogImg) : null;
   return {
     titulo, desc,
     html: `<!-- idiomas:cabeca (gerada por scripts/idiomas/gerar.mjs; não editar à mão) -->
@@ -436,7 +459,7 @@ ${pag.idiomas.filter(l => l !== lang).map(l => `<meta property="og:locale:altern
 <meta property="og:url" content="${u}">
 <meta property="og:title" content="${esc(og)}">
 <meta property="og:description" content="${esc(ogd)}">
-${ogImg ? `<meta property="og:image" content="${ogImg}">\n` : ''}<meta name="twitter:card" content="${ogImg ? 'summary_large_image' : 'summary'}">
+${ogImg ? `<meta property="og:image" content="${ogImg}">\n` : ''}${dim ? `<meta property="og:image:width" content="${dim[0]}">\n<meta property="og:image:height" content="${dim[1]}">\n` : ''}${ogImg && ogAlt ? `<meta property="og:image:alt" content="${esc(ogAlt)}">\n` : ''}<meta name="twitter:card" content="${ogImg ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(og)}">
 <meta name="twitter:description" content="${esc(ogd)}">
 ${ogImg ? `<meta name="twitter:image" content="${ogImg}">\n` : ''}<meta name="dcterms.modified" content="${mod}">

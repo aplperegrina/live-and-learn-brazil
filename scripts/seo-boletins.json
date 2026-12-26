@@ -52,12 +52,16 @@
   "home": {
     "_leia": "Home em português (realestate/index.html, desde 20/12/2026) e em inglês (realestate/en/index.html).",
     "pt": {
-      "titulo": "Mercado imobiliário de São Paulo, prédio a prédio · Andrea Longobardi",
-      "descricao": "Quanto venderam os apartamentos do seu condomínio: vendas reais registradas nas guias de ITBI da Prefeitura de São Paulo, prédio a prédio, boletins imobiliários de 12 regiões, dos Jardins ao Morumbi, radar de lançamentos e as taxas que movem o preço dos imóveis, atualizadas todo dia útil."
+      "titulo": "Preço do m² em São Paulo por condomínio · Andrea Longobardi",
+      "descricao": "Vendas reais por condomínio em 16 bairros de São Paulo, pelas guias de ITBI, preço do m² em 12 regiões, lançamentos e taxas atualizadas todo dia útil.",
+      "imagem": "portal-pt.jpg",
+      "imagem_alt": "Negócios Imobiliários com Estratégia, Andrea Longobardi, CRECI-SP 338018-F"
     },
     "en": {
-      "titulo": "São Paulo Real Estate, by the numbers · Live & Learn Brazil",
-      "descricao": "What your building sold for, from City of São Paulo ITBI records, plus the rates, prices and currency that move São Paulo property, explained for the foreign executive and refreshed every weekday from Central Bank data, with neighborhood bulletins and a new developments radar."
+      "titulo": "São Paulo Property Prices and Rates · Andrea Longobardi",
+      "descricao": "Recorded sales by building in 16 São Paulo neighborhoods, price per m² in 12 areas, new developments and market rates updated every business day.",
+      "imagem": "portal-en.jpg",
+      "imagem_alt": "Real Estate with Strategy, Andrea Longobardi, CRECI-SP 338018-F"
     }
   },
   "pessoa_en": {
@@ -150,5 +154,89 @@
         "vilaleopoldina"
       ]
     ]
-  }
+  },
+  "_leia_titulos": "26/12/2026: título com até 60 caracteres e descrição com até 160 (o que a busca mostra). As imagens de compartilhamento (1200 x 630) ficam em realestate/assets/img/compartilhar/ e saem de scripts/cartoes/gerar.py.",
+  "paginas": [
+    {
+      "arquivo": "predio/index.html",
+      "lang": "pt",
+      "url": "https://realestate.liveandlearnbrazil.com/predio/",
+      "site": "Andrea Longobardi · Mercado imobiliário de São Paulo",
+      "titulo": "Quanto venderam os apartamentos do seu condomínio",
+      "descricao": "Digite o endereço e veja cada venda registrada no ITBI desde 2024, planta por planta, em 16 bairros de São Paulo, com a valorização e a liquidez da região.",
+      "og_titulo": "Por quanto venderam os apartamentos do seu condomínio?",
+      "og_descricao": "As vendas reais do seu condomínio, planta por planta, e a valorização e a liquidez da região, pelas guias de ITBI da Prefeitura de São Paulo.",
+      "imagem": "condominio-pt.jpg",
+      "imagem_alt": "Veja cada venda do seu condomínio: valores registrados na Prefeitura de São Paulo"
+    },
+    {
+      "arquivo": "en/predio/index.html",
+      "lang": "en",
+      "url": "https://realestate.liveandlearnbrazil.com/en/predio/",
+      "site": "Live & Learn Brazil · São Paulo Real Estate",
+      "titulo": "What your building sold for: São Paulo sale prices",
+      "descricao": "Type an address and see every apartment sale recorded since 2024 in 16 São Paulo neighborhoods, floor plan by floor plan, with the price range.",
+      "og_titulo": "What has your building sold for?",
+      "og_descricao": "The recorded sales in your building, floor plan by floor plan, from City of São Paulo ITBI records.",
+      "imagem": "condominio-en.jpg",
+      "imagem_alt": "See every sale in your building, from City of São Paulo property records"
+    },
+    {
+      "arquivo": "bairros/index.html",
+      "lang": "pt",
+      "url": "https://realestate.liveandlearnbrazil.com/bairros/",
+      "site": "Andrea Longobardi · Mercado imobiliário de São Paulo",
+      "titulo": "Preço do m² por bairro em São Paulo · Mapa e boletins",
+      "descricao": "Mapa de São Paulo com o preço do m² de apartamento em 12 regiões, pelas guias de ITBI: Jardins, Pinheiros, Itaim Bibi, Moema, Brooklin, Morumbi e outras.",
+      "og_titulo": "Boletins imobiliários por bairro · São Paulo",
+      "og_descricao": "Escolha o bairro no mapa de São Paulo e consulte preços do m², informações e oportunidades em detalhes.",
+      "imagem": "bairros-pt.jpg",
+      "imagem_alt": "Boletins imobiliários por bairro: mapa de São Paulo com 12 regiões em destaque"
+    },
+    {
+      "arquivo": "radar/index.html",
+      "lang": "pt",
+      "url": "https://realestate.liveandlearnbrazil.com/radar/",
+      "site": "Andrea Longobardi · Mercado imobiliário de São Paulo",
+      "titulo": "Radar de lançamentos imobiliários em São Paulo",
+      "descricao": "Novos empreendimentos residenciais em 12 regiões de São Paulo, dos Jardins ao Morumbi: alvarás publicados, lançamentos e entregas, com dados de fonte pública.",
+      "imagem": "radar-pt.jpg",
+      "imagem_alt": "Radar de empreendimentos novos: alvarás, lançamentos e entregas em São Paulo"
+    },
+    {
+      "arquivo": "oportunidades/index.html",
+      "lang": "pt",
+      "url": "https://realestate.liveandlearnbrazil.com/oportunidades/",
+      "site": "Andrea Longobardi · Mercado imobiliário de São Paulo",
+      "titulo": "Imóveis à venda no Brooklin, Itaim Bibi e Vila Olímpia",
+      "descricao": "Imóveis à venda no Brooklin, no Itaim Bibi e na Vila Olímpia, com o valor pedido comparado às vendas do ITBI. Seleção de Andrea Longobardi, CRECI-SP 338018-F.",
+      "og_titulo": "Oportunidades no Brooklin, no Itaim Bibi e na Vila Olímpia",
+      "og_descricao": "Imóveis com preço competitivo: cada valor pedido é comparado ao preço de mercado das vendas registradas no ITBI.",
+      "imagem": "oportunidades-pt.jpg",
+      "imagem_alt": "Oportunidades: Brooklin, Itaim Bibi e Vila Olímpia"
+    },
+    {
+      "arquivo": "oportunidades/vila-nova-conceicao-330m2/index.html",
+      "lang": "pt",
+      "url": "https://realestate.liveandlearnbrazil.com/oportunidades/vila-nova-conceicao-330m2/",
+      "site": "Andrea Longobardi · Mercado imobiliário de São Paulo",
+      "titulo": "Apartamento de 330 m² na Vila Nova Conceição, São Paulo",
+      "descricao": "Apartamento de 330 m² à venda na Vila Nova Conceição, a 300 m do Parque Ibirapuera: 4 suítes, 5 vagas, living em três ambientes com lareira e varanda.",
+      "og_titulo": "Apartamento de 330 m² na Vila Nova Conceição, a 300 m do Parque Ibirapuera",
+      "og_descricao": "4 suítes, 5 vagas, living em três ambientes com lareira e varanda envidraçada voltada para o verde do Ibirapuera.",
+      "imagem_url": "https://realestate.liveandlearnbrazil.com/oportunidades/vila-nova-conceicao-330m2/fotos/og.jpg",
+      "imagem_alt": "Apartamento de 330 m² na Vila Nova Conceição"
+    },
+    {
+      "arquivo": "osasco/index.html",
+      "lang": "pt",
+      "url": "https://realestate.liveandlearnbrazil.com/osasco/",
+      "site": "Andrea Longobardi · Mercado imobiliário de São Paulo",
+      "titulo": "Preço do m² na Zona Sul de Osasco · Boletim imobiliário",
+      "descricao": "Quanto vale o m² na Zona Sul de Osasco: painel, mapa interativo, notícias conferidas e guia de lugares, por Andrea Longobardi, CRECI-SP 338018-F.",
+      "imagem": "portal-pt.jpg",
+      "imagem_alt": "Negócios Imobiliários com Estratégia, Andrea Longobardi, CRECI-SP 338018-F",
+      "so_pt": true
+    }
+  ]
 }

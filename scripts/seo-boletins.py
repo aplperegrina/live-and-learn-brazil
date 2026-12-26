@@ -15,6 +15,11 @@ Página inicial (português na raiz, inglês em /en/): cabeçalho completo entre
 Seu condomínio (predio/ e en/predio/, desde 21/12/2026): a linha do JSON-LD e a frase da cobertura, com o
 período de realestate/dados/predios.json (textos em scripts/seo-boletins.json, "predio").
 
+Páginas feitas à mão (Seu condomínio nas duas línguas, bairros, radar, Oportunidades, o anúncio e Osasco, desde
+26/12/2026): título, descrição e cartão de compartilhamento, com os textos de "paginas" do mesmo JSON. Os
+boletins em português também recebem título e descrição curtos daqui. Os cartões (1200 x 630) saem de
+scripts/cartoes/gerar.py e ficam em realestate/assets/img/compartilhar/.
+
 Na pasta realestate/: robots.txt. O sitemap.xml e o llms.txt saem de scripts/idiomas/gerar.mjs; daqui só sai o
 lastmod da home e do Seu condomínio (/, /en/, /predio/, /en/predio/), igual ao dateModified do JSON-LD.
 
@@ -201,6 +206,69 @@ def meta_tags(t):
     return linhas
 
 
+# ---------- título, descrição e cartão de compartilhamento (26/12/2026) ----------
+CARTOES = os.path.join(PASTA, 'assets', 'img', 'compartilhar')
+
+
+def cartao(nome):
+    """Endereço, largura e altura de um cartão de realestate/assets/img/compartilhar/."""
+    w, a = tamanho_jpg(os.path.join(CARTOES, nome))
+    return f'{BASE}/assets/img/compartilhar/{nome}', str(w), str(a)
+
+
+def cabe(limite, *opcoes):
+    """A primeira opção que cabe no limite de caracteres; se nenhuma couber, a última."""
+    return next((o for o in opcoes if len(o) <= limite), opcoes[-1])
+
+
+def titulo_descricao_boletim(D, C):
+    """Título (até 60) e descrição (até 160) do boletim em português, com os números do próprio boletim."""
+    k, fim, nome, prep = D['kpi'], D['periodo']['fim'], D['nome'], C.get('prep') or 'no'
+    ate = f'{MESES_C[fim % 100 - 1]}/{fim // 100}'
+    var = ('alta' if k['m2_var'] >= 0 else 'queda') + f" de {nf(abs(k['m2_var']), 1)}%"
+    base = f'm² de apartamento {prep} {nome}: {reais(k["m2"])} (mediana de 12 meses até {ate}), {var}.'
+    vendas = f' {nf(round(k["por_mes"]))} vendas por mês pelo ITBI.'
+    return (cabe(60, f'Preço do m² e lançamentos {prep} {nome} · Andrea Longobardi', f'Preço do m² e lançamentos {prep} {nome}',
+                 f'Preço do m² {prep} {nome}, São Paulo', f'Preço do m² {prep} {nome}'),
+            cabe(160, base + vendas + ' Mapa por quadra, lançamentos e perguntas.', base + vendas + ' Mapa por quadra e lançamentos.',
+                 base + vendas + ' Mapa por quadra.', base + vendas, base))
+
+
+def paginas_a_mao():
+    for t in CFG.get('paginas', []):
+        arq = os.path.join(PASTA, t['arquivo'])
+        if not os.path.exists(arq):
+            continue
+        h = open(arq, encoding='utf-8', newline='').read()
+        fim = h.index('</head>')
+        head, corpo = h[:fim], h[fim:]
+        head = re.sub(r'[ \t]*<!-- seo:pagina:inicio.*?<!-- seo:pagina:fim -->\n?', '', head, flags=re.S)
+        for p in (r'<title>.*?</title>', r'<meta name="description"[^>]*>', r'<meta property="og:[^"]*"[^>]*>', r'<meta name="twitter:[^"]*"[^>]*>'):
+            head = re.sub(r'[ \t]*' + p + r'\n?', '', head, flags=re.S)
+        en = t['lang'] == 'en'
+        if t.get('imagem'):
+            img, w, a = cartao(t['imagem'])
+        else:
+            img, (w, a) = t['imagem_url'], map(str, tamanho_jpg(os.path.join(PASTA, t['imagem_url'].replace(BASE + '/', ''))))
+        ot, od = t.get('og_titulo', t['titulo']), t.get('og_descricao', t['descricao'])
+        linhas = ['<!-- seo:pagina:inicio · scripts/seo-boletins.py; os textos ficam em scripts/seo-boletins.json, "paginas" -->',
+                  f'<title>{esc(t["titulo"])}</title>', f'<meta name="description" content="{esc(t["descricao"])}">']
+        linhas += [f'<meta property="{k}" content="{esc(v)}">' for k, v in [
+            ('og:type', 'website'), ('og:site_name', t['site']), ('og:locale', 'en_US' if en else 'pt_BR'),
+            ('og:locale:alternate', 'pt_BR' if en else 'en_US'), ('og:url', t['url']), ('og:title', ot), ('og:description', od),
+            ('og:image', img), ('og:image:width', w), ('og:image:height', a), ('og:image:alt', t['imagem_alt'])] if not (k == 'og:locale:alternate' and t.get('so_pt'))]
+        linhas += [f'<meta name="{k}" content="{esc(v)}">' for k, v in [
+            ('twitter:card', 'summary_large_image'), ('twitter:title', ot), ('twitter:description', od), ('twitter:image', img)]]
+        linhas.append('<!-- seo:pagina:fim -->')
+        m = re.search(r'<meta name="viewport"[^>]*>\n', head)
+        novo = head[:m.end()] + '\n'.join(linhas) + '\n' + head[m.end():] + corpo
+        if novo != h:
+            open(arq, 'w', encoding='utf-8', newline='').write(novo)
+            print(f"{t['arquivo']}: título e cartão atualizados")
+        else:
+            print(f"{t['arquivo']}: sem mudança")
+
+
 # ---------- boletins (modelo de nov/2026) ----------
 # Os boletins de hoje já saem do gerador com título, descrição, canonical, JSON-LD (página, dados, FAQ,
 # autora e corretora) e o texto principal no HTML. Este script só completa o que falta para buscadores,
@@ -214,6 +282,11 @@ REGIAO_VERBO = re.compile(r'\b(ocupa|ocupam|fica|ficam|é|são|reúne|reúnem)\b
 def boletins():
     reg = json.load(open(os.path.join(RAIZ, 'scripts', 'idiomas', 'paginas.json'), encoding='utf-8'))
     return [p['id'] for p in reg['paginas'] if p.get('tipo') == 'boletim']
+
+
+def foto_cartao(slug):
+    reg = json.load(open(os.path.join(RAIZ, 'scripts', 'idiomas', 'paginas.json'), encoding='utf-8'))
+    return next((p.get('foto_cartao') for p in reg['paginas'] if p['id'] == slug), None)
 
 
 def resumo_pt(D, C):
@@ -268,7 +341,9 @@ def cartao_pt(slug, h, D):
             fotos.append((f'{slug}-{n}.jpg', tamanho_jpg(arq)))
     if not fotos:
         return ''
-    nome, dim = next(((f, d) for f, d in fotos if d and d[0] >= 1000 and 1.2 <= d[0] / d[1] <= 2.0), fotos[0])
+    escolhida = foto_cartao(slug)   # paginas.json, "foto_cartao" (26/12/2026); sem ela, a regra da proporção
+    nome, dim = next((x for x in fotos if x[0] == escolhida),
+                     next(((f, d) for f, d in fotos if d and d[0] >= 1000 and 1.2 <= d[0] / d[1] <= 2.0), fotos[0]))
     alt = f"{D['nome']}, São Paulo"
     cred = os.path.join(pasta, f'creditos-{slug}.json')
     if os.path.exists(cred):
@@ -302,6 +377,12 @@ def completar_boletim(slug):
             for k in ('og:site_name', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt'):
                 h = re.sub(r'<meta property="%s" [^>]*>\n?' % re.escape(k), '', h)
             h = re.sub(r'<meta name="twitter:[^"]*" [^>]*>\n?', '', h)
+            tit, desc = titulo_descricao_boletim(D, C)
+            for p, v in ((r'(<title>).*?(</title>)', tit), (r'(<meta name="description" content=")[^"]*(">)', desc),
+                         (r'(<meta property="og:title" content=")[^"]*(">)', tit), (r'(<meta property="og:description" content=")[^"]*(">)', desc)):
+                h, n = re.subn(p, lambda m: m.group(1) + esc(v) + m.group(2), h, count=1, flags=re.S)
+                if n != 1:
+                    raise ValueError(f'cabeçalho sem {p}')
             m = re.search(r'<meta property="og:url"[^>]*>\n?', h)
             if not m:
                 raise ValueError('sem og:url no cabeçalho')
@@ -320,11 +401,10 @@ def home(atu_dados):
     """Home do painel: português na raiz (desde 20/12/2026) e inglês em /en/."""
     LINGUAS = {
         'pt': {'arq': os.path.join(PASTA, 'index.html'), 'url': BASE + '/', 'lang': 'pt-BR', 'locale': 'pt_BR',
-               'site': 'Andrea Longobardi · Mercado imobiliário de São Paulo', 'alt': 'Andrea Longobardi, corretora de imóveis'},
+               'site': 'Andrea Longobardi · Mercado imobiliário de São Paulo'},
         'en': {'arq': os.path.join(PASTA, 'en', 'index.html'), 'url': BASE + '/en/', 'lang': 'en', 'locale': 'en_US',
-               'site': 'Live & Learn Brazil · São Paulo Real Estate', 'alt': 'Andrea Longobardi, real estate broker'},
+               'site': 'Live & Learn Brazil · São Paulo Real Estate'},
     }
-    foto = BASE + P['foto']
     # uma data só para a home nas duas línguas: a maior entre a dos dados e o lastmod do sitemap, gravada no
     # JSON-LD, na meta de data e no sitemap (21/12/2026)
     data = max([atu_dados] + [d for d in (lastmod(L['url']) for L in LINGUAS.values()) if d])
@@ -335,6 +415,7 @@ def home(atu_dados):
         orig = h
         t = CFG['home'][lg]
         url = L['url']
+        img, larg, alt_px = cartao(t['imagem'])
         # trava (21/12/2026): se alguém mudou a descrição direto no HTML, o JSON vale; o aviso aparece no resumo da execução
         m = re.search(r'<meta name="description" content="([^"]*)"', h)
         if m and html.unescape(m.group(1)) != t['descricao']:
@@ -348,10 +429,10 @@ def home(atu_dados):
             'titulo': t['titulo'], 'descricao': t['descricao'],
             'og': [('og:type', 'website'), ('og:site_name', L['site']), ('og:locale', L['locale']),
                    ('og:locale:alternate', 'en_US' if lg == 'pt' else 'pt_BR'),
-                   ('og:title', t['titulo']), ('og:description', t['descricao']), ('og:url', url), ('og:image', foto),
-                   ('og:image:width', '560'), ('og:image:height', '560'), ('og:image:alt', L['alt']),
+                   ('og:title', t['titulo']), ('og:description', t['descricao']), ('og:url', url), ('og:image', img),
+                   ('og:image:width', larg), ('og:image:height', alt_px), ('og:image:alt', t['imagem_alt']),
                    ('og:updated_time', data)],
-            'tw': [('twitter:card', 'summary'), ('twitter:title', t['titulo']), ('twitter:description', t['descricao']), ('twitter:image', foto)],
+            'tw': [('twitter:card', 'summary_large_image'), ('twitter:title', t['titulo']), ('twitter:description', t['descricao']), ('twitter:image', img)],
         }) + [f'<script type="application/ld+json">{json_ld({"@context": "https://schema.org", "@graph": grafo})}</script>', '<!-- seo:fim -->'])
         h = trocar_head(h, '  ' + bloco.replace('\n', '\n  '))
         if h != orig:
@@ -471,6 +552,7 @@ def main():
             falhas.append(f'{slug}: {e}')
             print(f'{slug}: NÃO atualizado ({e})')
     home(atu_dados)
+    paginas_a_mao()
     predio()
     medicao()
 

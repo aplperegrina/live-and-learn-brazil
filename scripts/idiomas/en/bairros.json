@@ -1,10 +1,12 @@
 {
   "_leia": "Tradução de /bairros/ (mapa de bairros). Trocas {de, para} com o texto exato da página em português; {re, para} para trechos que mudam a cada boletim (preços, mês dos dados). {{mes:setembro}} vira o mês em inglês.",
   "cabeca": {
-    "titulo": "São Paulo neighborhood map: real estate bulletins by neighborhood · Andrea Longobardi",
-    "descricao": "Map of São Paulo by neighborhood and district with Andrea Longobardi's real estate bulletins: apartment price per m² from City ITBI records and local information for 12 areas, from Jardins and Alto de Pinheiros to Brooklin, Morumbi and Alto da Boa Vista.",
+    "titulo": "São Paulo price per m² by neighborhood · Map and data",
+    "descricao": "Map of São Paulo with apartment prices per m² in 12 areas, from City ITBI sale records: Jardins, Pinheiros, Itaim Bibi, Moema, Brooklin, Morumbi and more.",
     "og_titulo": "Real estate bulletins by neighborhood · São Paulo",
-    "og_descricao": "Pick a neighborhood on the São Paulo map to see apartment prices per m², local information and current opportunities."
+    "og_descricao": "Pick a neighborhood on the São Paulo map to see apartment prices per m², local information and current opportunities.",
+    "imagem": "https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/bairros-en.jpg",
+    "imagem_alt": "Real estate bulletins by neighborhood: map of São Paulo with 12 areas highlighted"
   },
   "trocas": [
     {"de": "      <form class=\"busca bairros-busca\" action=\"../predio/\" method=\"get\" role=\"search\">\n        <label class=\"busca-rotulo\" for=\"busca-campo\">Quanto o seu prédio vendeu?</label>\n        <div class=\"busca-linha\">\n          <input class=\"busca-campo\" id=\"busca-campo\" name=\"q\" type=\"search\" autocomplete=\"street-address\" placeholder=\"Rua e número do seu prédio\" required>\n          <button class=\"busca-botao\" type=\"submit\">Ver as vendas</button>\n        </div>\n      </form>\n", "para": "      <form class=\"busca bairros-busca\" action=\"../predio/\" method=\"get\" role=\"search\">\n        <label class=\"busca-rotulo\" for=\"busca-campo\">What has your building sold for?</label>\n        <div class=\"busca-linha\">\n          <input class=\"busca-campo\" id=\"busca-campo\" name=\"q\" type=\"search\" autocomplete=\"street-address\" placeholder=\"Street and number of your building\" required>\n          <button class=\"busca-botao\" type=\"submit\">See sales</button>\n        </div>\n      </form>\n"},
