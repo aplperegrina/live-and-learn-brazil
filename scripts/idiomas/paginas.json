@@ -240,6 +240,8 @@
       "prioridade": 0.9,
       "frequencia": "monthly",
       "_leia": "Busca \"Seu prédio\" (20/12/2026): página fixa nas duas línguas (realestate/predio/ e realestate/en/predio/), mesmos textos em assets/js/predio.js; dados em dados/predios.json (scripts/predios/gerar-indice.py)."
-    }
+    },
+  {"id": "guia-vilas-brooklin", "caminho": "guia-vilas-brooklin/", "tipo": "guia", "idiomas": ["pt"], "fixa": true, "prioridade": 0.8, "frequencia": "monthly", "_leia": "Guia das vilas do Brooklin (26/12/2026): página fixa, só em português."},
+  {"id": "vitrine-casas-vila", "caminho": "vitrine/casas-de-vila-brooklin/", "tipo": "vitrine", "idiomas": ["pt"], "fixa": true, "prioridade": 0.8, "frequencia": "weekly", "_leia": "Casas de vila e em condomínio no Brooklin (26/12/2026): derivada de oportunidades/, só em português; dados em dados/casas.json."}
   ]
 }
