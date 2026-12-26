@@ -1,8 +1,8 @@
 /* ==========================================================================
    Desenho "Entardecer" da home (22/12/2026), nas duas línguas (/ e /en/)
    Por cima de styles.css e mercado.css, só nas páginas com .page--entardecer.
-   O céu de fim de tarde no topo (ardósia em cima, azul prateado embaixo), a cidade 3D de
-   Pinheiros à direita (cidade3d.js), horizonte em duas meias-curvas assimétricas com um véu
+   O céu de fim de tarde no topo (ardósia em cima, azul prateado embaixo), o mapa
+   de São Paulo em papel à direita (scripts/mapa-papel/), horizonte em duas meias-curvas assimétricas com um véu
    azul prateado, cartões brancos arredondados e o mesmo céu no fecho.
    Títulos em Newsreader (serifa pequena, desenho um pouco estreito); texto em Open Sans.
    Os gráficos não mudam: só a moldura dos quadros. Cores de 26/12/2026: ardósia, azul prateado e coral em poucos detalhes.
@@ -50,16 +50,6 @@
 .page--entardecer .abertura::before { display: none; }
 .page--entardecer .abertura::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--horizonte); z-index: 2; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23E3EEFD' stop-opacity='.92'/%3E%3Cstop offset='.55' stop-color='%23A9C6F0' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23FFFFFF' stop-opacity='.95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpath fill='url%28%23g%29' d='M0 56C300 0 620 4 860 42S1250 104 1440 26V110H0Z'/%3E%3Cpath fill='%23FBFCF8' d='M0 76C300 22 620 26 860 62S1250 112 1440 48V110H0Z'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
-.palco { position: absolute; inset: 0; z-index: 1; display: none; --corte: 46%; }
-.palco .cena { position: absolute; inset: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent calc(var(--corte) - 60px), #000 calc(var(--corte) + 140px)), linear-gradient(180deg, transparent 4%, #000 40%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0, transparent calc(var(--corte) - 60px), #000 calc(var(--corte) + 140px)), linear-gradient(180deg, transparent 4%, #000 40%);
-  mask-composite: intersect; }
-.palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* clarão do sol baixo, por cima da cena */
-.palco .cena::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 64% at 104% 74%, rgba(195, 219, 255, .26), rgba(170, 200, 246, .1) 46%, transparent 74%); }
-
 .page--entardecer .abertura-in { position: relative; z-index: 3; max-width: var(--largura-max); margin: 0 auto; padding-block: 56px 0; pointer-events: none; }
 .page--entardecer .abertura-in > * { pointer-events: auto; }
 .page--entardecer .abertura-titulo { gap: 20px; }
@@ -76,44 +66,10 @@
 .page--entardecer .carimbo { color: #E6E8F0; }
 .page--entardecer .carimbo i { background: var(--bronze-rose); }
 
-/* rótulo da cena e cartão do prédio aceso */
-.rotulo3d { display: none; }
-.com-cidade .page--entardecer .rotulo3d { display: block; }
-.rotulo3d { grid-column: 7 / -1; grid-row: 2; justify-self: end; align-self: end; max-width: 520px; margin: 24px 0 0; background: rgba(46, 56, 76, .88); color: #F4F1F6; font-size: 13px; line-height: 1.45; padding: 8px 14px 6px; border-radius: 14px; text-align: right; text-wrap: balance; }
-.rotulo3d b { font-weight: 600; display: block; }
-.rotulo3d span { display: block; }
-.rotulo-tab { min-height: 32px; margin-top: 2px; padding: 0; border: 0; background: none; color: #fff; font: 600 13px/1.4 var(--fonte-texto); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
-.rotulo-tab:hover { text-decoration-thickness: 2px; }
-.cartao { position: absolute; left: 0; top: 0; z-index: 4; width: max-content; max-width: 290px; background: #fff; color: var(--tinta); border-radius: 16px; padding: 14px 16px 12px; box-shadow: 0 20px 44px -18px rgba(10, 14, 30, .7), 0 0 0 1px rgba(38, 48, 74, .08); pointer-events: none; }
-.cartao[hidden] { display: none; }
-.cartao::after { content: ""; position: absolute; left: var(--seta, 50%); bottom: -7px; width: 14px; height: 14px; background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
-.cartao.embaixo::after { bottom: auto; top: -7px; }
-.cartao .end { display: block; font: 600 17px/1.25 var(--serifa); margin-bottom: 6px; }
-.cartao dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 0; font-size: 14px; line-height: 1.45; }
-.cartao dt { color: var(--tinta2); }
-.cartao dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
-.cartao .per { font-size: 13px; line-height: 1.4; color: var(--tinta2); border-top: 1px solid rgba(38, 48, 74, .14); margin-top: 8px; padding-top: 7px; }
-
-/* tabela com todos os prédios */
-dialog.tabela3d { width: min(760px, 94vw); max-height: 86vh; padding: 0; border: 0; border-radius: 22px; color: var(--tinta); box-shadow: 0 40px 90px -30px rgba(10, 14, 30, .8); }
-dialog.tabela3d::backdrop { background: rgba(20, 24, 40, .6); }
-.tb-in { display: flex; flex-direction: column; max-height: 86vh; padding: 24px; }
-.tb-cab { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
-.tb-cab h2 { font: 500 26px/1.2 var(--serifa); }
-.tb-cab .x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #EEF0F5; display: grid; place-items: center; cursor: pointer; flex: none; color: var(--tinta); }
-.tb-cab .x svg { width: 18px; height: 18px; }
-.tb-nota { font-size: 14px; line-height: 1.5; color: var(--tinta2); margin: 4px 0 16px; max-width: 64ch; }
-.tb-filtro { display: flex; align-items: center; gap: 12px; font: 600 14px/1.2 var(--fonte-texto); margin-bottom: 12px; }
-.tb-filtro input { flex: 1; min-height: 44px; border: 1.5px solid #8A93A8; border-radius: 12px; padding: 0 14px; font-size: 16px; background: #fff; }
-.tb-rola { overflow: auto; border: 1px solid rgba(38, 48, 74, .14); border-radius: 14px; min-height: 120px; }
-.tb-rola table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.tb-rola th, .tb-rola td { padding: 0 14px; text-align: right; border-bottom: 1px solid rgba(38, 48, 74, .14); white-space: nowrap; }
-.tb-rola thead th { position: sticky; top: 0; background: #F3F4F8; font-weight: 700; height: 44px; z-index: 1; }
-.tb-rola th:first-child { text-align: left; white-space: normal; }
-.tb-rola tbody th { font-weight: 400; padding: 0 6px; }
-.tb-rola tbody button { min-height: 44px; width: 100%; text-align: left; border: 0; background: transparent; padding: 4px 8px; border-radius: 8px; cursor: pointer; font: 600 14px/1.3 var(--fonte-texto); color: var(--amora); }
-.tb-rola tbody button:hover { background: #EEF4FD; }
-.tb-conta { font-size: 13px; color: var(--tinta2); margin-top: 10px; }
+/* mapa da cidade em papel recortado: à direita do título; no celular, entre a busca e os boletins */
+.mapa-papel { grid-column: 6 / -1; grid-row: 1 / span 2; align-self: center; justify-self: center; position: relative; z-index: 1; margin: -28px 0 -44px; }
+.mapa-papel img { display: block; width: auto; height: clamp(480px, 66vh, 640px); }
+.mapa-papel figcaption { position: absolute; left: 80%; bottom: 64px; width: max-content; max-width: 190px; font-size: 12px; line-height: 1.4; color: #E6E8F0; }
 
 /* ---------- os dois atalhos, cartões brancos sobre o horizonte ---------- */
 .page--entardecer .boletins { grid-column: 1 / span 7; grid-row: 3; margin-top: 24px; display: block; position: relative; z-index: 3; }
@@ -165,17 +121,18 @@ dialog.tabela3d::backdrop { background: rgba(20, 24, 40, .6); }
 
 /* ---------- larguras ---------- */
 @media (min-width: 1101px) {
-  .palco { display: block; }
-  /* o primeiro bloco tem altura própria: a cidade aparece inteira, com as ruas, por mais curto que seja o texto */
+  /* o primeiro bloco tem altura própria: o mapa aparece inteiro, por mais curto que seja o texto */
   .page--entardecer .abertura-titulo { grid-column: 1 / span 5; grid-row: 1 / span 2; justify-content: center; min-height: clamp(440px, 54vh, 560px); padding-bottom: 24px; }
   .page--entardecer .abertura-apoio { margin-top: 0; }
 }
 @media (max-width: 1340px) and (min-width: 1101px) {
   .page--entardecer .abertura-titulo { grid-column: 1 / span 6; }
-  .rotulo3d { grid-column: 7 / -1; max-width: 440px; }
+  .mapa-papel { grid-column: 7 / -1; }
 }
 @media (max-width: 1100px) {
-  .rotulo3d, .com-cidade .page--entardecer .rotulo3d { display: none; }   /* sem cidade (janela estreita), sem legenda */
+  .mapa-papel { grid-column: 1 / -1; grid-row: auto; margin: 28px 0 0; display: grid; justify-items: center; }
+  .mapa-papel img { width: min(330px, 84vw); height: auto; }
+  .mapa-papel figcaption { position: static; max-width: none; margin-top: 4px; text-align: center; }
   .page--entardecer .abertura-titulo { grid-column: 1 / -1; }
   .page--entardecer .boletins, .page--entardecer .especiais { grid-column: 1 / -1; grid-row: auto; }
   .page--entardecer .boletins { margin-top: 32px; }

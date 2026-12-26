@@ -32,7 +32,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261226c">
   <link rel="stylesheet" href="assets/css/mercado.css?v=20261226c">
-  <link rel="stylesheet" href="assets/css/entardecer.css?v=20261226c">
+  <link rel="stylesheet" href="assets/css/entardecer.css?v=20261226d">
   <!-- Os módulos do painel são pedidos junto com a página, todos de uma vez, para os gráficos começarem cedo
        (todo gráfico completo 5 segundos depois de a página abrir). O ?v= é o mesmo dos imports e das tags
        <script> do fim da página: ao mudar um módulo, troque o valor em todos de uma vez. -->
@@ -82,11 +82,6 @@
 
   <!-- ===== ABERTURA (ardósia): título, link dos boletins por bairro (mapa) e faixa das oportunidades especiais ===== -->
   <section class="abertura" aria-labelledby="titulo-painel">
-    <!-- Cidade 3D (Entardecer, 22/12/2026): montada por assets/js/cidade3d.js só a partir de 1101px -->
-    <div class="palco" id="palco">
-      <div class="cena" data-cena="hero"><canvas role="img" aria-label="Pinheiros e Vila Madalena em 3D ao entardecer, com os prédios que tiveram vendas registradas nas guias de ITBI. Os mesmos dados estão na tabela de todos os prédios."></canvas></div>
-      <div class="cartao" id="cartao" role="status" aria-live="polite" aria-atomic="true" hidden></div>
-    </div>
     <div class="abertura-in">
       <div class="abertura-titulo">
         <a class="volta-boletim" id="volta-boletim" href="#" hidden></a>
@@ -113,7 +108,8 @@
           </form>
         </div>
       </div>
-      <p class="rotulo3d" id="rotulo3d"><b>Prédios reais de Pinheiros e Vila Madalena, vendas registradas nas guias de ITBI</b><span id="legenda3d"></span><button type="button" class="rotulo-tab" id="abre-tabela" aria-haspopup="dialog">Ver a tabela de todos os prédios</button></p>
+      <!-- Mapa da cidade em papel recortado (26/12/2026), feito por scripts/mapa-papel/ -->
+      <figure class="mapa-papel"><img src="/assets/img/mapa-sp-papel.webp" srcset="/assets/img/mapa-sp-papel-720.webp 720w, /assets/img/mapa-sp-papel.webp 1102w" sizes="(max-width: 1100px) 330px, 560px" width="1102" height="1227" alt="Mapa da cidade de São Paulo em papel recortado, em degradê de azul prateado, com os rios Tietê, Pinheiros e Tamanduateí e as represas Guarapiranga e Billings" decoding="async"><figcaption>Mapa ilustrativo. Limites: GeoSampa, CC BY-SA 4.0</figcaption></figure>
 
       <!-- Boletins por bairro (10/12/2026): um link só, para o mapa da cidade em bairros (bairros/).
            O minimapa é gerado por scripts/gerar-mapa-bairros.py, junto com o mapa. -->
@@ -408,27 +404,8 @@
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
   </footer>
 
-  <dialog class="tabela3d" id="tabela" aria-labelledby="tb-t">
-    <div class="tb-in">
-      <div class="tb-cab">
-        <h2 id="tb-t">Prédios de Pinheiros e Vila Madalena</h2>
-        <button type="button" class="x" id="fecha-tabela" aria-label="Fechar a tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <p class="tb-nota" id="tb-nota"></p>
-      <label class="tb-filtro">Filtrar por rua <input type="search" id="tb-busca" autocomplete="off"></label>
-      <div class="tb-rola" tabindex="0" role="region" aria-labelledby="tb-t">
-        <table>
-          <thead><tr><th scope="col">Prédio (acende na cena)</th><th scope="col">Vendas</th><th scope="col">R$/m² mediano</th><th scope="col">Ano</th></tr></thead>
-          <tbody id="tb-corpo"></tbody>
-        </table>
-      </div>
-      <p class="tb-conta" id="tb-conta" aria-live="polite"></p>
-    </div>
-  </dialog>
-
 </div>
 <script type="module" src="assets/js/painel.js?v=20261226c"></script>
 <script type="module" src="assets/js/menu.js?v=20261221t"></script>
-<script src="assets/js/cidade3d.js?v=20261226c" defer></script>
 </body>
 </html>
