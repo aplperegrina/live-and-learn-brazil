@@ -130,7 +130,7 @@
   .op-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:2px}
   .op-chips button{flex:none}
   .op-linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-  .op-linha fieldset{grid-column:1/-1}
+  .op-linha fieldset,.op-linha .op-grupo:nth-child(3){grid-column:1/-1}
   .op-grupo select{min-width:0;width:100%}
   .op-grupo,.op-grupo>label{min-width:0}
 }
@@ -185,6 +185,7 @@
     <div class="op-linha">
       <div class="op-grupo"><label><span><span class="so-en" lang="en">Neighborhood</span></span><select id="f-bairro"><option value="" selected="">All neighborhoods (70)</option><option value="brooklin">Brooklin (50)</option><option value="itaim-bibi">Itaim Bibi (17)</option><option value="vila-olimpia">Vila Olímpia (3)</option></select></label></div>
       <div class="op-grupo"><label><span><span class="so-en" lang="en">Property type</span></span><select id="f-tipo"><option value="" selected="">All</option><option value="casa">House</option><option value="apto">Apartment</option><option value="cobertura">Penthouse</option></select></label></div>
+      <div class="op-grupo"><label><span><span class="so-en" lang="en">Price range</span></span><select id="f-preco"></select></label></div>
     </div>
   </div>
   <p class="op-conta" id="op-conta" role="status" aria-live="polite"><b>70</b> selected homes</p>
@@ -459,9 +460,11 @@ const CAR = {
 };
 const FAIXAS = [
   {k:'', t:{pt:'Todos os preços', en:'All prices'}},
-  {k:'ate2', t:{pt:'Até R$ 2 milhões', en:'Up to R$ 2 million'}, f:p => p <= 2e6},
-  {k:'2a4', t:{pt:'De R$ 2 a 4 milhões', en:'R$ 2 to 4 million'}, f:p => p > 2e6 && p <= 4e6},
-  {k:'4mais', t:{pt:'Acima de R$ 4 milhões', en:'Above R$ 4 million'}, f:p => p > 4e6}
+  {k:'ate-1500', t:{pt:'Até R$ 1,5 milhão', en:'Up to R$ 1.5 million'}, f:p => p <= 1.5e6},
+  {k:'1500-2500', t:{pt:'De R$ 1,5 a 2,5 milhões', en:'R$ 1.5 to 2.5 million'}, f:p => p > 1.5e6 && p <= 2.5e6},
+  {k:'2500-3500', t:{pt:'De R$ 2,5 a 3,5 milhões', en:'R$ 2.5 to 3.5 million'}, f:p => p > 2.5e6 && p <= 3.5e6},
+  {k:'3500-5000', t:{pt:'De R$ 3,5 a 5 milhões', en:'R$ 3.5 to 5 million'}, f:p => p > 3.5e6 && p <= 5e6},
+  {k:'acima-5000', t:{pt:'Acima de R$ 5 milhões', en:'Above R$ 5 million'}, f:p => p > 5e6}
 ];
 const ORDENS = [
   {k:'', t:{pt:'Seleção da corretora', en:'Broker’s pick'}, f:(a, b) => a.ordem - b.ordem},
@@ -514,9 +517,10 @@ const VI = {
 };
 
 let DADOS = null, ERRO = false, MOSTRAR = POR_PAGINA, AGENDA = null;
-const F = {bairro: Q.get('bairro') || '', tipo: Q.get('tipo') || '', preco: '', ordem: ''};
+const F = {bairro: Q.get('bairro') || '', tipo: Q.get('tipo') || '', preco: Q.get('preco') || '', ordem: ''};
 const REF = (Q.get('ref') || '').toUpperCase();
 if (F.bairro && !BAIRROS[F.bairro]) F.bairro = '';
+if (!FAIXAS.some(x => x.k === F.preco)) F.preco = '';
 
 const plural = (n, par) => `${n} ${tx(par)[n === 1 ? 0 : 1]}`;
 const bairrosComImoveis = () => [...new Set(DADOS.imoveis.map(i => i.bairro))].sort((a, b) => BAIRROS[a].localeCompare(BAIRROS[b]));
@@ -608,6 +612,10 @@ function render(){
   document.querySelectorAll('[data-menu-bairro]').forEach(a => { const b = a.dataset.menuBairro; a.hidden = !!b && !bs.includes(b); a.setAttribute('aria-current', b === sel ? 'true' : 'false'); const q = new URLSearchParams(); if (b) q.set('bairro', b); a.href = './' + (q.toString() ? '?' + q : ''); });
   $('f-bairro').innerHTML = ['', ...bs].map(b => `<option value="${b}"${sel === b ? ' selected' : ''}>${esc(b ? BAIRROS[b] : (L === 'en' ? 'All neighborhoods' : 'Todos os bairros'))} (${contagem(b)})</option>`).join('');
   $('f-tipo').innerHTML = TIPOF.map(t => `<option value="${t.k}"${F.tipo === t.k ? ' selected' : ''}>${esc(tx(t.t))}</option>`).join('');
+  // faixas de preço: a contagem segue o bairro e o tipo escolhidos; faixa sem nenhum imóvel na página toda não aparece
+  const tp = TIPOF.find(x => x.k === F.tipo), base = DADOS.imoveis.filter(i => (!sel || i.bairro === sel) && (!tp || !tp.f || tp.f(i)));
+  $('f-preco').innerHTML = FAIXAS.filter(x => !x.f || x.k === F.preco || DADOS.imoveis.some(i => x.f(i.preco)))
+    .map(x => `<option value="${x.k}"${F.preco === x.k ? ' selected' : ''}>${esc(tx(x.t))} (${base.filter(i => !x.f || x.f(i.preco)).length})</option>`).join('');
   const {l, temBairro} = lista();
   const aviso = F.bairro && !temBairro ? tx(T.semBairro)(F.bairro) : '';
   $('op-aviso').hidden = !aviso; $('op-aviso').textContent = aviso;
@@ -664,6 +672,7 @@ document.querySelectorAll('[data-menu-bairro]').forEach(a => a.addEventListener(
 }));
 $('f-bairro').addEventListener('change', e => { F.bairro = e.target.value; MOSTRAR = POR_PAGINA; urlEstado(); render(); });
 $('f-tipo').addEventListener('change', e => { F.tipo = e.target.value; MOSTRAR = POR_PAGINA; urlEstado(); render(); });
+$('f-preco').addEventListener('change', e => { F.preco = e.target.value; MOSTRAR = POR_PAGINA; urlEstado(); render(); });
 $('op-mais').addEventListener('click', () => {
   const antes = MOSTRAR, {l} = lista(); MOSTRAR += POR_PAGINA; DADOS._primeiros = 0;
   const grid = $('op-grid'); grid.insertAdjacentHTML('beforeend', l.slice(antes, MOSTRAR).map(cartao).join(''));
