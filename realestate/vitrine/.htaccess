@@ -1,0 +1,6 @@
+# Vitrines: sem versão em Markdown (../.htaccess), então sem o cabeçalho Link que a anuncia (29/12/2026).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header unset Link
+  </FilesMatch>
+</IfModule>
