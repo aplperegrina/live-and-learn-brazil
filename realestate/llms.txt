@@ -46,6 +46,12 @@
 
 - Andrea Longobardi, licensed real estate broker in São Paulo (CRECI-SP 338018-F), affiliated with Coelho da Fonseca. Service in Portuguese, English, Chinese and Italian. Holds a joint PhD in Education and History (University of São Paulo and University of Bologna).
 - WhatsApp +55 11 95439-5027 · reception@liveandlearnbrazil.com
+- [About](https://realestate.liveandlearnbrazil.com/en/about/) · [Contact](https://realestate.liveandlearnbrazil.com/en/contact/) · [Terms of use](https://realestate.liveandlearnbrazil.com/en/terms/) · [Privacy](https://realestate.liveandlearnbrazil.com/en/privacidade/)
+
+## Access for AI assistants
+
+- MCP server (Streamable HTTP, read-only, no sign-in): https://realestate.liveandlearnbrazil.com/mcp. Tools: recorded sales by building, price per m² by neighborhood, market rates, homes for sale, broker contact. [Server card](https://realestate.liveandlearnbrazil.com/.well-known/mcp/server-card.json).
+- Markdown: send `Accept: text/markdown` to any page above, or add `index.md` to its address.
 
 ## Data notes
 

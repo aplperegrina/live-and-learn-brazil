@@ -22,6 +22,22 @@ ErrorDocument 404 /index.html
   # ?lang=pt sozinho: a mesma página, sem o parâmetro.
   RewriteCond %{QUERY_STRING} ^lang=pt$ [NC]
   RewriteRule ^(.+/)?$ /$1? [L,R=301]
+
+  # Assistentes de IA (29/12/2026). /mcp: servidor MCP, só de leitura (api/mcp.php), descrito em
+  # .well-known/mcp/server-card.json. Regra interna, sem redirecionar: um POST redirecionado perde o corpo.
+  RewriteRule ^mcp/?$ /api/mcp.php [L]
+  # A página em Markdown, para quem pede "Accept: text/markdown" e em <página>/index.md (api/markdown.php).
+  # Navegadores não pedem text/markdown e continuam recebendo o HTML.
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} !^/(api|dashboard|matchmaking|vitrine)/
+  RewriteRule ^((?:[a-z0-9-]+/)*)(?:index\.html)?$ /api/markdown.php?p=$1 [L]
+  RewriteRule ^((?:[a-z0-9-]+/)*)index\.md$ /api/markdown.php?p=$1 [L]
+  # Nomes em português e /privacy levam às páginas institucionais.
+  RewriteRule ^(en/)?sobre/?$ /$1about/ [L,R=301]
+  RewriteRule ^(en/)?contato/?$ /$1contact/ [L,R=301]
+  RewriteRule ^(en/)?termos/?$ /$1terms/ [L,R=301]
+  RewriteRule ^(en/)?privacy/?$ /$1privacidade/ [L,R=301]
+
   # As páginas em /en/ usam os mesmos arquivos (fotos, dados, CSS, JS, PHP) das páginas em português:
   # /en/<arquivo> é servido de /<arquivo> quando não existe cópia em /en/.
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -30,6 +46,17 @@ ErrorDocument 404 /index.html
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
+    # Links para assistentes de IA (RFC 8288, 29/12/2026): o índice do site, esta página em Markdown
+    # (endereço relativo, vale para cada página) e o servidor MCP. vitrine/.htaccess retira.
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", <index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header append Vary "Accept"
+  </FilesMatch>
+  # Descrição do servidor MCP: legível a partir de qualquer site
+  <FilesMatch "^server-card\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type"
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
   <FilesMatch "\.txt$">
     Header set Content-Type "text/plain; charset=utf-8"

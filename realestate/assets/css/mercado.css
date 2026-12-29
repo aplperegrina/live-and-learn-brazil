@@ -511,10 +511,12 @@ table.visually-hidden { display: block; }
 .page--padrao .footer { justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 24px; padding-block: var(--respiro-m); }
 .page--padrao .footer-logo img { height: 96px; width: auto; }
 .page--padrao .footer .ll-priv { margin-left: auto; margin-top: 0; }
+.page--padrao .footer .footer-links { margin-left: auto; }
+.page--padrao .footer .footer-links .ll-priv { margin-left: 0; }
 @media (max-width: 760px) {
   .page--padrao .footer { padding-block: var(--respiro-s); }
   .page--padrao .footer-logo img { height: 64px; width: auto; }
-  .page--padrao .footer .ll-priv { margin-left: 0; }
+  .page--padrao .footer .ll-priv, .page--padrao .footer .footer-links { margin-left: 0; }
 }
 
 /* quadros que abrem grupo no painel (câmbio, índices de reajuste e aluguel por bairro): no celular,

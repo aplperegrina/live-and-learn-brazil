@@ -137,7 +137,8 @@ def pessoa(lg='pt'):
 
 def corretora(lg='pt'):
     n = {
-        '@type': 'RealEstateAgent', '@id': BASE + '/#corretora',
+        # RealEstateAgent já é um tipo de LocalBusiness; os dois nomes ficam para os leitores que procuram o nome exato
+        '@type': ['RealEstateAgent', 'LocalBusiness'], '@id': BASE + '/#corretora',
         'name': PEN.get('nome_corretora', f"{P['nome']} · {P['cargo']}") if lg == 'en' else f"{P['nome']} · {P['cargo']}",
         'description': P['bio'], 'url': BASE + '/', 'image': BASE + P['foto'],
         'telephone': P['telefone'], 'email': P['email'], 'knowsLanguage': P['idiomas'], 'identifier': _creci(),
@@ -148,6 +149,13 @@ def corretora(lg='pt'):
     if P.get('sameAs_corretora'):
         n['sameAs'] = P['sameAs_corretora']
     return n
+
+
+def empresa():
+    """Live & Learn Brazil (29/12/2026): o mesmo nó, com o mesmo @id, do JSON-LD publicado em liveandlearnbrazil.com."""
+    return {'@type': 'Organization', '@id': 'https://liveandlearnbrazil.com/#organization', 'name': 'Live & Learn Brazil',
+            'url': 'https://liveandlearnbrazil.com/', 'logo': 'https://liveandlearnbrazil.com/img/live-and-learn-brazil-horizontal-light-bronze.svg',
+            'email': P['email'], 'telephone': P['telefone'], 'founder': {'@id': BASE + '/#andrea'}}
 
 
 def site(lg='pt'):
@@ -420,7 +428,7 @@ def home(atu_dados):
         m = re.search(r'<meta name="description" content="([^"]*)"', h)
         if m and html.unescape(m.group(1)) != t['descricao']:
             print(f'::warning::home ({lg}): a descrição do HTML difere do JSON; vale o JSON (scripts/seo-boletins.json)')
-        grafo = [pessoa(lg), corretora(lg), site(lg), {
+        grafo = [pessoa(lg), corretora(lg), empresa(), site(lg), {
             '@type': 'WebPage', '@id': url + '#painel', 'url': url, 'name': t['titulo'], 'description': t['descricao'],
             'inLanguage': L['lang'], 'isPartOf': {'@id': BASE + '/#site'}, 'author': {'@id': BASE + '/#andrea'},
             'dateModified': data, 'about': {'@type': 'City', 'name': 'São Paulo'},
@@ -509,6 +517,7 @@ def predio():
 
 MEDICAO = '<script src="/assets/js/medicao.js?v=20261226c" defer></script>'
 PAGINAS_MEDICAO = ['', 'bairros/', 'oportunidades/', 'oportunidades/vila-nova-conceicao-330m2/', 'radar/', 'predio/', 'privacidade/',
+                   'about/', 'contact/', 'terms/',
                    'brooklin/', 'morumbi/', 'cidadejardim/', 'itaimbibi/', 'vilanovaconceicao/', 'pinheiros/',
                    'jardins/', 'altodepinheiros/', 'vilaleopoldina/', 'campobelo/', 'altodaboavista/', 'vilaandrade/', 'osasco/']
 
@@ -528,6 +537,69 @@ def medicao():
             h = h.replace('</head>', '  ' + MEDICAO + '\n</head>', 1)
             open(arq, 'w', encoding='utf-8').write(h)
             print(f'{lg + c or "home"}: medição incluída')
+
+
+WEBMCP = '<script src="/assets/js/webmcp.js?v=20261229a" defer></script>'
+
+
+def ferramentas():
+    """Ferramentas para assistentes de IA (29/12/2026): api/ferramentas.json é a fonte única. Copia a lista para
+    assets/js/webmcp.js e para .well-known/mcp/server-card.json, e põe o webmcp.js nas páginas públicas."""
+    lista = json.load(open(os.path.join(PASTA, 'api', 'ferramentas.json'), encoding='utf-8'))['ferramentas']
+    arq = os.path.join(PASTA, 'assets', 'js', 'webmcp.js')
+    js = open(arq, encoding='utf-8').read()
+    novo = re.sub(r'/\* ferramentas:inicio \*/.*?/\* ferramentas:fim \*/',
+                  lambda m: '/* ferramentas:inicio */' + json.dumps(lista, ensure_ascii=False, indent=2) + '/* ferramentas:fim */', js, count=1, flags=re.S)
+    if novo != js:
+        open(arq, 'w', encoding='utf-8', newline='\n').write(novo)
+        print('webmcp.js: ferramentas atualizadas')
+    arq = os.path.join(PASTA, '.well-known', 'mcp', 'server-card.json')
+    texto = open(arq, encoding='utf-8').read()
+    cartao_mcp = json.loads(texto)
+    cartao_mcp['tools'] = lista
+    novo = json.dumps(cartao_mcp, ensure_ascii=False, indent=2) + '\n'
+    if novo != texto:
+        open(arq, 'w', encoding='utf-8', newline='\n').write(novo)
+        print('server-card.json: ferramentas atualizadas')
+    for lg in ('', 'en/'):
+        for c in PAGINAS_MEDICAO:
+            arq = os.path.join(PASTA, lg + c, 'index.html')
+            if not os.path.exists(arq):
+                continue
+            h = open(arq, encoding='utf-8').read()
+            if 'assets/js/webmcp.js' in h or '</head>' not in h:
+                continue
+            open(arq, 'w', encoding='utf-8', newline='\n').write(h.replace('</head>', '  ' + WEBMCP + '\n</head>', 1))
+            print(f'{lg + c or "home"}: webmcp incluído')
+
+
+DATA_INSTITUCIONAL = '2026-12-29'   # mude quando mudar o texto de Sobre ou Contato
+
+
+def institucionais():
+    """Cartão de compartilhamento e JSON-LD de Sobre e Contato (29/12/2026). O texto é escrito à mão no próprio HTML."""
+    larg, alt_px = tamanho_jpg(os.path.join(PASTA, P['foto'].lstrip('/')))
+    for lg, pre in (('pt', ''), ('en', 'en/')):
+        for c, tipo in (('about/', 'AboutPage'), ('contact/', 'ContactPage')):
+            arq = os.path.join(PASTA, pre + c, 'index.html')
+            h = open(arq, encoding='utf-8').read()
+            url = f'{BASE}/{pre}{c}'
+            grafo = [pessoa(lg), corretora(lg), empresa(), site(lg), {
+                '@type': tipo, '@id': url + '#pagina', 'url': url, 'name': html.unescape(re.search(r'<title>(.*?)</title>', h).group(1)),
+                'inLanguage': 'en' if lg == 'en' else 'pt-BR', 'dateModified': DATA_INSTITUCIONAL, 'isPartOf': {'@id': BASE + '/#site'}, 'mainEntity': {'@id': BASE + '/#andrea'}}]
+            titulo = grafo[-1]['name']
+            desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
+            tags = [('property', k, v) for k, v in [
+                ('og:type', 'website'), ('og:site_name', 'Andrea Longobardi'), ('og:locale', 'en_US' if lg == 'en' else 'pt_BR'),
+                ('og:locale:alternate', 'pt_BR' if lg == 'en' else 'en_US'), ('og:url', url), ('og:title', titulo), ('og:description', desc),
+                ('og:image', BASE + P['foto']), ('og:image:width', str(larg)), ('og:image:height', str(alt_px)), ('og:image:alt', P['nome'])]]
+            tags += [('name', k, v) for k, v in [('twitter:card', 'summary'), ('twitter:title', titulo), ('twitter:description', desc), ('twitter:image', BASE + P['foto'])]]
+            bloco = '\n  '.join(['<!-- seo:inst:inicio · scripts/seo-boletins.py -->'] + [f'<meta {a}="{k}" content="{esc(v)}">' for a, k, v in tags]
+                                + [f'<script type="application/ld+json">{json_ld({"@context": "https://schema.org", "@graph": grafo})}</script>', '<!-- seo:inst:fim -->'])
+            novo = re.sub(r'<!-- seo:inst:inicio.*?<!-- seo:inst:fim -->', lambda m: bloco, h, count=1, flags=re.S)
+            if novo != h:
+                open(arq, 'w', encoding='utf-8', newline='\n').write(novo)
+                print(f'{pre}{c}: JSON-LD atualizado')
 
 
 def escrever(nome, texto):
@@ -554,7 +626,9 @@ def main():
     home(atu_dados)
     paginas_a_mao()
     predio()
+    institucionais()
     medicao()
+    ferramentas()
 
     escrever('robots.txt', '\n'.join([
         '# realestate.liveandlearnbrazil.com',

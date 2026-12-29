@@ -508,6 +508,10 @@ html[lang="it"] .hero h1 { font-size: 76px; }
   transition: color 0.25s ease;
 }
 .footer-site:hover { color: var(--champagne); }
+/* sobre, contato, termos e privacidade (29/12/2026) */
+.footer-links { position: relative; display: flex; flex-wrap: wrap; gap: 0 24px; font-family: var(--fonte-texto); font-size: 14px; }
+.footer .footer-links a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 14px; color: var(--gelo); text-decoration: underline; text-underline-offset: 3px; transition: color 0.25s ease; }
+.footer .footer-links a:hover { color: var(--champagne); }
 
 /* --------------------------------------------------------------------------
    10. Telas até 1100px (tablet e notebooks pequenos)
