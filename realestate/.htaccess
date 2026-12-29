@@ -48,7 +48,8 @@ ErrorDocument 404 /index.html
     Header set Cache-Control "no-cache"
     # Links para assistentes de IA (RFC 8288, 29/12/2026): o índice do site, esta página em Markdown
     # (endereço relativo, vale para cada página) e o servidor MCP. vitrine/.htaccess retira.
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", <index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    # aspas simples: o LiteSpeed manda a barra de \" junto no cabeçalho
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", <index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
     Header append Vary "Accept"
   </FilesMatch>
   # Descrição do servidor MCP: legível a partir de qualquer site
