@@ -1,8 +1,8 @@
 {
   "_leia": "Tradução de /bairros/ (mapa de bairros). Trocas {de, para} com o texto exato da página em português; {re, para} para trechos que mudam a cada boletim (preços, mês dos dados). {{mes:setembro}} vira o mês em inglês.",
   "cabeca": {
-    "titulo": "São Paulo price per m² by neighborhood · Map and data",
-    "descricao": "Map of São Paulo with apartment prices per m² in 12 areas, from City ITBI sale records: Jardins, Pinheiros, Itaim Bibi, Moema, Brooklin, Morumbi and more.",
+    "titulo": "Where to buy in São Paulo: compare prices by neighborhood",
+    "descricao": "Compare 12 areas before you choose: price per m², price growth and new developments in Jardins, Itaim Bibi, Moema, Pinheiros, Brooklin, Morumbi and more.",
     "og_titulo": "Real estate bulletins by neighborhood · São Paulo",
     "og_descricao": "Pick a neighborhood on the São Paulo map to see apartment prices per m², local information and current opportunities.",
     "imagem": "https://realestate.liveandlearnbrazil.com/assets/img/compartilhar/bairros-en-2.jpg",
