@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo:pagina:inicio · scripts/seo-boletins.py; os textos ficam em scripts/seo-boletins.json, "paginas" -->
-<title>Imóveis à venda no Brooklin e no Itaim: preços comparados</title>
-<meta name="description" content="Imóveis escolhidos no Brooklin, Itaim Bibi e Vila Olímpia, com o preço comparado ao de vendas reais. Peça o dossiê e visite só o que faz sentido para você.">
+<title>Apartamentos à venda no Brooklin e Itaim com bom preço</title>
+<meta name="description" content="Apartamentos à venda no Brooklin, Itaim Bibi e Vila Olímpia, com o preço comparado ao de vendas reais. Veja fotos e valores e agende a visita.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Andrea Longobardi · Mercado imobiliário de São Paulo">
 <meta property="og:locale" content="pt_BR">
@@ -41,7 +41,7 @@
 /* ===== Oportunidades: o que não existe no estilo do boletim ===== */
 .op-capa{padding-block:34px 10px}
 .op-capa .ed{font-size:14px;color:var(--ink2)}
-.op-capa h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(46px,7vw,84px);line-height:1;color:var(--grafite);margin:6px 0 0}
+.op-capa h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.04;color:var(--grafite);margin:6px 0 0}
 .op-capa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px 40px;align-items:end}
 .op-capa .lado{display:grid;gap:12px;max-width:40em}
 .op-capa .lado p{color:var(--ink2)}
@@ -171,10 +171,10 @@
 <header class="op-capa"><div class="wrap">
   <div>
     <p class="ed"><span class="so-pt">Seleção de imóveis bem precificados · atualizada em <span data-atualizado>7 de dezembro de 2026</span></span><span class="so-en" lang="en">Well-priced homes selection · updated <span data-atualizado>7 de dezembro de 2026</span></span></p>
-    <h1><span class="so-pt">Oportunidades</span><span class="so-en" lang="en">Opportunities</span></h1>
+    <h1><span class="so-pt">Apartamentos à venda com bom preço</span><span class="so-en" lang="en">Well-priced apartments for sale</span></h1>
   </div>
   <div class="lado">
-    <p><span class="so-pt">Imóveis do catálogo da Coelho da Fonseca e de outras parcerias, com preço competitivo.</span><span class="so-en" lang="en">Homes from the Coelho da Fonseca catalogue and other partnerships, competitively priced.</span></p>
+    <p><span class="so-pt">Apartamentos no Brooklin, Itaim Bibi e Vila Olímpia, do catálogo da Coelho da Fonseca e de outras parcerias.</span><span class="so-en" lang="en">Apartments in Brooklin, Itaim Bibi and Vila Olímpia, from the Coelho da Fonseca catalogue and other partnerships.</span></p>
     <p><span class="so-pt">Agende uma visita ou peça o dossiê do imóvel para conhecer os detalhes antes.</span><span class="so-en" lang="en">Book a visit, or ask for the property dossier to see the details first.</span></p>
   </div>
 </div></header>
@@ -1582,12 +1582,12 @@ function cabeca(b){
   const canon = document.querySelector('link[rel=canonical]'); if (canon) canon.href = 'https://realestate.liveandlearnbrazil.com' + location.pathname; // página com ?bairro= tem canonical na página base (scripts/idiomas)
   const onde = b ? NO(b) : 'no Brooklin, Itaim Bibi e Vila Olímpia', where = b ? `${nb}, São Paulo` : 'Brooklin, Itaim Bibi and Vila Olímpia';
   const d = en
-    ? `Selected homes in ${where}, each asking price compared with real sales. Ask for the dossier and visit only what suits you.`
-    : `Imóveis escolhidos ${onde}, com o preço comparado ao de vendas reais. Peça o dossiê e visite só o que faz sentido para você.`;
+    ? `Apartments for sale in ${where}, each asking price compared with real sales. See photos and prices and book a visit.`
+    : `Apartamentos à venda ${onde}, com o preço comparado ao de vendas reais. Veja fotos e valores e agende a visita.`;
   const desc = document.querySelector('meta[name=description]'); if (desc) desc.content = d;
   document.title = en
-    ? (b ? `Homes for sale in ${nb}, São Paulo: prices compared` : 'Homes for sale in Brooklin and Itaim Bibi: prices compared')
-    : (b ? `Imóveis à venda ${NO(b)}: preços comparados` : 'Imóveis à venda no Brooklin e no Itaim: preços comparados');
+    ? (b ? `Apartments for sale in ${nb}, São Paulo` : 'Apartments for sale in São Paulo: Brooklin and Itaim Bibi')
+    : (b ? `Apartamentos à venda ${NO(b)} com bom preço` : 'Apartamentos à venda no Brooklin e Itaim com bom preço');
 }
 
 function render(){
