@@ -80,7 +80,7 @@ function cabeca(html) {
 }
 // língua do título: palavras frequentes de cada língua
 const PT_W = /\b(de|do|da|dos|das|no|na|em|e|preço|imóveis|imobiliário|boletim|bairro|bairros|lançamentos|oportunidades|apartamento|empreendimentos|novos)\b/gi;
-const EN_W = /\b(the|of|and|in|by|price|per|market|data|homes|bulletin|bulletins|neighborhood|apartment|new|developments|radar|opportunities|for)\b/gi;
+const EN_W = /\b(the|of|and|in|by|price|per|market|data|homes|bulletin|bulletins|neighborhood|apartment|new|developments|radar|opportunities|for|to|how|choose|prices|sale)\b/gi;
 const linguaDe = t => { const p = (t.match(PT_W) || []).length, e = (t.match(EN_W) || []).length; return p > e ? 'pt' : e > p ? 'en' : '?'; };
 
 // ---------- conferência

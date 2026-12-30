@@ -244,9 +244,13 @@ async function montar(browser, lang, pag) {
   await pg.goto(`http://127.0.0.1:${PORTA}/${REG.idiomas[lang].prefixo}${pag.caminho}`, { waitUntil: 'networkidle', timeout: 90000 });
   await pg.waitForTimeout(1200);
   const comVersao = REG.paginas.filter(p => p.idiomas.includes(lang)).map(p => '/' + REG.idiomas[lang].prefixo + p.caminho);
+  for (const p of ['privacidade/', 'terms/']) comVersao.push('/' + REG.idiomas[lang].prefixo + p);   // têm versão em inglês e ficam fora do paginas.json
   const info = await pg.evaluate(({ lang, limpar, prefixo, comVersao }) => {
     // tira o português que ficou escondido
     if (lang !== 'pt') document.querySelectorAll('.so-pt').forEach(e => e.remove());
+    // o aviso de cookies é posto pelo medicao.js a cada visita: gravado no HTML, ficava em dobro e a cópia não fechava (29/12/2026)
+    document.querySelectorAll('.ll-cookies, #ll-cookies-css').forEach(e => e.remove());
+    document.body.style.removeProperty('padding-bottom'); if (!document.body.getAttribute('style')) document.body.removeAttribute('style');
     // links relativos que caem em /en/<página sem versão em inglês> passam a apontar para a página original
     if (prefixo) for (const [sel, at] of [['a[href]', 'href'], ['iframe[src]', 'src'], ['link[rel=alternate][href]', 'href']]) document.querySelectorAll(sel).forEach(e => {
       const v = e.getAttribute(at); if (!v || /^(#|mailto:|tel:|https?:|javascript:|data:)/.test(v)) return;
@@ -377,9 +381,10 @@ function cabecaEn(pag, T, info, srcPt, dados) {
   if (pag.tipo === 'boletim') {
     const { D, C, nome } = dados, k = D.kpi, fim = D.periodo.fim, mes = MESES_EN[fim % 100 - 1] + ' ' + Math.floor(fim / 100);
     const dir = k.m2_var >= 0 ? 'up' : 'down';
-    titulo = titulo || cabe(60, `${nome}, São Paulo: price per m² and market data`, `${nome}, São Paulo: price per m²`, `${nome}: price per m²`);
-    const curta = `Apartments in ${nome}, São Paulo: R$ ${nfEn(k.m2)} per m² (12-month median to ${mes.slice(0, 3)} ${mes.slice(-4)}), ${dir} ${nfEn(Math.abs(k.m2_var), 1)}%.`;
-    desc = desc || cabe(160, curta + ` About ${nfEn(k.por_mes)} sales a month. Price map by block, from city sale records.`, curta + ` About ${nfEn(k.por_mes)} sales a month. Price map by block.`, curta + ` About ${nfEn(k.por_mes)} sales a month.`, curta);
+    titulo = titulo || cabe(60, `${nome}, São Paulo: property prices and how to choose`, `${nome}: property prices and how to choose`, `${nome}: prices and how to choose`, `${nome}: real sale prices`);
+    // 29/12/2026, pedido da Andrea: primeiro o que o leitor ganha, o número no fim
+    const abre = `Buying or selling in ${nome}? `, m2 = `Median: R$ ${nfEn(k.m2)} per m², ${dir} ${nfEn(Math.abs(k.m2_var), 1)}% in 12 months.`;
+    desc = desc || cabe(160, `${abre}Compare real sale prices, block by block, and see what drives value. ${m2}`, `${abre}Compare real sale prices, block by block. ${m2}`, `Compare real sale prices, block by block. ${m2}`);
     const longa = `Apartments in ${nome}, São Paulo: R$ ${nfEn(k.m2)} per m² (median, 12 months to ${mes}), ${dir} ${nfEn(Math.abs(k.m2_var), 1)}% year on year, about ${nfEn(k.por_mes)} sales a month, from City of São Paulo ITBI transfer records. Block-by-block price map and FAQ. By Andrea Longobardi, CRECI-SP 338018-F.`;
     ogImg = ogImg || (pag.foto_cartao ? `${BASE}/assets/img/bairros/${pag.foto_cartao}` : null) || (fs.existsSync(path.join(SITE, 'assets/img/bairros', pag.id + '-1.jpg')) ? `${BASE}/assets/img/bairros/${pag.id}-1.jpg` : null);
     ogAlt = ogAlt || altBairro(pag.id, ogImg || '') || `${nome}, São Paulo`;
@@ -417,14 +422,8 @@ function cabecaEn(pag, T, info, srcPt, dados) {
       mainEntity: { '@type': 'ItemList', itemListElement: bols.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: url(lang, b), name: (dados.nomes || {})[b.id] || b.id })) } });
   } else if (pag.tipo === 'oportunidades') {
     titulo = titulo || info.titulo; desc = desc || info.descricao; ogImg = ogImg || ogPt;
-    const j = JSON.parse(ler(path.join(SITE, pag.caminho, 'dados', 'oportunidades.json')));
-    const tipo = { apartamento: 'Apartment', casa: 'House', cobertura: 'Apartment' };
-    grafo.push({ '@type': 'CollectionPage', ...pagina, name: titulo, description: desc, breadcrumb: trilha([casa, ['Opportunities', u]]),
-      mainEntity: { '@type': 'ItemList', numberOfItems: j.imoveis.length, itemListElement: j.imoveis.slice().sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0)).map((i, n) => ({
-        '@type': 'ListItem', position: n + 1, url: `${u}?ref=${i.ref}`,
-        item: { '@type': 'Offer', name: (i.chamada && i.chamada.en) || i.ref, sku: i.ref, price: i.preco, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', seller: { '@id': PESSOA },
-          itemOffered: { '@type': tipo[i.tipo] || 'Residence', floorSize: { '@type': 'QuantitativeValue', value: i.area, unitCode: 'MTK' }, ...(i.dorm ? { numberOfBedrooms: i.dorm } : {}),
-            address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' }, containedInPlace: { '@type': 'Place', name: (dados.bairrosOp || {})[i.bairro] || i.bairro } } } })) } });
+    // a lista de imóveis e a data entram depois, por scripts/oportunidades/gravar-lista.mjs, iguais nas duas línguas
+    grafo.push({ '@type': 'CollectionPage', ...pagina, name: titulo, description: desc, breadcrumb: trilha([casa, ['Opportunities', u]]) });
   } else if (pag.tipo === 'anuncio') {
     titulo = titulo || info.titulo; desc = desc || info.descricao; ogImg = ogImg || ogPt;
     const l = ldPt(srcPt).find(n => n['@type'] === 'RealEstateListing') || {};
@@ -597,10 +596,6 @@ async function principal() {
           dados.nome = T.extra.nome || info.h1.replace(/^Real estate bulletin:\s*/i, '').trim() || dados.D.nome;
         }
         if (pag.tipo === 'bairros') dados.nomes = Object.fromEntries(REG.paginas.filter(p => p.tipo === 'boletim').map(p => [p.id, (JSON.parse(fs.existsSync(path.join(AQUI, lang, p.id + '.json')) ? ler(path.join(AQUI, lang, p.id + '.json')) : '{}').nome) || p.id]));
-        if (pag.tipo === 'oportunidades') {   // nomes dos bairros: a constante BAIRROS da própria página
-      const m = srcPt.match(/const BAIRROS = (\{[^}]*\});/);
-      dados.bairrosOp = m ? Function('return ' + m[1])() : {};
-    }
         const cab = cabecaEn(pag, T, info, srcPt, dados);
         let s = trocarCabeca(info.html, cab.html);
         s = s.replace(/<section class="geo-resumo" id="resumo" lang="pt-BR"[\s\S]*?<\/section>\n?/, '');   // resumo em português (seo-boletins.py)
@@ -624,6 +619,12 @@ async function principal() {
       }
     } finally { await browser.close(); srv.close(); }
     gravar(path.join(CACHE, 'relatorio.json'), JSON.stringify(relatorio, null, 1));
+  }
+  // Oportunidades: os cartões de todos os imóveis no HTML das duas línguas (29/12/2026). A montagem acima só
+  // grava os 12 primeiros, que são os que a página mostra ao abrir.
+  if (alvo.some(p => p.tipo === 'oportunidades')) {
+    try { process.stdout.write(execFileSync(process.execPath, [path.join(RAIZ, 'scripts', 'oportunidades', 'gravar-lista.mjs')], { encoding: 'utf8' })); }
+    catch (e) { erros.push('oportunidades: gravar-lista.mjs falhou\n' + (e.stderr || e.message)); }
   }
   if (!SO) { sitemap(); llms(resumos); console.log('sitemap.xml e llms.txt regravados'); }
   if (erros.length) parar(erros.join('\n'));

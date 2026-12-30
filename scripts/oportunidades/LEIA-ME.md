@@ -26,6 +26,11 @@ caminhos e nomes de arquivo estão no código e precisam ser ajustados a cada no
    `cd scripts/idiomas && node gerar.mjs` (na primeira vez, `npm install`): ele regrava `realestate/en/oportunidades/` com os
    imóveis do JSON (texto e dados estruturados), o `sitemap.xml` e o `llms.txt`. Publicar `realestate/en/` no mesmo commit.
 
+8. **Imóveis no texto da página (desde 29/12/2026).** `gravar-lista.mjs` grava no HTML das duas línguas os cartões de todos os
+   imóveis, a contagem, os filtros e a lista nos dados estruturados, para buscadores e assistentes que não executam JavaScript.
+   O `gerar.mjs` da etapa 7 já o chama no fim. Se só o JSON mudou de leve (retirar um imóvel, corrigir preço), basta
+   `node scripts/oportunidades/gravar-lista.mjs`. Sem isso, a página mostra os dados novos e o texto fica com os antigos.
+
 ## Ao reaproveitar (nova rodada, outros bairros)
 
 - **Não renumerar o que já existe.** `4_montar_json_e_fotos.py` foi escrito para montar o JSON do zero. Numa nova rodada,
@@ -71,7 +76,7 @@ A Andrea mudou a regra em 29/11/2026: "casas e aptos mais que 30% abaixo da medi
 
 Em 29/11/2026 a Andrea mandou tirar onze imóveis depois de ver os cartões na página: JG-02, JG-06, JG-07, MR-02, MR-03, MR-06, MR-12, MR-13, MR-26, VN-05 e VN-15. Em cada retirada:
 
-- Tirar a ficha de `dados/oportunidades.json` e apagar a pasta `fotos/<ref>/`. Os outros imóveis não mudam: referência e `ordem` ficam como estão (a página só usa `ordem` para ordenar; buraco na sequência não atrapalha). Atualizar `atualizado`.
+- Tirar a ficha de `dados/oportunidades.json`, apagar a pasta `fotos/<ref>/` e rodar `node scripts/oportunidades/gravar-lista.mjs`. Os outros imóveis não mudam: referência e `ordem` ficam como estão (a página só usa `ordem` para ordenar; buraco na sequência não atrapalha). Atualizar `atualizado`.
 - Na planilha de referências a linha **fica**, com a coluna `Situação` preenchida (data e motivo). É ela que impede o imóvel de voltar numa rodada seguinte: o `5_novos.py` tira dos novos todo código que está na planilha. Imóvel retirado por ela só volta se ela pedir.
 - Referência retirada não é reaproveitada: a numeração continua pelo maior número do prefixo, contando também a planilha (o `5_novos.py` já faz isso).
 - A fileira de oportunidades dos boletins lê o mesmo JSON e muda sozinha. Conferir a página (`?bairro=`, `?ref=` de um imóvel que ficou) e o boletim do bairro.

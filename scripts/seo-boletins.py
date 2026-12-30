@@ -231,15 +231,14 @@ def cabe(limite, *opcoes):
 
 def titulo_descricao_boletim(D, C):
     """Título (até 60) e descrição (até 160) do boletim em português, com os números do próprio boletim."""
-    k, fim, nome, prep = D['kpi'], D['periodo']['fim'], D['nome'], C.get('prep') or 'no'
-    ate = f'{MESES_C[fim % 100 - 1]}/{fim // 100}'
+    k, nome, prep = D['kpi'], D['nome'], C.get('prep') or 'no'
     var = ('alta' if k['m2_var'] >= 0 else 'queda') + f" de {nf(abs(k['m2_var']), 1)}%"
-    base = f'm² de apartamento {prep} {nome}: {reais(k["m2"])} (mediana de 12 meses até {ate}), {var}.'
-    vendas = f' {nf(round(k["por_mes"]))} vendas por mês pelo ITBI.'
-    return (cabe(60, f'Preço do m² e lançamentos {prep} {nome} · Andrea Longobardi', f'Preço do m² e lançamentos {prep} {nome}',
-                 f'Preço do m² {prep} {nome}, São Paulo', f'Preço do m² {prep} {nome}'),
-            cabe(160, base + vendas + ' Mapa por quadra, lançamentos e perguntas.', base + vendas + ' Mapa por quadra e lançamentos.',
-                 base + vendas + ' Mapa por quadra.', base + vendas, base))
+    # 29/12/2026, pedido da Andrea: primeiro o que o leitor ganha, o número no fim
+    m2 = f'Mediana: {reais(k["m2"])} por m², {var} em 12 meses.'
+    abre, compare = f'Vai comprar ou vender {prep} {nome}? ', 'Compare os preços de vendas reais, quadra a quadra'
+    return (cabe(60, f'Preço do m² {prep} {nome}: como escolher e negociar bem', f'Preço do m² {prep} {nome}: como escolher bem',
+                 f'Preço do m² {prep} {nome}: vendas reais', f'Preço do m² {prep} {nome}: compare', f'Preço do m² {prep} {nome}'),
+            cabe(160, f'{abre}{compare}, e saiba o que pesa no valor. {m2}', f'{abre}{compare}. {m2}', f'{abre}Compare vendas reais por quadra. {m2}', f'{compare}. {m2}'))
 
 
 def paginas_a_mao():

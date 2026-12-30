@@ -513,6 +513,8 @@ table.visually-hidden { display: block; }
 .page--padrao .footer .ll-priv { margin-left: auto; margin-top: 0; }
 .page--padrao .footer .footer-links { margin-left: auto; }
 .page--padrao .footer .footer-links .ll-priv { margin-left: 0; }
+/* os 12 boletins, em linha própria no fim do rodapé da home (29/12/2026) */
+.page--padrao .footer .footer-bairros { flex: 0 0 100%; margin-left: 0; padding-top: 12px; border-top: 1px solid var(--linha-champagne); }
 @media (max-width: 760px) {
   .page--padrao .footer { padding-block: var(--respiro-s); }
   .page--padrao .footer-logo img { height: 64px; width: auto; }
