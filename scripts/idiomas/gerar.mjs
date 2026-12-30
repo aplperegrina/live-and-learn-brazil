@@ -381,10 +381,10 @@ function cabecaEn(pag, T, info, srcPt, dados) {
   if (pag.tipo === 'boletim') {
     const { D, C, nome } = dados, k = D.kpi, fim = D.periodo.fim, mes = MESES_EN[fim % 100 - 1] + ' ' + Math.floor(fim / 100);
     const dir = k.m2_var >= 0 ? 'up' : 'down';
-    titulo = titulo || cabe(60, `${nome}, São Paulo: property prices and how to choose`, `${nome}: property prices and how to choose`, `${nome}: prices and how to choose`, `${nome}: real sale prices`);
-    // 29/12/2026, pedido da Andrea: primeiro o que o leitor ganha, o número no fim
-    const abre = `Buying or selling in ${nome}? `, m2 = `Median: R$ ${nfEn(k.m2)} per m², ${dir} ${nfEn(Math.abs(k.m2_var), 1)}% in 12 months.`;
-    desc = desc || cabe(160, `${abre}Compare real sale prices, block by block, and see what drives value. ${m2}`, `${abre}Compare real sale prices, block by block. ${m2}`, `Compare real sale prices, block by block. ${m2}`);
+    titulo = titulo || cabe(60, `${nome}, São Paulo real estate: prices block by block`, `${nome} real estate: prices block by block`, `${nome} real estate prices`);
+    // 29/12/2026, pedido da Andrea: as palavras que compradores e vendedores digitam ("São Paulo real estate prices")
+    const abre = `How much is an apartment in ${nome}, São Paulo? Median: R$ ${nfEn(k.m2)} per m², ${dir} ${nfEn(Math.abs(k.m2_var), 1)}% in 12 months.`;
+    desc = desc || cabe(160, `${abre} See prices by block before you buy or sell.`, `${abre} See prices by block.`, abre);
     const longa = `Apartments in ${nome}, São Paulo: R$ ${nfEn(k.m2)} per m² (median, 12 months to ${mes}), ${dir} ${nfEn(Math.abs(k.m2_var), 1)}% year on year, about ${nfEn(k.por_mes)} sales a month, from City of São Paulo ITBI transfer records. Block-by-block price map and FAQ. By Andrea Longobardi, CRECI-SP 338018-F.`;
     ogImg = ogImg || (pag.foto_cartao ? `${BASE}/assets/img/bairros/${pag.foto_cartao}` : null) || (fs.existsSync(path.join(SITE, 'assets/img/bairros', pag.id + '-1.jpg')) ? `${BASE}/assets/img/bairros/${pag.id}-1.jpg` : null);
     ogAlt = ogAlt || altBairro(pag.id, ogImg || '') || `${nome}, São Paulo`;
@@ -593,7 +593,7 @@ async function principal() {
         const dados = {};
         if (pag.tipo === 'boletim') {
           dados.D = jsonBloco(srcPt, 'D'); dados.C = jsonBloco(srcPt, 'C');
-          dados.nome = T.extra.nome || info.h1.replace(/^Real estate bulletin:\s*/i, '').trim() || dados.D.nome;
+          dados.nome = T.extra.nome || info.h1.replace(/^(Real estate bulletin:|Real estate prices in)\s*/i, '').trim() || dados.D.nome;
         }
         if (pag.tipo === 'bairros') dados.nomes = Object.fromEntries(REG.paginas.filter(p => p.tipo === 'boletim').map(p => [p.id, (JSON.parse(fs.existsSync(path.join(AQUI, lang, p.id + '.json')) ? ler(path.join(AQUI, lang, p.id + '.json')) : '{}').nome) || p.id]));
         const cab = cabecaEn(pag, T, info, srcPt, dados);
