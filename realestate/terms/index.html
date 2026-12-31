@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="x-default" href="https://realestate.liveandlearnbrazil.com/terms/">
   <link rel="icon" type="image/svg+xml" href="../assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261229a">
-  <link rel="stylesheet" href="../assets/css/mercado.css?v=20261230a">
-  <link rel="stylesheet" href="../assets/css/predio.css?v=20261226c">
+  <link rel="stylesheet" href="../assets/css/mercado.css?v=20261231a">
+  <link rel="stylesheet" href="../assets/css/predio.css?v=20261231a">
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224a" defer></script>
   <script src="/assets/js/medicao.js?v=20261226c" defer></script>
   <style>
@@ -29,17 +29,45 @@
     .privacidade h1 { text-wrap: balance; }
   </style>
   <script src="/assets/js/webmcp.js?v=20261229a" defer></script>
+<style id="portal-css">
+.llb-faixa{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1;position:relative;z-index:5}
+.llb-faixa-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:0 var(--llb-margem,24px);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;box-sizing:border-box}
+.llb-faixa nav,.llb-faixa .llb-idiomas{display:flex;align-items:center;gap:28px}
+.llb-faixa .llb-idiomas{gap:16px}
+.llb-faixa a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border-top:2px solid transparent;border-bottom:2px solid transparent;white-space:nowrap}
+.llb-faixa a:hover{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-faixa a[aria-current]{color:#F6F9FF;border-bottom-color:#D9B99C}
+.llb-faixa a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-faixa .llb-curto{display:none}
+@media (max-width:640px){.llb-faixa-cx{padding:0 16px}.llb-faixa nav{gap:20px}.llb-faixa nav a[aria-current]{display:none}.llb-faixa .llb-longo{display:none}.llb-faixa .llb-curto{display:inline}}
+@media print{.llb-faixa{display:none}}
+.llb-rodape{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1.4;position:relative;text-align:left}
+.llb-rodape-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:6px var(--llb-margem,24px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;box-sizing:border-box}
+.llb-rodape nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.llb-rodape a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.llb-rodape a:hover,.llb-rodape a:focus-visible{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-rodape a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-rodape p{margin:0;padding:6px 0;color:#C3CAD6;font:inherit;max-width:none}
+@media (max-width:640px){.llb-rodape-cx{padding:6px var(--llb-margem-cel,16px) 10px}.llb-rodape nav{gap:0 20px}}
+@media print{.llb-rodape{display:none}}
+.llb-faixa,.llb-rodape{--llb-largura:1440px;--llb-margem:var(--margem);--llb-margem-cel:var(--margem)}
+@media (max-width:640px){.llb-faixa-cx{padding:0 var(--llb-margem-cel,16px)}}
+</style>
 </head>
 <body>
 <div class="page">
   <a class="pular" href="#conteudo">Pular para o texto</a>
-
-  <nav class="servicos" aria-label="Serviços da Live &amp; Learn Brazil">
-    <div class="servicos-in">
-      <a href="https://liveandlearnbrazil.com/#portugues">Business Portuguese</a>
-      <a href="https://liveandlearnbrazil.com/">Destination Services</a>
+  <!-- portal:faixa -->
+  <div class="llb-faixa">
+    <div class="llb-faixa-cx">
+      <nav aria-label="Sites da Live &amp; Learn Brazil">
+        <a href="https://liveandlearnbrazil.com/">Live &amp; Learn Brazil</a>
+        <a href="https://realestate.liveandlearnbrazil.com/" aria-current="true"><span class="llb-longo">Imóveis em São Paulo</span><span class="llb-curto">Imóveis</span></a>
+        <a href="https://communication.liveandlearnbrazil.com/">Curso de português</a>
+      </nav>
     </div>
-  </nav>
+  </div>
+  <!-- /portal:faixa -->
 
   <header class="cabecalho">
     <div class="cabecalho-marca">
@@ -84,11 +112,6 @@
   </section>
   </main>
 
-  <nav class="servicos-fim" aria-label="Serviços da Live &amp; Learn Brazil">
-    <a href="https://liveandlearnbrazil.com/#portugues">Business Portuguese</a>
-    <a href="https://liveandlearnbrazil.com/">Destination Services</a>
-  </nav>
-
   <footer class="footer">
     <a class="footer-logo" href="https://liveandlearnbrazil.com/"><img src="../assets/img/live-and-learn-brazil-horizontal-dark.svg" alt="Live &amp; Learn Brazil" width="418" height="146"></a>
     <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
@@ -99,6 +122,18 @@
       <a class="ll-priv" href="../privacidade/" rel="privacy-policy">Privacidade e cookies</a>
     </nav>
   </footer>
+  <!-- portal:rodape -->
+  <div class="llb-rodape">
+    <div class="llb-rodape-cx">
+      <nav aria-label="Live &amp; Learn Brazil">
+        <a href="https://liveandlearnbrazil.com/">Live &amp; Learn Brazil</a>
+        <a href="https://communication.liveandlearnbrazil.com/">Curso de português</a>
+        <a href="https://realestate.liveandlearnbrazil.com/privacidade/">Privacidade</a>
+      </nav>
+      <p>Andrea Longobardi · CRECI-SP 338018-F · São Paulo</p>
+    </div>
+  </div>
+  <!-- /portal:rodape -->
 </div>
 </body>
 </html>

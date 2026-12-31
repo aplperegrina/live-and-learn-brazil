@@ -812,3 +812,31 @@ table.visually-hidden { display: block; }
 }
 /* busca do prédio também no mapa de bairros (bairros/) */
 .bairros-busca { max-width: 640px; margin-top: 18px; }
+
+/* --------------------------------------------------------------------------
+   Título do painel e pontes para o curso e o portal (31/12/2026)
+   -------------------------------------------------------------------------- */
+/* O título que abria a home agora apresenta o painel; a busca do condomínio ficou com o h1. */
+.painel-cab { display: grid; gap: 8px; padding: var(--respiro-m) var(--margem) 0; }
+.painel-cab h2 { font-size: var(--t-secao); line-height: var(--lh-titulo); color: var(--ardosia); text-wrap: balance; }
+.painel-cab p { max-width: 70ch; font-size: var(--t-texto); line-height: var(--lh-texto); color: var(--texto-secundario); }
+.painel-cab a { color: var(--amora); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.painel-cab a:hover { text-decoration-thickness: 2px; }
+.painel-cab + .painel { padding-top: 20px; }
+
+/* Pontes: dois cartões lado a lado, antes do fecho (home) ou do rodapé (Sobre); um embaixo do outro no celular.
+   O botão é a ação principal do cartão: vinho, a cor de ação comum aos três sites. */
+.pontes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--coluna-gap); padding: var(--respiro-m) var(--margem) 0; }
+.privacidade + .pontes { padding: 0 var(--margem) var(--respiro-g); background: var(--gelo); }
+.ponte { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; background: var(--azul-gelo); border: 1px solid var(--linha); color: var(--grafite); }
+.ponte-olho { font-family: var(--fonte-menu); font-weight: 700; font-size: 14px; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-secundario); }
+.ponte h2 { font-size: var(--t-caixa); line-height: var(--lh-titulo); color: var(--ardosia); text-wrap: balance; }
+.ponte p:not(.ponte-olho) { max-width: 62ch; margin-bottom: 8px; font-size: var(--t-texto); line-height: var(--lh-texto); }
+.ponte-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: auto; padding: 8px 22px; background: #8E1B2E; color: #fff; font-family: var(--fonte-texto); font-weight: 600; font-size: var(--t-texto); line-height: 1.3; text-align: center; }
+.ponte-btn:hover { background: #741627; }
+.privacidade a.ponte-btn { margin-top: 6px; color: #fff; text-decoration: none; }   /* Contato: o botão do WhatsApp, acima das outras formas de contato */
+.ponte-btn:focus-visible { outline: 3px solid var(--amora); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .pontes { grid-template-columns: minmax(0, 1fr); }
+  .ponte { padding: 20px; }
+}

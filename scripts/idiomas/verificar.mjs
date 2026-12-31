@@ -9,11 +9,12 @@
   canonical aponta para a própria URL; hreflang com o conjunto completo (pt-BR, en, x-default), igual em todas as
   versões, e cada destino é canônico e responde 200; JSON-LD válido, com inLanguage e dateModified nas páginas
   traduzidas. Confere também o sitemap.xml (XML válido, URLs 200, sem parâmetros, pares de hreflang), o robots.txt
-  e, ao vivo, os redirecionamentos (?lang=en, /en/) e os arquivos compartilhados em /en/.
+  os redirecionamentos (?lang=en, /en sem a barra) e os arquivos compartilhados em /en/.
+  Cada página é conferida no endereço da própria língua, também as que têm um arquivo por língua (/en/, /en/predio/).
   Desde 21/12/2026, na home e no Seu condomínio (/, /en/, /predio/, /en/predio/): números, listas e tabelas do
   painel no HTML, a tabela do dólar completa, a description igual à de scripts/seo-boletins.json, nenhum @id solto
-  no JSON-LD, a mesma pessoa (/#andrea) que nos boletins, dateModified igual ao lastmod do sitemap, o período e os
-  dezesseis links da cobertura, e links para predio/ na home; nas páginas em inglês, nenhum link para a versão em
+  no JSON-LD, a mesma pessoa (/#andrea) que nos boletins, dateModified igual ao lastmod do sitemap, o mês final e os
+  dezesseis links da cobertura (o período inteiro é conferido no temporalCoverage do Dataset), e links para predio/ na home; nas páginas em inglês, nenhum link para a versão em
   português fora do link de idioma. CRECI no corpo e tamanho do título e da descrição saem como aviso.
   Desde 31/12/2026, nenhuma página pode trazer o endereço do servidor local da montagem (127.0.0.1).
   Grava a tabela em .cache/verificacao.md. Sai com erro se algo falhar.
@@ -40,7 +41,7 @@ function servidor() {
     const u = new URL(q.url, 'http://x');
     let rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
     const lang = u.searchParams.get('lang');
-    if (/^en\/?$/.test(rel)) { r.writeHead(301, { location: '/' }); return r.end(); }
+    if (rel === 'en') { r.writeHead(301, { location: '/en/' }); return r.end(); }   // RewriteRule ^en$ /en/ (a home em inglês mora em /en/ desde 20/12/2026)
     if (lang === 'en' && EN_PAGINAS.includes(rel)) { r.writeHead(301, { location: '/en/' + rel + ([...u.searchParams].length > 1 ? u.search : '') }); return r.end(); }
     if (lang === 'pt' && [...u.searchParams].length === 1) { r.writeHead(301, { location: '/' + rel }); return r.end(); }
     let f = path.join(SITE, rel);
@@ -88,7 +89,9 @@ const linguaDe = t => { const p = (t.match(PT_W) || []).length, e = (t.match(EN_
 const linhas = [], falhas = [];
 const falha = (onde, msg) => falhas.push(`${onde}: ${msg}`);
 async function conferePagina(pag, lang) {
-  const url = BASE_REAL + '/' + (pag.fixa ? '' : REG.idiomas[lang].prefixo) + pag.caminho;   // página fixa (home): URL própria
+  // Páginas fixas (home, Seu condomínio, Sobre, Contato) também têm um arquivo por língua: / e /en/ (31/12/2026).
+  // Antes a versão em inglês de uma página fixa era conferida no endereço da portuguesa, e falhava sempre.
+  const url = BASE_REAL + '/' + REG.idiomas[lang].prefixo + pag.caminho;
   const r = await busca(local(url));
   const c = r.status === 200 ? cabeca(r.texto) : null;
   const res = { url: url.replace(BASE_REAL, ''), status: r.status, ok: {} };
@@ -176,7 +179,7 @@ async function confereRedirecionamentos() {
     ['/oportunidades/vila-nova-conceicao-330m2/?lang=en', 301, '/en/oportunidades/vila-nova-conceicao-330m2/'],
     ['/oportunidades/?bairro=brooklin&lang=en', 301, '/en/oportunidades/?bairro=brooklin&lang=en'],
     ['/brooklin/?lang=pt', 301, '/brooklin/'],
-    ['/en/', 301, '/'],
+    ['/en', 301, '/en/'],
     ['/en/oportunidades/dados/oportunidades.json', 200, null],
     ['/en/assets/css/boletim.css', 200, null],
     ['/en/radar/perimetros.json', 200, null],
@@ -264,13 +267,17 @@ async function confereSeoGeo() {
       if (np < 2) falha(cam, `${np} link(s) para predio/ no corpo, esperado 2 ou mais`);
     } else {
       // (d) período do #cobertura igual ao de dados/predios.json; (f) dezesseis links nele
-      const cob = (h.match(/<p[^>]*id="cobertura"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || '';
+      // O bloco é o que scripts/seo-boletins.py grava entre <!-- base:inicio --> e <!-- base:fim --> dentro de
+      // #cobertura (um <div> desde 26/12/2026; antes, um <p>). A frase diz até que mês vai a base ("até out/2026");
+      // o mês inicial saiu do texto ("desde 2024" está no título da busca) e continua conferido no Dataset.
+      const cob = (h.match(/id="cobertura"[^>]*>\s*<!-- base:inicio[^>]*-->([\s\S]*?)<!-- base:fim -->/) || [])[1] || '';
       const [ini, fim] = predios.periodo || [];
-      if (!ini || !cob.includes(rotMes(ini, lang)) || !cob.includes(rotMes(fim, lang))) falha(cam, `#cobertura sem o período de dados/predios.json (${ini} a ${fim})`);
+      if (!fim || !cob.includes(rotMes(fim, lang))) falha(cam, `#cobertura sem o mês final de dados/predios.json (${fim})`);
       const nl = (cob.match(/<a href="\.\.\/[a-z]+\/">/g) || []).length;
       if (nl !== 16) falha(cam, `#cobertura com ${nl} link(s) para os boletins, esperado 16`);
       const t = nos.find(n => n['@type'] === 'Dataset');
       if (!t || /\.\./.test(t.temporalCoverage || '..')) falha(cam, 'Dataset sem temporalCoverage fechado');
+      else if (ini && t.temporalCoverage !== `${ini}/${fim}`) falha(cam, `Dataset com temporalCoverage ${t.temporalCoverage}, diferente de dados/predios.json (${ini}/${fim})`);
     }
     // (d) dateModified do JSON-LD igual ao lastmod do sitemap
     const lm = lastmod(cam);

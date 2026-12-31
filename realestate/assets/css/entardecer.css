@@ -4,14 +4,14 @@
    O céu de fim de tarde no topo (ardósia em cima, azul prateado embaixo), o mapa
    de São Paulo em papel à direita (scripts/mapa-papel/), horizonte em duas meias-curvas assimétricas com um véu
    azul prateado, cartões brancos arredondados e o mesmo céu no fecho.
-   Títulos em Newsreader (serifa pequena, desenho um pouco estreito); texto em Open Sans.
+   Títulos em Libertinus Sans, a letra de título dos outros sites da casa (31/12/2026; antes, Newsreader); texto em Open Sans.
    Os gráficos não mudam: só a moldura dos quadros. Cores de 26/12/2026: ardósia, azul prateado e coral em poucos detalhes.
    ========================================================================== */
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/newsreader-var-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/newsreader-var-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 .page--entardecer {
-  --serifa: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --serifa: var(--fonte-titulo);   /* o nome da variável ficou; a letra agora é a Libertinus Sans de styles.css */
   --noite: #2E384C;
   --ceu: linear-gradient(180deg, #2E384C 0%, #364157 30%, #434F66 55%, #5E6D88 76%, #93A7C6 90%, #D0E0F6 100%);
   --branco-quente: #FBFCF8;
@@ -60,8 +60,8 @@
 .page--entardecer .busca-linha { max-width: 560px; padding: 5px; background: #fff; border-radius: 999px; box-shadow: 0 18px 40px -20px rgba(10, 14, 30, .7); }
 .page--entardecer .busca-campo { height: 50px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; }
 .page--entardecer .busca-campo:focus-visible { outline: 3px solid var(--amora); outline-offset: 2px; }
-.page--entardecer .busca-botao { height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ouro); color: #26304A; font-family: var(--fonte-texto); font-weight: 600; font-size: 16px; letter-spacing: 0; text-transform: none; }
-.page--entardecer .busca-botao:hover { background: linear-gradient(135deg, #FFFFFF, #C9DEFA); }
+.page--entardecer .busca-botao { height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #8E1B2E; color: #fff; font-family: var(--fonte-texto); font-weight: 600; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.page--entardecer .busca-botao:hover { background: #741627; }   /* vinho: a cor dos botões de ação principal nos três sites */
 .page--entardecer .busca-nota { max-width: 520px; font-size: 14px; line-height: 1.55; color: #E6E8F0; }
 .page--entardecer .carimbo { color: #E6E8F0; }
 .page--entardecer .carimbo i { background: var(--bronze-rose); }
@@ -111,6 +111,16 @@
 .page--entardecer .corretagem-mail { color: #fff; text-decoration-color: rgba(255, 255, 255, .7); text-decoration-thickness: 1px; justify-self: center; }
 .page--entardecer .corretagem-mail:hover { color: #fff; text-decoration-thickness: 2px; }
 .page--entardecer .corretagem-assina { font-family: var(--fonte-texto); letter-spacing: 0; color: #fff; }
+
+/* ---------- título do painel e pontes para o curso e o portal (31/12/2026): os cartões brancos do painel ---------- */
+.page--entardecer .painel-cab { padding-top: 40px; }
+.page--entardecer .painel-cab h2 { font-family: var(--serifa); font-weight: 500; font-size: 28px; color: var(--tinta); }
+.page--entardecer .painel-cab p { color: var(--tinta2); }
+.page--entardecer .pontes { gap: var(--vao); }
+.page--entardecer .ponte { background: #fff; border: 0; border-radius: 18px; padding: 24px; box-shadow: 0 18px 40px -28px rgba(38, 48, 74, .45), 0 0 0 1px rgba(38, 48, 74, .07); color: var(--tinta2); }
+.page--entardecer .ponte-olho { color: var(--tinta2); }
+.page--entardecer .ponte h2 { font-family: var(--serifa); font-weight: 500; font-size: 24px; color: var(--tinta); }
+.page--entardecer .ponte-btn { border-radius: 999px; }
 
 /* ---------- fecho e rodapé: o mesmo céu, de cima para baixo ---------- */
 .page--entardecer .fecho { --curva: clamp(140px, 15vw, 240px); margin-top: var(--respiro-g); padding-top: calc(var(--curva) + 12px); background: linear-gradient(#FBFCF8, #FBFCF8) top / 100% 10px no-repeat, linear-gradient(180deg, #5E6D88, #3F4B62 40%, #2E384C); color: #E6E8F0; }

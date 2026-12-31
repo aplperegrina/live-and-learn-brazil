@@ -368,6 +368,24 @@ def cartao_pt(slug, h, D):
             '<!-- seo:cartao:fim -->\n')
 
 
+def escolas_da_pessoa(h):
+    """alumniOf da pessoa do boletim (/#andrea) igual ao da home e do Seu condomínio (seo-boletins.json, "alumni").
+    O gerador dos boletins, de fora deste repositório, ainda publica só duas das três escolas (31/12/2026).
+    Troca só a lista, no mesmo estilo de JSON do boletim; lista já igual ou ausente: nada muda."""
+    if not P.get('alumni'):
+        return h
+    def trocar(m):
+        try:
+            if [u.get('name') for u in json.loads(m.group(2))] == P['alumni']:
+                return m.group(0)
+        except (ValueError, AttributeError):
+            return m.group(0)
+        return m.group(1) + json.dumps([{'@type': 'CollegeOrUniversity', 'name': u} for u in P['alumni']], ensure_ascii=False)
+    if len(re.findall(r'"alumniOf": \[', h)) != 1:
+        return h
+    return re.sub(r'("alumniOf": )(\[[^\]]*\])', trocar, h, count=1)
+
+
 def completar_boletim(slug):
     feitos = []
     for pre in ('', 'en/'):
@@ -378,6 +396,7 @@ def completar_boletim(slug):
         orig = h
         h = re.sub(r'<h1 (id="(?:t-lg-h|t-pl-h)"[^>]*)>(.*?)</h1>', r'<h2 \1>\2</h2>', h, flags=re.S)
         if not pre:
+            h = escolas_da_pessoa(h)   # o inglês copia a lista do português (scripts/idiomas/gerar.mjs)
             D, C = bloco_json(h, 'D'), bloco_json(h, 'C')
             h = re.sub(r'<!-- seo:cartao:inicio.*?<!-- seo:cartao:fim -->\n?', '', h, flags=re.S)
             h = re.sub(r'<!-- seo:resumo:inicio.*?<!-- seo:resumo:fim -->\n?', '', h, flags=re.S)
@@ -454,6 +473,8 @@ def home(atu_dados):
 # Regrava só duas coisas das páginas, feitas à mão no resto:
 #   - a linha do <script type="application/ld+json">: página e conjunto de dados (textos em
 #     scripts/seo-boletins.json, "predio"), mais pessoa, corretora e site, das mesmas funções da home;
+#   - na home (index.html e en/index.html), a frase curta dos números sob a busca ("resumo_home"), entre as
+#     mesmas marcas;
 #   - a frase da cobertura (#cobertura), entre <!-- base:inicio --> e <!-- base:fim -->, com o período da
 #     base, os totais de vendas e de condomínios e, em "Ver os bairros", um link para cada boletim. É a frase que o predio.js escrevia depois de carregar.
 # O período e a data saem de realestate/dados/predios.json: quando a base muda, a página acompanha.
@@ -511,6 +532,18 @@ def predio():
         else:
             print(f'predio ({lg}): sem mudança')
         datas[url] = atu
+        # A mesma contagem, sem a lista de bairros, sob a busca que abre a home (31/12/2026): entre as mesmas
+        # marcas <!-- base:inicio --> e <!-- base:fim -->. O resto da home não é tocado aqui.
+        if t.get('resumo_home'):
+            arq_home = os.path.join(PASTA, pre, 'index.html')
+            hh = open(arq_home, encoding='utf-8', newline='').read()
+            curta = t['resumo_home'].format(ate=mes[lg](fim), vendas=milhar(vendas), predios=milhar(len(base['predios'])), n=len(nomes))
+            novo, k = re.subn(r'(<!-- base:inicio[^>]*-->).*?(<!-- base:fim -->)', lambda m: m.group(1) + curta + m.group(2), hh, flags=re.S)
+            if k != 1:
+                print(f'home ({lg}): sem as marcas <!-- base:inicio --> e <!-- base:fim --> na frase da busca')
+            elif novo != hh:
+                open(arq_home, 'w', encoding='utf-8', newline='').write(novo)
+                print(f'home ({lg}): frase dos números atualizada')
     gravar_lastmod(datas)
 
 
@@ -572,7 +605,7 @@ def ferramentas():
             print(f'{lg + c or "home"}: webmcp incluído')
 
 
-DATA_INSTITUCIONAL = '2026-12-29'   # mude quando mudar o texto de Sobre ou Contato
+DATA_INSTITUCIONAL = '2026-12-31'   # mude quando mudar o texto de Sobre ou Contato
 
 
 def institucionais():
