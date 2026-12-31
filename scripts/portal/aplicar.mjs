@@ -21,6 +21,7 @@
 //      não cobrir os links, e a folga antiga da página (créditos das fotos, rodapé do anúncio) é reduzida.
 //   5. Acessibilidade dos boletins e de chacara/ (nomes dos gráficos e dos botões do mapa, contraste do texto
 //      vermelho, foco visível): ver ACESSIBILIDADE mais abaixo.
+//   6. Nos boletins, a formação da autora na redação aprovada em 31/12/2026 (ver AUTORA mais abaixo).
 //
 // PÁGINAS EM INGLÊS
 //   As que o gerar.mjs monta (boletins, bairros, oportunidades, anúncio) recebem os blocos pela página em
@@ -184,6 +185,23 @@ const A11Y = {
   },
 };
 
+// ------------------------------------------------------------------ texto sobre a autora (boletins)
+// O gerador dos boletins ainda escreve a formação antiga. Redação aprovada em 31/12/2026: doutorado em História
+// Econômica, em cotutela entre a USP e a Universidade de Bolonha. Vale para a caixa da autora, a pergunta
+// "Quem é Andrea Longobardi?" e a descrição no JSON-LD, nos dois idiomas que a página em português traz.
+// As outras páginas tiram o texto de scripts/seo-boletins.json e de scripts/idiomas/en/comum.json.
+// A redação antiga está partida em dois pedaços de propósito: assim a busca por ela no repositório volta vazia
+// e qualquer resultado novo é uma página que ficou para trás.
+const AUTORA = [
+  ['É doutora em Educação e ' + 'História pela USP e pela Università di Bologna, com dupla ' + 'titulação, e tem formação técnica',
+   'É doutora em História Econômica, em cotutela entre a USP e a Università di Bologna, com tese que também trata de educação, e tem formação técnica'],
+  ['She holds a joint ' + 'PhD in Education and ' + 'History from the University of São Paulo and the University of Bologna, and technical training',
+   'She holds a PhD in Economic History, jointly supervised by the University of São Paulo and the University of Bologna, with a thesis that also deals with education, and technical training'],
+  ['She holds a joint ' + 'PhD from the University of São Paulo and the University of Bologna, with technical training',
+   'She holds a PhD in Economic History, jointly supervised by the University of São Paulo and the University of Bologna, with technical training'],
+];
+const FORMACAO_ANTIGA = new RegExp(['Educação e ' + 'História', 'Education and ' + 'History', 'joint ' + 'PhD', 'dupla ' + 'titulação'].join('|'));
+
 // ------------------------------------------------------------------ passos
 const avisos = [];
 function css(tipo, pagina) {
@@ -230,6 +248,11 @@ function aplicar(s, tipo, lang, rel) {
     s = s.split(de).join(para);
   }
   for (const [re, por] of (t.a11y && A11Y[t.a11y].regex) || []) s = s.replace(re, por);
+  // 6. texto sobre a autora
+  if (tipo === 'boletim') {
+    for (const [de, para] of AUTORA) s = s.split(de).join(para);
+    if (FORMACAO_ANTIGA.test(s)) avisos.push(`${rel}: ainda traz a formação antiga da autora, com outra redação`);
+  }
   return s;
 }
 
