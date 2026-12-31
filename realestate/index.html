@@ -31,8 +31,8 @@
   <link rel="alternate" hreflang="x-default" href="https://realestate.liveandlearnbrazil.com/">
   <link rel="icon" type="image/svg+xml" href="assets/img/live-and-learn-brazil-favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261229a">
-  <link rel="stylesheet" href="assets/css/mercado.css?v=20261230a">
-  <link rel="stylesheet" href="assets/css/entardecer.css?v=20261226d">
+  <link rel="stylesheet" href="assets/css/mercado.css?v=20261231a">
+  <link rel="stylesheet" href="assets/css/entardecer.css?v=20261231a">
   <!-- Os módulos do painel são pedidos junto com a página, todos de uma vez, para os gráficos começarem cedo
        (todo gráfico completo 5 segundos depois de a página abrir). O ?v= é o mesmo dos imports e das tags
        <script> do fim da página: ao mudar um módulo, troque o valor em todos de uma vez. -->
@@ -51,15 +51,50 @@
   <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224a" defer></script>
   <script src="/assets/js/medicao.js?v=20261226c" defer></script>
   <script src="/assets/js/webmcp.js?v=20261229a" defer></script>
+<style id="portal-css">
+.llb-faixa{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1;position:relative;z-index:5}
+.llb-faixa-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:0 var(--llb-margem,24px);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;box-sizing:border-box}
+.llb-faixa nav,.llb-faixa .llb-idiomas{display:flex;align-items:center;gap:28px}
+.llb-faixa .llb-idiomas{gap:16px}
+.llb-faixa a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border-top:2px solid transparent;border-bottom:2px solid transparent;white-space:nowrap}
+.llb-faixa a:hover{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-faixa a[aria-current]{color:#F6F9FF;border-bottom-color:#D9B99C}
+.llb-faixa a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-faixa .llb-curto{display:none}
+@media (max-width:640px){.llb-faixa-cx{padding:0 16px}.llb-faixa nav{gap:20px}.llb-faixa nav a[aria-current]{display:none}.llb-faixa .llb-longo{display:none}.llb-faixa .llb-curto{display:inline}}
+@media print{.llb-faixa{display:none}}
+.llb-rodape{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1.4;position:relative;text-align:left}
+.llb-rodape-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:6px var(--llb-margem,24px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;box-sizing:border-box}
+.llb-rodape nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.llb-rodape a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.llb-rodape a:hover,.llb-rodape a:focus-visible{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-rodape a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-rodape p{margin:0;padding:6px 0;color:#C3CAD6;font:inherit;max-width:none}
+@media (max-width:640px){.llb-rodape-cx{padding:6px var(--llb-margem-cel,16px) 10px}.llb-rodape nav{gap:0 20px}}
+@media print{.llb-rodape{display:none}}
+.llb-faixa,.llb-rodape{--llb-largura:1440px;--llb-margem:var(--margem);--llb-margem-cel:var(--margem)}
+@media (max-width:640px){.llb-faixa-cx{padding:0 var(--llb-margem-cel,16px)}}
+</style>
 </head>
 <body>
 <div class="page page--padrao page--entardecer">
   <a class="pular" href="#painel">Pular para o painel do mercado</a>
+  <!-- portal:faixa -->
+  <div class="llb-faixa">
+    <div class="llb-faixa-cx">
+      <nav aria-label="Sites da Live &amp; Learn Brazil">
+        <a href="https://liveandlearnbrazil.com/">Live &amp; Learn Brazil</a>
+        <a href="https://realestate.liveandlearnbrazil.com/" aria-current="true"><span class="llb-longo">Imóveis em São Paulo</span><span class="llb-curto">Imóveis</span></a>
+        <a href="https://communication.liveandlearnbrazil.com/">Curso de português</a>
+      </nav>
+    </div>
+  </div>
+  <!-- /portal:faixa -->
 
   <!-- ===== CABEÇALHO ÚNICO (21/12/2026, o mesmo de Seu condomínio): linha 1 com logo, marca e idioma;
        linha 2 com os atalhos e o WhatsApp, fixa a partir de 1041px. O WhatsApp existe duas vezes, com o
        mesmo link: só com ícone na linha 1 (até 1040px) e com rótulo nos atalhos (a partir de 1041px);
-       cada um some na faixa do outro. Business Portuguese e Destination Services ficam no fim da página. ===== -->
+       cada um some na faixa do outro. Os outros sites da casa ficam na faixa do portal, na primeira linha. ===== -->
   <header class="topo">
     <div class="topo-in">
       <a class="topo-logo" href="https://liveandlearnbrazil.com/"><img src="assets/img/live-and-learn-brazil-horizontal-dark.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a>
@@ -82,7 +117,7 @@
   <main>
 
   <!-- ===== ABERTURA (ardósia): título, link dos boletins por bairro (mapa) e faixa das oportunidades especiais ===== -->
-  <section class="abertura" aria-labelledby="titulo-painel">
+  <section class="abertura" aria-labelledby="titulo-abertura">
     <div class="abertura-in">
       <div class="abertura-titulo">
         <a class="volta-boletim" id="volta-boletim" href="#" hidden></a>
@@ -97,15 +132,18 @@
           a.hidden = false;
         })();
         </script>
-        <h1 id="titulo-painel">Preços de imóveis em São Paulo e as taxas do mercado</h1>
+        <!-- 31/12/2026: a busca do condomínio abre a página; o título antigo desceu para o painel. A frase dos
+             números é regravada por scripts/seo-boletins.py (a mesma de Seu condomínio), entre as marcas base. -->
+        <h1 id="titulo-abertura">Por quanto venderam os apartamentos do seu condomínio?</h1>
         <div class="abertura-apoio">
-          <p class="abertura-lead"><a href="predio/">As vendas reais do seu condomínio</a>, <a href="bairros/">os boletins de cada bairro</a> e as taxas da economia que pesam no custo do imóvel, no investimento e no câmbio.</p>
-          <form class="busca" action="predio/" method="get" role="search" aria-labelledby="busca-rotulo">
-            <label class="busca-rotulo" id="busca-rotulo" for="busca-campo">Quanto venderam os apartamentos do seu condomínio?</label>
+          <p class="abertura-lead">Digite a rua e o número. Você vê os valores registrados na Prefeitura de São Paulo desde 2024, planta por planta.</p>
+          <form class="busca" action="predio/" method="get" role="search" aria-labelledby="titulo-abertura">
+            <label class="visually-hidden" id="busca-rotulo" for="busca-campo">Rua e número</label>
             <div class="busca-linha">
-              <input class="busca-campo" id="busca-campo" name="q" type="search" autocomplete="street-address" placeholder="Rua e número do seu condomínio" required>
+              <input class="busca-campo" id="busca-campo" name="q" type="search" autocomplete="street-address" placeholder="Rua e número" required>
               <button class="busca-botao" type="submit">Ver as vendas</button>
             </div>
+            <p class="busca-nota"><!-- base:inicio · scripts/seo-boletins.py -->36.714 vendas em 5.251 condomínios de 16 bairros, até out/2026.<!-- base:fim --></p>
           </form>
         </div>
       </div>
@@ -139,8 +177,11 @@
        com o bloco da corretagem na coluna da direita; séries do SGS, da FGV (IVAR) e da Fipe (FipeZap).
        A quinta fileira (29/11/2026) ocupa a largura toda, com três quadros maiores que não são séries no
        tempo: o aluguel por bairro e dois mapas da cidade. ===== -->
-  <h2 class="visually-hidden">Painel do mercado</h2>
-  <div class="painel" id="painel">
+  <header class="painel-cab" id="painel">
+    <h2 id="titulo-painel">Preços de imóveis em São Paulo e as taxas do mercado</h2>
+    <p><a href="predio/">As vendas reais do seu condomínio</a>, <a href="bairros/">os boletins de cada bairro</a> e as taxas da economia que pesam no custo do imóvel, no investimento e no câmbio.</p>
+  </header>
+  <div class="painel">
 
     <!-- 1. Juros, 24 meses -->
     <article class="tile c6 a5" aria-labelledby="t-juros">
@@ -217,8 +258,8 @@
     <aside class="corretagem" id="corretagem" aria-labelledby="t-corretagem">
       <div class="corretagem-quadro">
         <div class="corretagem-corpo"><!-- REVISAR: Andrea -->
-        <h3 id="t-corretagem">Vai vender ou comprar com estratégia?</h3>
-        <p class="corretagem-frase">Faço o estudo de valor e de investimento do seu imóvel.</p>
+        <h3 id="t-corretagem">Vai vender ou comprar?</h3>
+        <p class="corretagem-frase">Peça o estudo do imóvel antes de definir o preço.</p>
         <div class="corretagem-acoes">
           <a class="corretagem-btn" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Vi%20o%20painel%20imobili%C3%A1rio%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel.">WhatsApp <span>+55 11 95439 5027</span></a>
           <a class="corretagem-mail" href="mailto:reception@liveandlearnbrazil.com?subject=Im%C3%B3vel%20em%20S%C3%A3o%20Paulo">reception@liveandlearnbrazil.com</a>
@@ -380,6 +421,23 @@
 
   </div>
 
+  <!-- ===== PONTES (31/12/2026): do site de imóveis para o curso de português e para o portal. Textos aprovados
+       pela Andrea; o mesmo bloco está em Sobre. ===== -->
+  <section class="pontes" aria-label="Live &amp; Learn Brazil">
+    <article class="ponte">
+      <p class="ponte-olho">Curso de português</p>
+      <h2>Vai receber um colega ou parente estrangeiro em São Paulo?</h2>
+      <p>A farmácia, o conserto e a reunião de condomínio acontecem em português. No curso on-line da Andrea, explicado em inglês e em chinês, a pessoa treina essas conversas antes de precisar delas. Seis unidades são gratuitas e cada nível custa a partir de R$ 100.</p>
+      <a class="ponte-btn" href="https://communication.liveandlearnbrazil.com/a1/#u1">Abrir a unidade 1 grátis</a>
+    </article>
+    <article class="ponte">
+      <p class="ponte-olho">Para quem chega do exterior</p>
+      <h2>Empresa ou família de mudança para São Paulo?</h2>
+      <p>A Andrea acompanha a mudança inteira em inglês, chinês ou italiano, da escolha do bairro às primeiras semanas na cidade. O roteiro dos cinco passos está no portal Live &amp; Learn Brazil.</p>
+      <a class="ponte-btn" href="https://liveandlearnbrazil.com/#passos">Ver os cinco passos</a>
+    </article>
+  </section>
+
   <!-- ===== FECHO (ardósia): fontes, método e aviso ===== -->
   <section class="fecho" id="fontes" aria-labelledby="t-fontes">
     <h2 id="t-fontes">Fontes e método</h2>
@@ -392,12 +450,6 @@
   </section>
 
   </main>
-
-  <!-- ===== SERVIÇOS DA CASA: no fim da página, em todas as larguras (21/12/2026: a linha do topo saiu com o cabeçalho único) ===== -->
-  <nav class="servicos-fim" aria-label="Serviços da Live &amp; Learn Brazil">
-    <a href="https://liveandlearnbrazil.com/#portugues">Business Portuguese</a>
-    <a href="https://liveandlearnbrazil.com/">Destination Services</a>
-  </nav>
 
   <!-- ===== RODAPÉ ===== -->
   <footer class="footer">
@@ -426,6 +478,18 @@
       <a href="vilanovaconceicao/">Vila Nova Conceição e Moema</a>
     </nav>
   </footer>
+  <!-- portal:rodape -->
+  <div class="llb-rodape">
+    <div class="llb-rodape-cx">
+      <nav aria-label="Live &amp; Learn Brazil">
+        <a href="https://liveandlearnbrazil.com/">Live &amp; Learn Brazil</a>
+        <a href="https://communication.liveandlearnbrazil.com/">Curso de português</a>
+        <a href="https://realestate.liveandlearnbrazil.com/privacidade/">Privacidade</a>
+      </nav>
+      <p>Andrea Longobardi · CRECI-SP 338018-F · São Paulo</p>
+    </div>
+  </div>
+  <!-- /portal:rodape -->
 
 </div>
 <script type="module" src="assets/js/painel.js?v=20261226c"></script>
