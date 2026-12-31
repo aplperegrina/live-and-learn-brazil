@@ -44,7 +44,15 @@ ErrorDocument 404 /index.html
   RewriteRule ^en/(.+\.(css|js|json|webp|jpe?g|png|svg|gif|ico|woff2?|php|txt|xml|pdf|geojson))$ /$1 [L]
 </IfModule>
 <IfModule mod_headers.c>
+  # Segurança (30/12/2026): só HTTPS por seis meses, tipo de arquivo respeitado, referência curta para outros sites
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\.html$">
+    # As páginas só abrem em moldura dentro do próprio portal (o radar dentro do boletim continua valendo);
+    # câmera, localização e pagamento desligados. O microfone fica livre: a leitura do condomínio aceita áudio.
+    Header set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'self' https://liveandlearnbrazil.com https://*.liveandlearnbrazil.com"
+    Header set Permissions-Policy "camera=(), geolocation=(), payment=()"
     Header set Cache-Control "no-cache"
     # Links para assistentes de IA (RFC 8288, 29/12/2026): o índice do site, esta página em Markdown
     # (endereço relativo, vale para cada página) e o servidor MCP. vitrine/.htaccess retira.
