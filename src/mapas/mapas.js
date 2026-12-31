@@ -57,7 +57,8 @@
 .llm .parque{fill:var(--m-parque);stroke:none}
 .llm .perim{fill:rgba(160,122,95,.16);stroke:var(--m-bronze);stroke-width:1.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .3s}
 .llm .perim:hover,.llm .perim.ativa{fill:rgba(160,122,95,.34)}
-.llm .pino{cursor:pointer}
+.llm .pino{cursor:pointer}.llm .pino .alvo{fill:transparent;stroke:none}
+.llm .perim:focus-visible{outline:none;stroke:var(--m-vinho);stroke-width:3.2;fill:rgba(160,122,95,.34)}
 .llm .pino circle{stroke:#fff;stroke-width:2.5;transition:r .25s}
 .llm .pino:hover circle,.llm .pino.ativa circle{r:13}
 .llm .pino.escritorios circle{fill:var(--m-q5)}.llm .pino.residencial circle{fill:var(--m-bronze)}
@@ -255,15 +256,24 @@
     const gp = el('g', {}, g), perims = {};
     for (const slug in S.perimetros) {
       const dd = S.bairros_dados[slug];
-      perims[slug] = S.perimetros[slug].map(d => {
-        const p = el('path', { d, class: 'perim' }, gp);
+      perims[slug] = S.perimetros[slug].map((d, i) => {
         const nomeB = slug === 'cidadejardim' ? 'Cidade Jardim' : slug[0].toUpperCase() + slug.slice(1);
         const varB = `${dd.kpi.m2_var > 0 ? '+' : ''}${dd.kpi.m2_var}%`;
-        p.addEventListener('pointermove', ev => tip.mostra(ZH
+        // o primeiro traçado de cada bairro entra na ordem do Tab, como link para o boletim
+        const p = el('path', i ? { d, class: 'perim' } : { d, class: 'perim', tabindex: 0, role: 'link',
+          'aria-label': ZH ? `${nomeB} 街区简报：公寓 R$ ${fmt(dd.kpi.m2)}/平米（在新标签页打开）` : `${nomeB} bulletin: apartments R$ ${fmt(dd.kpi.m2)}/m² (opens in a new tab)` }, gp);
+        const info = ev => tip.mostra(ZH
           ? `<small>Live &amp; Learn 街区简报 · ITBI</small><b>${nomeB}</b>公寓：R$ ${fmt(dd.kpi.m2)}/平米<small>较前 12 个月 ${varB} · ${fmt(dd.kpi.n)} 笔成交</small>`
-          : `<small>Live &amp; Learn bulletin · ITBI</small><b>${nomeB}</b>Apartments: R$ ${fmt(dd.kpi.m2)}/m²<small>${varB} vs previous 12 months · ${fmt(dd.kpi.n)} sales</small>`, ev));
+          : `<small>Live &amp; Learn bulletin · ITBI</small><b>${nomeB}</b>Apartments: R$ ${fmt(dd.kpi.m2)}/m²<small>${varB} vs previous 12 months · ${fmt(dd.kpi.n)} sales</small>`, ev);
+        const abre = () => window.open(dd.url, '_blank', 'noopener');
+        p.addEventListener('pointermove', info);
         p.addEventListener('pointerleave', tip.esconde);
-        p.addEventListener('click', () => window.open(dd.url, '_blank', 'noopener'));
+        p.addEventListener('click', abre);
+        if (!i) {
+          p.addEventListener('focus', () => { const b = p.getBoundingClientRect(); info({ clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 }); });
+          p.addEventListener('blur', tip.esconde);
+          p.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); abre(); } });
+        }
         return p;
       });
     }
@@ -280,12 +290,14 @@
       c.addEventListener('pointermove', ev => tip.mostra(`<small>${NOME_LINHA[k]}</small><b>${e.n}</b>`, ev)); c.addEventListener('pointerleave', tip.esconde);
     });
 
-    const gb = el('g', {}, svg), pinos = {};
+    const gb = el('g', {}, svg), pinos = {}, alvos = [];
     S.rotulos.forEach(r => {
       const [x, y] = r.xy;
       const pg = el('g', { class: 'pino ' + r.papel, tabindex: 0, role: 'button', 'aria-label': r.n + ', ' + PAPEL[r.papel] }, gb);
+      const alvo = el('rect', { class: 'alvo', x: x - 14, y: y - 22, width: 44, height: 44 }, pg);
       el('circle', { cx: x, cy: y, r: 10 }, pg);
       const t = el('text', { x: x + 16, y: y + 7, class: 'bairro-txt', 'font-size': 21 }, pg); t.textContent = r.n;
+      alvos.push([alvo, t, x, y]);
       const info = ev => {
         const slug = SLUG[r.n], dd = slug && S.bairros_dados[slug];
         const dado = !dd ? '' : ZH ? `公寓：<b>R$ ${fmt(dd.kpi.m2)}/平米</b><small>成交价中位数，ITBI，截至 2026 年 9 月的 12 个月</small>`
@@ -302,6 +314,19 @@
 
     preparaDesenho(svg);
     quandoVisivel(raiz, () => {});
+
+    // área de toque dos pinos: 44 px de altura na tela, do círculo ao fim do nome (os pinos mantêm o tamanho na tela)
+    const medeAlvos = () => {
+      const cx = svg.getBoundingClientRect(); if (!cx.width || !cx.height) return;
+      const u = Math.max(S.W / cx.width, S.H / cx.height), h = 44 * u;   // unidades do desenho por pixel da tela (o desenho cabe inteiro na caixa)
+      alvos.forEach(([a, t, x, y]) => {
+        let w = 44 * u; try { w = Math.max(w, t.getBBox().width + 16 + 14 + 6); } catch (e) {}
+        a.setAttribute('x', x - 14); a.setAttribute('y', y - h / 2); a.setAttribute('width', w); a.setAttribute('height', h);
+      });
+    };
+    medeAlvos();
+    if ('ResizeObserver' in window) new ResizeObserver(medeAlvos).observe(raiz);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medeAlvos);
 
     // zoom suave por viewBox; pinos, estações e rótulos mantêm o tamanho na tela
     let vb = vb0.slice(), anim = null;
