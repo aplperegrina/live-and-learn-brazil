@@ -1,0 +1,18 @@
+# /habibmemran/ foi retirado do site em 31/12/2026, a pedido da dona.
+# A integração Git da Hostinger não apaga do servidor o que sai do repositório. Por isso estes
+# três arquivos ficam: eles substituem os antigos e fazem a pasta inteira responder 410 (Gone),
+# no domínio principal e em habibmemran.liveandlearnbrazil.com.
+# Quando a pasta for apagada no hPanel, estes arquivos podem sair do repositório.
+Options -Indexes
+ErrorDocument 410 /404.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^ - [G,L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex"
+  Header set Cache-Control "no-cache"
+</IfModule>
