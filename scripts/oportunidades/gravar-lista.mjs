@@ -71,7 +71,10 @@ function gravar(rel, lang) {
 
   // data da seleção; bairro sem imóvel sai do menu, como a página já faz ao carregar
   const [y, m, d] = DADOS.atualizado.split('-').map(Number), quando = lg => new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString(lg, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  s = s.replace(/(<span data-atualizado(?:="")?>)[^<]*(<\/span>)/g, (_, a, z) => a + quando(en ? 'en-US' : 'pt-BR') + z);
+  // a data sai na língua do trecho em que está: a página em português traz também o texto em inglês (so-en),
+  // e nele a data saía em português (31/12/2026). Fora de so-pt e so-en vale a língua da página.
+  s = s.replace(/(<span class="so-(pt|en)"[^>]*>[^<]*)?(<span data-atualizado(?:="")?>)[^<]*(<\/span>)/g, (_, antes = '', trecho, a, z) =>
+    antes + a + quando((trecho ? trecho === 'en' : en) ? 'en-US' : 'pt-BR') + z);
   s = s.replace(/<a class="g"[^>]*? data-menu-bairro="([^"]+)"[^>]*>/g, (a, b) => a.replace(/ hidden(?:="")?(?=[ >])/g, '').replace(/>$/, bairros.includes(b) ? '>' : ' hidden="">'));
 
   // a lista e a data nos dados estruturados, iguais nas duas línguas

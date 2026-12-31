@@ -62,8 +62,11 @@
   .m-nucleo { fill: none; stroke: #333; stroke-width: 1; pointer-events: none; }
   .m-boletim path { fill: var(--cor); stroke: #FFFFFF; stroke-width: 1; transition: opacity .2s; }
   .m-boletim .m-contorno { fill: none; stroke: #333; stroke-width: 1; pointer-events: none; }
-  .m-boletim:hover path:not(.m-contorno), .m-boletim:focus-visible path:not(.m-contorno), .m-boletim.ativo path:not(.m-contorno) { opacity: .82; }
+  .m-boletim:hover path:not(.m-contorno), .m-boletim.ativo path:not(.m-contorno) { opacity: .82; }
   .m-boletim:focus-visible { outline: none; }
+  /* foco do teclado (31/12/2026): contorno grosso no bairro; só a opacidade dava 1,26:1. Nos três bairros de cor escura o contorno é branco */
+  .m-boletim:focus-visible path:not(.m-contorno) { stroke: #232B3A; stroke-width: 4; stroke-linejoin: round; }
+  .m-boletim[style*="#023537"]:focus-visible path:not(.m-contorno), .m-boletim[style*="#3E495F"]:focus-visible path:not(.m-contorno), .m-boletim[style*="#3E5F4E"]:focus-visible path:not(.m-contorno) { stroke: #FFFFFF; stroke-width: 5; }
   .m-rotulos text { font: 700 11px var(--fonte-titulo); fill: #333; paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; stroke-linejoin: round; text-anchor: middle; pointer-events: none; }
   .mapa-legenda-nucleo { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--texto-secundario); }
 
@@ -100,6 +103,7 @@
 <style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.lang a:focus-visible{outline:2px solid #C3D9F8;outline-offset:-2px}.lang a[aria-current]:focus-visible{outline-color:var(--slate)}
 .idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
 .idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
 .idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}
@@ -129,7 +133,7 @@
     </div>
     <nav class="secoes" aria-label="Real estate">
       <a href="#mapa" aria-current="true">Bairros</a>
-      <a href="../#painel"><span class="so-largo">Market panel</span><span class="so-estreito">Panel</span></a>
+      <a href="../#painel"><span class="so-largo">Painel do mercado</span><span class="so-estreito">Painel</span></a>
       <a href="../oportunidades/">Oportunidades</a>
     </nav>
     <span class="idioma-links"><a class="idioma-link" href="/en/bairros/" hreflang="en" lang="en">English</a></span><!--/idioma-links--><a class="whats" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20vi%20o%20mapa%20dos%20boletins%20e%20quero%20conversar%20sobre%20um%20im%C3%B3vel.">WhatsApp <span class="whats-numero">+55 11 95439 5027</span></a>
@@ -140,8 +144,8 @@
     <div class="abertura-in">
       <a class="volta-boletim" href="../">Painel do mercado</a>
       <h1 id="t-bairros">Valor do metro quadrado em São Paulo, por bairro</h1>
-      <p class="bairros-en">Neighborhood real estate bulletins</p>
-      <p class="abertura-lead">Toque num bairro colorido para abrir o boletim, com preços, informações e novas oportunidades. Tap a colored neighborhood to open its bulletin.</p>
+      <p class="bairros-en">Boletins imobiliários por bairro</p>
+      <p class="abertura-lead">Toque num bairro colorido para abrir o boletim, com preços, informações e novas oportunidades.</p>
       <form class="busca bairros-busca" action="../predio/" method="get" role="search">
         <label class="busca-rotulo" for="busca-campo">Quanto o seu prédio vendeu?</label>
         <div class="busca-linha">
@@ -455,7 +459,7 @@
 </svg>
 <!-- MAPA:FIM -->
         </div>
-        <p class="mapa-legenda-nucleo">Dentro do contorno mais escuro, os bairros; fora dele, os distritos. Inside the darker outline, neighborhoods; outside it, districts.</p>
+        <p class="mapa-legenda-nucleo">Dentro do contorno mais escuro, os bairros; fora dele, os distritos.</p>
       </div>
 
       <aside aria-labelledby="t-lista">

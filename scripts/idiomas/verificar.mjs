@@ -15,6 +15,7 @@
   no JSON-LD, a mesma pessoa (/#andrea) que nos boletins, dateModified igual ao lastmod do sitemap, o período e os
   dezesseis links da cobertura, e links para predio/ na home; nas páginas em inglês, nenhum link para a versão em
   português fora do link de idioma. CRECI no corpo e tamanho do título e da descrição saem como aviso.
+  Desde 31/12/2026, nenhuma página pode trazer o endereço do servidor local da montagem (127.0.0.1).
   Grava a tabela em .cache/verificacao.md. Sai com erro se algo falhar.
 */
 import fs from 'node:fs';
@@ -306,6 +307,17 @@ async function confereLinksEn() {
   }
 }
 
+// Nenhuma página gravada leva o endereço do servidor local (31/12/2026). O gerar.mjs monta as páginas em
+// http://127.0.0.1:8765, e o anúncio punha esse endereço na mensagem dos botões de WhatsApp.
+async function confereEnderecoLocal() {
+  for (const pag of REG.paginas) for (const l of pag.idiomas) {
+    const cam = '/' + REG.idiomas[l].prefixo + pag.caminho;
+    const h = await lerArquivo(cam, cam.slice(1) + 'index.html');
+    const n = h ? (h.match(/127\.0\.0\.1/g) || []).length : 0;
+    if (n) falha(cam, `endereço do servidor local (127.0.0.1) na página, ${n} vez(es)`);
+  }
+}
+
 // ---------- principal
 let srv;
 if (!AO_VIVO) { srv = servidor(); await new Promise(r => srv.listen(PORTA, '127.0.0.1', r)); }
@@ -316,6 +328,7 @@ try {
   const rd = await confereRedirecionamentos();
   await confereSeoGeo();
   await confereLinksEn();
+  await confereEnderecoLocal();
   const s = v => v === undefined ? '–' : v ? 'ok' : 'FALHA';
   const md = [`# Verificação das línguas · ${AO_VIVO ? 'site publicado' : 'cópia local (servidor que imita o .htaccess)'} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`, '',
     '| URL | HTTP | html lang | título na língua | canonical próprio | hreflang recíproco | destinos 200 e canônicos | JSON-LD | Título |',

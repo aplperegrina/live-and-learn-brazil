@@ -6,6 +6,14 @@
       "de": "Vila Leopoldina e Alto da Lapa",
       "n": "*",
       "para": "Vila Leopoldina and Alto da Lapa"
+    },
+    {
+      "de": "text=Ol%C3%A1%2C%20Andrea.%20Quero%20avaliar%20o%20meu%20im%C3%B3vel%20na%20Vila%20Leopoldina%20e%20Alto%20da%20Lapa.\"",
+      "para": "text=Hello%20Andrea.%20I%20would%20like%20a%20valuation%20of%20my%20property%20in%20Vila%20Leopoldina%20and%20Alto%20da%20Lapa.\""
+    },
+    {
+      "de": "text=Ol%C3%A1%2C%20Andrea.%20Quero%20uma%20busca%20de%20im%C3%B3vel%20sob%20medida%20na%20Vila%20Leopoldina%20e%20Alto%20da%20Lapa.\" target=\"_blank\" rel=\"noopener\">Request a tailored search</a>",
+      "para": "text=Hello%20Andrea.%20I%20would%20like%20a%20tailored%20search%20in%20Vila%20Leopoldina%20and%20Alto%20da%20Lapa.\" target=\"_blank\" rel=\"noopener\">Request a tailored search</a>"
     }
   ]
 }

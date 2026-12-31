@@ -43,6 +43,7 @@ const CACHE = path.join(AQUI, '.cache');
 const REG = JSON.parse(fs.readFileSync(path.join(AQUI, 'paginas.json'), 'utf8'));
 const BASE = REG.base.replace(/\/$/, '');
 const PORTA = 8765;
+const LOCAL = `http://127.0.0.1:${PORTA}`;   // servidor local da montagem; na página gravada vira BASE
 
 const args = process.argv.slice(2);
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? (args[i + 1] || '') : null; };
@@ -119,6 +120,7 @@ const REGRAS_JS = [
 const CSS_SELETOR = `<style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.lang a:focus-visible{outline:2px solid #C3D9F8;outline-offset:-2px}.lang a[aria-current]:focus-visible{outline-color:var(--slate)}
 .idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
 .idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
 .idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}
@@ -251,6 +253,8 @@ async function montar(browser, lang, pag) {
     // o aviso de cookies é posto pelo medicao.js a cada visita: gravado no HTML, ficava em dobro e a cópia não fechava (29/12/2026)
     document.querySelectorAll('.ll-cookies, #ll-cookies-css').forEach(e => e.remove());
     document.body.style.removeProperty('padding-bottom'); if (!document.body.getAttribute('style')) document.body.removeAttribute('style');
+    // o medicao.js passou a deixar também a folga de rolagem no <html> (31/12/2026): sai junto com a faixa, senão ficava gravada na página
+    document.documentElement.style.removeProperty('scroll-padding-bottom'); if (!document.documentElement.getAttribute('style')) document.documentElement.removeAttribute('style');
     // links relativos que caem em /en/<página sem versão em inglês> passam a apontar para a página original
     if (prefixo) for (const [sel, at] of [['a[href]', 'href'], ['iframe[src]', 'src'], ['link[rel=alternate][href]', 'href']]) document.querySelectorAll(sel).forEach(e => {
       const v = e.getAttribute(at); if (!v || /^(#|mailto:|tel:|https?:|javascript:|data:)/.test(v)) return;
@@ -598,6 +602,9 @@ async function principal() {
         if (pag.tipo === 'bairros') dados.nomes = Object.fromEntries(REG.paginas.filter(p => p.tipo === 'boletim').map(p => [p.id, (JSON.parse(fs.existsSync(path.join(AQUI, lang, p.id + '.json')) ? ler(path.join(AQUI, lang, p.id + '.json')) : '{}').nome) || p.id]));
         const cab = cabecaEn(pag, T, info, srcPt, dados);
         let s = trocarCabeca(info.html, cab.html);
+        // O endereço do servidor local desta montagem não pode ficar na página gravada (31/12/2026): o anúncio
+        // põe o endereço da própria página na mensagem dos botões de WhatsApp, e ele saía como 127.0.0.1.
+        s = s.split(LOCAL).join(BASE).split(encodeURIComponent(LOCAL)).join(encodeURIComponent(BASE));
         s = s.replace(/<section class="geo-resumo" id="resumo" lang="pt-BR"[\s\S]*?<\/section>\n?/, '');   // resumo em português (seo-boletins.py)
         if (pag.tipo === 'boletim' && !/id="resumo"/.test(s)) {
           const resumo = resumoBoletim(pag, dados, T);

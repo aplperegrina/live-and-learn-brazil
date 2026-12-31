@@ -119,7 +119,7 @@
       '.ll-cookies button{min-height:44px;min-width:96px;padding:0 14px;border:1px solid #C3D9F8;cursor:pointer;font:700 16px "PT Sans Narrow","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
       '.ll-cookies button[data-v="sim"]{background:#C3D9F8;color:#3E495F}' +
       '.ll-cookies button[data-v="nao"]{background:transparent;color:#FBFCF8}' +
-      '.ll-cookies button:focus-visible{outline:2px solid #FBFCF8;outline-offset:2px}' +
+      '.ll-cookies button:focus-visible,.ll-cookies a:focus-visible{outline:2px solid #FBFCF8;outline-offset:2px}' +
       '.ll-priv{display:inline-block;margin-top:10px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:inherit}' +
       '.ll-curto{display:none}.ll-cookies--espera{visibility:hidden}' +
       '@media (max-width:720px){.ll-longo{display:none}.ll-curto{display:inline}.ll-cookies-in{flex-wrap:wrap;padding:8px var(--margem,14px) 10px;gap:6px 10px}.ll-cookies p{flex-basis:100%;font-size:12.5px;line-height:1.35}.ll-cookies b{display:none}.ll-cookies-btns{flex:1}.ll-cookies-btns button{flex:1;min-height:44px}}';
@@ -129,7 +129,8 @@
       '.ll-cookies button[data-v="sim"]{background:#C3D9F8;color:#26304A}.ll-cookies a,.ll-cookies b{color:#E6F0FF}';
     document.head.appendChild(s);
   }
-  function folga(px) { try { document.body.style.paddingBottom = px ? px + 'px' : ''; } catch (e) {} }
+  /* a folga vale também para a rolagem até o item em foco (31/12/2026): a faixa não cobre quem navega pelo teclado */
+  function folga(px) { try { document.body.style.paddingBottom = px ? px + 'px' : ''; document.documentElement.style.scrollPaddingBottom = px ? (px + 12) + 'px' : ''; } catch (e) {} }
   /* no celular, o aviso espera enquanto estiver em cima do campo e do botão da busca (22/12/2026): some a sobreposição
      na primeira rolagem, ou quando o resultado aparece, e ele entra */
   function desviar() {
@@ -138,7 +139,8 @@
     caixa.classList.toggle('ll-cookies--espera', !!r && r.height > 0 && r.bottom + 12 > window.innerHeight - caixa.offsetHeight && r.top < window.innerHeight);
   }
   window.addEventListener('scroll', desviar, { passive: true });
-  window.addEventListener('resize', desviar);
+  /* a altura da faixa muda quando a fonte carrega e quando a janela muda: a folga acompanha (31/12/2026) */
+  window.addEventListener('resize', function () { if (caixa) folga(caixa.offsetHeight); desviar(); });
   function fechar() { if (caixa) { caixa.remove(); caixa = null; folga(0); } }
   function escolher(v) {
     var antes = ler();
@@ -159,10 +161,10 @@
     caixa.innerHTML = '<div class="ll-cookies-in"><p><b>' + T.titulo + '</b> <span class="ll-longo">' + T.texto + '</span><span class="ll-curto">' + T.curto + '</span> <a href="' + PRIV + '">' + T.mais + '</a></p>' +
       '<div class="ll-cookies-btns"><button type="button" data-v="nao">' + T.nao + '</button><button type="button" data-v="sim">' + T.sim + '</button></div></div>';
     caixa.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-v]'); if (b) escolher(b.getAttribute('data-v')); });
-    document.body.appendChild(caixa);
+    document.body.insertBefore(caixa, document.body.firstChild);   /* primeira parada do Tab, e não a última */
     folga(caixa.offsetHeight);
     desviar();
-    window.addEventListener('load', desviar);
+    window.addEventListener('load', function () { if (caixa) folga(caixa.offsetHeight); desviar(); });
   }
   window.llCookies = { abrir: abrir, estado: ler };
 

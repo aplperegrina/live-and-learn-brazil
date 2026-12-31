@@ -37,6 +37,19 @@
         {
           "de": "<div class=\"lines\"><span>Corretora de imóveis · CRECI-SP 338018-F</span>",
           "para": "<div class=\"lines\"><span>Real estate broker · CRECI-SP 338018-F</span>"
+        },
+        {
+          "de": "<span class=\"so-en\" lang=\"en\">Real estate matchmaking</span>",
+          "para": "<span class=\"so-en\" lang=\"en\">Tailored search</span>"
+        },
+        {
+          "de": "<div class=\"so-en\" lang=\"en\"><p class=\"k\">Matchmaking imobiliário</p>",
+          "para": "<div class=\"so-en\" lang=\"en\"><p class=\"k\">Tailored search</p>"
+        },
+        {
+          "de": "'How is the São Paulo property market doing'",
+          "n": 2,
+          "para": "'How is the São Paulo property market doing?'"
         }
       ]
     }

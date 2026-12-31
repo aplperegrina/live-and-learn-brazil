@@ -6,6 +6,15 @@ AddCharset UTF-8 .txt .xml
 ErrorDocument 404 /index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Esta pasta também abre pelo domínio principal, em liveandlearnbrazil.com/realestate/. Lá as páginas saem
+  # quebradas: imagens, scripts e links começam em /assets/, /en/ etc., que só existem no subdomínio (31/12/2026).
+  # Só nesse domínio (com ou sem www), cada endereço vai para o mesmo caminho em realestate.liveandlearnbrazil.com.
+  # Ficam de fora dados/, assets/ e api/: a home do domínio principal lê /realestate/dados/*.json.
+  # No subdomínio o host é outro e a regra não se aplica. Tem de ficar antes das outras regras.
+  RewriteCond %{HTTP_HOST} ^(www\.)?liveandlearnbrazil\.com(:\d+)?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/realestate/(dados|assets|api)/
+  RewriteRule ^(.*)$ https://realestate.liveandlearnbrazil.com/$1 [L,R=301,NE]
+
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]

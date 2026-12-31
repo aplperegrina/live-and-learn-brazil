@@ -1,9 +1,15 @@
 {
-  "_leia": "Cabeçalho em inglês do anúncio de 330 m² na Vila Nova Conceição (26/12/2026). A página já traz os textos nas duas línguas.",
+  "_leia": "Cabeçalho em inglês do anúncio de 330 m² na Vila Nova Conceição (26/12/2026). A página já traz os textos nas duas línguas. Em 'trocas', o que é igual nas duas línguas na página e muda em inglês (31/12/2026: vírgula decimal da distância).",
   "cabeca": {
     "titulo": "Apartment for sale in Vila Nova Conceição, São Paulo",
     "descricao": "330 m², 300 m from Ibirapuera Park: living room with fireplace, balcony facing the green, 4 suites and 5 parking spaces. See the photos and book a visit.",
     "og_titulo": "330 m² apartment in Vila Nova Conceição, 300 m from Ibirapuera Park",
     "imagem_alt": "330 m² apartment in Vila Nova Conceição"
-  }
+  },
+  "trocas": [
+    {
+      "de": "<b>1,4 km</b>",
+      "para": "<b>1.4 km</b>"
+    }
+  ]
 }
