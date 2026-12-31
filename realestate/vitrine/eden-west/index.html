@@ -133,9 +133,46 @@ dl{gap:24px 20px}dt{font-size:clamp(25px,7.2vw,31px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{.topo{position:static}.lb{display:none}}
 </style>
+<style id="portal-css">
+.llb-faixa{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1;position:relative;z-index:5}
+.llb-faixa-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:0 var(--llb-margem,24px);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;box-sizing:border-box}
+.llb-faixa nav,.llb-faixa .llb-idiomas{display:flex;align-items:center;gap:28px}
+.llb-faixa .llb-idiomas{gap:16px}
+.llb-faixa a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border-top:2px solid transparent;border-bottom:2px solid transparent;white-space:nowrap}
+.llb-faixa a:hover{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-faixa a[aria-current]{color:#F6F9FF;border-bottom-color:#D9B99C}
+.llb-faixa a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-faixa .llb-curto{display:none}
+@media (max-width:640px){.llb-faixa-cx{padding:0 16px}.llb-faixa nav{gap:20px}.llb-faixa nav a[aria-current]{display:none}.llb-faixa .llb-longo{display:none}.llb-faixa .llb-curto{display:inline}}
+@media print{.llb-faixa{display:none}}
+.llb-rodape{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1.4;position:relative;text-align:left}
+.llb-rodape-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:6px var(--llb-margem,24px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;box-sizing:border-box}
+.llb-rodape nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.llb-rodape a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.llb-rodape a:hover,.llb-rodape a:focus-visible{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-rodape a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-rodape p{margin:0;padding:6px 0;color:#C3CAD6;font:inherit;max-width:none}
+@media (max-width:640px){.llb-rodape-cx{padding:6px var(--llb-margem-cel,16px) 10px}.llb-rodape nav{gap:0 20px}}
+@media print{.llb-rodape{display:none}}
+.llb-faixa,.llb-rodape{--llb-largura:1240px;--llb-margem:22px;--llb-margem-cel:22px}
+@media (max-width:640px){.llb-faixa-cx{padding:0 var(--llb-margem-cel,16px)}}
+@font-face{font-family:'LLB Faixa';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/pt-sans-narrow-700.woff2) format('woff2')}
+.llb-faixa,.llb-rodape{font-family:'PT Sans Narrow','LLB Faixa','Arial Narrow',Arial,sans-serif}
+</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<!-- portal:faixa -->
+<div class="llb-faixa">
+  <div class="llb-faixa-cx">
+    <nav aria-label="Sites da Live &amp; Learn Brazil">
+      <a href="https://liveandlearnbrazil.com/">Live &amp; Learn Brazil</a>
+      <a href="https://realestate.liveandlearnbrazil.com/" aria-current="true"><span class="llb-longo">Imóveis em São Paulo</span><span class="llb-curto">Imóveis</span></a>
+      <a href="https://communication.liveandlearnbrazil.com/">Curso de português</a>
+    </nav>
+  </div>
+</div>
+<!-- /portal:faixa -->
 <header class="topo"><div class="wrap"><a href="../../"><img src="../../assets/img/live-and-learn-brazil-horizontal-dark.svg" alt="Live &amp; Learn Brazil" width="148" height="34"></a><p><b>Andrea Longobardi</b><span>corretora · Coelho da Fonseca · CRECI-SP 338018-F</span></p><a class="wz" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Vi%20a%20sua%20vitrine%20do%20Eden%20West%20e%20quero%20marcar%20uma%20visita." target="_blank" rel="noopener" aria-label="WhatsApp: Andrea Longobardi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a></div></header>
 <main id="conteudo">
 <section class="foto abre"><img src="fotos/torres.webp" srcset="fotos/torres-960.webp 960w, fotos/torres.webp 2000w" sizes="100vw" width="2000" height="1060" alt="Perspectiva ilustrada das duas torres do Eden West diante do parque" decoding="async" fetchpriority=high>
@@ -173,6 +210,18 @@ dl{gap:24px 20px}dt{font-size:clamp(25px,7.2vw,31px)}
   <div class="acoes"><a class="btn" href="https://wa.me/5511954395027?text=Ol%C3%A1%2C%20Andrea.%20Vi%20a%20sua%20vitrine%20do%20Eden%20West%20e%20quero%20marcar%20uma%20visita." target="_blank" rel="noopener">Marcar visita</a><a class="btn claro" href="mailto:reception@liveandlearnbrazil.com?subject=Eden%20West">Escrever por e-mail</a></div>
 </div></section>
 </main>
+<!-- portal:rodape -->
+<div class="llb-rodape">
+  <div class="llb-rodape-cx">
+    <nav aria-label="Live &amp; Learn Brazil">
+      <a href="https://liveandlearnbrazil.com/">Live &amp; Learn Brazil</a>
+      <a href="https://communication.liveandlearnbrazil.com/">Curso de português</a>
+      <a href="https://realestate.liveandlearnbrazil.com/privacidade/">Privacidade</a>
+    </nav>
+    <p>Andrea Longobardi · CRECI-SP 338018-F · São Paulo</p>
+  </div>
+</div>
+<!-- /portal:rodape -->
 <dialog class="lb" id="lb" aria-label="Fotos"><div class="palco"><img id="lb-img" alt=""><p id="lb-leg" aria-live="polite"></p></div>
 <button type="button" class="fecha" id="lb-fecha" aria-label="Fechar">×</button><button type="button" class="ant" id="lb-ant" aria-label="Foto anterior">‹</button><button type="button" class="prox" id="lb-prox" aria-label="Próxima foto">›</button></dialog>
 <script>

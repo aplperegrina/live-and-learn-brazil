@@ -50,6 +50,47 @@
           "de": "'How is the São Paulo property market doing'",
           "n": 2,
           "para": "'How is the São Paulo property market doing?'"
+        },
+        {
+          "de": "id=\"zin\" aria-label=\"Aproximar o mapa\"",
+          "para": "id=\"zin\" aria-label=\"Zoom in on the map\""
+        },
+        {
+          "de": "id=\"zout\" aria-label=\"Afastar o mapa\"",
+          "para": "id=\"zout\" aria-label=\"Zoom out of the map\""
+        },
+        {
+          "de": "id=\"zreset\" aria-label=\"Voltar ao enquadramento inicial\"",
+          "para": "id=\"zreset\" aria-label=\"Reset the map view\""
+        }
+      ]
+    },
+    {
+      "nome": "portal",
+      "_leia": "Faixa do portal e rodapé comum, postos na página em português por scripts/portal/aplicar.mjs.",
+      "tipos": [
+        "boletim",
+        "bairros",
+        "oportunidades",
+        "anuncio"
+      ],
+      "trocas": [
+        {
+          "de": "<nav aria-label=\"Sites da Live &amp; Learn Brazil\">",
+          "para": "<nav aria-label=\"Live &amp; Learn Brazil sites\">"
+        },
+        {
+          "de": "<a href=\"https://realestate.liveandlearnbrazil.com/\" aria-current=\"true\"><span class=\"llb-longo\">Imóveis em São Paulo</span><span class=\"llb-curto\">Imóveis</span></a>",
+          "para": "<a href=\"https://realestate.liveandlearnbrazil.com/en/\" aria-current=\"true\"><span class=\"llb-longo\">São Paulo real estate</span><span class=\"llb-curto\">Real estate</span></a>"
+        },
+        {
+          "de": "<a href=\"https://communication.liveandlearnbrazil.com/\">Curso de português</a>",
+          "n": 2,
+          "para": "<a href=\"https://communication.liveandlearnbrazil.com/\">Portuguese course</a>"
+        },
+        {
+          "de": "<a href=\"https://realestate.liveandlearnbrazil.com/privacidade/\">Privacidade</a>",
+          "para": "<a href=\"https://realestate.liveandlearnbrazil.com/en/privacidade/\">Privacy</a>"
         }
       ]
     }

@@ -560,6 +560,10 @@ function numerosBoletim(pag) {
 
 // ------------------------------------------------------------------ principal
 async function principal() {
+  // 0. faixa do portal, rodapé comum e acessibilidade nas páginas em português (os boletins chegam do gerador
+  //    de fora sem esses blocos); o inglês sai delas, com os rótulos de en/comum.json, grupo "portal"
+  try { process.stdout.write(execFileSync(process.execPath, [path.join(RAIZ, 'scripts', 'portal', 'aplicar.mjs')], { encoding: 'utf8' })); }
+  catch (e) { parar('scripts/portal/aplicar.mjs falhou\n' + (e.stderr || e.message)); }
   const fontes = {};
   // 1. português
   for (const pag of alvo) {
