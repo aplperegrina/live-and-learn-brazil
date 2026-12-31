@@ -63,8 +63,9 @@ and sectors.
 
 **Founding partner**
 
-> Andrea holds a PhD in education and history, awarded jointly by the
-> University of São Paulo and the University of Bologna, and has worked in
+> Andrea holds a PhD in economic history, jointly supervised by the
+> University of São Paulo and the University of Bologna, with a thesis that
+> also deals with education, and has worked in
 > education for more than twenty years. She has taught Portuguese as a
 > foreign language for fifteen of them, much of it inside large multinational
 > companies in Brazil — including Bank of China — and to executives and their
