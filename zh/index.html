@@ -83,6 +83,11 @@ a { color: inherit; }
 p { margin: 0; }
 h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-height: 1.12; }
 :focus-visible { outline: 2px solid var(--vinho); outline-offset: 3px; }
+/* nas faixas escuras o anel vinho some (1,01:1 sobre a ardósia): ali o foco é bronze claro (31/12/2026) */
+.escuro :focus-visible, .barra-cel :focus-visible, .rodape :focus-visible { outline-color: var(--bronze-claro); }
+/* atalho para quem navega pelo teclado: só aparece quando recebe o foco */
+.pular { position: absolute; left: -9999px; top: 12px; z-index: 200; background: #fff; color: var(--vinho); padding: 10px 14px; border-radius: var(--r); font-weight: 600; text-decoration: none; }
+.pular:focus { left: 12px; }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 .mono { font: 700 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .zh { font-family: var(--zh); }
@@ -333,6 +338,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .contato h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--frio); margin: 12px 0 14px; }
 .contato p { color: var(--sobre); }
 .contato .mono { color: var(--bronze-claro); }
+#contato .hero-chamadas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .canais { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 22px; border: 1px solid var(--linha-esc); border-radius: var(--r); }
 .canais img { width: 124px; height: 124px; padding: 7px; background: #fff; border-radius: var(--r); }
 .canais ul { list-style: none; padding: 0; margin: 0; font-size: 15px; }
@@ -382,7 +388,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
   .legenda li { font-size: 0; line-height: 1; }
   .legenda li:last-child { display: none; }
   .legenda i { width: 22px; height: 8px; }
-  .legenda::after { content: "low → high"; display: block; margin-top: 4px; font-size: 10.5px; color: var(--sec); }
+  .legenda::after { content: "低 → 高"; display: block; margin-top: 4px; font-size: 10.5px; color: var(--sec); }
   .chip { padding: 6px 8px; font-size: 11px; letter-spacing: .08em; }
   .palco-rot { left: 10px; top: 10px; }
   .controles { left: 10px; right: 10px; bottom: 10px; }
@@ -391,7 +397,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
   .ind:last-child { border-bottom: 0; }
   .comparar thead { display: none; }
   .comparar, .comparar tbody, .comparar tr, .comparar th, .comparar td { display: block; width: 100%; }
-  .comparar tbody th { padding-bottom: 4px; border-bottom: 0; }
+  .comparar tbody th { width: 100%; padding-bottom: 4px; border-bottom: 0; }
   .comparar td { border-bottom: 0; padding-top: 6px; }
   .comparar td::before { content: attr(data-rot); display: block; font: 700 11.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sec); }
   .comparar td:last-child { border-bottom: 1px solid var(--linha); }
@@ -406,6 +412,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
   .barra-cel a { padding: 15px 10px; text-align: center; color: #fff; text-decoration: none; font: 700 14px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
   .barra-cel a + a { border-left: 1px solid var(--linha-esc); }
   .rodape { padding-bottom: 78px; }
+  html { scroll-padding-bottom: 64px; }   /* a barra fixa não cobre o item em foco */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
@@ -432,6 +439,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 </style>
 </head>
 <body>
+<a class="pular" href="#inicio">跳至主要内容</a>
 
 <header class="topo" id="topo">
   <div class="wrap">
@@ -671,7 +679,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
       <p>利率、汇率与租金，每个工作日根据公开数据更新。完整面板见我们的房地产门户网站。</p>
     </div>
     <div class="indicadores" id="indicadores"></div>
-    <p class="fontes-esc">巴西央行（SGS）· FGV IBRE（IVAR）· Fipe（FipeZap）。<span id="atualizado"></span> <a href="https://realestate.liveandlearnbrazil.com/">打开完整市场面板 →</a></p>
+    <p class="fontes-esc">巴西央行（SGS）· FGV IBRE（IVAR）· Fipe（FipeZap）。<span id="atualizado"></span> <a href="https://realestate.liveandlearnbrazil.com/en/">打开完整市场面板 →</a></p>
   </div>
 </section>
 
@@ -761,7 +769,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
   <a href="https://wa.me/5511954395027">WhatsApp</a>
 </nav>
 
-<script src="/src/mapas/mapas.js?v=20261127a"></script>
+<script src="/src/mapas/mapas.js?v=20261231a"></script>
 <script>
 (() => {
   'use strict';

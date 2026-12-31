@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- idiomas:cabeca (gerada por scripts/idiomas/gerar.mjs; não editar à mão) -->
 <title>Apartments for sale in São Paulo: Brooklin and Itaim Bibi</title>
-<meta name="idiomas:fonte" content="/oportunidades/ 656fd3ed 2026-12-30">
+<meta name="idiomas:fonte" content="/oportunidades/ 33f6babc 2026-12-31">
 <meta name="description" content="Apartments for sale in Brooklin, Itaim Bibi and Vila Olímpia, each asking price compared with real sales. See photos and prices and book a visit.">
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/en/oportunidades/">
 <!-- idiomas:inicio (scripts/idiomas/gerar.mjs) -->
@@ -98,6 +98,10 @@
 .op-seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(35,43,58,.62);color:#fff;font:700 20px/1 var(--ui);cursor:pointer;display:grid;place-items:center}
 .op-seta:hover{background:var(--vinho)}
 .op-seta.ant{left:8px}.op-seta.prox{right:8px}
+/* foco do teclado no carrossel (31/12/2026): anel claro com borda escura, visível sobre qualquer foto */
+.op-seta:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #232B3A}
+.op-fotos ul:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.op-fotos:has(ul:focus-visible){outline:2px solid #232B3A;outline-offset:-2px}
 .op-pos{position:absolute;right:10px;bottom:10px;background:rgba(35,43,58,.72);color:#fff;font:600 13px/1 var(--ui);padding:6px 9px;border-radius:12px}
 @media (hover:hover){.op-seta{opacity:.85;transition:opacity .2s}.op-fotos:hover .op-seta,.op-seta:focus-visible{opacity:1}}
 .op-imob{font-family:var(--narrow);font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -123,7 +127,7 @@
 .op-card .vt-body{display:flex;flex-direction:column;gap:8px}
 .op-acoes{margin-top:auto;padding-top:6px}
 .op-acoes .btn{flex:1 1 auto;justify-content:center}
-.op-seta[aria-disabled="true"]{opacity:0!important;pointer-events:none}
+.op-seta[aria-disabled="true"]{opacity:0!important;pointer-events:none;visibility:hidden} /* invisível também para o Tab */
 .contact .lines span:last-child{display:inline!important}
 @media (max-width:640px){
   .gbar .wrap{-webkit-mask-image:none;mask-image:none;padding-right:max(12px,env(safe-area-inset-right,0px))}
@@ -146,6 +150,7 @@
 <style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.lang a:focus-visible{outline:2px solid #C3D9F8;outline-offset:-2px}.lang a[aria-current]:focus-visible{outline-color:var(--slate)}
 .idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
 .idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
 .idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}
@@ -1594,7 +1599,8 @@ function cabeca(b){
 }
 
 function render(){
-  document.querySelectorAll('[data-atualizado]').forEach(e => { if (DADOS) e.textContent = new Date(DADOS.atualizado + 'T12:00').toLocaleDateString(L === 'en' ? 'en-US' : 'pt-BR', {day:'numeric', month:'long', year:'numeric'}); });
+  // a data sai na língua do trecho em que está (so-pt ou so-en); fora deles, na língua da página
+  document.querySelectorAll('[data-atualizado]').forEach(e => { if (DADOS) e.textContent = new Date(DADOS.atualizado + 'T12:00').toLocaleDateString(e.closest('.so-en') ? 'en-US' : e.closest('.so-pt') ? 'pt-BR' : L === 'en' ? 'en-US' : 'pt-BR', {day:'numeric', month:'long', year:'numeric'}); });
   if (ERRO) return semDados();
   // até os dados chegarem ficam os cartões gravados no HTML; com filtro no endereço, espera para não mostrar a lista errada
   const espera = !DADOS && (F.bairro || F.tipo || F.preco) ? 'hidden' : '';

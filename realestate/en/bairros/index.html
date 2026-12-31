@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- idiomas:cabeca (gerada por scripts/idiomas/gerar.mjs; não editar à mão) -->
 <title>São Paulo real estate prices by neighborhood: compare</title>
-<meta name="idiomas:fonte" content="/bairros/ 2b1dc68d 2026-12-30">
+<meta name="idiomas:fonte" content="/bairros/ eccaee2e 2026-12-31">
 <meta name="description" content="Where to buy an apartment in São Paulo? Compare prices per m², price growth and new developments in Jardins, Itaim Bibi, Moema, Pinheiros and Brooklin.">
 <link rel="canonical" href="https://realestate.liveandlearnbrazil.com/en/bairros/">
 <!-- idiomas:inicio (scripts/idiomas/gerar.mjs) -->
@@ -66,8 +66,11 @@
   .m-nucleo { fill: none; stroke: #333; stroke-width: 1; pointer-events: none; }
   .m-boletim path { fill: var(--cor); stroke: #FFFFFF; stroke-width: 1; transition: opacity .2s; }
   .m-boletim .m-contorno { fill: none; stroke: #333; stroke-width: 1; pointer-events: none; }
-  .m-boletim:hover path:not(.m-contorno), .m-boletim:focus-visible path:not(.m-contorno), .m-boletim.ativo path:not(.m-contorno) { opacity: .82; }
+  .m-boletim:hover path:not(.m-contorno), .m-boletim.ativo path:not(.m-contorno) { opacity: .82; }
   .m-boletim:focus-visible { outline: none; }
+  /* foco do teclado (31/12/2026): contorno grosso no bairro; só a opacidade dava 1,26:1. Nos três bairros de cor escura o contorno é branco */
+  .m-boletim:focus-visible path:not(.m-contorno) { stroke: #232B3A; stroke-width: 4; stroke-linejoin: round; }
+  .m-boletim[style*="#023537"]:focus-visible path:not(.m-contorno), .m-boletim[style*="#3E495F"]:focus-visible path:not(.m-contorno), .m-boletim[style*="#3E5F4E"]:focus-visible path:not(.m-contorno) { stroke: #FFFFFF; stroke-width: 5; }
   .m-rotulos text { font: 700 11px var(--fonte-titulo); fill: #333; paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; stroke-linejoin: round; text-anchor: middle; pointer-events: none; }
   .mapa-legenda-nucleo { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--texto-secundario); }
 
@@ -104,6 +107,7 @@
 <style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.lang a:focus-visible{outline:2px solid #C3D9F8;outline-offset:-2px}.lang a[aria-current]:focus-visible{outline-color:var(--slate)}
 .idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
 .idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
 .idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}

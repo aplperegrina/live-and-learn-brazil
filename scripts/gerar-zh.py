@@ -27,6 +27,7 @@ WA = 'https://wa.me/5511954395027'
 # ------------------------------------------------------------------ head
 R('<!-- Home Live & Learn Brazil (EN).', '<!-- Home Live & Learn Brazil (中文, gerada por scripts/gerar-zh.py a partir de index.html; não editar à mão).')
 R('<html lang="en">', '<html lang="zh-Hans">')
+R('<a class="pular" href="#inicio">Skip to content</a>', '<a class="pular" href="#inicio">跳至主要内容</a>')
 R('<title>São Paulo Real Estate for Foreign Companies · Live &amp; Learn</title>',
   '<title>圣保罗房地产选址顾问_巴西落地服务_企业葡萄牙语培训-Live &amp; Learn Brazil</title>')
 R('<meta name="description" content="Licensed broker for foreign companies in São Paulo: location study, property search, safe lease or purchase, and business Portuguese classes. EN, 中文, IT, PT.">',
@@ -105,6 +106,10 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 .llm .dica { font-size: 14px; line-height: 1.7; }
 '''
 R('</style>', ZHCSS + '</style>')
+# celular (31/12/2026): a primeira coluna da tabela ocupa a linha inteira (com 22% os títulos quebravam um caractere
+# por linha) e a legenda curta do mapa fica em chinês
+R('  .comparar tbody th { padding-bottom: 4px; border-bottom: 0; }', '  .comparar tbody th { width: 100%; padding-bottom: 4px; border-bottom: 0; }')
+R('.legenda::after { content: "low → high";', '.legenda::after { content: "低 → 高";')
 
 # caminhos absolutos (a página fica em /zh/)
 R('src="img/', 'src="/img/', s.count('src="img/'))
@@ -211,7 +216,7 @@ R('<p class="fonte">ITBI (Prefeitura de São Paulo) · JLL · SP Urbanismo · Me
 
 R('<p class="mono">Step 03 · The property</p>', '<p class="mono">第 03 步 · 物业</p>')
 R('<h3>Three paths, chosen from your plans.</h3>', '<h3>三种路径，依您的计划而定。</h3>')
-R('<div><h4>What we do</h4><p>Corporate floors, a lease or a purchase: each has its advantages, and everything starts from your plans and needs.</p></div>',
+R('<div><h4>What I do</h4><p>Corporate floors, a lease or a purchase: each has its advantages, and everything starts from your plans and needs.</p></div>',
   '<div><h4>我们做什么</h4><p>整层写字楼、租赁或购置：各有优势，一切都从您的计划与需求出发。</p></div>')
 R('<li><b>Corporate floors</b>Full office floors in hubs such as Faria Lima or Berrini, with building services and flexible layouts.</li>',
   '<li><b>整层写字楼</b>在 Faria Lima、Berrini 等商务区租用整层办公空间，配套物业服务，布局灵活。</li>')
@@ -266,8 +271,8 @@ R('<div><p class="mono">São Paulo · data panel</p><h2 id="dados-t">The numbers
   '<div><p class="mono">圣保罗 · 数据面板</p><h2 id="dados-t">决定房产真实成本的数字。</h2></div>')
 R('<p>Rates, the exchange rate and rents, updated every working day from public sources. The full panel lives on my real estate portal.</p>',
   '<p>利率、汇率与租金，每个工作日根据公开数据更新。完整面板见我们的房地产门户网站。</p>')
-R('<p class="fontes-esc">Banco Central do Brasil (SGS) · FGV IBRE (IVAR) · Fipe (FipeZap). <span id="atualizado"></span> <a href="https://realestate.liveandlearnbrazil.com/">Open the full market panel →</a></p>',
-  '<p class="fontes-esc">巴西央行（SGS）· FGV IBRE（IVAR）· Fipe（FipeZap）。<span id="atualizado"></span> <a href="https://realestate.liveandlearnbrazil.com/">打开完整市场面板 →</a></p>')
+R('<p class="fontes-esc">Banco Central do Brasil (SGS) · FGV IBRE (IVAR) · Fipe (FipeZap). <span id="atualizado"></span> <a href="https://realestate.liveandlearnbrazil.com/en/">Open the full market panel →</a></p>',
+  '<p class="fontes-esc">巴西央行（SGS）· FGV IBRE（IVAR）· Fipe（FipeZap）。<span id="atualizado"></span> <a href="https://realestate.liveandlearnbrazil.com/en/">打开完整市场面板 →</a></p>')
 
 # ------------------------------------------------------------------ português
 R('<p class="mono">Also · Portuguese</p>', '<p class="mono">另设 · 葡萄牙语</p>')

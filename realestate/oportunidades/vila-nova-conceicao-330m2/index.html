@@ -39,9 +39,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="preload" as="image" href="fotos/1.webp" fetchpriority="high">
 <style>
-@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;font-display:swap;src:url(../../assets/open-sans-400.woff2) format('woff2')}
-@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;font-display:swap;src:url(../../assets/open-sans-600.woff2) format('woff2')}
-@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;font-display:swap;src:url(../../assets/open-sans-700.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;font-display:swap;src:url(../../assets/fonts/open-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;font-display:swap;src:url(../../assets/fonts/open-sans-600.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;font-display:swap;src:url(../../assets/fonts/open-sans-700.woff2) format('woff2')}
 :root{
   --fundo:#F5FAFF; --grafite:#333333; --grafite2:#4A4A4A; --petroleo:#023537; --eucalipto:#8AB4B5; --burgundy:#93132D; --rose:#DAAC92;
   --fio:rgba(2,53,55,.16); --branco:#FFFFFF;
@@ -57,7 +57,7 @@ img{max-width:100%;display:block}
 a{color:var(--petroleo)}
 h1,h2,h3{font-family:var(--titulo);font-weight:700;margin:0;line-height:1.12;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
-:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px}
+:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
 .pular{position:absolute;left:-9999px}.pular:focus{left:12px;top:12px;z-index:50;background:#fff;padding:10px 14px}
 .so-en{display:none!important}
@@ -183,6 +183,7 @@ dialog.lb::backdrop{background:rgba(10,20,22,.9)}
 <style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.lang a:focus-visible{outline:2px solid #C3D9F8;outline-offset:-2px}.lang a[aria-current]:focus-visible{outline-color:var(--slate)}
 .idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
 .idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
 .idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}

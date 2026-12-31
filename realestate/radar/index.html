@@ -727,6 +727,7 @@ body.mini .panel,body.mini .leaflet-control-zoom,body.mini .leaflet-control-attr
 .halowrap{background:none;border:0}
 .halo{width:100%;height:100%;border-radius:50%;border:1.5px solid var(--gelo);animation:halo 2.2s ease-out infinite}
 @keyframes halo{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion: reduce){.sweep,.pulse,.halo{animation:none}}
 .sublabel{background:none;border:0;color:rgba(220,230,236,.6);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-align:center}
 .tt{background:rgba(46,56,76,.9);color:var(--gelo);border:0;border-radius:2px;font-size:12px;letter-spacing:.04em;padding:5px 8px;box-shadow:none}
 .tt::before{display:none}
@@ -798,6 +799,7 @@ dd{margin:0;font-weight:400}
 <style id="idiomas-css">
 .lang a{display:inline-flex;align-items:center;background:transparent;color:#fff;font:700 15px/1 var(--narrow);padding:8px 14px;min-height:44px;letter-spacing:.12em;text-decoration:none}
 .lang a[aria-current]{background:var(--champ);color:var(--slate)}
+.lang a:focus-visible{outline:2px solid #C3D9F8;outline-offset:-2px}.lang a[aria-current]:focus-visible{outline-color:var(--slate)}
 .idioma .seg a{display:inline-flex;align-items:center;font:700 16px/1 var(--texto);color:#fff;border-radius:22px;min-height:44px;padding:0 18px;letter-spacing:.02em;text-decoration:none}
 .idioma .seg a[aria-current]{background:var(--rose);color:var(--petroleo)}
 .idioma .seg a .sig{font-size:12px;letter-spacing:.14em;margin-right:6px;opacity:.85}
@@ -810,11 +812,11 @@ dd{margin:0;font-weight:400}
 </style>
 </head>
 <body>
-<div class="app">
+<main class="app">
   <section class="radar">
     <div id="map" role="region" aria-label="Mapa do radar de empreendimentos"></div>
     <div class="badge"><a href="../">← Boletins de bairro</a><span class="sep"> &nbsp;·&nbsp; </span><span id="stamp">Radar</span><span class="idioma-links"><span class="sep"> &nbsp;·&nbsp; </span><a class="idioma-link" href="/en/radar/" hreflang="en" lang="en">English</a></span><!--/idioma-links--></div>
-    <div class="card" id="card" role="dialog" aria-modal="false">
+    <div class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="cardT">
       <button class="close" id="close" aria-label="Fechar">×</button>
       <div id="cardBody"></div>
     </div>
@@ -825,9 +827,9 @@ dd{margin:0;font-weight:400}
     <p class="lead">Novos empreendimentos nos perímetros dos 12 boletins de bairro. Clique num ponto ou numa fase.</p>
 
     <div class="counts" id="counts">
-      <div class="count" data-fase="1"><i class="f1"></i><div class="lab">Fase 1 · alvará ou pré-lançamento<small>Diário Oficial, GeoSampa e incorporadoras</small></div><div class="num" id="n1">0</div></div>
-      <div class="count" data-fase="2"><i class="f2"></i><div class="lab">Lançamento<small>início das vendas</small></div><div class="num" id="n2">0</div></div>
-      <div class="count" data-fase="3"><i class="f3"></i><div class="lab">Entrega<small>Habite-se e chaves</small></div><div class="num" id="n3">0</div></div>
+      <div class="count" role="button" tabindex="0" data-fase="1"><i class="f1"></i><div class="lab">Fase 1 · alvará ou pré-lançamento<small>Diário Oficial, GeoSampa e incorporadoras</small></div><div class="num" id="n1">0</div></div>
+      <div class="count" role="button" tabindex="0" data-fase="2"><i class="f2"></i><div class="lab">Lançamento<small>início das vendas</small></div><div class="num" id="n2">0</div></div>
+      <div class="count" role="button" tabindex="0" data-fase="3"><i class="f3"></i><div class="lab">Entrega<small>Habite-se e chaves</small></div><div class="num" id="n3">0</div></div>
       <p class="empty" id="empty">Primeira varredura em andamento. As fichas aparecem aqui depois da confirmação das fontes.</p>
     </div>
 
@@ -842,9 +844,9 @@ dd{margin:0;font-weight:400}
       <span class="id">Andrea Longobardi · Real Estate Consultancy · PT · EN · ZH · IT<br>Coelho da Fonseca · CRECI 338018-F</span>
     </div>
   </aside>
-</div>
+</main>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 const WHATS='5511954395027';
 const FASES={1:{nome:'Fase 1 · alvará',cor:'#DCE6EC',fill:'rgba(220,230,236,.25)'},2:{nome:'Lançamento',cor:'#EE7658',fill:'#EE7658'},3:{nome:'Entrega',cor:'#7FA6DE',fill:'#7FA6DE'}};
@@ -906,8 +908,8 @@ function mpp(lat,z){return 40075016.686*Math.cos(lat*Math.PI/180)/Math.pow(2,z+8
 function addSonar(la,lo,rot){
   RING_M.forEach(r=>L.circle([la,lo],{radius:r,color:CHAMP,weight:1,opacity:.3,fill:false,interactive:false}).addTo(map));
   L.circleMarker([la,lo],{radius:2,color:CHAMP,fillColor:CHAMP,fillOpacity:.8,weight:0,interactive:false}).addTo(map);
-  const sw=L.marker([la,lo],{interactive:false,zIndexOffset:-100}).addTo(map);
-  const pu=L.marker([la,lo],{interactive:false,zIndexOffset:-100}).addTo(map);
+  const sw=L.marker([la,lo],{interactive:false,keyboard:false,zIndexOffset:-100,icon:L.divIcon({className:''})}).addTo(map);
+  const pu=L.marker([la,lo],{interactive:false,keyboard:false,zIndexOffset:-100,icon:L.divIcon({className:''})}).addTo(map);
   sweeps.push({la,sw,pu,rot});
 }
 function sizeSweeps(){
@@ -954,6 +956,7 @@ fetch('empreendimentos.json?v='+Date.now()).then(r=>r.json()).then(j=>perReady.t
 
 /* ---------- janela ---------- */
 const card=document.getElementById('card'),body=document.getElementById('cardBody');
+let voltaFoco=null;   // quem abriu a ficha, para devolver o foco ao fechar
 function rows(e){
   const r=[],add=(k,v)=>{if(v!=null&&v!=='')r.push([k,v]);};
   const a=e.alvara||{},p=e.projeto||{},pr=e.preco||{},d=e.datas||{},df=e.diferenciais||{};
@@ -997,39 +1000,43 @@ function risco(e){
   <div class="cta">Quer saber o que esses números significam para o seu investimento? <span class="amora">Entre em contato</span> e eu faço a leitura deste empreendimento com você.<br><br><a class="btn cobre" target="_blank" rel="noopener" href="${wa(e)}">WhatsApp · +55 11 95439-5027</a></div>
   </div>`;
 }
-function open(id){
+function open(id,foco=true){
   const e=EMP.find(x=>x.id===id);if(!e)return;
   current=id;
   if(halo){map.removeLayer(halo);halo=null;}
-  halo=L.marker([e.lat,e.lng],{interactive:false,icon:L.divIcon({className:'halowrap',html:'<div class="halo"></div>',iconSize:[60,60],iconAnchor:[30,30]})}).addTo(map);
+  halo=L.marker([e.lat,e.lng],{interactive:false,keyboard:false,icon:L.divIcon({className:'halowrap',html:'<div class="halo"></div>',iconSize:[60,60],iconAnchor:[30,30]})}).addTo(map);
   map.panTo([e.lat,e.lng],{animate:true});
   const f=FASES[e.fase];
   const nomeFase=(e.fase===1&&!(e.alvara&&e.alvara.tipo))?'Fase 1 · pré-lançamento':f.nome;
   const dataRef=e.fase===1?e.datas?.alvara:e.fase===2?e.datas?.lancamento:e.datas?.habitese;
   let h=`<div class="fase"><i style="background:${f.fill};border:1px solid ${f.cor}"></i>${nomeFase}${dataRef?' · '+fmtD(dataRef):''}</div>
-  <h2>${e.titulo}</h2><div class="sub2">${e.bairro}${e.sub?' · '+e.sub:''}</div><dl>`;
+  <h2 id="cardT">${e.titulo}</h2><div class="sub2">${e.bairro}${e.sub?' · '+e.sub:''}</div><dl>`;
   rows(e).forEach(([k,v])=>h+=`<dt>${k}</dt><dd>${v}</dd>`);
   h+=`</dl>`;
   if(e.fontes&&e.fontes.length)h+=`<div class="fonte">Fonte: ${e.fontes.map(s=>s.url?`<a href="${s.url}" target="_blank" rel="noopener">${s.nome}</a>`:s.nome).map((s,i)=>s+(e.fontes[i].data?' ('+fmtDl(e.fontes[i].data)+')':'')).join(' · ')}</div>`;
   const rk=risco(e);
   h+=`<div class="acts">${rk?'<button class="btn" id="btnRisco">Análise de risco</button>':''}<a class="btn cobre" target="_blank" rel="noopener" href="${wa(e)}">Falar com Andrea</a></div>${rk}`;
   body.innerHTML=h;card.classList.add('open');
+  if(foco){const a=document.activeElement;if(a&&a!==document.body&&!card.contains(a))voltaFoco=a;document.getElementById('close').focus({preventScroll:true});}
   const b=document.getElementById('btnRisco');if(b)b.addEventListener('click',()=>document.getElementById('risco').classList.toggle('open'));
   try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);}catch(_){}
 }
-document.getElementById('close').addEventListener('click',()=>{card.classList.remove('open');if(halo){map.removeLayer(halo);halo=null;}current=null;try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}});
+document.getElementById('close').addEventListener('click',()=>{card.classList.remove('open');if(voltaFoco&&voltaFoco.isConnected)voltaFoco.focus({preventScroll:true});voltaFoco=null;if(halo){map.removeLayer(halo);halo=null;}current=null;try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}});
 
 /* ---------- painel ---------- */
 const counts=document.getElementById('counts'),list=document.getElementById('list');
 document.querySelectorAll('.count').forEach(c=>c.addEventListener('click',()=>{
   const f=+c.dataset.fase,items=EMP.filter(e=>e.fase===f);
   document.getElementById('listTitle').textContent=FASES[f].nome+' · '+items.length;
-  document.getElementById('listBody').innerHTML=items.length?items.map(e=>`<div class="item" data-id="${e.id}"><div class="t">${e.titulo}</div><div class="s">${e.bairro}${e.sub?' · '+e.sub:''}${e.atualizado_em?' · '+fmtD(e.atualizado_em):''}</div></div>`).join(''):'<p class="empty show">Nenhuma ficha nesta fase ainda.</p>';
+  document.getElementById('listBody').innerHTML=items.length?items.map(e=>`<div class="item" role="button" tabindex="0" data-id="${e.id}"><div class="t">${e.titulo}</div><div class="s">${e.bairro}${e.sub?' · '+e.sub:''}${e.atualizado_em?' · '+fmtD(e.atualizado_em):''}</div></div>`).join(''):'<p class="empty show">Nenhuma ficha nesta fase ainda.</p>';
   document.querySelectorAll('.item').forEach(i=>i.addEventListener('click',()=>open(i.dataset.id)));
-  counts.classList.add('hide');list.classList.add('open');
+  counts.classList.add('hide');list.classList.add('open');ultimaFase=c;document.getElementById('back').focus({preventScroll:true});
 }));
-document.getElementById('back').addEventListener('click',()=>{list.classList.remove('open');counts.classList.remove('hide');});
-function fromHash(){const id=(location.hash||'').slice(1);if(id&&EMP.some(e=>e.id===id))open(id);}
+let ultimaFase=null;   // a fase aberta, para devolver o foco no "voltar"
+document.getElementById('back').addEventListener('click',()=>{list.classList.remove('open');counts.classList.remove('hide');if(ultimaFase)ultimaFase.focus({preventScroll:true});});
+/* teclado (31/12/2026): Enter e Espaço valem como clique nas fases e na lista; Esc fecha a ficha */
+document.addEventListener('keydown',ev=>{const t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.matches&&t.matches('.count,.item')){ev.preventDefault();t.click();}else if(ev.key==='Escape'&&card.classList.contains('open'))document.getElementById('close').click();});
+function fromHash(){const id=(location.hash||'').slice(1);if(id&&EMP.some(e=>e.id===id))open(id,false);}
 window.addEventListener('hashchange',fromHash);
 </script>
 </body>

@@ -116,7 +116,7 @@
     estilo(); raiz.classList.add('llm');
     const D = await carrega('brooklin');
     const Q = D.quantis;
-    const svg = el('svg', { viewBox: `0 0 ${D.W} ${D.H}`, role: 'img', 'aria-label': ZH ? '圣保罗 Brooklin 区地图：按公寓成交价中位数着色的街区、功能分区与地铁线路' : 'Map of Brooklin, São Paulo: city blocks shaded by median apartment price per square metre, microzones and metro lines' }, raiz);
+    const svg = el('svg', { viewBox: `0 0 ${D.W} ${D.H}`, role: 'group', 'aria-label': ZH ? '圣保罗 Brooklin 区地图：按公寓成交价中位数着色的街区、功能分区与地铁线路' : 'Map of Brooklin, São Paulo: city blocks shaded by median apartment price per square metre, microzones and metro lines' }, raiz);
     const defs = el('defs', {}, svg);
     const pat = el('pattern', { id: 'llm-hach', width: 40, height: 40, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
     el('rect', { width: 40, height: 40, fill: 'var(--m-q1)' }, pat); el('line', { x1: 0, y1: 0, x2: 0, y2: 40, stroke: 'var(--m-bronze)', 'stroke-width': 10, opacity: .55 }, pat);
@@ -142,7 +142,7 @@
     const zonas = {};
     for (const k in D.sub) {
       const z = ZONAS[k];
-      const p = el('path', { d: D.sub[k].d, class: 'zona ' + z.papel, tabindex: 0, 'aria-label': z.rot }, gz);
+      const p = el('path', { d: D.sub[k].d, class: 'zona ' + z.papel, tabindex: 0, role: 'img', 'aria-label': z.rot }, gz);
       zonas[k] = p;
       const v = `${D.sub[k].kpi.m2_var > 0 ? '+' : ''}${D.sub[k].kpi.m2_var}%`;
       const mostra = ev => tip.mostra(ZH
@@ -236,7 +236,7 @@
     estilo(); raiz.classList.add('llm');
     const S = await carrega('sp-sul-oeste');
     const vb0 = [0, 0, S.W, S.H];
-    const svg = el('svg', { viewBox: vb0.join(' '), role: 'img', 'aria-label': ZH ? '圣保罗南区与西区地图：主干道、Pinheiros 河、公园、地铁线路与街区' : 'Map of the South and West zones of São Paulo: avenues, Pinheiros river, parks, metro lines and neighbourhoods' }, raiz);
+    const svg = el('svg', { viewBox: vb0.join(' '), role: 'group', 'aria-label': ZH ? '圣保罗南区与西区地图：主干道、Pinheiros 河、公园、地铁线路与街区' : 'Map of the South and West zones of São Paulo: avenues, Pinheiros river, parks, metro lines and neighbourhoods' }, raiz);
     const tip = dica(raiz);
     const g = el('g', {}, svg);
     S.parques.forEach(p => { const e = el('path', { d: p.d, class: 'parque' }, g); el('title', {}, e).textContent = (ZH ? '公园 · Parque ' : 'Parque ') + p.nome; });
@@ -296,6 +296,7 @@
       pg.addEventListener('focus', ev => { const b = pg.getBoundingClientRect(); info({ clientX: b.right, clientY: b.bottom }); });
       pg.addEventListener('blur', tip.esconde);
       pg.addEventListener('click', () => { if (opts.aoBairro) opts.aoBairro(r.n, r, S); });
+      pg.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (opts.aoBairro) opts.aoBairro(r.n, r, S); } });
       pinos[r.n] = pg; escala.push([pg, x, y]);
     });
 
