@@ -3,7 +3,9 @@ DirectoryIndex index.html index.php
 Options -Indexes
 # robots.txt, llms.txt e sitemap.xml com acentos corretos
 AddCharset UTF-8 .txt .xml
-ErrorDocument 404 /index.html
+# Endereço que não existe: página de erro própria, nas duas línguas, com links que começam em "/" (31/12/2026).
+# Antes era a home em português, que em /en/... e em subpastas saía com os links relativos quebrados.
+ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Esta pasta também abre pelo domínio principal, em liveandlearnbrazil.com/realestate/. Lá as páginas saem
@@ -22,6 +24,8 @@ ErrorDocument 404 /index.html
   # Versões em outras línguas (19/12/2026; scripts/idiomas/gerar.mjs, páginas em paginas.json).
   # Desde 20/12/2026 a home é em português na raiz e em inglês em /en/ (realestate/en/index.html).
   RewriteRule ^en$ /en/ [L,R=301]
+  # O boletim de Osasco não tem cópia em /en/: a própria página troca de língua pelo botão ENGLISH do alto.
+  RewriteRule ^en/osasco/?$ /osasco/ [L,R=302]
   # Links antigos com ?lang=en vão para a página em inglês (/en/...). Só ?lang=en: sem parâmetro no destino;
   # com outros parâmetros (?bairro=...), eles seguem junto.
   RewriteCond %{QUERY_STRING} ^lang=en$ [NC]
