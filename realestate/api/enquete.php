@@ -36,8 +36,12 @@ $e = &$db[$site][$enq];
 if (!is_array($e)) $e = ['n' => 0, 'soma' => 0, 'contagem' => array_fill_keys($PLANOS, 0), 'ips' => []];
 // limpa os hashes de outros dias
 $hoje = date('Y-m-d');
-if (($e['dia'] ?? '') !== $hoje) { $e['ips'] = []; $e['dia'] = $hoje; }
+if (($e['dia'] ?? '') !== $hoje) { $e['ips'] = []; $e['cont'] = []; $e['dia'] = $hoje; }
 $repetido = in_array($ip, $e['ips'], true);
+/* no máximo 10 pedidos de contato por dia vindos do mesmo endereço IP */
+$pedeContato = $enq === 'planos' && !empty($in['optin']);
+if ($pedeContato) $e['cont'][$ip] = ($e['cont'][$ip] ?? 0) + 1;
+$excesso = $pedeContato && $e['cont'][$ip] > 10;
 
 if (!$repetido) {
   if ($enq === 'adivinhe') {
@@ -56,16 +60,18 @@ fwrite($fp, json_encode($db, JSON_UNESCAPED_UNICODE));
 fflush($fp); flock($fp, LOCK_UN); fclose($fp);
 
 /* contato de quem pediu novidades */
-if ($enq === 'planos' && !empty($in['optin'])) {
+if ($pedeContato && !$excesso) {
   $contato = trim(mb_substr(strip_tags($in['contato'] ?? ''), 0, 120));
   $nome = trim(mb_substr(strip_tags($in['nome'] ?? ''), 0, 80));
   $resp = in_array($in['resposta'] ?? '', $PLANOS, true) ? $in['resposta'] : '';
   if (mb_strlen($contato) >= 6) {
+    /* no CSV, texto que começa com = + - @ viraria fórmula ao abrir na planilha; telefone com + fica como está */
+    $celula = fn($s) => preg_match('/^[=+\-@]/', $s) && !preg_match('/^\+[\d\s().-]+$/', $s) ? "'" . $s : $s;
     $novo = !file_exists("$DIR/contatos.csv");
     $f = fopen("$DIR/contatos.csv", 'a');
     flock($f, LOCK_EX);
     if ($novo) fputcsv($f, ['data', 'site', 'plano', 'nome', 'contato', 'idioma']);
-    fputcsv($f, [date('Y-m-d H:i'), $site, $resp, $nome, $contato, ($in['idioma'] ?? 'pt') === 'en' ? 'en' : 'pt']);
+    fputcsv($f, [date('Y-m-d H:i'), $site, $resp, $celula($nome), $celula($contato), ($in['idioma'] ?? 'pt') === 'en' ? 'en' : 'pt']);
     flock($f, LOCK_UN); fclose($f);
     @mail('reception@liveandlearnbrazil.com', "Novo contato pela enquete ($site)",
       "Bairro: $site\nPlano: $resp\nNome: $nome\nContato: $contato\n", "From: noreply@liveandlearnbrazil.com\r\nContent-Type: text/plain; charset=utf-8");

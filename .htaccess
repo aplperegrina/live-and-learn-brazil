@@ -50,6 +50,14 @@ ErrorDocument 404 /404.html
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # O navegador só volta por HTTPS nos próximos seis meses (sem includeSubDomains: cada subdomínio declara o seu)
+  Header always set Strict-Transport-Security "max-age=15552000"
+  # Páginas do site: só abrem em moldura dentro do próprio portal; câmera, localização e pagamento desligados.
+  # Só nos .html, para não trocar os cabeçalhos que o Matomo (/analises/) manda pelo PHP.
+  <FilesMatch "\.html$">
+    Header set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'self' https://liveandlearnbrazil.com https://*.liveandlearnbrazil.com"
+    Header set Permissions-Policy "camera=(), geolocation=(), payment=()"
+  </FilesMatch>
 </IfModule>
 
 # ---- Compressão ----

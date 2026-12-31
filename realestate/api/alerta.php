@@ -63,18 +63,22 @@ if ($lim['n'][$ip] > 8) { http_response_code(429); echo '{"ok":false,"erro":"lim
 /* a mesma pessoa no mesmo prédio não entra duas vezes */
 $arq = "$DIR/alertas.csv";
 $novo = !file_exists($arq);
-$chave = mb_strtolower(preg_replace('/\s+/', '', $contato)) . '#' . $predio;
+/* no CSV, texto que começa com = + - @ viraria fórmula ao abrir na planilha; telefone com + fica como está.
+   A comparação de repetidos ignora o apóstrofo que $celula põe na frente. */
+$celula = fn($s) => preg_match('/^[=+\-@]/', $s) && !preg_match('/^\+[\d\s().-]+$/', $s) ? "'" . $s : $s;
+$semEspaco = fn($s) => mb_strtolower(preg_replace('/\s+/', '', ltrim($s, "'")));
+$chave = $semEspaco($contato) . '#' . $predio;
 if (!$novo) {
   $h = fopen($arq, 'r');
   fgetcsv($h);
   while (($l = fgetcsv($h)) !== false) {
-    if (count($l) >= 6 && mb_strtolower(preg_replace('/\s+/', '', $l[5])) . '#' . $l[1] === $chave) { fclose($h); echo '{"ok":true,"repetido":true}'; exit; }
+    if (count($l) >= 6 && $semEspaco($l[5]) . '#' . $l[1] === $chave) { fclose($h); echo '{"ok":true,"repetido":true}'; exit; }
   }
   fclose($h);
 }
 $f = fopen($arq, 'a'); flock($f, LOCK_EX);
 if ($novo) fputcsv($f, ['data', 'predio', 'endereco', 'bairro', 'nome', 'contato', 'proprietario', 'idioma', 'consentimento']);
-fputcsv($f, [date('Y-m-d H:i'), $predio, $endereco, $bairro, $nome, $contato, $dono, $idioma, 'sim ' . date('Y-m-d H:i')]);
+fputcsv($f, [date('Y-m-d H:i'), $predio, $celula($endereco), $bairro, $celula($nome), $celula($contato), $dono, $idioma, 'sim ' . date('Y-m-d H:i')]);
 flock($f, LOCK_UN); fclose($f);
 
 @mail('reception@liveandlearnbrazil.com', "Aviso de venda nova: $endereco",
