@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Home Live & Learn Brazil (中文, gerada por scripts/gerar-zh.py a partir de index.html; não editar à mão). Desenho "Map console", aprovado em 26/11/2026. Mapas: src/mapas/ (gerados por scripts/gerar-mapas.py). -->
+<!-- Home Live & Learn Brazil (中文, gerada por scripts/gerar-zh.py a partir de index.html; não editar à mão). Desenho "Map console", de 26/11/2026, revisto em 31/12/2026 (faixa do portal, título, cartões, indicadores). Mapas: src/mapas/ (gerados por scripts/gerar-mapas.py). -->
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
@@ -57,6 +57,7 @@
   --sobre: #C3CAD6;           /* texto secundário sobre ardósia */
   --bronze: #A07A5F;          /* bronze metálico: fios, numerais grandes, gráficos sobre claro */
   --bronze-claro: #D9B99C;    /* bronze sobre ardósia (serve para texto) */
+  --bronze-tx: #7E5E47;       /* bronze escuro: rótulos sobre claro e sobre bege (5,6:1) */
   --metal: linear-gradient(100deg, #7E5E47, #C9A585 38%, #8C6A52 62%, #B8956F);
   --tinta-bronze: #E9E1D6;    /* fundo de bloco: amarelo escuro + rosé, baixa saturação */
   --vinho: #8E1B2E;
@@ -84,90 +85,102 @@ p { margin: 0; }
 h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-height: 1.12; }
 :focus-visible { outline: 2px solid var(--vinho); outline-offset: 3px; }
 /* nas faixas escuras o anel vinho some (1,01:1 sobre a ardósia): ali o foco é bronze claro (31/12/2026) */
-.escuro :focus-visible, .barra-cel :focus-visible, .rodape :focus-visible { outline-color: var(--bronze-claro); }
+.escuro :focus-visible, .rodape :focus-visible { outline-color: var(--bronze-claro); }
+.barra-cel a:first-child:focus-visible { outline-color: #fff; outline-offset: -4px; }
 /* atalho para quem navega pelo teclado: só aparece quando recebe o foco */
 .pular { position: absolute; left: -9999px; top: 12px; z-index: 200; background: #fff; color: var(--vinho); padding: 10px 14px; border-radius: var(--r); font-weight: 600; text-decoration: none; }
 .pular:focus { left: 12px; }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-.mono { font: 700 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.mono { font: 700 14px/1.2 var(--mono); letter-spacing: .02em; }
 .zh { font-family: var(--zh); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .fio-metal { height: 2px; background: var(--metal); border: 0; margin: 0; }
 
 /* botões: um só botão de ação (bordô); os outros são contorno */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 46px; padding: 0 22px; border-radius: var(--r); border: 1.5px solid var(--vinho); background: var(--vinho); color: #fff; font: 700 14px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 20px; border-radius: var(--r); border: 1.5px solid var(--vinho); background: var(--vinho); color: #fff; font: 600 15px/1.25 var(--texto); text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .btn:hover { background: var(--vinho-esc); border-color: var(--vinho-esc); }
 .btn--linha { background: transparent; color: var(--ardosia); border-color: var(--ardosia); }
 .btn--linha:hover { background: var(--ardosia); color: #fff; border-color: var(--ardosia); }
 .escuro .btn--linha { color: var(--frio); border-color: var(--bronze-claro); }
 .escuro .btn--linha:hover { background: var(--bronze-claro); color: var(--ardosia-esc); }
-.btn svg { width: 17px; height: 17px; flex: none; }
+/* sobre a ardósia o botão principal é claro: o vinho some no fundo escuro */
+.escuro .btn:not(.btn--linha) { background: var(--frio); border-color: var(--frio); color: var(--ardosia-esc); }
+.escuro .btn:not(.btn--linha):hover { background: #fff; border-color: #fff; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- faixa do portal (igual nos três sites; ver revisao-portal/5-copy-ligacao.md) ---------- */
+.llb-faixa{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1;position:relative;z-index:5;--llb-largura:var(--max);--llb-margem:var(--pad)}
+.llb-faixa-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:0 var(--llb-margem,24px);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;box-sizing:border-box}
+.llb-faixa nav,.llb-faixa .llb-idiomas{display:flex;align-items:center;gap:28px}
+.llb-faixa .llb-idiomas{gap:16px}
+.llb-faixa a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border-top:2px solid transparent;border-bottom:2px solid transparent;white-space:nowrap}
+.llb-faixa a:hover{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-faixa a[aria-current]{color:#F6F9FF;border-bottom-color:#D9B99C}
+.llb-faixa a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-faixa .llb-idiomas a{min-width:28px;justify-content:center}
+.llb-faixa .llb-curto{display:none}
+@media (max-width:640px){.llb-faixa-cx{padding:0 16px}.llb-faixa nav{gap:20px}.llb-faixa nav a[aria-current]{display:none}.llb-faixa .llb-longo{display:none}.llb-faixa .llb-curto{display:inline}}
+@media print{.llb-faixa{display:none}}
 
 /* ---------- cabeçalho ---------- */
-.topo { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
-.topo .wrap { display: flex; align-items: center; gap: 28px; height: 66px; }
+.topo { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
+.topo .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
 .topo-logo img { height: 40px; width: auto; }
-.topo nav { display: flex; gap: 22px; margin-left: auto; }
-.topo nav a { font: 700 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ardosia); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
-.topo nav a:hover { border-bottom-color: var(--bronze); }
-.idiomas { display: flex; gap: 10px; font: 400 14px/1 var(--texto); color: var(--sec); }
-.idiomas a { text-decoration: none; }
-.idiomas a[aria-current] { color: var(--ardosia); font-weight: 700; }
-.topo .btn { min-height: 38px; padding: 0 16px; }
+.topo .wrap > nav { display: flex; gap: 24px; margin-left: auto; }
+.topo .wrap > nav a { display: inline-flex; align-items: center; min-height: 44px; font: 700 15px/1 var(--mono); letter-spacing: .02em; color: var(--ardosia); text-decoration: none; border-top: 2px solid transparent; border-bottom: 2px solid transparent; }
+.topo .wrap > nav a:hover { border-bottom-color: var(--bronze); }
+.topo .btn { min-height: 40px; padding: 6px 16px; }
+/* abaixo de 1080 px as seções vão para um menu que abre no botão */
+.menu-bt { display: none; margin-left: auto; appearance: none; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ardosia); border-radius: var(--r); background: transparent; color: var(--ardosia); font: 600 15px/1 var(--texto); cursor: pointer; }
+.menu-bt[aria-expanded=true] { background: var(--ardosia); color: #fff; }
+.menu-cel { position: absolute; left: 0; right: 0; top: 100%; background: var(--branco); border-bottom: 1px solid var(--linha); box-shadow: 0 18px 30px rgba(47, 56, 73, .12); padding: 6px var(--pad) 14px; }
+.menu-cel[hidden] { display: none; }
+.menu-cel a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--linha); font: 700 16px/1.2 var(--mono); letter-spacing: .02em; color: var(--ardosia); text-decoration: none; }
+.menu-cel a:last-child { border-bottom: 0; color: var(--vinho); }
 
 /* ---------- hero curto (300–400 px) e as duas frentes ---------- */
-.hero { position: relative; height: clamp(300px, 42vh, 400px); background: var(--ardosia); overflow: hidden; display: flex; align-items: center; }
+.hero { position: relative; min-height: clamp(320px, 44vh, 400px); padding: 44px 0 100px; background: var(--ardosia); overflow: hidden; display: flex; align-items: center; }
 .hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(47, 56, 73, .88) 0%, rgba(62, 73, 95, .72) 45%, rgba(62, 73, 95, .45) 100%); }
-.hero .wrap { position: relative; z-index: 1; padding-bottom: 48px; }
-.hero h1 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.04; color: #fff; letter-spacing: -.005em; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero h1 { max-width: 960px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.06; color: #fff; letter-spacing: -.02em; }
+.hero-sub { margin-top: 16px; max-width: 760px; font-size: 18px; line-height: 28px; color: var(--sobre); }
 .frentes { position: relative; z-index: 2; margin-top: -56px; padding-bottom: clamp(40px, 5vw, 64px); }
 .frentes .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.frente { position: relative; background: var(--branco); border: 1px solid var(--linha); border-radius: var(--r); padding: 28px 30px 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 18px 40px rgba(47, 56, 73, .10); }
-.frente::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--metal); border-radius: var(--r) var(--r) 0 0; }
-.frente .mono { color: var(--vinho); }
+.frente { position: relative; background: var(--branco); border: 1px solid var(--linha); border-radius: var(--r); padding: 28px 30px 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(47, 56, 73, .08); }
+.frente::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--bronze); border-radius: var(--r) var(--r) 0 0; }
+.frente .mono { color: var(--bronze-tx); }
 .frente h2 { font-size: clamp(26px, 2.4vw, 34px); color: var(--ardosia); }
-.frente p { font-size: 16.5px; }
-.frente-destaque { padding: 10px 14px; background: var(--bronze-fundo, #E9E1D6); border-left: 3px solid var(--bronze); }
+.frente p { font-size: 16px; }
+.frente-destaque { padding: 12px 16px; background: var(--tinta-bronze); border-radius: var(--r); color: var(--ardosia-esc); }
 .frente-destaque b { color: var(--ardosia); }
-.frente-linguas { display: flex; flex-wrap: wrap; gap: 6px; }
-.frente-linguas span { padding: 4px 10px; border: 1px solid var(--bronze); border-radius: var(--r); font-size: 13.5px; color: var(--ardosia); }
-.frente-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
-.leitura { border: 1px solid var(--linha-esc); border-radius: var(--r); background: rgba(47, 56, 73, .55); }
-.leitura-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--linha-esc); color: var(--bronze-claro); }
-.leitura-cab i { width: 8px; height: 8px; border-radius: 50%; background: #8AAD34; display: inline-block; margin-right: 7px; animation: pisca 2s ease-in-out infinite; }
-@keyframes pisca { 50% { opacity: .3; } }
-.leitura table { width: 100%; border-collapse: collapse; }
-.leitura td, .leitura th { padding: 12px 16px; border-bottom: 1px solid var(--linha-esc); text-align: left; }
-.leitura tr:last-child td, .leitura tr:last-child th { border-bottom: 0; }
-.leitura th { font: 700 12.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sobre); font-weight: 700; }
-.leitura td { text-align: right; font: 400 24px/1 var(--titulo); color: var(--frio); white-space: nowrap; }
-.leitura td small { font: 400 12px var(--texto); color: var(--sobre); margin-left: 6px; }
-.leitura-pe { padding: 10px 16px; font-size: 11.5px; color: var(--sobre); border-top: 1px solid var(--linha-esc); }
+.frente-linguas { display: flex; flex-wrap: wrap; gap: 8px; }
+.frente-linguas span { padding: 3px 10px; border: 1px solid var(--bronze); border-radius: var(--r); font-size: 14px; line-height: 22px; color: var(--grafite); }
+.frente-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 8px; }
 
 /* ---------- console de passos ---------- */
 .secao { padding: clamp(56px, 8vw, 104px) 0; }
 .cab { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 56px); align-items: end; margin-bottom: 30px; }
-.cab .mono { color: var(--bronze); }
+.cab .mono { color: var(--bronze-tx); }
 .cab h2 { font-size: clamp(30px, 3.6vw, 46px); color: var(--ardosia); margin-top: 12px; }
 .cab p { color: var(--sec); }
-/* bloco Buy or rent: rótulo no dobro do tamanho e título 30% menor */
-#comprar .cab .mono { font-size: 26px; letter-spacing: .12em; }
-#comprar .cab h2 { font-size: clamp(21px, 2.52vw, 32.2px); }
 .console { border: 1px solid var(--linha); border-radius: var(--r); background: var(--branco); overflow: hidden; }
 .abas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--linha); }
 .aba { position: relative; appearance: none; border: 0; border-right: 1px solid var(--linha); background: var(--branco); padding: 14px 16px 16px; text-align: left; cursor: pointer; color: var(--sec); font: inherit; transition: background .2s, color .2s; }
 .aba:last-child { border-right: 0; }
 .aba:hover { background: var(--frio); color: var(--ardosia); }
 .aba .n { display: block; font: 400 24px/1 var(--titulo); color: var(--bronze); }
-.aba .t { display: block; margin-top: 6px; font: 700 13px/1.2 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.aba .t { display: block; margin-top: 6px; font: 700 14px/1.2 var(--mono); letter-spacing: .02em; color: var(--ardosia); }
 .aba[aria-selected=true] { background: var(--frio); color: var(--ardosia); }
 .aba[aria-selected=true] .n { color: var(--vinho); }
-.aba .barra { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--metal); }
+.aba .barra { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--bronze); }
 .aba[aria-selected=true] .barra { width: var(--prog, 0%); }
 .aba.feita .barra { width: 100%; opacity: .35; }
 .console-corpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 600px; }
-.palco { position: relative; border-right: 1px solid var(--linha); background-color: var(--branco); background-image: linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px); background-size: 24px 24px; height: clamp(440px, 68vh, 640px); overflow: hidden; }
+/* altura fixa do texto: o maior dos cinco painéis manda (medido no script), e a página não pula quando o passo troca */
+.console-corpo > .palco { grid-column: 1; grid-row: 1; }
+.console-corpo > .painel { grid-column: 2; grid-row: 1; min-height: var(--painel-h, 0); }
+.palco { position: relative; border-right: 1px solid var(--linha); background-color: var(--branco); background-image: linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px); background-size: 24px 24px; min-height: clamp(440px, 68vh, 640px); overflow: hidden; }
 .cena { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s var(--curva), visibility 0s .5s; display: flex; align-items: center; justify-content: center; padding: 18px; }
 .cena.on { opacity: 1; visibility: visible; transition: opacity .5s var(--curva); }
 .cena-mapa { padding: 0; }
@@ -178,21 +191,21 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .palco-rot { position: absolute; left: 14px; top: 12px; z-index: 3; padding: 6px 10px; background: rgba(255,255,255,.92); border: 1px solid var(--linha); border-radius: var(--r); color: var(--ardosia); pointer-events: none; }
 .palco-carrega { color: var(--sec); }
 .controles { position: absolute; left: 14px; bottom: 14px; right: 14px; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { appearance: none; border: 1px solid var(--linha); border-radius: var(--r); background: rgba(255,255,255,.95); padding: 7px 11px; font: 700 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sec); cursor: pointer; }
+.chip { appearance: none; border: 1px solid var(--linha); border-radius: var(--r); background: rgba(255,255,255,.95); min-height: 32px; padding: 6px 12px; font: 700 14px/1 var(--mono); letter-spacing: .02em; color: var(--sec); cursor: pointer; }
 .chip[aria-pressed=true] { background: var(--ardosia); border-color: var(--ardosia); color: #fff; }
 .chip.z-escritorios[aria-pressed=true] { background: var(--bronze); border-color: var(--bronze); }
 .chip.z-transformacao[aria-pressed=true] { background: var(--vinho); border-color: var(--vinho); }
 .legenda { position: absolute; right: 14px; top: 12px; z-index: 3; padding: 10px 12px; background: rgba(255,255,255,.95); border: 1px solid var(--linha); border-radius: var(--r); font-size: 12px; color: var(--sec); }
-.legenda .mono { display: block; color: var(--ardosia); margin-bottom: 6px; font-size: 11.5px; }
+.legenda .mono { display: block; color: var(--ardosia); margin-bottom: 6px; font-size: 13px; }
 .legenda ul { list-style: none; margin: 0; padding: 0; }
 .legenda li { display: flex; align-items: center; gap: 8px; line-height: 1.7; }
 .legenda i { width: 14px; height: 10px; flex: none; display: inline-block; }
 
 .painel { padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 18px; }
 .painel[hidden] { display: none; }
-.painel .mono { color: var(--bronze); }
+.painel .mono { color: var(--bronze-tx); }
 .painel h3 { font-size: 30px; color: var(--ardosia); }
-.painel h4 { font: 700 12.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ardosia); margin-bottom: 6px; }
+.painel h4 { font: 700 14px/1.2 var(--mono); letter-spacing: .02em; color: var(--ardosia); margin-bottom: 6px; }
 .painel p { font-size: 16px; }
 .painel .ficha { font-size: 14.5px; }
 .entrega { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
@@ -203,7 +216,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .ficha b { font: 400 26px/1.1 var(--titulo); color: var(--ardosia); }
 .ficha small { display: block; color: var(--sec); font-size: 12.5px; margin-top: 4px; }
 .tabela-m2 { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-.tabela-m2 th { font: 700 11.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sec); text-align: left; padding: 6px 0; border-bottom: 1px solid var(--linha); }
+.tabela-m2 th { font: 700 13px/1.2 var(--mono); letter-spacing: .02em; color: var(--sec); text-align: left; padding: 6px 0; border-bottom: 1px solid var(--linha); }
 .tabela-m2 td { padding: 9px 0; border-bottom: 1px solid var(--linha); }
 .tabela-m2 td:nth-child(2), .tabela-m2 th:nth-child(2), .tabela-m2 td:nth-child(3), .tabela-m2 th:nth-child(3) { text-align: right; }
 .tabela-m2 td b { font: 400 19px var(--titulo); color: var(--ardosia); }
@@ -225,7 +238,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .desenho .ic { fill: none; stroke: var(--ardosia); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .6s .25s; }
 .desenho .etq { opacity: 0; transform: translateX(-8px); transition: opacity .6s .3s, transform .6s .3s var(--curva); }
 .desenho text { font-family: var(--mono); }
-.desenho .etq text { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; fill: var(--ardosia); }
+.desenho .etq text { font-size: 16px; font-weight: 700; letter-spacing: .02em; fill: var(--ardosia); }
 .desenho .etq text.s { font: 400 12.5px var(--texto); letter-spacing: 0; text-transform: none; fill: var(--sec); }
 .desenho .etq line { stroke: var(--bronze); stroke-width: 1.4; }
 .casa .andar { opacity: 0; transform: translateY(18px); }
@@ -234,7 +247,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .casa .telhado { opacity: 0; transition: opacity .6s; }
 .casa.n4 .telhado { opacity: 1; }
 .opcoes .raiz rect { fill: #fff; stroke: var(--bronze); stroke-width: 1.6; }
-.opcoes .raiz text { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; fill: var(--ardosia); }
+.opcoes .raiz text { font-size: 16px; font-weight: 700; letter-spacing: .02em; fill: var(--ardosia); }
 .opcoes .lig { fill: none; stroke: url(#metal3); stroke-width: 2; stroke-dasharray: 320; stroke-dashoffset: 320; transition: stroke-dashoffset 1.2s var(--curva); }
 .opcoes .chao { stroke: url(#metal3); stroke-width: 2.4; fill: none; }
 .opcoes .op { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--curva), transform .8s var(--curva); }
@@ -245,16 +258,16 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .opcoes .escritura path:first-child { fill: #fff; stroke: var(--vinho); stroke-width: 1.6; }
 .opcoes .realce { fill: var(--tinta-bronze); stroke: var(--bronze); stroke-width: 1.6; }
 .opcoes .seta { stroke: var(--bronze); stroke-width: 2; }
-.opcoes .t { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; fill: var(--ardosia); }
+.opcoes .t { font-size: 17px; font-weight: 700; letter-spacing: .02em; fill: var(--ardosia); }
 .opcoes .s { font: 400 12.5px var(--texto); fill: var(--sec); }
 .opcoes.o1 .l1, .opcoes.o2 .l2, .opcoes.o3 .l3 { stroke-dashoffset: 0; }
 .opcoes.o1 .op1, .opcoes.o2 .op2, .opcoes.o3 .op3 { opacity: 1; transform: none; }
 .caminhos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.caminhos li { padding: 10px 12px; border: 1px solid var(--linha); border-left: 3px solid var(--bronze); border-radius: var(--r); font-size: 14px; line-height: 1.45; background: var(--branco); }
-.caminhos b { display: block; font: 700 12.5px/1.3 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--ardosia); margin-bottom: 2px; }
+.caminhos li { padding: 10px 12px; border: 1px solid var(--linha); border-radius: var(--r); font-size: 14.5px; line-height: 1.45; background: var(--branco); }
+.caminhos b { display: block; font: 700 15px/1.3 var(--mono); letter-spacing: .02em; color: var(--ardosia); margin-bottom: 2px; }
 .acordo .no circle { fill: #FFFFFF; stroke: var(--linha); stroke-width: 2; transition: fill .5s, stroke .5s; }
 .acordo .no path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .5s .2s; }
-.acordo .no text { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; fill: var(--sec); transition: fill .4s; }
+.acordo .no text { font-size: 17px; font-weight: 700; letter-spacing: .02em; fill: var(--sec); transition: fill .4s; }
 .acordo .no text.s { font: 400 13px var(--texto); letter-spacing: 0; text-transform: none; }
 .acordo .no.ok circle { fill: var(--ardosia); stroke: var(--ardosia); }
 .acordo .no.ok:last-of-type circle { fill: var(--vinho); stroke: var(--vinho); }
@@ -268,23 +281,24 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .rede .ligacao { fill: none; stroke: var(--bronze); stroke-width: 1.6; stroke-dasharray: 4 5; }
 .rede .no-rede circle { fill: #fff; stroke: var(--bronze); stroke-width: 2; }
 .rede .no-rede path { fill: none; stroke: var(--ardosia); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.rede .no-rede text { font: 700 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--ardosia); paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+.rede .no-rede text { font: 700 11.5px var(--mono); letter-spacing: .02em; fill: var(--ardosia); paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
 .rede .casa-c { fill: var(--vinho); stroke: #fff; stroke-width: 2.5; }
 
 /* ---------- comprar ou alugar ---------- */
 .bronze { background: var(--tinta-bronze) var(--textura); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
 .comparar { width: 100%; border-collapse: collapse; background: var(--branco); border: 1px solid var(--linha); border-radius: var(--r); overflow: hidden; }
 .comparar th, .comparar td { padding: 16px 18px; border-bottom: 1px solid var(--linha); vertical-align: top; text-align: left; font-size: 15.5px; }
-.comparar thead th { font: 700 12.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sec); background: var(--frio); }
+.comparar thead th { font: 700 14px/1.2 var(--mono); letter-spacing: .02em; color: var(--ardosia); background: var(--frio); }
 .comparar thead th:last-child { color: var(--vinho); }
 .comparar tbody th { width: 22%; font: 400 19px/1.25 var(--titulo); color: var(--ardosia); }
 .comparar td:last-child { background: rgba(233, 225, 214, .35); }
 .comparar tr:last-child th, .comparar tr:last-child td { border-bottom: 0; }
 .comparar b { color: var(--ardosia); }
-.tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px dashed var(--vinho); border-radius: var(--r); font: 700 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vinho); vertical-align: middle; }
-.honesto { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: 20px 22px; background: var(--branco); border: 1px solid var(--linha); border-left: 3px solid var(--vinho); border-radius: var(--r); }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px dashed var(--vinho); border-radius: var(--r); font: 700 12.5px/1.5 var(--mono); letter-spacing: .02em; color: var(--vinho); vertical-align: middle; }
+.honesto { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; padding: 24px; background: rgba(255, 255, 255, .5); border: 1px solid var(--linha); border-radius: var(--r); }
 .honesto .sinal { font: 400 44px/0.9 var(--titulo); color: var(--vinho); }
-.honesto h3 { font-size: 22px; color: var(--ardosia); margin-bottom: 4px; }
+.honesto h3 { font-size: 24px; line-height: 30px; color: var(--ardosia); margin-bottom: 8px; }
+.honesto p { max-width: 880px; font-size: 16px; }
 
 /* ---------- dados ao vivo ---------- */
 .escuro { background: var(--ardosia); color: var(--frio); }
@@ -295,58 +309,67 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 .ind { padding: 20px 22px 16px; border-right: 1px solid var(--linha-esc); border-bottom: 1px solid var(--linha-esc); }
 .ind:nth-child(3n) { border-right: 0; }
 .ind:nth-last-child(-n+3) { border-bottom: 0; }
-.ind-cab { display: flex; justify-content: space-between; gap: 8px; color: var(--bronze-claro); }
+.ind-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--bronze-claro); }
 .ind-cab span:last-child { font: 400 12px var(--texto); letter-spacing: 0; text-transform: none; color: var(--sobre); }
 .ind-v { margin: 12px 0 4px; display: flex; align-items: baseline; gap: 8px; }
-.ind-v b { font: 400 40px/1 var(--titulo); color: var(--frio); }
+.ind-v b { font: 400 40px/1 var(--titulo); color: var(--frio); font-variant-numeric: tabular-nums; }
 .ind-v span { font-size: 13.5px; color: var(--sobre); }
-.ind p { font-size: 13.5px; color: var(--sobre); }
+.ind p { font-size: 14px; line-height: 21px; color: var(--sobre); }
+.ind .ind-var { margin: 6px 0; font: 400 14px/18px var(--mono); letter-spacing: .02em; color: var(--frio); }
 .ind svg { display: block; width: 100%; height: 46px; margin-top: 12px; }
-.fontes-esc { margin-top: 16px; font-size: 12.5px; color: var(--sobre); }
-.fontes-esc a { color: var(--bronze-claro); }
+.fontes-esc { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; font: 400 14px/1.4 var(--mono); letter-spacing: .02em; color: var(--sobre); }
+.fontes-esc a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--bronze-claro); text-underline-offset: 4px; }
+.fontes-esc a svg { width: 16px; height: 16px; }
 
 /* ---------- português ---------- */
 .pt .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .pt h2 { font-size: clamp(28px, 3.2vw, 40px); color: var(--ardosia); margin: 12px 0 16px; }
-.pt .mono { color: var(--bronze); }
-.pt ul { margin: 18px 0 24px; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
-.pt li { padding: 9px 0; border-bottom: 1px solid var(--linha); font-size: 15.5px; }
-.breve { display: inline-flex; align-items: center; gap: 8px; margin-left: 14px; color: var(--vinho); }
-.breve i { width: 7px; height: 7px; border-radius: 50%; background: var(--vinho); animation: pisca 1.8s ease-in-out infinite; }
+.pt .mono { color: var(--bronze-tx); }
+.pt ul { margin: 18px 0 16px; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.pt li { padding: 9px 0; border-bottom: 1px solid var(--linha); font-size: 16px; }
+.pt li a { padding: 3px 0; }
+.pt li a, .pt-elo { color: var(--ardosia); text-decoration-color: var(--bronze); text-underline-offset: 4px; }
+.pt-prova { font-size: 15px; line-height: 23px; color: var(--sec); }
+.pt-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; }
+.pt-elo { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; }
 .telas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .tela { border-radius: 22px; padding: 7px; background: var(--ardosia-esc); aspect-ratio: 640 / 1385; overflow: hidden; }
 .tela img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 16px; }
 .tela:nth-child(2) { transform: translateY(26px); }
-.telas figcaption { grid-column: 1 / -1; margin-top: 30px; font-size: 12.5px; color: var(--sec); }
+.telas figcaption { grid-column: 1 / -1; margin-top: 30px; font: 400 14px/1.4 var(--mono); letter-spacing: .02em; color: var(--sec); }
 
 /* ---------- sobre ---------- */
 .sobre { background: var(--branco); border-top: 1px solid var(--linha); }
 .sobre .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); }
-.sobre-nome .zh { display: block; font-size: clamp(64px, 9vw, 120px); line-height: 1; color: var(--bronze); letter-spacing: .04em; }
-.sobre-nome p { margin-top: 12px; font: 400 22px/1.2 var(--titulo); color: var(--ardosia); }
-.sobre-nome small { display: block; margin-top: 6px; color: var(--sec); font-size: 13.5px; }
+.sobre-nome img { width: min(320px, 100%); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); }
+.sobre-nome p { margin-top: 16px; font: 400 24px/30px var(--titulo); color: var(--ardosia); }
+.sobre-nome p .zh { margin-left: 8px; color: var(--bronze-tx); }
+.sobre-nome small { display: block; margin-top: 8px; color: var(--sec); font-size: 14px; line-height: 20px; }
 .sobre h2 { font-size: clamp(28px, 3.2vw, 40px); color: var(--ardosia); margin: 12px 0 14px; }
-.sobre .mono { color: var(--bronze); }
-.cred { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
-.cred th { width: 28%; text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-top: 1px solid var(--linha); font: 700 12.5px/1.3 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--vinho); }
+.sobre .mono { color: var(--bronze-tx); }
+.cred { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 16px; border-bottom: 1px solid var(--linha); }
+.cred th { width: 132px; text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid var(--linha); font: 700 14px/1.3 var(--mono); letter-spacing: .02em; color: var(--ardosia); }
 .cred td { padding: 11px 0; border-top: 1px solid var(--linha); }
 .linguas { display: flex; flex-wrap: wrap; gap: 6px; }
-.linguas span { padding: 6px 12px; border: 1px solid var(--bronze); border-radius: var(--r); font-size: 14px; color: var(--ardosia); }
+.linguas span { padding: 3px 10px; border: 1px solid var(--bronze); border-radius: var(--r); font-size: 14px; line-height: 22px; color: var(--grafite); }
 
 /* ---------- contato ---------- */
 .contato .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .contato h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--frio); margin: 12px 0 14px; }
 .contato p { color: var(--sobre); }
 .contato .mono { color: var(--bronze-claro); }
-#contato .hero-chamadas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+#contato .hero-chamadas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .canais { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 22px; border: 1px solid var(--linha-esc); border-radius: var(--r); }
 .canais img { width: 124px; height: 124px; padding: 7px; background: #fff; border-radius: var(--r); }
 .canais ul { list-style: none; padding: 0; margin: 0; font-size: 15px; }
-.canais li + li { margin-top: 9px; }
-.canais .mono { display: block; margin-bottom: 2px; font-size: 11.5px; }
-.canais a { color: var(--frio); text-decoration-color: var(--bronze-claro); text-underline-offset: 3px; }
-.rodape { background: var(--ardosia-esc); color: var(--sobre); padding: 26px 0; font-size: 13.5px; }
-.rodape .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.canais li + li { margin-top: 12px; }
+.canais .mono { display: block; margin-bottom: 2px; font-size: 13px; }
+.canais a { display: inline-block; padding: 3px 0; color: var(--frio); text-decoration-color: var(--bronze-claro); text-underline-offset: 3px; }
+.rodape { background: var(--ardosia-esc); color: var(--sobre); padding: 24px 0; font-size: 14px; line-height: 20px; }
+.rodape .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.rodape nav a { display: inline-flex; align-items: center; min-height: 44px; font: 700 14px/1 var(--mono); letter-spacing: .02em; color: var(--sobre); text-decoration: none; }
+.rodape nav a:hover { color: var(--frio); text-decoration: underline; text-underline-offset: 4px; }
 .rodape img { height: 36px; width: auto; }
 .barra-cel { display: none; }
 
@@ -356,8 +379,10 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 
 /* ---------- responsivo ---------- */
 @media (max-width: 1080px) {
-  .topo nav { display: none; }
-  .idiomas { margin-left: auto; }
+  .topo .wrap > nav { display: none; }
+  .topo .btn { display: none; }
+  .menu-bt { display: inline-flex; align-items: center; }
+  .console-corpo > .painel { grid-column: 1; grid-row: 2; }
   .console-corpo { grid-template-columns: 1fr; }
   .palco { border-right: 0; border-bottom: 1px solid var(--linha); }
   .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -368,16 +393,17 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
 }
 @media (max-width: 820px) {
   .cab, .pt .wrap, .sobre .wrap, .contato .wrap, .frentes .wrap { grid-template-columns: 1fr; }
-  .frentes { margin-top: -40px; }
-  .frente { padding: 22px 20px 20px; }
-  .topo .btn { display: none; }
+  .frentes { margin-top: -48px; }
+  .frente { padding: 20px; }
   .abas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .abas::-webkit-scrollbar { display: none; }
   .aba { flex: 0 0 auto; min-width: 128px; scroll-snap-align: start; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .topo .wrap { height: 58px; gap: 14px; }
+  .topo .wrap { height: 56px; gap: 14px; }
+  .hero { padding: 32px 0 80px; }
+  .hero-sub { font-size: 16px; line-height: 24px; margin-top: 12px; }
   .topo-logo img { height: 32px; }
   .painel { padding: 22px 18px 24px; }
   .painel h3 { font-size: 25px; }
@@ -399,19 +425,21 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--titulo); font-weight: 400; line-h
   .comparar, .comparar tbody, .comparar tr, .comparar th, .comparar td { display: block; width: 100%; }
   .comparar tbody th { width: 100%; padding-bottom: 4px; border-bottom: 0; }
   .comparar td { border-bottom: 0; padding-top: 6px; }
-  .comparar td::before { content: attr(data-rot); display: block; font: 700 11.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sec); }
+  .comparar td::before { content: attr(data-rot); display: block; font: 700 13px/1.4 var(--mono); letter-spacing: .02em; color: var(--sec); }
   .comparar td:last-child { border-bottom: 1px solid var(--linha); }
   .comparar td:last-child::before { color: var(--vinho); }
   .honesto { grid-template-columns: 1fr; gap: 4px; }
-  .hero-chamadas .btn, .frente-acoes .btn { flex: 1 1 auto; }
+  .hero-chamadas .btn, .frente-acoes .btn { flex: 1 1 100%; }
+  .sobre-nome img { width: 200px; }
+  .fontes-esc { flex-direction: column; align-items: flex-start; }
   .canais { grid-template-columns: 1fr; justify-items: start; }
   .tela { border-radius: 16px; padding: 5px; }
   .tela img { border-radius: 12px; }
-  .barra-cel { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--ardosia); border-top: 2px solid var(--bronze-claro); transform: translateY(100%); transition: transform .35s var(--curva); }
+  .barra-cel { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--branco); border-top: 1px solid var(--linha); box-shadow: 0 -4px 16px rgba(47, 56, 73, .10); transform: translateY(100%); transition: transform .35s var(--curva); }
   .barra-cel.on { transform: none; }
-  .barra-cel a { padding: 15px 10px; text-align: center; color: #fff; text-decoration: none; font: 700 14px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-  .barra-cel a + a { border-left: 1px solid var(--linha-esc); }
-  .rodape { padding-bottom: 78px; }
+  .barra-cel a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 10px; color: var(--ardosia); text-decoration: none; font: 600 15px/1 var(--texto); }
+  .barra-cel a:first-child { background: var(--vinho); color: #fff; }
+  .rodape { padding-bottom: 76px; }
   html { scroll-padding-bottom: 64px; }   /* a barra fixa não cobre o item em foco */
 }
 @media (prefers-reduced-motion: reduce) {
@@ -429,17 +457,32 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
   text-transform: none !important; letter-spacing: .02em !important; font-family: "PT Sans Narrow", var(--zh); }
 .mono, .aba .t, .chip, .palco-rot, .caminhos b, .btn { font-size: 15px; font-weight: 600; }
 .cab .mono, .frente .mono { font-size: 15px; }
-#comprar .cab .mono { font-size: 26px; letter-spacing: .04em !important; }
 .painel p, .painel li, .ficha, .caminhos li, .frente p, .comparar td { font-size: 16px; line-height: 1.8; }
 .ficha small, .fonte, .fontes-esc, figcaption, .legenda li, .ind p, .rodape { font-size: 14px !important; }
 .desenho .t, .opcoes .t, .acordo .no text { font-size: 16px; }
 .desenho .s, .opcoes .s, .acordo .no text.s { font-size: 14px; }
 .rede .no-rede text { font-size: 12px; }
 .llm .dica { font-size: 14px; line-height: 1.7; }
+.llb-faixa, .topo .wrap > nav a, .menu-cel a, .rodape nav a, .fontes-esc, .ind .ind-var, .telas figcaption { font-family: "PT Sans Narrow", var(--zh); }
+.hero h1 { letter-spacing: 0; }
+.hero-sub { line-height: 1.8; }
 </style>
 </head>
 <body>
 <a class="pular" href="#inicio">跳至主要内容</a>
+
+<!-- portal:faixa -->
+<div class="llb-faixa">
+  <div class="llb-faixa-cx">
+    <nav aria-label="Live &amp; Learn Brazil 网站">
+      <a href="https://liveandlearnbrazil.com/zh/" aria-current="true">Live &amp; Learn Brazil</a>
+      <a href="https://realestate.liveandlearnbrazil.com/en/"><span class="llb-longo">圣保罗房地产</span><span class="llb-curto">房地产</span></a>
+      <a href="https://communication.liveandlearnbrazil.com/"><span class="llb-longo">葡萄牙语课程</span><span class="llb-curto">葡语课程</span></a>
+    </nav>
+    <div class="llb-idiomas" role="group" aria-label="语言"><a href="/" hreflang="en" lang="en">EN</a><a href="/zh/" class="zh" aria-current="true" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+  </div>
+</div>
+<!-- /portal:faixa -->
 
 <header class="topo" id="topo">
   <div class="wrap">
@@ -451,11 +494,17 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
       <a href="#portugues">葡萄牙语</a>
       <a href="#sobre">关于</a>
     </nav>
-    <div class="idiomas" aria-label="语言">
-      <a href="/" hreflang="en" lang="en">EN</a><a href="/zh/" class="zh" aria-current="page" hreflang="zh-Hans">中文</a>
-    </div>
-    <a class="btn" href="#contato">联系我们</a>
+    <a class="btn btn--linha" href="#contato">联系我</a>
+    <button class="menu-bt" type="button" id="menu-bt" aria-expanded="false" aria-controls="menu-cel">菜单</button>
   </div>
+  <nav class="menu-cel" id="menu-cel" aria-label="页面导航菜单" hidden>
+    <a href="#passos">服务流程</a>
+    <a href="#comprar">购置还是租赁</a>
+    <a href="#dados">市场数据</a>
+    <a href="#portugues">葡萄牙语</a>
+    <a href="#sobre">关于</a>
+    <a href="#contato">联系我</a>
+  </nav>
 </header>
 
 <main id="inicio">
@@ -464,7 +513,8 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <section class="hero" aria-labelledby="hero-t">
   <img class="hero-foto" src="/img/hero-skyline.jpg" alt="圣保罗城市天际线" width="2000" height="856" fetchpriority="high">
   <div class="wrap">
-    <h1 id="hero-t">您的战略<br>您的团队<br>立足共融之地</h1>
+    <h1 id="hero-t">在圣保罗选对地址，也能用葡语办好事</h1>
+    <p class="hero-sub">安臻（Andrea Longobardi）是持证房地产经纪人，也是葡萄牙语教师。她用中文、英文、意大利文和葡文，为来圣保罗的企业和家庭服务。</p>
   </div>
 </section>
 
@@ -472,23 +522,25 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <section class="frentes" aria-label="服务内容">
   <div class="wrap">
     <article class="frente" aria-labelledby="f-imovel">
-      <p class="mono">房地产顾问</p>
-      <h2 id="f-imovel">您在圣保罗的最佳地址</h2>
-      <p>以同理心与专业洞察为您提供选址顾问服务，因案制宜，为您找到最合适的住宅与商业地段。我们研究的是您的业务在这座城市中如何运转——物流、客户、距离、价格——而不只是买下一处房产。</p>
-      <p class="frente-destaque"><b>无额外费用。</b>佣金由房产中介方支付。</p>
+      <p class="mono">房地产</p>
+      <h2 id="f-imovel">您的企业该落在圣保罗的哪个区？</h2>
+      <p>我先了解您的客户、供应商、员工和预算，再给出 2–3 个合适的区域，以及每个区域值得看的办公室、店铺或住宅。</p>
+      <p class="frente-destaque"><b>无额外费用。</b>我的佣金由房产中介支付。</p>
       <p class="frente-linguas"><span class="zh" lang="zh">中文</span><span>English</span><span>Italiano</span><span>Português</span></p>
       <div class="frente-acoes">
-        <a class="btn" href="#wechat">微信咨询</a>
-        <a class="btn btn--linha" href="#passos">服务流程 ↓</a>
+        <a class="btn" href="#wechat">告诉我您的企业需要什么</a>
+        <a class="btn btn--linha" href="#passos">查看五个步骤 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
       </div>
     </article>
     <article class="frente" aria-labelledby="f-pt">
       <p class="mono">葡萄牙语</p>
-      <h2 id="f-pt">生活与商务葡萄牙语</h2>
-      <p>数字学习平台与专业课程，真正帮助您快速、高效地学习，提升跨文化沟通能力，实现您在巴西的目标。</p>
+      <h2 id="f-pt">电话响了，自己接</h2>
+      <p>维修师傅来电、药剂师提问、供应商回一句 “<span lang="pt-BR">vou ver e te aviso</span>”。先在课程里练好这些对话，再去面对。课程在线学习，用中文和英文讲解。</p>
+      <p class="frente-destaque"><b>6 个单元免费。</b>每级 R$ 100 起。</p>
+      <p class="frente-linguas"><span>A1 至 B2</span><span class="zh">中文</span><span>English</span></p>
       <div class="frente-acoes">
-        <a class="btn" href="#wechat">预约试听课</a>
-        <a class="btn btn--linha" href="#portugues">查看学习应用 ↓</a>
+        <a class="btn" href="https://communication.liveandlearnbrazil.com/a1/#u1">免费学第 1 单元 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a class="btn btn--linha" href="#wechat">预约老师上课</a>
       </div>
     </article>
   </div>
@@ -498,15 +550,15 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <section class="secao" id="passos" aria-labelledby="passos-t">
   <div class="wrap">
     <div class="cab">
-      <div><p class="mono">服务流程 · 5 个步骤</p><h2 id="passos-t">从城市地图，到交钥匙。</h2></div>
-      <p>以下每一步都是基于真实数据的实际工作。点击任一步骤，或让它自动播放。地图整合了多个来源的公开数据：结合这些数据与您的需求，我们为您提出推动计划落地的房地产方案。</p>
+      <div><p class="mono">服务流程 · 5 个步骤</p><h2 id="passos-t">从城市地图，到交钥匙</h2></div>
+      <p>五个步骤，每一步结束时您都会拿到明确的成果。</p>
     </div>
 
     <div class="console" id="console">
       <div class="abas" role="tablist" aria-label="服务步骤">
         <button class="aba" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true" tabindex="0"><span class="n">01</span><span class="t">城市</span><span class="barra" aria-hidden="true"></span></button>
         <button class="aba" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">街道</span><span class="barra" aria-hidden="true"></span></button>
-        <button class="aba" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">物业</span><span class="barra" aria-hidden="true"></span></button>
+        <button class="aba" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">房源</span><span class="barra" aria-hidden="true"></span></button>
         <button class="aba" role="tab" id="aba-4" aria-controls="painel-4" aria-selected="false" tabindex="-1"><span class="n">04</span><span class="t">交易</span><span class="barra" aria-hidden="true"></span></button>
         <button class="aba" role="tab" id="aba-5" aria-controls="painel-5" aria-selected="false" tabindex="-1"><span class="n">05</span><span class="t">入住初期</span><span class="barra" aria-hidden="true"></span></button>
       </div>
@@ -570,7 +622,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
                 <text class="s" x="528" y="448" text-anchor="middle">一址多用，助力居留</text>
               </g>
             </svg>
-            <p class="ficha rede-imoveis"><span class="mono">我们的房源网络</span><b>10,000+</b> 套圣保罗房源<small>并与圣保罗各街区最优秀的房产中介建立合作。无论您在寻找什么，我们都能以最佳条件、在全程保障下为您找到。</small></p>
+            <p class="ficha rede-imoveis"><span class="mono">房源库</span><b>20,000+</b> 套圣保罗房源<small>我在 Coelho da Fonseca 及全市合作中介的房源中为您筛选，签约前核查价格与文件。</small></p>
           </div>
 
           <div class="cena" id="cena-acordo" data-passos="4">
@@ -593,17 +645,17 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
         <div class="painel" id="painel-1" role="tabpanel" aria-labelledby="aba-1">
           <p class="mono">第 01 步 · 城市</p>
           <h3>您的企业应该落在哪里？</h3>
-          <div><h4>我们做什么</h4><p>我们梳理您的客户、供应商、员工和来访同事需要往返的地点：地铁线路、沿河交通走廊、机场，以及决定您每周日程的通勤路线。圣保罗很大，选对区域能节省大量时间。</p></div>
+          <div><h4>我做什么</h4><p>我梳理您的客户、供应商、员工和来访同事需要往返的地点：地铁线路、沿河交通走廊、机场，以及决定您每周日程的通勤路线。圣保罗很大，选对区域能节省大量时间。</p></div>
           <div><h4>您将获得</h4><ul class="entrega"><li>2–3 个适合您企业的备选区域</li><li>每个区域的地铁与道路交通情况</li></ul></div>
           <div class="ficha" id="bairro-info" aria-live="polite"><span class="mono">地图说明</span>地铁 2、4、5、17 号线，沿 Pinheiros 河的 CPTM 9 号线，以及公园与主干道。点击街区名称即可查看简介。</div>
         </div>
 
         <div class="painel" id="painel-2" role="tabpanel" aria-labelledby="aba-2" hidden>
           <p class="mono">第 02 步 · 街道</p>
-          <h3>逐个街区，逐个分区。</h3>
-          <div><h4>我们做什么</h4><p>我们研究城市分区规划与街区级别的价格。在混合用途街道上，一栋房子可以同时作为店铺、办公室和住宅；隔一个街区，可能就不允许了。</p></div>
+          <h3>这条街上，您能开什么？</h3>
+          <div><h4>我做什么</h4><p>我研究城市分区规划与街区级别的价格。在混合用途街道上，一栋房子可以同时作为店铺、办公室和住宅；隔一个街区，可能就不允许了。</p></div>
           <div class="ficha" id="zona-info" aria-live="polite"><span class="mono">Brooklin 区 · 全区</span><b id="br-m2">R$ 12,655</b>/平米（公寓）<small>截至 2026 年 9 月的 12 个月内 2,963 笔成交的中位数。可在地图下方选择功能分区。</small></div>
-          <div><h4>我们参考的事实</h4><ul class="entrega">
+          <div><h4>我参考的事实</h4><ul class="entrega">
             <li>地铁 17 号线（金线）于 2026 年 3 月 31 日开通，连接 Brooklin、孔戈尼亚斯机场与 5 号线</li>
             <li>2026 年第三季度 Berrini 写字楼空置率为 11.2%，全市为 14.1%</li>
             <li>截至 2026 年 4 月，Água Espraiada 城市更新计划 Brooklin 片区仍有 41% 的额外建筑容量可用：新楼盘还会陆续出现</li>
@@ -612,13 +664,13 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
         </div>
 
         <div class="painel" id="painel-3" role="tabpanel" aria-labelledby="aba-3" hidden>
-          <p class="mono">第 03 步 · 物业</p>
-          <h3>三种路径，依您的计划而定。</h3>
-          <div><h4>我们做什么</h4><p>整层写字楼、租赁或购置：各有优势，一切都从您的计划与需求出发。</p></div>
+          <p class="mono">第 03 步 · 房源</p>
+          <h3>整层写字楼、租赁，还是购置？</h3>
+          <div><h4>我做什么</h4><p>整层写字楼、租赁或购置：各有优势，一切都从您的计划与需求出发。</p></div>
           <ul class="caminhos">
             <li><b>整层写字楼</b>在 Faria Lima、Berrini 等商务区租用整层办公空间，配套物业服务，布局灵活。</li>
             <li><b>租赁</b>快速入驻，资金占用少，同时慢慢熟悉这座城市。</li>
-            <li><b>购置</b>一个地址满足多种用途，助力投资居留，无需应对租金调整。</li>
+            <li><b>购置</b>一个地址满足多种用途，无需应对租金调整。购置金额超过法定最低标准时，可用于申请居留许可。</li>
           </ul>
           <div><h4>您将获得</h4><ul class="entrega"><li>每处房产的看房记录与照片</li><li>文件核查清单，以及与技术伙伴共同出具的装修预算</li></ul></div>
         </div>
@@ -626,7 +678,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
         <div class="painel" id="painel-4" role="tabpanel" aria-labelledby="aba-4" hidden>
           <p class="mono">第 04 步 · 交易</p>
           <h3>未经核查，绝不签约。</h3>
-          <div><h4>我们做什么</h4><p>我们以周边近期成交数据为依据进行谈判，开展产权调查，并协调合作多年的律师与公证处——无论您是全款购置、贷款购置还是租赁。</p></div>
+          <div><h4>我做什么</h4><p>我以周边近期成交数据为依据进行谈判，开展产权调查，并协调合作多年的律师与公证处——无论您是全款购置、贷款购置还是租赁。</p></div>
           <div><h4>您将获得</h4><ul class="entrega"><li>谈妥的价格与条款</li><li>经过核查的文件与审核过的合同</li><li>已登记的产权契约（或已签署的租约）以及钥匙</li></ul></div>
           <p class="ficha"><span class="mono">当前贷款利率</span>年利率 <b id="p5-juros">8.99%</b><small>巴西央行公布的个人住房贷款平均利率。</small></p>
         </div>
@@ -634,7 +686,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
         <div class="painel" id="painel-5" role="tabpanel" aria-labelledby="aba-5" hidden>
           <p class="mono">第 05 步 · 入住初期</p>
           <h3>由过来人陪您安顿下来。</h3>
-          <div><h4>我们做什么</h4><p>我们为您引荐在圣保罗生活多年的华人家庭网络：熟悉街区、开立银行账户、参观学校，陪您度过最初几周。</p></div>
+          <div><h4>我做什么</h4><p>我为您引荐在圣保罗生活多年的华人家庭网络：熟悉街区、开立银行账户、参观学校，陪您度过最初几周。</p></div>
           <div><h4>您将获得</h4><ul class="entrega"><li>对接合适的人</li><li>为您团队准备的简明入住计划</li><li>如有需要，葡萄牙语课程</li></ul></div>
           <p class="fonte">地图上的图标仅为示意，并非实际地址。</p>
         </div>
@@ -652,8 +704,8 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <section class="secao bronze" id="comprar" aria-labelledby="comprar-t">
   <div class="wrap">
     <div class="cab">
-      <div><p class="mono">购置还是租赁</p><h2 id="comprar-t">对中型企业而言，购置房产解决的问题，往往比它花费的更多。</h2></div>
-      <p>大多数外国企业习惯性地选择租赁。以下是我们与每位客户逐项对比的内容。</p>
+      <div><p class="mono">购置还是租赁</p><h2 id="comprar-t">您的企业该租还是该买？</h2></div>
+      <p>大多数外国企业习惯性地选择租赁。以下是我与每位客户逐项对比的内容，包括不支持购置的数据。</p>
     </div>
     <table class="comparar">
       <thead><tr><th scope="col"></th><th scope="col">租赁</th><th scope="col">购置</th></tr></thead>
@@ -666,7 +718,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
     </table>
     <div class="honesto">
       <span class="sinal" aria-hidden="true">≠</span>
-      <div><h3>但购置并不总是最佳答案。</h3><p>整层写字楼和短期停留通常更适合租赁。巴西基准利率（Selic）为每年 <b data-v="selic">13.75%</b>，资金是有成本的：我们给出的每一项建议都附有数据，包括那些不支持购置的数据。</p></div>
+      <div><h3>什么情况下租赁更合适</h3><p>整层写字楼和短期停留通常更适合租赁。巴西基准利率（Selic）为每年 <b data-v="selic">13.75%</b>，资金是有成本的：我给出的每一项建议都附有数据，包括那些不支持购置的数据。</p></div>
     </div>
   </div>
 </section>
@@ -675,11 +727,11 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <section class="secao escuro" id="dados" aria-labelledby="dados-t">
   <div class="wrap">
     <div class="cab">
-      <div><p class="mono">圣保罗 · 数据面板</p><h2 id="dados-t">决定房产真实成本的数字。</h2></div>
-      <p>利率、汇率与租金，每个工作日根据公开数据更新。完整面板见我们的房地产门户网站。</p>
+      <div><p class="mono">圣保罗 · 数据面板</p><h2 id="dados-t">决定房产真实成本的数字</h2></div>
+      <p>利率、汇率与租金，每个工作日根据公开数据更新。</p>
     </div>
     <div class="indicadores" id="indicadores"></div>
-    <p class="fontes-esc">巴西央行（SGS）· FGV IBRE（IVAR）· Fipe（FipeZap）。<span id="atualizado"></span> <a href="https://realestate.liveandlearnbrazil.com/en/">打开完整市场面板 →</a></p>
+    <p class="fontes-esc"><span>巴西央行（SGS）· FGV IBRE（IVAR）· Fipe（FipeZap）· <span id="atualizado"></span></span> <a href="https://realestate.liveandlearnbrazil.com/en/">查看各区的利率、租金和房价（英文页面） <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
@@ -687,22 +739,25 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <section class="secao pt" id="portugues" aria-labelledby="pt-t">
   <div class="wrap">
     <div>
-      <p class="mono">另设 · 葡萄牙语</p>
-      <h2 id="pt-t">企业葡萄牙语培训与跨文化沟通。</h2>
-      <p>围绕您真实的工作与生活场景设计课程，教材为每位学员量身编写。</p>
+      <p class="mono">葡萄牙语</p>
+      <h2 id="pt-t">听懂 “<span lang="pt-BR">vou ver e te aviso</span>” 背后的意思</h2>
+      <p>供应商说“我看看，再通知您”，一周过去，您还在等。课程教的是这些话，以及话里的信号：从第一次问候，到商务谈判。</p>
       <ul>
-        <li>会议、商务谈判，以及与供应商的 WhatsApp 沟通</li>
-        <li>落地初期：银行、公寓物业、就医、学校</li>
-        <li>十五年对外葡萄牙语教学经验，学员包括中国银行的高管</li>
+        <li>在线课程，A1 至 B2，用中文和英文讲解</li>
+        <li><a href="https://communication.liveandlearnbrazil.com/survival">Survival Portuguese</a>：9 个场景，284 张卡片，慢速发音</li>
+        <li>真人直播课，围绕您的会议、邮件和供应商沟通来设计</li>
       </ul>
-      <a class="btn" href="#wechat">预约试听课</a>
-      <span class="breve mono"><i aria-hidden="true"></i>在线学习平台开发中</span>
+      <p class="pt-prova">安臻教外国人学葡语已有十五年，学员包括中国银行的高管。</p>
+      <div class="pt-acoes">
+        <a class="btn" href="https://communication.liveandlearnbrazil.com/a1/#u1">免费学第 1 单元 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a class="pt-elo" href="#wechat">预约试听课</a>
+      </div>
     </div>
     <figure class="telas" style="margin:0">
-      <div class="tela"><img src="/img/app-frases.jpg" alt="葡萄牙语学习应用：超市场景词汇（葡、英、中三语）" width="640" height="1385" loading="lazy"></div>
-      <div class="tela"><img src="/img/app-exercicios.jpg" alt="葡萄牙语学习应用：用 Pix 付款的地道说法练习" width="640" height="1385" loading="lazy"></div>
-      <div class="tela"><img src="/img/app-videos.jpg" alt="葡萄牙语学习应用：情景短视频" width="640" height="1385" loading="lazy"></div>
-      <figcaption>生存葡萄牙语应用（Survival Portuguese）当前版本，每句话均由教师录音。</figcaption>
+      <div class="tela"><img src="/img/app-frases.jpg" alt="课程界面：超市场景词汇（葡、英、中三语）" width="640" height="1385" loading="lazy"></div>
+      <div class="tela"><img src="/img/app-exercicios.jpg" alt="课程界面：用 Pix 付款的地道说法练习" width="640" height="1385" loading="lazy"></div>
+      <div class="tela"><img src="/img/app-videos.jpg" alt="课程界面：情景短视频" width="640" height="1385" loading="lazy"></div>
+      <figcaption>Survival Portuguese：选场景，点卡片，听句子。</figcaption>
     </figure>
   </div>
 </section>
@@ -711,19 +766,20 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <section class="secao sobre" id="sobre" aria-labelledby="sobre-t">
   <div class="wrap">
     <div class="sobre-nome">
-      <span class="zh" lang="zh">安臻</span>
-      <p>Andrea Piazzaroli Longobardi</p>
-      <small>房地产经纪人 · CRECI-SP 338018-F</small>
+      <img src="/img/andrea-longobardi.jpg" alt="安臻（Andrea Longobardi）" width="560" height="560" loading="lazy">
+      <p>Andrea Piazzaroli Longobardi<span class="zh" lang="zh">安臻</span></p>
+      <small>房地产经纪人 · CRECI-SP 338018-F · Coelho da Fonseca</small>
     </div>
     <div>
       <p class="mono">关于</p>
       <h2 id="sobre-t">Live &amp; Learn Brazil 由安臻（Andrea Longobardi）主理。</h2>
-      <p>研究数据、实地走访街区、坐上谈判桌的，始终是同一个人。需要律师、会计师或翻译时，我们会引荐合作多年的专业人士。</p>
+      <p>研究数据、实地走访街区、坐上谈判桌的，始终是同一个人。需要律师、会计师或翻译时，我会引荐合作多年的专业人士。</p>
       <table class="cred">
-        <tr><th scope="row">房地产</th><td>圣保罗州持证房地产经纪人（CRECI-SP 338018-F），受过房地产交易专业技术培训</td></tr>
+        <tr><th scope="row">房地产</th><td>圣保罗州持证房地产经纪人（CRECI-SP 338018-F），就职于 Coelho da Fonseca；受过房地产交易专业技术培训</td></tr>
         <tr><th scope="row">建筑</th><td>受过建筑施工与室内设计专业技术培训</td></tr>
         <tr><th scope="row">学术</th><td>圣保罗大学与博洛尼亚大学教育学与历史学博士</td></tr>
-        <tr><th scope="row">中国</th><td>曾在北京学习；十五年为中国专业人士教授葡萄牙语</td></tr>
+        <tr><th scope="row">教学</th><td>十五年对外葡萄牙语教学经验</td></tr>
+        <tr><th scope="row">中国</th><td>曾在北京学习；用中文为中国企业和家庭服务</td></tr>
       </table>
       <div class="linguas"><span>Português</span><span class="zh" lang="zh">中文</span><span>English</span><span>Italiano</span></div>
     </div>
@@ -737,8 +793,8 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
   <div class="wrap">
     <div>
       <p class="mono">从第 01 步开始</p>
-      <h2 id="contato-t">告诉我们您的企业需要什么，我们告诉您该去哪里找。</h2>
-      <p>面积、用途、预算、将有多少人从中国过来。第一次沟通免费。</p>
+      <h2 id="contato-t">告诉我您的企业需要什么，我告诉您该去哪里找。</h2>
+      <p>面积、用途、预算、来多少人、什么时候到。第一次沟通免费。</p>
       <div class="hero-chamadas">
         <a class="btn" href="#wechat">微信咨询</a>
         <a class="btn btn--linha" href="https://wa.me/5511954395027">WhatsApp</a>
@@ -760,6 +816,11 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
 <footer class="rodape">
   <div class="wrap">
     <img src="/img/live-and-learn-brazil-horizontal-dark-bronze.svg" alt="Live &amp; Learn Brazil" width="150" height="36">
+    <nav aria-label="页脚">
+      <a href="https://realestate.liveandlearnbrazil.com/en/">圣保罗房地产</a>
+      <a href="https://communication.liveandlearnbrazil.com/">葡萄牙语课程</a>
+      <a href="https://realestate.liveandlearnbrazil.com/en/privacidade/">隐私</a>
+    </nav>
     <span>安臻 Andrea Longobardi · CRECI-SP 338018-F · 圣保罗</span>
   </div>
 </footer>
@@ -769,7 +830,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
   <a href="https://wa.me/5511954395027">WhatsApp</a>
 </nav>
 
-<script src="/src/mapas/mapas.js?v=20261231a"></script>
+<script src="/src/mapas/mapas.js?v=20261231b"></script>
 <script>
 (() => {
   'use strict';
@@ -779,6 +840,7 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
   const fmt = (n, c = 0) => n.toLocaleString('en-US', { minimumFractionDigits: c, maximumFractionDigits: c });
   const mes = s => { const [y, m] = s.split('-'); return `${+y}年${+m}月`; };
   const dia = s => { const [y, m, d] = s.split('-'); return `${+y}年${+m}月${+d}日`; };
+  const sinal = (n, c) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n), c);
 
   /* ================= dados ao vivo (snapshot de reserva + leitura do portal) ================= */
   const D = {
@@ -807,6 +869,15 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
     const d = pts.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L${W} ${H}L0 ${H}Z" fill="${cor}" opacity=".14"/><path d="${d}" fill="none" stroke="${cor}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
   }
+  // variação em 12 meses: o ponto do histórico mais próximo de um ano atrás; taxas em pontos percentuais, preços em %
+  function varia12(k, emPontos) {
+    const h = D[k].h; if (!h || h.length < 2) return '';
+    const ult = h[h.length - 1], alvo = new Date(ult[0] + 'T12:00:00'); alvo.setFullYear(alvo.getFullYear() - 1);
+    let ref = null; for (const p of h) { if (new Date(p[0] + 'T12:00:00') <= alvo) ref = p; }
+    if (!ref || !Number.isFinite(+ref[1]) || !Number.isFinite(+ult[1])) return '';
+    const txt = emPontos ? sinal(ult[1] - ref[1], 2) + ' 个百分点' : (ref[1] ? sinal((ult[1] / ref[1] - 1) * 100, 1) + '%' : '');
+    return txt ? `较 ${mes(ref[0])} ${txt}` : '';
+  }
   const contador = new IntersectionObserver((es, ob) => es.forEach(e => {
     if (!e.isIntersecting) return; ob.unobserve(e.target);
     const alvo = +e.target.dataset.conta, c = +e.target.dataset.casas;
@@ -827,22 +898,23 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
     }
     $('p5-juros').textContent = fmt(D.jurosImob.v, 2) + '%';
     document.querySelectorAll('[data-v]').forEach(el => { const k = el.dataset.v; if (D[k]) el.textContent = fmt(D[k].v, 2) + '%'; });
+    // a cor de cada linha é a do indicador, como sempre foi (pedido da Andrea em 31/12/2026)
     const cards = [
-      ['selic', 'Selic 基准利率', '% 年', 2, '巴西央行基准利率：资金的价格，也是所有贷款的价格。', '#D9B99C'],
-      ['ptax', '美元汇率', '雷亚尔/美元', 2, 'PTAX 汇率。雷亚尔走弱，巴西资产对外资更便宜。', '#C3CAD6'],
-      ['ipca12m', '通胀率', '% 近 12 个月', 2, 'IPCA，巴西官方消费者物价指数。', '#E8674F'],
-      ['aluguelSp', '挂牌租金', '雷亚尔/平米·月', 2, '圣保罗住宅平均挂牌租金（FipeZap）。', '#8AAD34'],
-      ['rentabilidadeSp', '租金回报率', '% 年', 2, '年租金占房价的比例，圣保罗平均水平。', '#D9B99C'],
-      ['jurosImob', '房贷利率', '% 年', 2, '个人住房贷款平均利率。', '#C3CAD6']
+      ['selic', 'Selic 基准利率', '% 年', 2, '巴西央行基准利率：资金的价格，也是所有贷款的价格。', '#D9B99C', true],
+      ['ptax', '美元汇率', '雷亚尔/美元', 2, 'PTAX 汇率。雷亚尔走弱，巴西资产对外资更便宜。', '#C3CAD6', false],
+      ['ipca12m', '通胀率', '% 近 12 个月', 2, 'IPCA，巴西官方消费者物价指数。', '#E8674F', true],
+      ['aluguelSp', '挂牌租金', '雷亚尔/平米·月', 2, '圣保罗住宅平均挂牌租金（FipeZap）。', '#8AAD34', false],
+      ['rentabilidadeSp', '租金回报率', '% 年', 2, '年租金占房价的比例，圣保罗平均水平。', '#D9B99C', true],
+      ['jurosImob', '房贷利率', '% 年', 2, '个人住房贷款平均利率。', '#C3CAD6', true]
     ];
-    $('indicadores').innerHTML = cards.map(([k, t, u, c, p, cor]) => `
+    $('indicadores').innerHTML = cards.map(([k, t, u, c, p, cor, pp]) => { const v12 = varia12(k, pp); return `
       <article class="ind">
         <div class="ind-cab mono"><span>${t}</span><span>${k === 'selic' || k === 'ptax' ? dia(D[k].d) : mes(D[k].d)}</span></div>
         <div class="ind-v"><b data-conta="${D[k].v}" data-casas="${c}">${fmt(D[k].v, c)}</b><span>${u}</span></div>
-        <p>${p}</p>${spark(D[k].h, cor)}
-      </article>`).join('');
+        ${v12 ? `<p class="ind-var">${v12}</p>` : ''}<p>${p}</p>${spark(D[k].h, cor)}
+      </article>`; }).join('');
     document.querySelectorAll('#indicadores [data-conta]').forEach(el => contador.observe(el));
-    $('atualizado').textContent = '更新于 ' + dia(atualizadoEm) + '。';
+    $('atualizado').textContent = '更新于 ' + dia(atualizadoEm);
   }
   pintaDados();
   Promise.all([pega('/realestate/dados/dados-sgs.json'), pega('/realestate/dados/dados-alugueis.json')])
@@ -1034,6 +1106,28 @@ h1, h2, h3, h4 { font-family: "Libertinus Sans", var(--zh); font-weight: 500; li
   if (reduz) parar();
   ir(1);
   raf = requestAnimationFrame(tique);
+
+  /* ================= altura dos painéis: o maior manda, e a página não pula quando o passo troca ================= */
+  function fixaAltura() {
+    const corpo = document.querySelector('.console-corpo');
+    corpo.style.removeProperty('--painel-h');
+    let maior = 0;
+    paineis.forEach(p => { const era = p.hidden; p.hidden = false; maior = Math.max(maior, p.offsetHeight); p.hidden = era; });
+    corpo.style.setProperty('--painel-h', Math.ceil(maior) + 'px');
+  }
+  fixaAltura();
+  let larguraAntes = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== larguraAntes) { larguraAntes = innerWidth; fixaAltura(); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixaAltura);
+
+  /* ================= menu de seções (abaixo de 1080 px) ================= */
+  const menuBt = $('menu-bt'), menuCel = $('menu-cel');
+  const fechaMenu = foco => { menuCel.hidden = true; menuBt.setAttribute('aria-expanded', 'false'); if (foco) menuBt.focus(); };
+  menuBt.addEventListener('click', () => { const abre = menuCel.hidden; menuCel.hidden = !abre; menuBt.setAttribute('aria-expanded', String(abre)); });
+  menuCel.addEventListener('click', ev => { if (ev.target.closest('a')) fechaMenu(false); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !menuCel.hidden) fechaMenu(true); });
+  document.addEventListener('click', ev => { if (!menuCel.hidden && !ev.target.closest('#topo')) fechaMenu(false); });
+  matchMedia('(min-width: 1081px)').addEventListener('change', ev => { if (ev.matches) fechaMenu(false); });
 
   /* ================= barra do celular ================= */
   const barra = $('barra-cel');

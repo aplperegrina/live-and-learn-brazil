@@ -1,46 +1,118 @@
 <!doctype html>
+<!-- Página 404 do portal (31/12/2026). Não depende de outra folha de estilo: todos os caminhos são absolutos, porque ela aparece em qualquer endereço. -->
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found · Live &amp; Learn Brazil</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="/img/live-and-learn-brazil-favicon.svg">
-  <link rel="stylesheet" href="/css/styles.css?v=20261231a">
-  <style>
-    .erro { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; padding: 120px var(--margem) 140px; min-height: 60vh; }
-    .erro h1 { font-size: 62px; line-height: 1.08; color: var(--grafite); }
-    .erro p { font-size: 24px; line-height: 1.55; max-width: 36em; }
-    .erro-idiomas { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 12px; }
-    .erro-idiomas a { font-family: var(--fonte-idiomas); font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; font-size: 18px; color: var(--ardosia); padding-bottom: 4px; border-bottom: 2px solid var(--champagne); }
-    .erro-idiomas a[hreflang="zh"] { text-transform: none; }
-    .erro-idiomas a:hover { color: var(--amora); }
-    @media (max-width: 760px) { .erro { padding: 64px var(--margem) 80px; } .erro h1 { font-size: 38px; } .erro p { font-size: 19px; } }
-  </style>
-  <script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224a" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Live &amp; Learn Brazil</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/img/live-and-learn-brazil-favicon-bronze.svg">
+<script src="https://liveandlearnbrazil.com/src/analytics.js?v=20261224a" defer></script>
+<style>
+@font-face { font-family: "Libertinus Sans"; font-weight: 400; font-display: swap; src: url("/fonts/libertinus-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 400; font-display: swap; src: url("/fonts/open-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 600; font-display: swap; src: url("/fonts/open-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "PT Sans Narrow"; font-weight: 700; font-display: swap; src: url("/fonts/pt-sans-narrow-700.woff2") format("woff2"); }
+:root { --frio: #F6F9FF; --ardosia: #3E495F; --ardosia-esc: #2F3849; --grafite: #2E2E2E; --sec: #56607A; --sobre: #C3CAD6; --bronze: #A07A5F; --bronze-tx: #7E5E47; --bronze-claro: #D9B99C; --vinho: #8E1B2E; --vinho-esc: #6E1424; --linha: rgba(46, 59, 85, .14); --max: 1280px; --pad: clamp(18px, 4.5vw, 48px); --zh: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--frio); color: var(--grafite); font: 400 17px/1.6 "Open Sans", "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+p, h1 { margin: 0; }
+:focus-visible { outline: 2px solid var(--vinho); outline-offset: 3px; }
+.rodape :focus-visible { outline-color: var(--bronze-claro); }
+.pular { position: absolute; left: -9999px; top: 12px; z-index: 200; background: #fff; color: var(--vinho); padding: 10px 14px; border-radius: 4px; font-weight: 600; text-decoration: none; }
+.pular:focus { left: 12px; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.llb-faixa{background:#2F3849;color:#C3CAD6;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1;position:relative;z-index:5;--llb-largura:var(--max);--llb-margem:var(--pad)}
+.llb-faixa-cx{max-width:var(--llb-largura,1184px);margin:0 auto;padding:0 var(--llb-margem,24px);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;box-sizing:border-box}
+.llb-faixa nav,.llb-faixa .llb-idiomas{display:flex;align-items:center;gap:28px}
+.llb-faixa .llb-idiomas{gap:16px}
+.llb-faixa a{color:#C3CAD6;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border-top:2px solid transparent;border-bottom:2px solid transparent;white-space:nowrap}
+.llb-faixa a:hover{color:#F6F9FF;text-decoration:underline;text-underline-offset:4px}
+.llb-faixa a:focus-visible{outline:2px solid #D9B99C;outline-offset:2px}
+.llb-faixa .llb-idiomas a{min-width:28px;justify-content:center}
+.llb-faixa .llb-curto{display:none}
+@media (max-width:640px){.llb-faixa-cx{padding:0 16px}.llb-faixa nav{gap:20px}.llb-faixa nav a:first-child{display:none}.llb-faixa .llb-longo{display:none}.llb-faixa .llb-curto{display:inline}}
+.topo { background: #fff; border-bottom: 1px solid var(--linha); }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.topo img { height: 40px; width: auto; }
+.erro { flex: 1 0 auto; padding: clamp(48px, 7vw, 88px) 0; }
+.erro .wrap { display: flex; flex-direction: column; gap: 16px; }
+.rot { font: 700 14px/1.2 "PT Sans Narrow", "Arial Narrow", sans-serif; letter-spacing: .02em; color: var(--bronze-tx); }
+.erro h1 { font: 400 clamp(36px, 4.4vw, 56px)/1.06 "Libertinus Sans", "Segoe UI", Arial, sans-serif; letter-spacing: -.02em; color: var(--ardosia); }
+.erro p { max-width: 720px; }
+.erro .outros { font-size: 15px; line-height: 23px; color: var(--sec); }
+.erro .outros span { font-family: "Open Sans", var(--zh); }
+.destinos { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.destinos a { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 18px 20px; background: #fff; border: 1px solid var(--linha); border-top: 3px solid var(--bronze); border-radius: 4px; text-decoration: none; transition: box-shadow .2s, border-color .2s; }
+.destinos a:hover { border-color: var(--bronze); box-shadow: 0 8px 24px rgba(47, 56, 73, .08); }
+.destinos b { font: 400 24px/28px "Libertinus Sans", var(--zh); color: var(--ardosia); }
+.destinos small { font-size: 13px; line-height: 20px; color: var(--sec); overflow-wrap: anywhere; font-family: "Open Sans", var(--zh); }
+.contato { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 15px; line-height: 22px; color: var(--sec); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border-radius: 4px; background: var(--vinho); color: #fff; font: 600 15px/1.25 "Open Sans", sans-serif; text-decoration: none; }
+.btn:hover { background: var(--vinho-esc); }
+.btn--linha { min-height: 40px; padding: 6px 16px; background: transparent; border: 1.5px solid var(--ardosia); color: var(--ardosia); }
+.btn--linha:hover { background: var(--ardosia); color: #fff; }
+.rodape { background: var(--ardosia-esc); color: var(--sobre); padding: 24px 0; font-size: 14px; line-height: 20px; }
+.rodape .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; }
+.rodape img { height: 36px; width: auto; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.rodape nav a { display: inline-flex; align-items: center; min-height: 44px; font: 700 14px/1 "PT Sans Narrow", "Arial Narrow", sans-serif; letter-spacing: .02em; color: var(--sobre); text-decoration: none; }
+.rodape nav a:hover { color: var(--frio); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .destinos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { body { font-size: 16px; } .topo .wrap { height: 56px; } .topo img { height: 32px; } .destinos { grid-template-columns: 1fr; gap: 12px; } .destinos a { padding: 14px 16px; } .contato .btn { flex: 1 1 100%; } }
+</style>
 </head>
 <body>
-<div class="page">
-  <header class="header">
-    <a class="header-logo" href="/"><img src="/img/live-and-learn-brazil-horizontal-light.svg" alt="Live &amp; Learn Brazil"></a>
-  </header>
-  <main class="erro">
-    <div class="hero-fio"></div>
-    <h1>Page not found</h1>
-    <p>The address you followed does not exist on this site. Choose your language to return to the home page.</p>
-    <p lang="pt-BR">O endereço não existe neste site. Escolha o idioma para voltar à página inicial.</p>
-    <p lang="zh-Hans">您访问的页面不存在。请选择语言返回首页。</p>
-    <p lang="it">L'indirizzo non esiste su questo sito. Scegliete la lingua per tornare alla pagina iniziale.</p>
-    <nav class="erro-idiomas" aria-label="Language">
-      <a href="/" hreflang="en">English</a>
-      <a href="https://realestate.liveandlearnbrazil.com/" hreflang="pt-BR">Imóveis em português</a>
-      <a href="/zh/" hreflang="zh">中文</a>
+<a class="pular" href="#conteudo">Skip to content</a>
+
+<!-- portal:faixa -->
+<div class="llb-faixa">
+  <div class="llb-faixa-cx">
+    <nav aria-label="Live &amp; Learn Brazil sites">
+      <a href="https://liveandlearnbrazil.com/">Live &amp; Learn Brazil</a>
+      <a href="https://realestate.liveandlearnbrazil.com/en/"><span class="llb-longo">São Paulo real estate</span><span class="llb-curto">Real estate</span></a>
+      <a href="https://communication.liveandlearnbrazil.com/">Portuguese course</a>
     </nav>
-  </main>
-  <footer class="footer">
-    <a class="footer-logo" href="/"><img src="/img/live-and-learn-brazil-horizontal-dark.svg" alt="Live &amp; Learn Brazil"></a>
-    <a class="footer-site" href="https://liveandlearnbrazil.com">liveandlearnbrazil.com</a>
-  </footer>
+    <div class="llb-idiomas" role="group" aria-label="Language"><a href="https://liveandlearnbrazil.com/" hreflang="en" lang="en">EN</a><a href="https://liveandlearnbrazil.com/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
+  </div>
 </div>
+<!-- /portal:faixa -->
+
+<header class="topo">
+  <div class="wrap">
+    <a href="https://liveandlearnbrazil.com/"><img src="/img/live-and-learn-brazil-horizontal-light-bronze.svg" alt="Live &amp; Learn Brazil" width="165" height="40"></a>
+    <a class="btn btn--linha" href="https://liveandlearnbrazil.com/#contato">Contact</a>
+  </div>
+</header>
+
+<main class="erro" id="conteudo">
+  <div class="wrap">
+    <p class="rot">Error 404</p>
+    <h1>Page not found</h1>
+    <p>The address you followed does not exist on this site. Choose where to go next.</p>
+    <p class="outros"><span lang="pt-BR">O endereço não existe neste site. Escolha para onde ir.</span> <span lang="zh-Hans">您访问的页面不存在，请选择要前往的页面。</span></p>
+    <nav class="destinos" aria-label="Where to go next">
+      <a href="https://liveandlearnbrazil.com/" hreflang="en"><b>English</b><small>Home page</small></a>
+      <a href="https://liveandlearnbrazil.com/zh/" hreflang="zh-Hans" lang="zh-Hans"><b>中文</b><small>首页</small></a>
+      <a href="https://realestate.liveandlearnbrazil.com/" hreflang="pt-BR" lang="pt-BR"><b>Imóveis em português</b><small>realestate.liveandlearnbrazil.com</small></a>
+      <a href="https://communication.liveandlearnbrazil.com/"><b>Portuguese course</b><small>communication.liveandlearnbrazil.com</small></a>
+    </nav>
+    <p class="contato"><a class="btn" href="https://wa.me/5511954395027">WhatsApp</a><span>Looking for a property or a class? Write to Andrea: +55 11 95439 5027</span></p>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="/img/live-and-learn-brazil-horizontal-dark-bronze.svg" alt="Live &amp; Learn Brazil" width="150" height="36">
+    <nav aria-label="Footer">
+      <a href="https://realestate.liveandlearnbrazil.com/en/">São Paulo real estate</a>
+      <a href="https://communication.liveandlearnbrazil.com/">Portuguese course</a>
+      <a href="https://realestate.liveandlearnbrazil.com/en/privacidade/">Privacy</a>
+    </nav>
+    <span>Andrea Longobardi · CRECI-SP 338018-F · São Paulo</span>
+  </div>
+</footer>
 </body>
 </html>
