@@ -199,6 +199,9 @@ const AUTORA = [
    'She holds a PhD in Economic History, jointly supervised by the University of São Paulo and the University of Bologna, with a thesis that also deals with education, and technical training'],
   ['She holds a joint ' + 'PhD from the University of São Paulo and the University of Bologna, with technical training',
    'She holds a PhD in Economic History, jointly supervised by the University of São Paulo and the University of Bologna, with technical training'],
+  // resposta curta de "Quem é Andrea Longobardi?" em português, que citava as universidades sem a área
+  ['Doutora pela USP e pela Università di Bologna, com formação técnica',
+   'Doutora em História Econômica pela USP e pela Università di Bologna, com formação técnica'],
 ];
 const FORMACAO_ANTIGA = new RegExp(['Educação e ' + 'História', 'Education and ' + 'History', 'joint ' + 'PhD', 'dupla ' + 'titulação'].join('|'));
 
